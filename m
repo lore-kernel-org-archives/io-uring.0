@@ -1,60 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977249;
-	b=dQ4Dc14qU27/7qg5rdonvoB6B5TjfJTaDd4pJFlcJIFAJDpDT35Nckewc34B/+Ix3Vb2
-	 uTmc/x07aMckqqhXpJxb1QJnk5V03QPZPx/3kI/lIwR6nBN5MYsEdCikNZWO6ld3gljH6
-	 /nAGqawtxU3DgjpHWw/Q2kEby+mBUoPbo7QUlG6qmjM4e7EeR/0Q8PYYIEoZp2/objJc0
-	 cYhDddloRaRiK6jQgFhBd/b84XOY31Jk6xymWJ8qqV1FykhoHLlOFCguKiXxqfKs/WNHr
-	 DGWmxL05YMRlza7peWn0w1YRRX+AwB2AWPmlV6V84VQIkZhCk7mdiTfzFvSA+l8AMVw==
+	t=1795992433;
+	b=z6OTep5hdF87tZn+78nE9z4ujZeNEEBjd4KbVki2MuWCTrmP71DrvEFhj9//mpRHL8gp
+	 QXrMqZi5U3ch2ki3n2yGEjhz1f2Oy6BjocG2OH0QgZ7f/WpIXNjpMz6HMmoublo80ioUc
+	 VFZi2FELPHCPTN2sx4lM9Q2vAv2Y4qhZLRiJpS3c8Bi/0U1qzYyvAFKPlgvkeLJ2sqgpN
+	 KtbEeOCb0Pn+uxU5vhCONxxHGtOPb+dQH4DgTOm9fR7xN9+v+6SDHG9TbYWy7VjoHOnt4
+	 /CsHBOZyX0arpsSfJVSZB8jYBSVyBvodCWdWcp9cJodT9axEL2CLUZWJeXW+BiK4CDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977249;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gEp756QMHPZJwqzMeZPWVOemzhV+P9XUKDeYPYFYXGY=;
-	b=c1y2OtJwabBgDg3v2Gnnfi36heNP+S3Uwmo1wlXgdYMW6oBOaILmMeLl1Kgv4j4L3mZA
-	 CTzFus6pM7xoN2c+vlA+gpSFhRODKTXgD2TuzuGu5ICrpFPyz4hYTkOONkxPTWfBOcsVj
-	 XQDSO4T8KnYojVwg2M1E6PwnRCzfibP+m76Z3Uue4EtPW/vTC2ejz3hSTEk2Ky02xTVRb
-	 zPRHCm3bMUvSUzPvce/IIMUuaj/Wl0RHNiMqoNIwA8FVs1nMbe1Tcrt5k9eE/foyptKyr
-	 SolK8JE5uMRBJyCAHKHYqp2W97Cvq94EHHFsaD3PmbUH5C/O4uC/gc8IQZ4VxpBW+ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795992433;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gNDKmichvZUMf4ew/KRMneFKRFd8Z+9pE79W77w3CH0=;
+	b=knRAUqpSkSg33KuS3srbxgF7qagelYcomiPhCPMipZjiO3JOthCGReoKASQfY4HRrfXZ
+	 1E/97mZ7D+luX+4rxuLQ73OBS/kYDZdp+rEj2QQFSUI/5S8gEVY76Yl0H4kp1NV4gY7bZ
+	 QVKDfSXuiDr3F5FUEitvzODbMekgf23Zz5UHPkWE9fyVwaszdlspqGIylEzjYdUvs5MCh
+	 kvAvOEpqqdmp5N5RRE58LSDOw7fh78Afq9k3Tae/MZooZVUogYrptH3VaDAp+g10DaBpF
+	 2tNJdd+MQrefETXt1994meCNaRAa3KrsCuo/f0ENOLsjf+CUxhVhSvEwJWIMi3CgbdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b="mzl/1QXp";
-	arc=none smtp.remote-ip=109.224.244.21
-Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=PDZM+c7A;
+	arc=none smtp.remote-ip=209.85.214.227
+Received: from mail-pl1-f227.google.com (mail-pl1-f227.google.com [209.85.214.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 614D1606A31C
-	for <io-uring@vger.kernel.org>; Sun, 29 Nov 2026 18:34:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 614D1606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5404C606A329
+	for <io-uring@vger.kernel.org>; Sun, 29 Nov 2026 22:47:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5404C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=mzl/1QXp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1795977247; x=1796236447;
-	bh=gEp756QMHPZJwqzMeZPWVOemzhV+P9XUKDeYPYFYXGY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=mzl/1QXphvguI66Fc5SvLMvST52YMoCry25j3EytoPnPDioj/McxnsaefKrAQprVr
-	 4A6T4Xd4+2lz8sRQWl3D5NFqM7GChm0g+q6NdxphQYzsTegBONPgi3jDoN6TBTgOAO
-	 gNWnBmfkwkWpY/eRsacXhqHc+CaDP0j03WkpjCPrvwkM+/einY2LhW/38PA+i72t9V
-	 KICs/8z1KNmQ135oNfLAmAFwqrzRCmB9n8C0ghbYNFLOD6djQqfdILnWhpieUzZZFO
-	 jGY/GfxIHEBuGXX5HvD5jiasCLRxyL1unR8D2SR7Uvunk+qdih7W+x5clTNd5HBpN/
-	 GnCRXit64B+Fw==
-Date: Sun, 29 Nov 2026 18:34:03 +0000
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=PDZM+c7A
+Received: by mail-pl1-f227.google.com with SMTP id d9443c01a7336-2eb33b5c067so9810575ad.1
+        for <io-uring@vger.kernel.org>; Sun, 29 Nov 2026 14:47:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=purestorage.com; s=google2022; t=1795992431; x=1796597231; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gNDKmichvZUMf4ew/KRMneFKRFd8Z+9pE79W77w3CH0=;
+        b=PDZM+c7AxL8yIwcg8A/cDM/VG7esppZkpk3akz8/Q7Snt11GvexLgY41POf1Px8GrJ
+         Kky+G9vFn1nELspKsNThKwBnxlex/Y4YCX+3ZypBFqTj3qav2pZWvqCbGrGi6C3yuizF
+         7A4ho0efmj+JMX7IZdnqV9OkgJA94Pq9A4lhIvWaUrraDf6i7MP3mwAmcCLquI3gzwl9
+         aulJT47fl8For4H+61Tdb+yTI38At92Tv4vxmEiTqaKs+9wYwy9dHRo4BuQ9oiI7tp4l
+         phcGNo0STacF/dphXD8r+iMs++HjdS1pOnrbrm5nCLKHjPEBjyiE76c85uYf4nM/6vJA
+         Zk8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795992431; x=1796597231;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gNDKmichvZUMf4ew/KRMneFKRFd8Z+9pE79W77w3CH0=;
+        b=pe18ge0QcSHTmVSLm0pwHuIMFa9g0totgix9mbGLH5J5Gs6tqQwtsEwNQDcKQ6qnJ8
+         xRnxmunOLHoFIkquLt8QLVCrd5qafcuNpks0xeWiaz8oW8KrEXSd0Y7BkkOK4fLHSTCo
+         6z3Ls3Y0cOy1uYMjeXLII3vYXR8bfNoW7e0ydGHOdJZnHDzcfOgKBeyqOWh/pKIiwzc+
+         LPQJlxPlPdpqv6H4mmxwWKdnZEhP7Ryf4iwDjPUrv5FLWbB2eCqHXnsBso0STX7Gy4N5
+         SyonM2WfxtjNkwwbrRJ9IRtkZkNWMbkbR8/SUVjC5HghpC/cVivBg6FdPvb1f/t9ldMK
+         Z14Q==
+X-Forwarded-Encrypted: i=1; AL+hErG2MjeD4npJ+R4disrOIMeHH1xTiS7ApQWlqkqZL5vJDC/+D67N2YUic5DUFydSkW4Hp7z7esTT2g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8aEzs4Ew4rJ1h7h8VLjrk16g0oDMIQm5H/lZKFNIL8vRsjfAuc
+	j5WvEgIVXqcYdoopiHzOnCj9+1Oa3N4wgUCDSGRopIpzIhiNrlzZQKzdDkUHWNSZGl76lzXQ09x
+	m11optYQwaMNLF/DtruIMamhCOPpG8x3oSpo1j7i3Bi5M3dLxrcaK
+X-Gm-Gg: AZFdTZfZbXS6c4nY8NR0ITOYS1sulFNGgvm8dUjfy39Om1WlZMKmF6scNdhFCuS7kYH
+	VEpxFhiaw3yw190OY+UOY8KC4sM0gHXZ2cMWKC7hnELZu6bXYeJbYdeImgyalaVs30hS/JXqFDm
+	mXUdsuAbzZGvvaqQhQOVNkfThuV7UMrfERX1yECJH/ntC3LRpZniK9iJfcIZ7GziE1Pvcbon+Lz
+	czpFbM79t7K0m4LYUVaCk60XXrA6iN6THvg5wMB5+mi2qgORZlNQj/tJzuieHXWVwnl5b/SKhDP
+	G+jJwpoiP9B8NP1BKCn9woM+/KLOF6VLbRfUhsM64OHH2Rdl3EZkFHYTIoRSNAuS+sw35iMU/cM
+	ht6vgFTmsoS5kOu36Rw==
+X-Received: by 2002:a17:90b:2701:b0:3b3:ab75:c947 with SMTP id 98e67ed59e1d1-3b41c7b60aamr46946885a91.1.1795992431510;
+        Sun, 29 Nov 2026 14:47:11 -0800 (PST)
+Received: from c7-smtp-2026.dev.purestorage.com ([2620:125:9017:12:36:3:6:0])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b411775fa6sm21950592a91.1.2026.11.29.14.47.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 14:47:11 -0800 (PST)
+X-Relaying-Domain: purestorage.com
+Received: from dev-csander.dev.purestorage.com (dev-csander.dev.purestorage.com [10.17.2.4])
+	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 9B5804014C;
+	Sun, 29 Nov 2026 15:47:10 -0700 (MST)
+Received: by dev-csander.dev.purestorage.com (Postfix, from userid 1557716354)
+	id 945DBE402D8; Sun, 29 Nov 2026 15:47:10 -0700 (MST)
+From: Caleb Sander Mateos <csander@purestorage.com>
 To: Jens Axboe <axboe@kernel.dk>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Pavel Begunkov <asml.silence@gmail.com>, Hao Xu <haoxu@linux.alibaba.com>, Mengmeng Zhao <mengmeng.zhao@linux.dev>, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] io_uring/rw: don't retry dma-buf requests that fail with -EOPNOTSUPP
-Message-ID: <20261129183214.3303492-4-arsenova@a7snv.com>
-In-Reply-To: <20261129183214.3303492-1-arsenova@a7snv.com>
-References: <20261129183214.3303492-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: cf99cc99561cb1034fffaa8b9642436497f343c6
+Cc: Caleb Sander Mateos <csander@purestorage.com>,
+	io-uring@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] io_uring: only run task work once for SETUP_DEFER_TASKRUN
+Date: Sun, 29 Nov 2026 15:47:04 -0700
+Message-ID: <20261129224706.822216-1-csander@purestorage.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -64,102 +99,136 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-io_uring treats -EOPNOTSUPP from a nonblocking read or write like
--EAGAIN and retries the request from io-wq, both when ->read_iter() or
-->write_iter() returns it and when it is passed to ->ki_complete(),
-because some filesystems and block devices return -EOPNOTSUPP for
-IOCB_NOWAIT requests that they can serve when allowed to block.
+An io_uring_enter() syscall on an IORING_SETUP_DEFER_TASKRUN ring with
+to_submit and IORING_ENTER_GETEVENTS set will execute up to
+max(IO_LOCAL_TW_DEFAULT_MAX, min_events) task work items while the
+uring_lock is held for io_submit_sqes(). This optimization was
+implemented in commit 44f87745d5f2 ("io_uring: optimise locking for
+local tw with submit_wait") to avoid acquiring the uring_lock mutex a
+second time for the task work. However, io_cqring_wait() is still called
+afterwards. It calls io_local_work_pending(), which loads the contended
+mpscq tail again. And if any task work has been queued concurrently (or
+is in the middle of the two-step mpscq push), io_run_local_work() is
+called, which takes the uring_lock again to execute the task work.
 
-That retry cannot succeed for a request that uses a dma-buf registered
-buffer. dma-buf I/O has no buffered fallback, so wherever the I/O path
-gives up with -EOPNOTSUPP, it gives up again from blocking context,
-even where the first -EOPNOTSUPP was caused by IOCB_NOWAIT.
+Avoid the redundant mpscq check and uring_lock acquisition, which are
+quite expensive on workloads with high task work volume. Pass a bool
+tw_ran to io_cqring_wait() to indicate whether task work already ran.
+Only running task work once can add latency to the small fraction of
+task work items arriving shortly after, but returning faster from the
+syscall provides latency savings for all other work on the thread.
 
-For example, register a dma-buf against a raw NVMe namespace opened
-with O_DIRECT, then clear O_DIRECT with F_SETFL. blkdev_read_iter()
-refuses the buffered read of a dma-buf iterator with -EOPNOTSUPP. A
-write fails in blkdev_write_iter() because IOCB_NOWAIT is set without
-IOCB_DIRECT, and then fails again in blkdev_buffered_write() because of
-the dma-buf iterator. With the ext4 dma-buf support under review, a
-direct read that reaches a hole inside the file fails the same way, and
-so does a write to a file with data journalling, which ext4 turns into
-a buffered write.
+Remove the comment in io_uring_enter() about io_run_local_work_locked()
+errors. io_run_local_work_locked() can only fail in the warning case
+that the current task isn't submitter_task, which has already been
+checked by the earlier io_uring_add_tctx_node() call.
 
-The retry costs a second issue. For a read that covers mapped blocks
-before the hole, those blocks are read from the device a second time.
-With RWF_NOWAIT, the -EOPNOTSUPP is turned into -EAGAIN and returned to
-userspace, which asks the application to retry something that cannot
-succeed.
-
-Leave -EOPNOTSUPP alone for REQ_F_DMABUF requests. The flag is still set
-after io_detach_dmabuf_map(), so io_complete_rw() can check it.
-
-The one IOCB_NOWAIT-specific -EOPNOTSUPP that a blocking retry can fix
-comes from submit_bio_noacct() for a device without NOWAIT support.
-dma-buf I/O does not reach it today: only NVMe implements
-->init_dma_buf_io_ctx, and NVMe namespaces and multipath devices
-support NOWAIT. This needs another look if stacking drivers gain
-dma-buf support.
-
-Tested on v7.4-rc2 with QEMU NVMe and udmabuf buffers, using the raw
-device case above: with RWF_NOWAIT, reads and writes now fail with
--EOPNOTSUPP instead of -EAGAIN, and the write is no longer queued to
-io-wq a second time. A buffered write from user memory to the same
-device, the case the -EOPNOTSUPP retry exists for, is still retried
-from io-wq and succeeds. Also tested with the ext4 dma-buf series, on
-QEMU NVMe and on a KIOXIA BG5: a hole read with RWF_NOWAIT gets
--EOPNOTSUPP, and a read of [mapped | hole] issues one device read
-instead of two.
-
-Fixes: 62e4bf5b25d4 ("io_uring/rsrc: add dmabuf backed registered buffers")
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
+Signed-off-by: Caleb Sander Mateos <csander@purestorage.com>
 ---
- io_uring/rw.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ io_uring/io_uring.c | 11 +++++------
+ io_uring/wait.c     |  4 ++--
+ io_uring/wait.h     |  2 +-
+ 3 files changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/io_uring/rw.c b/io_uring/rw.c
-index 7917d1536c47..0ab7cf3d503a 100644
---- a/io_uring/rw.c
-+++ b/io_uring/rw.c
-@@ -545,7 +545,9 @@ static void __io_complete_rw_common(struct io_kiocb *re=
-q, long res)
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index 38de85e76b3d..5c21f0a0d21f 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -2868,10 +2868,11 @@ struct file *io_uring_ctx_get_file(unsigned int fd, bool registered)
+ SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
+ 		u32, min_complete, u32, flags, const void __user *, argp,
+ 		size_t, argsz)
  {
- =09if (res =3D=3D req->cqe.res)
- =09=09return;
--=09if ((res =3D=3D -EOPNOTSUPP || res =3D=3D -EAGAIN) && io_rw_should_reis=
-sue(req)) {
-+=09if ((res =3D=3D -EAGAIN ||
-+=09     (res =3D=3D -EOPNOTSUPP && !(req->flags & REQ_F_DMABUF))) &&
-+=09    io_rw_should_reissue(req)) {
- =09=09req->flags |=3D REQ_F_REISSUE | REQ_F_BL_NO_RECYCLE;
- =09} else {
- =09=09req_set_fail(req);
-@@ -944,7 +946,8 @@ static int __io_read(struct io_kiocb *req, struct io_br=
-_sel *sel,
- =09 * issue, even though they should be returning -EAGAIN. To be safe,
- =09 * retry from blocking context for either.
- =09 */
--=09if (ret =3D=3D -EOPNOTSUPP && force_nonblock)
-+=09if (ret =3D=3D -EOPNOTSUPP && force_nonblock &&
-+=09    !(req->flags & REQ_F_DMABUF))
- =09=09ret =3D -EAGAIN;
-=20
- =09if (ret =3D=3D -EAGAIN) {
-@@ -1172,7 +1175,8 @@ int io_write(struct io_kiocb *req, unsigned int issue=
-_flags)
- =09 * Raw bdev writes will return -EOPNOTSUPP for IOCB_NOWAIT. Just
- =09 * retry them without IOCB_NOWAIT.
- =09 */
--=09if (ret2 =3D=3D -EOPNOTSUPP && (kiocb->ki_flags & IOCB_NOWAIT))
-+=09if (ret2 =3D=3D -EOPNOTSUPP && (kiocb->ki_flags & IOCB_NOWAIT) &&
-+=09    !(req->flags & REQ_F_DMABUF))
- =09=09ret2 =3D -EAGAIN;
- =09/* no retry on NONBLOCK nor RWF_NOWAIT */
- =09if (ret2 =3D=3D -EAGAIN && (req->flags & REQ_F_NOWAIT))
---=20
-2.56.1
+ 	struct io_ring_ctx *ctx;
++	bool tw_ran = false;
+ 	struct file *file;
+ 	long ret;
+ 
+ 	if (unlikely(flags & ~IORING_ENTER_FLAGS))
+ 		return -EINVAL;
+@@ -2922,16 +2923,14 @@ SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
+ 			goto out;
+ 		}
+ 		if (flags & IORING_ENTER_GETEVENTS) {
+ 			if (ctx->int_flags & IO_RING_F_SYSCALL_IOPOLL)
+ 				goto iopoll_locked;
+-			/*
+-			 * Ignore errors, we'll soon call io_cqring_wait() and
+-			 * it should handle ownership problems if any.
+-			 */
+-			if (ctx->flags & IORING_SETUP_DEFER_TASKRUN)
++			if (ctx->flags & IORING_SETUP_DEFER_TASKRUN) {
+ 				(void)io_run_local_work_locked(ctx, min_complete);
++				tw_ran = true;
++			}
+ 		}
+ 		mutex_unlock(&ctx->uring_lock);
+ 	}
+ 
+ 	if (flags & IORING_ENTER_GETEVENTS) {
+@@ -2954,11 +2953,11 @@ SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
+ 			struct ext_arg ext_arg = { .argsz = argsz };
+ 
+ 			ret2 = io_get_ext_arg(ctx, flags, argp, &ext_arg);
+ 			if (likely(!ret2))
+ 				ret2 = io_cqring_wait(ctx, min_complete, flags,
+-						      &ext_arg);
++						      &ext_arg, tw_ran);
+ 		}
+ 
+ 		if (!ret) {
+ 			ret = ret2;
+ 
+diff --git a/io_uring/wait.c b/io_uring/wait.c
+index 367d49d631ec..5ccaeba4d3c9 100644
+--- a/io_uring/wait.c
++++ b/io_uring/wait.c
+@@ -211,22 +211,22 @@ static inline int io_cqring_wait_schedule(struct io_ring_ctx *ctx,
+ /*
+  * Wait until events become available, if we don't already have some. The
+  * application must reap them itself, as they reside on the shared cq ring.
+  */
+ int io_cqring_wait(struct io_ring_ctx *ctx, int min_events, u32 flags,
+-		   struct ext_arg *ext_arg)
++		   struct ext_arg *ext_arg, bool tw_ran)
+ {
+ 	struct io_wait_queue iowq;
+ 	struct io_rings *rings;
+ 	ktime_t start_time;
+ 	int ret, nr_wait;
+ 
+ 	min_events = min_t(int, min_events, ctx->cq_entries);
+ 
+ 	if (!io_allowed_run_tw(ctx))
+ 		return -EEXIST;
+-	if (io_local_work_pending(ctx))
++	if (!tw_ran && io_local_work_pending(ctx))
+ 		io_run_local_work(ctx, min_events,
+ 				  max(IO_LOCAL_TW_DEFAULT_MAX, min_events));
+ 	io_run_task_work();
+ 
+ 	if (unlikely(test_bit(IO_CHECK_CQ_OVERFLOW_BIT, &ctx->check_cq)))
+diff --git a/io_uring/wait.h b/io_uring/wait.h
+index eb5ae8a6fc94..c7a4e5b85c44 100644
+--- a/io_uring/wait.h
++++ b/io_uring/wait.h
+@@ -37,11 +37,11 @@ struct ext_arg {
+ 	bool ts_set;
+ 	bool iowait;
+ };
+ 
+ int io_cqring_wait(struct io_ring_ctx *ctx, int min_events, u32 flags,
+-		   struct ext_arg *ext_arg);
++		   struct ext_arg *ext_arg, bool tw_ran);
+ int io_run_task_work_sig(struct io_ring_ctx *ctx);
+ void io_cqring_do_overflow_flush(struct io_ring_ctx *ctx);
+ void io_cqring_overflow_flush_locked(struct io_ring_ctx *ctx);
+ 
+ static inline unsigned int __io_cqring_events(struct io_ring_ctx *ctx)
 
+base-commit: 33e97a6c608064795dc5e36643a9cc66d98bfa99
+-- 
+2.56.1
 
