@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144079;
-	b=oP9QguPB0nKqyAJsimgc05KaJGNgMhPvVDDA3tbAOX4qaNSyjNDrfoDxSt3j8CLgxOQy
-	 BZLJHBotejoojt1J/OJkGBbGr4/Q7BzPACYvVHcQmroGiQeyy5HeJd1g40b8OjRKwPa8t
-	 Pad0mBuvDBgqQkSDkjprJ0pONm0bSQC8NjFxKLLoOY3z0gJ6s2Kn0XKVT2AihAIIqloer
-	 jo9GNch9f/ICRmAkyi+w9ec5V5MdF9N5rY6lrht0k8h6Qf7S88vCEnGYMhsS0z9Y/VAeQ
-	 zRt7/0Xzf5P8+mVMvP/rK1+wxFKXByNvGlZk9Q07A+Hkc3x9nUrdnwe3Famlqd2Pm7g==
+	t=1796144099;
+	b=3SWoJt3kQoAqokuI5nRuT2WnaBTU9NxbpaVyzGZBl948TK+s8HISCR+Bqk7zXPopHI8F
+	 EOFmSs/pGXMDz3VjuY+jEJdPJbR+GVYGBXpkaulg7of/kom617WmQaiZs/mamY7DX0Lhk
+	 O1UUWECe13bTDswZoI3z8JfLOKR3dm557Jsjk7X5i9T6bqf+EPGn2Q3FIj4UutXEfF6lx
+	 7MPrgIzfVDDJAPiShntYTT6NaVhMF/XvB7/+kB5M9UvfUdOf5XVDgvkpJfpaJVTCbMV79
+	 rMj4ZQhKoJkN4QQjj/s1ZDoUbW79n5eZC3hQwI87BwRap/JHNz4u6LbyYidPzQP9/Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144099;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
 	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
 	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=e6RZqTgvBg+KbYi74rjSkUIh5486jPHXtSqkoB+KyXI=;
-	b=Zhlf2HnYO3hACvw2ujS3vR79B7NGZewOH0CN497uo718W/DHR/5QILfchqTA2yURqQ2m
-	 epp101F4LxdRUyE3nmMwtqMQb6iwZM0nJitDIPKoToFcmAZAmBHYdkeDy1BPBMNxWVRTA
-	 TAEQTj7DdR3924VjzNLkgFfJjGzOvoTrt8+S/9xWk29hYPydp9HrlTS+olFITdUCfgVA8
-	 CKeiSQnzU7DCaDrQTOsnTpfk+D+i2aUtwQ9f3GSpkcOsYdSuTqodAb2WbX8Bg8LhAjFmg
-	 99hDj4Hbw8NNE6tdfENMQr6+oGqU/+2/m6HBOh1Wy6LQuIJn3ys3JC9EYVYfT6tUy5w==
+	bh=K7Pdg5wcWiQ3O08oeW/9M8te335aPlX8RXICvj8n5DI=;
+	b=te1o8ODDZUtOPttBjjpVkJCdXH4aXPW3SXGclGQcftPQUnUcxhgiKHJ5YpIdztDdT2yA
+	 mzsF5FjhGxHG4aZLywQkmHW3kIxCbh31rYgNsTFK5g3+Jj89XBAeMSrlKyAqx3Kt35vd4
+	 OefLPAV25h/iRga5Em51JwHrPDy03g5E4cI8k8VcI7wLdhUtPRYZe95QOh121nQLwm0EN
+	 24JdlMAPsDzQeqx/APyCl72QJuTtCojBNRwP1keYwvhCzqQtxy1U7VYoNrzAbE6Te2LTV
+	 LGheFKC78K9l2mQlw1lVZnjYQvGW1qDbwLG39wrD7LE/NAWWqEPVfZ+fboAicWF1rqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FE7OD2dP;
-	arc=none smtp.remote-ip=203.254.224.34
-Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=VyhCUo3R;
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7C8606A338;
-	Tue,  1 Dec 2026 16:54:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7C8606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35435606A68D;
+	Tue,  1 Dec 2026 16:54:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35435606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FE7OD2dP
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=VyhCUo3R
 Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261201165436epoutp044d0bb4135c8042c3bb91530297287a6c~tL4WAgcPy2702227022epoutp04o;
-	Tue,  1 Dec 2026 16:54:36 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261201165436epoutp044d0bb4135c8042c3bb91530297287a6c~tL4WAgcPy2702227022epoutp04o
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261201165451epoutp02c908cf3f2b6ca8e463594c06d693d2b4~tL4j0sJAC1579615796epoutp02g;
+	Tue,  1 Dec 2026 16:54:51 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261201165451epoutp02c908cf3f2b6ca8e463594c06d693d2b4~tL4j0sJAC1579615796epoutp02g
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796144076;
-	bh=e6RZqTgvBg+KbYi74rjSkUIh5486jPHXtSqkoB+KyXI=;
+	s=mail20170921; t=1796144091;
+	bh=K7Pdg5wcWiQ3O08oeW/9M8te335aPlX8RXICvj8n5DI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=FE7OD2dPAIDJ6oRTTkxIuYmJqByi0oeowWJjNrlLZdiiIPv/wA5jA6hNwGvAAn2eS
-	 37FBX0NgZNPwlwjrhPmIbC1HsCTGHcml2AmaIkEmx/Ptt7E22G6VyBQRQJWnTnw8ku
-	 INiutJFaY99ynwtE3hWnvhAog8cJp27JEJXH1rRw=
+	b=VyhCUo3RowoH8i8pfCb021lS8GTXhKrSVlIblE7bnvL53TcRRuTwPGg9HGIzbVF+7
+	 qyFZq3H0271/3EXIetIesLV25nnqd/qbOmIbYzMl6aEbVdcMthd5sUHNOEIOB6rX6d
+	 ryNbcqsRUUwp2s0FzJw6kEOUDovDpw2k78SpEz2w=
 Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
-	epcas5p4.samsung.com (KnoxPortal) with ESMTPS id
-	20261201165436epcas5p40a6fa1ee96b6e9e65537d0e270efdbd9~tL4VQb-sK2600226002epcas5p4R;
-	Tue,  1 Dec 2026 16:54:36 +0000 (GMT)
-Received: from epcas5p3.samsung.com (unknown [182.195.38.95]) by
-	epsnrtp02.localdomain (Postfix) with ESMTP id 4jf6SC29Ysz2SSKY; Tue,  1 Dec
-	2026 16:54:35 +0000 (GMT)
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261201165451epcas5p13e2f052fd0ff55b62832a1c87b11a23b~tL4jYrDmn0945309453epcas5p1X;
+	Tue,  1 Dec 2026 16:54:51 +0000 (GMT)
+Received: from epcas5p4.samsung.com (unknown [182.195.38.87]) by
+	epsnrtp02.localdomain (Postfix) with ESMTP id 4jf6SV3S6xz2SSKY; Tue,  1 Dec
+	2026 16:54:50 +0000 (GMT)
 Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
-	20261201160223epcas5p417b0331f9b59fd4e50f236215ea91064~tLKvavfyf1015210152epcas5p4T;
-	Tue,  1 Dec 2026 16:02:23 +0000 (GMT)
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261201160243epcas5p2adeeb4b11ba98332843c51dfc8daa879~tLLCaOz3n0510005100epcas5p2X;
+	Tue,  1 Dec 2026 16:02:43 +0000 (GMT)
 Received: from green245.samsungds.net (unknown [107.99.41.245]) by
 	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261201160218epsmtip1eae608006ea98afad8d07c4e1c18185e~tLKrVjh6U1078510785epsmtip1Y;
-	Tue,  1 Dec 2026 16:02:18 +0000 (GMT)
+	20261201160239epsmtip13324710b1a3ffc68fa57aa351629693c~tLK_UVzi00808208082epsmtip1m;
+	Tue,  1 Dec 2026 16:02:38 +0000 (GMT)
 From: Nitesh Shetty <nj.shetty@samsung.com>
 To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
 	<djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
@@ -79,9 +79,9 @@ Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Anuj Gupta
 	linux-block@vger.kernel.org, linux-media@vger.kernel.org,
 	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
 	nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
-Subject: [RFC PATCH v3 05/13] io_uring/dma-buf: switch to tag file filtering
-Date: Tue,  1 Dec 2026 21:29:25 +0530
-Message-Id: <20261201155938.3028275-6-nj.shetty@samsung.com>
+Subject: [RFC PATCH v3 07/13] io_uring/dma-buf: get rid of struct io_buf_dma
+Date: Tue,  1 Dec 2026 21:29:27 +0530
+Message-Id: <20261201155938.3028275-8-nj.shetty@samsung.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Mailing-List: io-uring@vger.kernel.org
@@ -94,85 +94,141 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261201160223epcas5p417b0331f9b59fd4e50f236215ea91064
+X-CMS-MailID: 20261201160243epcas5p2adeeb4b11ba98332843c51dfc8daa879
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
 X-Sendblock-Type: REQ_APPROVE
 CMS-TYPE: 105P
 cpgsPolicy: CPGSC10-542,Y
 X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261201160223epcas5p417b0331f9b59fd4e50f236215ea91064
+X-CMS-RootMailID: 20261201160243epcas5p2adeeb4b11ba98332843c51dfc8daa879
 References: <20261201155938.3028275-1-nj.shetty@samsung.com>
-	<CGME20261201160223epcas5p417b0331f9b59fd4e50f236215ea91064@epcas5p4.samsung.com>
+	<CGME20261201160243epcas5p2adeeb4b11ba98332843c51dfc8daa879@epcas5p2.samsung.com>
 
 From: Pavel Begunkov <asml.silence@gmail.com>
 
-Instead of enforcing that a dma-buf-io context is used only with the
-registered file, allow sharing it between files with the same tag.
-Drop the reference to that file, so it can be closed while the buffer
-stays registered.
+After the previous patch, struct io_buf_dma only holds the
+dma_buf_io_ctx, so use the context directly.
 
+Fixes: 62e4bf5b25d44 ("io_uring/rsrc: add dmabuf backed registered buffers")
 Signed-off-by: Pavel Begunkov <asml.silence@gmail.com>
 Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
 Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
 ---
- io_uring/dma-buf.c | 3 +--
- io_uring/dma-buf.h | 6 ++----
- 2 files changed, 3 insertions(+), 6 deletions(-)
+ io_uring/dma-buf.c | 16 ++++------------
+ io_uring/dma-buf.h | 16 ++++++----------
+ 2 files changed, 10 insertions(+), 22 deletions(-)
 
 diff --git a/io_uring/dma-buf.c b/io_uring/dma-buf.c
-index fd9b8769818a..fe735a8773b7 100644
+index fe735a8773b7..a1fc34c0c044 100644
 --- a/io_uring/dma-buf.c
 +++ b/io_uring/dma-buf.c
-@@ -4,7 +4,6 @@ static inline void io_release_dmabuf(void *priv)
- {
- 	struct io_buf_dma *bd = io_priv_to_dmabuf(priv);
+@@ -2,17 +2,14 @@
  
--	fput(bd->target_file);
- 	dma_buf_io_ctx_release(bd->ctx);
- 	kfree(bd);
+ static inline void io_release_dmabuf(void *priv)
+ {
+-	struct io_buf_dma *bd = io_priv_to_dmabuf(priv);
+-
+-	dma_buf_io_ctx_release(bd->ctx);
+-	kfree(bd);
++	dma_buf_io_ctx_release(io_priv_to_dmabuf(priv));
  }
-@@ -52,13 +51,13 @@ int __io_register_dmabuf(struct io_ring_ctx *ctx,
+ 
+ int __io_register_dmabuf(struct io_ring_ctx *ctx,
+ 			struct io_uring_regbuf_desc *desc,
+ 			struct io_mapped_ubuf *imu)
+ {
+-	struct io_buf_dma *bd = NULL;
++	struct dma_buf_io_ctx *dmabuf_ctx;
+ 	struct file *target_file = NULL;
+ 	struct dma_buf *dmabuf = NULL;
+ 	int ret;
+@@ -27,10 +24,6 @@ int __io_register_dmabuf(struct io_ring_ctx *ctx,
+ 	if (desc->uaddr || desc->size)
+ 		return -EINVAL;
+ 
+-	bd = kzalloc_obj(*bd);
+-	if (!bd)
+-		return -ENOMEM;
+-
+ 	target_file = fget(desc->target_fd);
+ 	if (!target_file) {
+ 		ret = -EBADF;
+@@ -47,20 +40,19 @@ int __io_register_dmabuf(struct io_ring_ctx *ctx,
+ 		goto err;
+ 
+ 	ret = dma_buf_io_ctx_create(target_file, dmabuf, DMA_BIDIRECTIONAL,
+-				    &bd->ctx);
++				    &dmabuf_ctx);
  	if (ret)
  		goto err;
  
--	bd->target_file = target_file;
  	imu->len = dmabuf->size;
  	imu->release = io_release_dmabuf;
- 	imu->priv = bd;
+-	imu->priv = bd;
++	imu->priv = dmabuf_ctx;
  	imu->flags = IO_REGBUF_F_DMABUF;
  	imu->dir = IO_BUF_DEST | IO_BUF_SOURCE;
  	dma_buf_put(dmabuf);
-+	fput(target_file);
+ 	fput(target_file);
  	return 0;
  err:
- 	kfree(bd);
+-	kfree(bd);
+ 	if (target_file)
+ 		fput(target_file);
+ 	if (dmabuf)
 diff --git a/io_uring/dma-buf.h b/io_uring/dma-buf.h
-index 051483991090..eb4ce2348be2 100644
+index eb4ce2348be2..952e254034bf 100644
 --- a/io_uring/dma-buf.h
 +++ b/io_uring/dma-buf.h
-@@ -9,7 +9,6 @@
+@@ -7,16 +7,12 @@
  
- struct io_buf_dma {
- 	struct dma_buf_io_ctx		*ctx;
--	struct file			*target_file;
- };
+ #include "rsrc.h"
  
- static inline struct io_buf_dma *io_priv_to_dmabuf(void *data)
-@@ -63,11 +62,10 @@ static inline int io_import_dmabuf_map(struct io_kiocb *req,
- 				struct io_mapped_ubuf *imu,
- 				size_t len, size_t offset)
- {
--	struct io_buf_dma *bd = io_buf_to_dmabuf(imu);
+-struct io_buf_dma {
+-	struct dma_buf_io_ctx		*ctx;
+-};
 -
+-static inline struct io_buf_dma *io_priv_to_dmabuf(void *data)
++static inline struct dma_buf_io_ctx *io_priv_to_dmabuf(void *data)
+ {
+ 	return data;
+ }
+ 
+-static inline struct io_buf_dma *io_buf_to_dmabuf(struct io_mapped_ubuf *imu)
++static inline struct dma_buf_io_ctx *io_buf_to_dmabuf(struct io_mapped_ubuf *imu)
+ {
+ 	return io_priv_to_dmabuf(imu->priv);
+ }
+@@ -40,16 +36,16 @@ static inline int io_attach_dmabuf_map(struct io_kiocb *req,
+ 					unsigned issue_flags)
+ {
+ 	bool nowait = issue_flags & IO_URING_F_NONBLOCK;
++	struct io_mapped_ubuf *imu;
+ 	struct dma_buf_io_map *map;
+-	struct io_buf_dma *bd;
+ 
+ 	if (!(req->flags & REQ_F_DMABUF))
+ 		return 0;
  	if (!IS_ENABLED(CONFIG_DMA_SHARED_BUFFER))
  		return -EOPNOTSUPP;
--	if (req->file != bd->target_file)
-+	if (unlikely(!dma_buf_io_file_compatible(io_buf_to_dmabuf(imu)->ctx,
-+						 req->file)))
+ 
+-	bd = io_buf_to_dmabuf(req->buf_node->buf);
+-	map = dma_buf_io_get_map(bd->ctx, nowait);
++	imu = req->buf_node->buf;
++	map = dma_buf_io_get_map(io_buf_to_dmabuf(imu), nowait);
+ 	if (unlikely(IS_ERR(map)))
+ 		return PTR_ERR(map);
+ 	req->dmabuf_map = map;
+@@ -64,7 +60,7 @@ static inline int io_import_dmabuf_map(struct io_kiocb *req,
+ {
+ 	if (!IS_ENABLED(CONFIG_DMA_SHARED_BUFFER))
+ 		return -EOPNOTSUPP;
+-	if (unlikely(!dma_buf_io_file_compatible(io_buf_to_dmabuf(imu)->ctx,
++	if (unlikely(!dma_buf_io_file_compatible(io_buf_to_dmabuf(imu),
+ 						 req->file)))
  		return -EBADF;
  	io_req_set_flags(req, REQ_F_DMABUF);
- 	iov_iter_dmabuf_map(iter, ddir, NULL, offset, len);
 -- 
 2.47.3
 
