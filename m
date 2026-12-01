@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124125;
-	b=0GlL7gym5qF1unxeVS4O49KOuf/I2K0HolSya2hvNYf6Ijaj6WjKA2DFTdxkSH8Zbz5h
-	 wYKq4jD9hwEVycwk530bxMyeYbIaba6cEn2yBY3pobCDrcd4fvpGSw1gbDrFsxSBOU9Ks
-	 vUUre73Kv4vnjiAfaZJ6r9MLq/uItLJDqj5ZJnb5kC3cEm9W2V3Vbi7UrmMjVYFl4WyvD
-	 pAV8W9oLr3m4eYah7dfie8YhsX28q6heZY+eulJimXuI3OyrpfTJUZbDsbrRCBWYbYMUc
-	 rlIk5cR+k3gAVqpJ+qNjYtlTWqnrigpxHm1x8jf2uEAaySEky538WQS/x2outSUz9ww==
+	t=1796144041;
+	b=MZO1vx89y6+slmWHRx8O3yY9W9CshuvDjkoUjxkmBdWDqo9lOmehf2NssnDGrh6739X9
+	 RCS1QOO1nDBKDrRprnJLuwxNp7OpXbEtPABj/at7kVCdFv02pnH22PqbSCRL5gi7QknMW
+	 lJazmoaituMmNC7C8yAR99thS1uF1iKOv3amcOUQOMh/Md2ll1PTqz2Ma3I1jOtlyu8mN
+	 zAcX+WXQOAZFJiWaSH9AOMeASTGrPJaCH9PaybDHdHJKuWtENVviGe1MNtAUXiJR5w+sZ
+	 1RU9Mi4H/jzqeFPDBpFIrSfOjNtsqqvS0V+KG3+sANKnPdyDRooAahb/JveALn5ppkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124125;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Cuo7ik8Dm3INmc5Eey3HB3JXslqAEmSmVqTHzfP3e0c=;
-	b=DXjQcOONKJOPsI4mP6La8pLUot4ew0Y3cjFS8HUrxAxSowEP+WDLBlLPHxtWYCEQCs85
-	 AOaTso1Um4wXcnJGJcrju1QN9Ee7IEOLtbszyYxSfBGH104/dJ8N1nSK1hwb8p4R2nYOt
-	 G4CtqYHyq37RPBc8l6drsNwn5jaBYal+9lwfNT56fSv9guu/MuHWQS7xX0n03bmTwQ6/n
-	 JSaXargbL4QJWlOIbbUxNkkynIvzIXs8+ohCurelAQh77QwbQT801XeVvW1csLHAXLZlf
-	 IfyaLsz167bg3mJPk5ogU1jVnzgk+GQw6pFJHdAhKIB+IFxRlMp1tX9P+gGsKa0CA7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144041;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:
+	 X-CMS-RootMailID:References;
+	bh=oyhhSpZmJz7wVQVYLorLUka4dm3swAvBNM6pIQUwD8I=;
+	b=QiwjKkn2EGLtiyHVzeoCEsVOslMO1jsGxf5OThd95e8MBzHPc2NDYt6NoTyOw9jTmcIB
+	 0Waie4ngxSRub537Os9ktnddJwaPrg6mHBM5pFRrueLcT7X7i6Yzan4APNx+1HzKzsY34
+	 +f+Ovc9NS28xKO0+EzDYUNhlz2uuXVrvJUsvk5kAcNisgS9vbn2GELaZ02G151fJyJE5G
+	 xpWRKZ5EZa1OewW2x5OxoLnkUk+MQmtl6eFkuHsSrlZw8nlEF1SfaaOebOxCOfrwJPztO
+	 RYsCzg86Gk/g1gfJtgyNJpdeCIhvwGWIHhoRxxzlbpLdUV89hOyS/95fHlNJUFYSFew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lists.scylladb.com;
-	spf=pass smtp.mailfrom=scylladb.com;
-	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=WosHa7Bi;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="htLZ/ffE";
+	arc=none smtp.remote-ip=203.254.224.34
+Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BBC8606A32F
-	for <io-uring@vger.kernel.org>; Tue,  1 Dec 2026 11:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BBC8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lists.scylladb.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFE7606A329;
+	Tue,  1 Dec 2026 16:53:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFFE7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=WosHa7Bi
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48e09aa5264so6790627f8f.2
-        for <io-uring@vger.kernel.org>; Tue, 01 Dec 2026 03:22:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lists.scylladb.com; s=google; t=1796124124; x=1796728924; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Cuo7ik8Dm3INmc5Eey3HB3JXslqAEmSmVqTHzfP3e0c=;
-        b=WosHa7BinVATOrB75f4VYFbeBOjw137qlhO6WugEbbFclKUjxedELPqq8qhxV1s3au
-         V01Y8LFdIVA/WkO0Cp+5Ev8ySzQxcE/WDI24U5Mg04253kPDrxV6BBEDWIwtVZSCk92+
-         DD9ZTwDC2kYqePnGK4VV8phQSau08PNbkbh9clT0E942BalaP9MGGDO9JM3CRkSOYZoG
-         WlaAC/DVOurY3hThnW5O5/8wem5CYHDtan33hsZEKWbFtkoHf7WlMCiqtNdfvSBZNgt9
-         apN6G8Pqo3axUKQKfM6NIc8WiPtMuAKzESAFRD75XNkCSs9tJGmNLY4P17ODW6MHJedK
-         e0yQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124124; x=1796728924;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cuo7ik8Dm3INmc5Eey3HB3JXslqAEmSmVqTHzfP3e0c=;
-        b=jxyhfbPCB6L2BTpMTS/N5jS8O/WUQcSOOCRSbPaMVppMM+lFvElJbmkFihI9dUsXT8
-         kwHNeSiL0mrNOkxu6sXN3sye65m3PUC9cRQ2zUHw9MNb6z0FbKb7c+eBpvQFY0wJdMIb
-         Evm1HhzXjF5IYfNSoDeWPmjnSMNi5w+gI9b4dfZQ/tCrYEGNOYMTTx+f4EVA6H4jG1tU
-         iS7heUsaEvJlWMy/GdJmVO/pLaH0HbTbgEq498kP5Z92klUJRer2UqSsuHAsNClPyM+m
-         +e1str+rSzk//OEupSZGEfiDDubWkIn7ia7jRDjjvIWjoBxBeE7DXpEHtYzeNEzdW5QH
-         MCdg==
-X-Forwarded-Encrypted: i=1; AL+hErFg4mrhAQR6zSB3rfB//e0RABTXYuFAPpQFIZx+EBtCX1seamFXUU3OAc93m65taH+A2WM602ybNA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6OaKZAeZdsksnK7NR8orGdjdh1PBIqwvBtYcIu+tfC8/0vwrR
-	hobow4kY015fdGCAr/X9tKKb/uiek/05NQ+Qzhjm8YEub+YYEuDFagSTZlkKp4I4y6rBnmxgTIU
-	/jfne
-X-Gm-Gg: AZFdTZe/qIF3YsbMFvJgSX62I/Edy0r+iI7iTY9wQjHoAuI1jU6ohNqOPfZbEcObZDE
-	1FyYtFAXJb7uMs+25Pq7LhWzCZmbIbtECttqP0uHE0jwnK2gMA/GrYpsq3vWouljdJBWRIhrGOK
-	7jLNaBTnuzAnk8ZUE0SbsztIyRPAa85EJ6QvDWdPq+hduRVXPCq7uQ4GeVgieqUiJid0+HXm85w
-	DtzuglU5ixQNiz7UqyU9FC6aqrjM80oS1rDpyoTzFrcPdIhewWOuSfzNn81bl+jEqy8SfO2aLlD
-	cORAv69dHHt9oTtS4XAb62nC7OPbURm5/BFUTeY/PjoYTKLuQBLDaz1+xFlBPO59ToW79ypBHTW
-	n+wq8hOzayciuRELdNnl2BRGvAdP3mvM1NESuJv2CYnSC57gb/Wsv8JgIItGnxmjSefpBXpv+/z
-	cbyRwRmoLAaNbZtgnLvcyr63La+s+tvCsJKisPRkASMiD9XvdpfhkReB79z2IQkph4Ka4BHOaVL
-	483NmleOZkkztDRXP/BHuIs/vVJpff+ocv0Jfm1JnyH01rpYZ8kLT7hRqY9jDrhIyLTdCq9Ozcc
-	bdWluA0mbkt+gVTkNviOU3IrtDmN3PZ9QsFCEbTa5MbFfXbRTw/euj3glw==
-X-Received: by 2002:a05:6000:2303:b0:4c6:5d10:b9d7 with SMTP id ffacd0b85a97d-4c65d10bdf3mr12541010f8f.53.1796124123796;
-        Tue, 01 Dec 2026 03:22:03 -0800 (PST)
-Received: from avi.scylladb.com ([2a09:bac6:3ac2:1137::1b7:18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm67625054f8f.36.2026.12.01.03.22.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:22:03 -0800 (PST)
-From: Avi Kivity <avi@lists.scylladb.com>
-To: linux-nfs@vger.kernel.org,
-	io-uring@vger.kernel.org
-Cc: Avi Kivity <avi@scylladb.com>
-Subject: [PATCH v2 6/6] nfs: set FOP_DIO_PARALLEL_WRITE
-Date: Tue,  1 Dec 2026 12:37:19 +0200
-Message-ID: <20261201103843.2855815-7-avi@lists.scylladb.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201103843.2855815-1-avi@lists.scylladb.com>
-References: <20261201103843.2855815-1-avi@lists.scylladb.com>
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=htLZ/ffE
+Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
+	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261201165351epoutp04c74a823f14cb1350cf38ed9f9f7efd0b~tL3sC8J332520125201epoutp04K;
+	Tue,  1 Dec 2026 16:53:51 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261201165351epoutp04c74a823f14cb1350cf38ed9f9f7efd0b~tL3sC8J332520125201epoutp04K
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796144031;
+	bh=oyhhSpZmJz7wVQVYLorLUka4dm3swAvBNM6pIQUwD8I=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=htLZ/ffElFMDXHfiDUo8m3TCuyxx1H1bAtAW0Ksy68nL2Slc3ejVSX+xnRdX8yOR4
+	 eJTF6ti5Fvz4a1wNSEbmLIJZVeOwYBdo2K19cxJVcJ/vyc2HNTxjWkmwJmONR5IzIB
+	 x+jOwHycBsrYFgZ0lsjoPqaKF6CCZt88LSgEs464=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
+	20261201165350epcas5p3d6da7dfba381a1b889e1198c2e11cfb6~tL3q9SIQQ2010620106epcas5p3f;
+	Tue,  1 Dec 2026 16:53:50 +0000 (GMT)
+Received: from epcas5p4.samsung.com (unknown [182.195.38.94]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jf6RK66pKz6B9m5; Tue,  1 Dec
+	2026 16:53:49 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1~tLJyIklpg0902409024epcas5p2E;
+	Tue,  1 Dec 2026 16:01:17 +0000 (GMT)
+Received: from green245.samsungds.net (unknown [107.99.41.245]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261201160112epsmtip17358ed1035e877bc7b340b9a380cb16a~tLJuKPjkx0935309353epsmtip17;
+	Tue,  1 Dec 2026 16:01:12 +0000 (GMT)
+From: Nitesh Shetty <nj.shetty@samsung.com>
+To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
+	<djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
+	Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Alexander
+	Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Dan Williams
+	<djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, "Theodore Ts'o"
+	<tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
+	<libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
+ Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
+	Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
+Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Nitesh Shetty
+	<nj.shetty@samsung.com>, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-block@vger.kernel.org,
+	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org, nvdimm@lists.linux.dev,
+	linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
+Subject: [RFC PATCH v3 00/13] fs: dma-buf direct I/O for XFS and ext4
+Date: Tue,  1 Dec 2026 21:29:20 +0530
+Message-Id: <20261201155938.3028275-1-nj.shetty@samsung.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -99,48 +93,84 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1
+References: <CGME20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1@epcas5p2.samsung.com>
 
-From: Avi Kivity <avi@scylladb.com>
+This series extends io_uring dma-buf registered buffers from block
+devices to direct I/O on XFS and ext4 files.
+It combines the XFS [1] and ext4 [3] series and builds on Pavel's work
+to share a registration across files [2].
 
-NFS direct writes take inode->i_rwsem shared, via nfs_start_io_direct(),
-so they already run in parallel against a single inode.  Without
-FOP_DIO_PARALLEL_WRITE io_uring hashes any O_DIRECT write it has to punt
-onto a per-inode work queue, needlessly serialising them.
+A new dma_buf_io_tag() file operation returns a tag for the device a
+file does I/O to, or 0 if it can't do dma-buf I/O.
+One registration serves all files with the same tag.
+Block devices use the disk sequence number.
+ext4 and XFS use the tag of the device holding the file's data, namely
+s_bdev for ext4, and the data or realtime device for XFS.
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Avi Kivity <avi@scylladb.com>
----
- fs/nfs/file.c     | 2 +-
- fs/nfs/nfs4file.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Paths that copy data through the CPU refuse dma-buf iterators, namely
+buffered fallbacks, DAX, holes inside the file, inline data, bounce
+buffers, the blk-crypto fallback and integrity metadata.
 
-diff --git a/fs/nfs/file.c b/fs/nfs/file.c
-index 8e119b55577d9..0259c3a07f72b 100644
---- a/fs/nfs/file.c
-+++ b/fs/nfs/file.c
-@@ -1015,8 +1015,8 @@ const struct file_operations nfs_file_operations = {
- 	.lock		= nfs_lock,
- 	.flock		= nfs_flock,
- 	.splice_read	= nfs_file_splice_read,
- 	.splice_write	= iter_file_splice_write,
- 	.check_flags	= nfs_check_flags,
--	.fop_flags	= FOP_DONTCACHE,
-+	.fop_flags	= FOP_DONTCACHE | FOP_DIO_PARALLEL_WRITE,
- };
- EXPORT_SYMBOL_GPL(nfs_file_operations);
-diff --git a/fs/nfs/nfs4file.c b/fs/nfs/nfs4file.c
-index 1cbb4160377c3..bdb8012f3d2e9 100644
---- a/fs/nfs/nfs4file.c
-+++ b/fs/nfs/nfs4file.c
-@@ -459,7 +459,7 @@ const struct file_operations nfs4_file_operations = {
- 	.fallocate	= nfs42_fallocate,
- 	.remap_file_range = nfs42_remap_file_range,
- #else
- 	.llseek		= nfs_file_llseek,
- #endif
--	.fop_flags	= FOP_DONTCACHE,
-+	.fop_flags	= FOP_DONTCACHE | FOP_DIO_PARALLEL_WRITE,
- };
+Changes since [1], [2] and [3]:
+- Merge the XFS and ext4 series.
+- Replace the struct file field of [2] and FMODE_CAN_DMABUF_IO of [3]
+  with a dma_buf_io_tag() file operation.
+- Refuse I/O to another device with the tag, instead of one context
+  per device.
+- Use the disk sequence number as the block device tag instead of the
+  gendisk pointer.
+- Step over holes past EOF in iomap (Yun Wang).
+
+[1] https://lore.kernel.org/linux-xfs/20261016091919.971295-1-anuj1072538@gmail.com/
+[2] https://lore.kernel.org/all/7165ab453cc680276b88f47f9ae89bc4967543cd.1793751001.git.asml.silence@gmail.com/
+[3] https://lore.kernel.org/all/20261113070621.273953-1-mengmeng.zhao@linux.dev/
+
+Mengmeng Zhao (4):
+  iomap: don't ask for a buffered fallback for dma-buf iterators
+  blk-crypto: refuse dma-buf bios in the fallback path
+  dax: refuse dma-buf iterators in dax_iomap_rw()
+  ext4: support dma-buf registered buffers for direct I/O
+
+Nitesh Shetty (6):
+  block: factor out bdev_init_dma_buf_io_ctx()
+  dma-buf-io: add tags to share a context between files
+  block: set dma-buf-io tag for block files
+  dma-buf-io: require O_DIRECT and a tag in dma_buf_io_ctx_create()
+  iomap: add dma-buf direct I/O guards
+  xfs: support dma-buf registered buffers for direct I/O
+
+Pavel Begunkov (3):
+  io_uring: add data to dma-buf conversion helpers
+  io_uring/dma-buf: switch to tag file filtering
+  io_uring/dma-buf: get rid of struct io_buf_dma
+
+ .../filesystems/iomap/operations.rst          |  3 ++
+ block/bdev.c                                  | 28 +++++++++++
+ block/blk-crypto.c                            |  8 +++
+ block/fops.c                                  | 16 +++---
+ drivers/dma-buf/dma-buf-io.c                  | 16 ++++--
+ fs/dax.c                                      |  4 ++
+ fs/ext4/ext4.h                                | 10 ++++
+ fs/ext4/file.c                                | 45 +++++++++++++++--
+ fs/iomap/direct-io.c                          | 49 +++++++++++++++++--
+ fs/xfs/xfs_file.c                             | 40 +++++++++++++++
+ include/linux/blkdev.h                        | 18 +++++++
+ include/linux/dma-buf-io.h                    | 19 +++++++
+ include/linux/fs.h                            |  1 +
+ io_uring/dma-buf.c                            | 19 ++-----
+ io_uring/dma-buf.h                            | 24 +++++----
+ 15 files changed, 257 insertions(+), 43 deletions(-)
+
+
+base-commit: 71da94f340e4edf35a3995f38d47bc754aeb6819
 -- 
-2.56.1
+2.47.3
 
