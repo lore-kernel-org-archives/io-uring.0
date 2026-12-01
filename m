@@ -1,93 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124123;
-	b=GVaDCV7PR056SUmKgUm5MBnDXiDvX975vdpeWnuekK44pBi8eH/H+bx6CXaJlMnzyXOy
-	 jTJpsjhj6hXygBuzhHTQ0gG37K5Zl3AQAnhuFpchiTWc/TLtU28bHrEwGDe1n0kw4FNsv
-	 FUQuFIWgutGLBcQdg4/kK2i1WBTFKbOpyTDN5s7BCzBmse/sxGVmC2U5E+dkd2+Q3u17z
-	 591Z9koi4Uj79lU1a1qRIzWB+J7O6SbKf+TeAA/2TEJQjPbD5DyQyVNuJ7qfe/A9l7FLm
-	 gJpSSAw7MoVGcl+Gpf1OYgaBqwW5R82ebWWDNPDEo0gg9je/wDLzd8spuXlv0eOFTrA==
+	t=1796124118;
+	b=hr2QAohAgY6eVxJktTraF3w/7/rjYKTXPTWY11RyZVrI5AaHs3ub27FcOlgJ+2NHxSHH
+	 wvXzGfxDhWo3Htx5wnZfS4ee0P7w0qodj5G+0fJ9Dsw5UhhEelifC8dTBfLb+rHWNkU5v
+	 U+sV+RtX4jzbHapHqwEpWZA8zjo0AWJVAe0w7YaMO8Nu+tPYsFVToXbe8S7qZX4t/rSYK
+	 LUcN8PBNnRbDPgxPymEDTud7uG3N304gdJ5sOlcBMYtXDXwFZ/SxjGhFdlPSZJRIiQymI
+	 jHhk8geYZIeWzYwIt/V8XjlYp8UgtQwHCoA+LhMT8AfyLC0ItUpWaKLwz6hQIhPAAog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124118;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HL4ginYW9KFpoW5NY2ItieHgBAbV0ZcTjCNvbtXq5UY=;
-	b=WtXrhIgzoQ9wZ1PjoSQem6RiVOxXjN8lAtMKZl1B4qo140cDfDHRCn24ONCSdpb/bPea
-	 bxlhtoBjMXNH4p4J1/vewtwQqq0rUL2DtvuHzpM1/VkqKKpdaepbSyq7IKpWfpXxeW/Uf
-	 u5qebk3LDsTIgDK1PNZxocnUAFAUu6BOxBzvTuSVgpI5oSWYybmlcmBKzcvEQpcpY44Fw
-	 NPP9v1EwHCgfoGCOrCqQ9Y0Bd1tqAv+xPWQxNuAymD3W7sZeZKzRqvn62q4q2VwG8Uica
-	 kdjFXKtdCrzEONaE9gL1KwhaAYz9bzPqNaC03eBPG2am37Dc/iCd61db0LSFcwuvIyA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7UvPaGUs2j6iIPf3xVABIxOFAAgNAuaLTBb+J+FQykI=;
+	b=RcF4M1zIxDAr9w0/jpMNLWyIPmW4W2Z+0Q4C3hy2Mg0Xu0ACJYwc690FtHmtdLNnmjL5
+	 7UEHqWi2QueSxbS45bC5s9qJjuE2+bGoVbhptBgzD+NqEHbECxK0/Hza7G8yLotiYssMC
+	 kaLWFGeBTF26QWL0c5ZmVKNfeDneg0RWvy0ADAvHccU+KQniaw/5ZB4pEel5J51JrqY/A
+	 Vhha0dB//2afF1bdGecbZ3LNoQCpudbsVanFq3AXl6+FQq8rf5tfZRtKMFzqvXQNRu1R0
+	 CjsjhERRij5ATzTiZTPp60PCWdo09hvy9sxC8I6j9Yho1KoQHW+0RUxD5JMRtOjMj/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lists.scylladb.com;
 	spf=pass smtp.mailfrom=scylladb.com;
-	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=EPzjgMy3;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=PErx3Gjy;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FAB606A33A
-	for <io-uring@vger.kernel.org>; Tue,  1 Dec 2026 11:22:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13FAB606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F24AF606A32E
+	for <io-uring@vger.kernel.org>; Tue,  1 Dec 2026 11:21:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F24AF606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lists.scylladb.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=EPzjgMy3
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso5163896f8f.2
-        for <io-uring@vger.kernel.org>; Tue, 01 Dec 2026 03:22:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=PErx3Gjy
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so8983878f8f.0
+        for <io-uring@vger.kernel.org>; Tue, 01 Dec 2026 03:21:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lists.scylladb.com; s=google; t=1796124121; x=1796728921; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HL4ginYW9KFpoW5NY2ItieHgBAbV0ZcTjCNvbtXq5UY=;
-        b=EPzjgMy3RiPShdHjE1wdb3+6LFNtiid9AElNGd/KWwReyouG7moP9/fBQiaURxRo/O
-         Pi0CX5FaP4Cow5yxpS8p6OkPkU40Oa29t6WKwFKa/KXi30l3rD4Udzgte7fSWd2isAFY
-         zrqaxbcMP+7D2QT03upk6bRH2Wip7cLkIno6GezwWEBSiDz+MVCCJ3wI2vxsntQEMCZc
-         jVLCzkEOY9MiY0wjkIMqiT6n8bmfO8xXh1KxFvMB7JcnUcoWSWIAhVaD7FLG6U9GufTX
-         Q8zTzX1TcSJUOEH6HpLIRtCmhPF3OtraAz7ZyipLMPw1PvUtDnV5cOKhqftjy62sLgV1
-         a45w==
+        d=lists.scylladb.com; s=google; t=1796124116; x=1796728916; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7UvPaGUs2j6iIPf3xVABIxOFAAgNAuaLTBb+J+FQykI=;
+        b=PErx3GjyMO1ZqWxeNjxBBGcdxwe85S08OPjESCmBkIulNTHVtnTGYEWQDuhbF1+P+a
+         ggVLma8BETiUYW/Qr8FGGtRHA2lwoIL4boGSEYxIOKJ+uv6jIJH9wHjSB+CUQq88OMwM
+         TJl0XPwXdIdG+X+4PYSNFfyDNrc6WxA75xoduzsJFEv+mXHdsBtq6kSQj6HLc1xWvKzw
+         BEfcwlv19wPRBFikKzP/bFFcYSEMPcUkfgPIvghxVUu9G0GfH75WQIUJ5iBM68IOGoKH
+         EZMJw6ndMRaVR8ZoaoaLQ/eS+0xoQdhffoY7gkDuLloi/JpLWTLWjfOTbCW5NOx+vgIy
+         1PoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124121; x=1796728921;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HL4ginYW9KFpoW5NY2ItieHgBAbV0ZcTjCNvbtXq5UY=;
-        b=RggbbOBWBBuxf2lCqTEBoOb2XYOOzB5VvMibLt0xyFSL7O6YlHpJ/e1z6BPQcx7o33
-         TKR85HvvZXzRWbJV5NDfAYZsJbqoIcaMTsY01u8xgLiPUAxD9mU4ohPeVZ0wyNdFOxNj
-         mv6yGf3Pe0P7JC79bAgAHltmSLRJr7BU4VHDseOnYlSjJTvru9N6gDhTDOQJlRiAw/8w
-         dUtBzukz5mASrmNOGcvRGJtA5MjIumAYeVlnwdQsvF8Xn7fBbvbgoeV4W6DxHdEelid0
-         g42TEW/rIAvrCqmnWM1+j7ClwtqeMDwwFCCAGsOFA3K5zIrTMoqnyYyLZSPFmTRkdbna
-         J1Rw==
-X-Forwarded-Encrypted: i=1; AL+hErG+cGDf3GRq9kSiLKryZ0Jd/6jRE7tKtVTS0eHtoGFuKWEQq3/wg1ZGy7o+nJqC3Bq7+5wsc2tRjA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/df0B6bgS1wXjGRJlwTl/dTtAO1Jv8i9KiAMNOKPP8sShxNk3s
-	ok06wOZAHUd5mR2q+7DXKCTokV+meVhjMRuxttqhe3j9MLl1CfzlHZlYUpYBGYMp3Sc=
-X-Gm-Gg: AZFdTZf8dcQG4V4HT5BGK/29Fy/noxHjvcIyr60qg067xEV8UvgGOBwCVmj8AxgxHU6
-	himDzlWCB8mqlaxSNSOZUF4QrFLXyhBBGRFkgjzq4s60tZkrp/H/bc5U+ZJSFJfD5yvbrff98sP
-	hY2kaPMiRuQuADGG3FLVm+R7NZLPQXCRMhxwmZp/kboJl5Twg8AWPCMCrAR7ZIYyYCye6sebsng
-	r+p78Dk/Ujk2qqxFfcg6D1u8MTm1RH83H7yjm3+KbtvBMxm7b8ZqDsRDvybLr1sDparVQxQGX5Z
-	Dk6FYYqgzEApQII4BwKppdJ8kh2VQFL5PDM0vRgfKnENl4rv7qXAQEK4X8I+hnffxRtVz3FlF9b
-	su9F7xh/GWkAnnIZjJt31lNjAxhxJmGkxC9LmtFHKOYnpHH5YCHcZFKZx15cveI4LcK2jRBQJS7
-	37SDyLG6bh0nIPJc8PLCE9hLhscH9lVgZ/+jFb0SFCm45ASpopfTTOMksNJaHhvX/ymsy7oP79I
-	cEnWEFK2XU/K4TQ59m+V6mj9SDm+8c9ymaWcOGSr6quMfMZxqiV02Flfj0kWHR7EIy4qh+f+Qg2
-	OD9040jApKtszbusnEXv6QwO3Y/TPjrxE0VDdpQaAaXv+GHdVNJYFP0kaA==
-X-Received: by 2002:a05:6000:26c9:b0:4bf:2f73:2b55 with SMTP id ffacd0b85a97d-4bf2f732cebmr27710599f8f.48.1796124121460;
-        Tue, 01 Dec 2026 03:22:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796124116; x=1796728916;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7UvPaGUs2j6iIPf3xVABIxOFAAgNAuaLTBb+J+FQykI=;
+        b=dWxSnDNgxfCTKDQTgvHGvZBNnsRX3RSfG6JIHrF6GRjUwlXrtKn1wEvDLIDbLQHEF8
+         lmkeiyqH2cqi2SKMMuJ+19pZefHH95vUmcJRoFw/P/WyDxlHnfSwyjoxiZucMzoOUWxP
+         w5w0MH0AZ1NwnUsDjHjowpxguimyHytxv+5QBgJcir44yarxYqD+XCioDJpxUtEjkmJA
+         Bw7MO2ZpYoz2QUaJxLQ1A54Piaw138sr7/GLsM2sC3X2XT0EtK1aU+hT5cD6s/KpafPd
+         s7db9bptuLY6btf8RbNsWM7qVrxvgc/cR2h5tm9wdOv8pWngU8g6+qRV3YuA3griDq18
+         Myqw==
+X-Forwarded-Encrypted: i=1; AL+hErHFxOWn/YZgiYcjZBtafQn1VH+DCvvkjPwklt7YaWPtxl6GZCJRXO4yfcveYORXyEYKKZOYFpNbUQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+l8JMloQoxyJLjYh4sIOtFpFb+exWFnuYsLLy5p5txOk/xcA0N
+	hsQvlbm8+XVUOoz+bIdCzmG9A48bIOiq5AD6urpGBdIagk6uLRHgFT+WiNz8fkHoj43sNmAh85I
+	m9nA9
+X-Gm-Gg: AZFdTZfJrPSJnoWl21tVaxzkIppPse71eq4AseYlu05xcrGbNoRbYtFvG41DAMzvWhf
+	zayOsP5KZ6MPLBD1M86FgzHYcbh+Z2K+wrf/nIHo4EbKN/YQf8Uxqdkyc0HA/fZUny4WiODqveY
+	lHTi1YhGQKYwFqJXSKoU2dTL3ctPSoIfwjgDtk8HQZmCkcateiQonTmFTsGcu/oKQ9NRN5GBTvl
+	W5poSaev5w5FL6OnO+6jWgHCKBCWrxDglhqjMUnnsENohsTN/wgeshb/nzRuWWL/APnXeFcTSNV
+	Ds4Lxl2Z/CmSZOiEMun1JN9xr4cR5QSAXrfQSAah27IjTn4igm7R/xsNM5bmRO59YwuDjIBH2C2
+	B5tg9EO/pCHmri53O1lH2or9owGhIQIqQnrINP1VKb+pXN5697Youa/OaoRy/Z7S2TBmQdjpGyM
+	KB2lKT/j8wRMcM83jmPIPNEsOhywCvM6D1OsS8peLxIZ3RkdiH+3GxO3z47OHfqs2mm9OMI75Uz
+	VN+cdb5aiL6PCzBEfIH6pBgZ1owWv3nYXj0qa7zs4eV2zRn8p642ZTEo2OdW0mdlIl6jLLd8pVq
+	2PPUULdqeY/khAdvk50d4fxsY0rfJMSWzBCKAHLEaoSeZF1M4lKkoSc9asuVfiU0jO5lRPH44yl
+	gF5k=
+X-Received: by 2002:a05:6000:22c8:b0:4a6:bc53:2466 with SMTP id ffacd0b85a97d-4abb0d52547mr73009873f8f.16.1796124116410;
+        Tue, 01 Dec 2026 03:21:56 -0800 (PST)
 Received: from avi.scylladb.com ([2a09:bac6:3ac2:1137::1b7:18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm67625054f8f.36.2026.12.01.03.22.00
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm67625054f8f.36.2026.12.01.03.21.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:22:01 -0800 (PST)
+        Tue, 01 Dec 2026 03:21:55 -0800 (PST)
 From: Avi Kivity <avi@lists.scylladb.com>
 To: linux-nfs@vger.kernel.org,
 	io-uring@vger.kernel.org
 Cc: Avi Kivity <avi@scylladb.com>
-Subject: [PATCH v2 4/6] nfs: honour IOCB_NOWAIT in nfs_file_direct_write()
-Date: Tue,  1 Dec 2026 12:37:17 +0200
-Message-ID: <20261201103843.2855815-5-avi@lists.scylladb.com>
+Subject: [PATCH v2 0/6] NFS: O_DIRECT aio and io_uring support
+Date: Tue,  1 Dec 2026 12:37:13 +0200
+Message-ID: <20261201103843.2855815-1-avi@lists.scylladb.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201103843.2855815-1-avi@lists.scylladb.com>
-References: <20261201103843.2855815-1-avi@lists.scylladb.com>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -101,66 +100,50 @@ Content-Transfer-Encoding: 8bit
 
 From: Avi Kivity <avi@scylladb.com>
 
-nfs_file_direct_write() ignored IOCB_NOWAIT and blocked unconditionally
-in nfs_start_io_direct(), so it could not be advertised as a non-blocking
-write path.  Use nfs_start_io_direct_nowait() instead, mirroring what the
-read side already does.
+This series completes NFS client support for O_DIRECT writes.
 
-If the mapping still holds pages, refuse with -EAGAIN: the invalidation
-that follows the write cannot be done without blocking, and skipping it
-would leave a stale page cache behind for buffered readers.
+Support was mostly there, but NFS did not communicate well with
+aio and io_uring (IOCB_NOWAIT/FMODE_NOWAIT/FOP_DIO_PARALLEL_WRITE)
+and scheduled work even when there was nothing to do. In addition,
+the series prefers io_uring task_work to the knfsiod as this avoids
+context switches.
 
-A synchronous kiocb with RWF_NOWAIT gets -EAGAIN as well, since there is
-no way to report the result later.  This matches nfs_file_direct_read().
+Before the series, io_uring punted every write to its workqueues
+(due to lack of NOWAIT support). Linux-aio initiated writes directly,
+but all of them completed in knfsiod.
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Avi Kivity <avi@scylladb.com>
----
- fs/nfs/direct.c | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+One thing is that task_work can now take the inode commit_mutex. It seems
+benign to me.
 
-diff --git a/fs/nfs/direct.c b/fs/nfs/direct.c
-index 736af5cf2f6eb..e265faee5f824 100644
---- a/fs/nfs/direct.c
-+++ b/fs/nfs/direct.c
-@@ -1111,18 +1111,36 @@ ssize_t nfs_file_direct_write(struct kiocb *iocb, struct iov_iter *iter,
- 	}
- 	dreq->l_ctx = l_ctx;
- 	if (!is_sync_kiocb(iocb)) {
- 		dreq->iocb = iocb;
- 		nfs_direct_req_set_task(dreq, iocb);
-+	} else if (iocb->ki_flags & IOCB_NOWAIT) {
-+		/* A synchronous kiocb has no way to report completion later */
-+		result = -EAGAIN;
-+		nfs_direct_req_release(dreq);
-+		goto out_release;
- 	}
- 	pnfs_init_ds_commit_info_ops(&dreq->ds_cinfo, inode);
- 
- 	if (swap) {
- 		requested = nfs_direct_write_schedule_iovec(dreq, iter, pos,
- 							    FLUSH_STABLE);
- 	} else {
--		result = nfs_start_io_direct(inode);
-+		if (iocb->ki_flags & IOCB_NOWAIT) {
-+			result = nfs_start_io_direct_nowait(inode);
-+			/*
-+			 * The post-write invalidation below cannot be done
-+			 * without blocking, so refuse the request rather than
-+			 * skip it and leave a stale page cache behind.
-+			 */
-+			if (!result && mapping->nrpages) {
-+				nfs_end_io_direct(inode);
-+				result = -EAGAIN;
-+			}
-+		} else {
-+			result = nfs_start_io_direct(inode);
-+		}
- 		if (result) {
- 			/* release the reference that would usually be
- 			 * consumed by nfs_direct_write_schedule_iovec()
- 			 */
- 			nfs_direct_req_release(dreq);
+Performance is up 16-64% against loopback knfsd on tmpfs. Detailed
+results (written by AI) are available [1], both fio and my target
+application, ScyllaDB.
+
+DisclAImer: Claude wrote the patches, I reviewed them to the best of
+       my ability. I have kernel experience but not in NFS.
+
+[1] https://gist.github.com/avikivity/110cfc22f2c5381e473423437e9ca210
+
+v2:
+ - new patch exporting task_work_add() for modular builds
+
+Avi Kivity (6):
+  nfs: complete direct writes inline when nothing is left to do
+  task_work: export task_work_add() to the NFS client
+  nfs: run the direct write completion tail from task_work
+  nfs: honour IOCB_NOWAIT in nfs_file_direct_write()
+  nfs: advertise FMODE_NOWAIT on writable files
+  nfs: set FOP_DIO_PARALLEL_WRITE
+
+ fs/nfs/dir.c       |   4 ++
+ fs/nfs/direct.c    | 118 +++++++++++++++++++++++++++++++++++++++++++--
+ fs/nfs/file.c      |  26 ++++++----
+ fs/nfs/internal.h  |   2 +
+ fs/nfs/nfs4file.c  |   5 +-
+ fs/nfs/pnfs.h      |  19 ++++++++
+ kernel/task_work.c |   2 +
+ 7 files changed, 162 insertions(+), 14 deletions(-)
+
 -- 
 2.56.1
 
