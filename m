@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206388;
-	b=yzRDcwCHjr0G0GjTUhwkCnkGzPCb/Pl3/gQePMA71OfWvof/B/GZx1OEoofgzkN6rm9h
-	 9HkMrIxFuKNi6zb1NbeSIrwYJL6r/Tf2LZG9NZxOQJxRIt0A2p3xFO23Fz0cyMpURO6GK
-	 fD7w7kFZpuKZvkaLCgmz7A/AgfHL2hSlaCMLJoPD77RkEcSr9TTN8kX4Fi45PejWQI8q4
-	 e6lgRca6M3j0H2o9YjRotb/Rud2M2mZJp1ns8lgpT3R+GaaH/QZKv6XKSKyICC+R0SdRV
-	 6kqaJq/wBjrmwYKaWV4xeRPxtU9lLtP8gBHCHoxOu2xYDIbFlPW5i3DVmjXuPz/rQeQ==
+	t=1796206487;
+	b=Ut/IRIDpF2frh/wBQjQJLBiqwb6HJQiXpDdFGwcZZoeCrfuE+XawLft8bapT7tNIaX5p
+	 gWBgYc3wfTx2AwazF/pGMdotho8KCmhJClWQrdP3LsHSmPf2zaGvYNc83Kgoqe3mlr4Sl
+	 YHzEN0dxSwtcIvOLtW6sii+MnKBP2CgKFE1fcQPj41MdzabVeu1sQc3sG77a5gOSs64ms
+	 96e7SqClN33piRLUIbXj2uS19yhcLQ7sFtvJWV0eMwzZpXvS30Eo8mFwP9GQQ0CFzUS0H
+	 wIW1D28ZxYkUZ75XHdQRfdut3PhfhaB93N2v5cZMsfHGlGpxjBZ8i7e9hp/a/Gw7X7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206487;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=4riRNexaJ9OvAhaqSVW1jxJvgd9E7J3DQgRvlFnexO0=;
-	b=cFcc6l/dYR62e3uAFDNy6q3wlc4iYniQDBxt1RVNvggNb2IpM6BIYbolkM1gA3O+BNp8
-	 T9zp7qxb+MwAaAdXcnmQtxVUVZMtiSO5tyfDLxzkptgTwUxif5XjQuPGeVNStiFDLCwJr
-	 cfeEHx5UDK0bHCcBD5xmYdCOejiVBu4oU1jgI0/I+keVpaSogl6X9izrFl/xVC16T+VUr
-	 ceZa/SYc1c/NUrZQMOoFXECuezh8oe3rbefoX0Q3re77aLk71qhJSHXnUCI/PzIyNtQbS
-	 79UsMWx827D7KjigdHilJQRIM5lpZHCONkMxeJk5YlHtBNStv+gp66pb5UG1+KRyRpQ==
+	bh=6/HZZ71ItkKa4usOtwtj0wexN2+YafoXuu+gkEeM69U=;
+	b=GMEKEVWe7yi9bNpWQ3S9ixYJDDlLeUgcED0QltvO2dOd6vHTNsLNPTwLtVUAdRo7Ktz2
+	 1kt/7IvcF3ynS+wAvFLrW6HqI75p2V9+igOdyHzSIBmxAVs56oUTu04s25Hf30My0+xsK
+	 rz20iYYEISy1vFm2PmPtG/mkytqIuHqIr1PrtgDzywKeJa8tQ7W70CjAnqcScfNYoZsTw
+	 QELCctwyxJPZtru3DVesf5UFA5jgh4DfyQJUJrzDVmtpR1CCTYphWHiZKMzFk4AL2cEqw
+	 oth8w/vVIycOEUUIjUrt/ewxWJ+Z3OAETQtar7wSl8mVcjqeqHe2J1IQrnZ6kYyM2CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arndb.de;
 	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=gnbHeKTq;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=hz8+q713;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=k2XFz0c0;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bZgOWKPd;
 	arc=none smtp.remote-ip=202.12.124.139
 Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97673606A32D
-	for <io-uring@vger.kernel.org>; Wed,  2 Dec 2026 10:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97673606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7416606A32A
+	for <io-uring@vger.kernel.org>; Wed,  2 Dec 2026 10:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7416606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=gnbHeKTq;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=hz8+q713
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=k2XFz0c0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bZgOWKPd
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id B5F7113000EC
-	for <io-uring@vger.kernel.org>; Wed,  2 Dec 2026 05:13:06 -0500 (EST)
+	by mailflow.stl.internal (Postfix) with ESMTP id F0B0613002E1
+	for <io-uring@vger.kernel.org>; Wed,  2 Dec 2026 05:14:45 -0500 (EST)
 Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:13:06 -0500
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:14:46 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796206361;
-	 x=1796213561; bh=4riRNexaJ9OvAhaqSVW1jxJvgd9E7J3DQgRvlFnexO0=; b=
-	gnbHeKTqZmOWzLCc37QPjlg8rMNQ00TrEitYQuZRxJckZHJFdtpNsiZklUNTyNTr
-	wNJkzMmghIxXXFAAF3+jVnsDNespZX9r7PQb5UbzdzmiWQzAv0ImIYWzIN4MXVzT
-	auL/N+5jvQ3UntNzvZ2/mwDJfK20OGqeIloBYwvRZ/O8TG0BgfhJpwbh/vdsEg17
-	Mo4KarDrtlYFBWq28v3CVzmquw1Rq68fJRm7cAdLjO5K7p1/j5kjgVHH1F8JC193
-	puW3Pn+psBCzUwo8QuaBZz9iIWrzpkiafvwVoLV6pMJxsB55xko4i1/qO0TftR25
-	rP/jlZL5w6hdF5SMCQ2+8A==
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796206461;
+	 x=1796213661; bh=6/HZZ71ItkKa4usOtwtj0wexN2+YafoXuu+gkEeM69U=; b=
+	k2XFz0c0Y9yPb4Nb97PKIIUj/QJqqZb9+gtRz5ypPd9C4w6ahQpfNGKMyqJ1AcHN
+	MJow+97sruxEl5h9o5VJ1Qd3ONUiQhFVLSolxcA3ZpivWVUMhcgLHzXhCouj8l7/
+	OOuar4b4J9gaEOYntuVxMc5//vXtwduYCw9Vtm6IctYXTjVYVWzAIExavIEJn0rl
+	O+U6LD3XQNVjWqjL8DmKooBJZTRXvY+ysjgmms/k6tH37QePMghJzWjSMf6JJ7QY
+	gi5FEaTWWZFg0ZH5MbyHtFDjLnVb8u2C2sopek0EQo7cNo2KqAMrCsW8Y/26w6HK
+	BySZqlUSuyzWUxk+PHVCGw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796206361; x=
-	1796213561; bh=4riRNexaJ9OvAhaqSVW1jxJvgd9E7J3DQgRvlFnexO0=; b=h
-	z8+q7134oPP8mw7Xo0HisMMNGOaoh2At1/hYoplbAU+I9pCE6POgAa49sKXyylOK
-	Aipd3ussTWI2hh/GZplZd7XkcSXg/EX2JwflerOfMx4OibFRkVZOaHinR7T0PgeM
-	5KMlRV0+fvPH3XKzFhJ6kKluxKXd0hfnAhbBDERuMXgrmYp6pBQ5P8pGy6g8O1ex
-	d99bGHPqEK6TevM8+YfnD/kuhpJMwayIveUrDtzkFwIWUCQ77f7+qTThj7YUzE+q
-	NtL6A1q2dhgFUT569udzJHwL0Wx51+MwWzGz/50IrYZqyoRdz9wyw8XPsr9uWhdQ
-	MGtEjOYd6IgQ5gx0GM2Rg==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796206461; x=
+	1796213661; bh=6/HZZ71ItkKa4usOtwtj0wexN2+YafoXuu+gkEeM69U=; b=b
+	ZgOWKPdmEBR6FUX3s6yxiMgsCywL/vyp2VZ9ZfwME87mEgo+y5G0aVXhbp52Hfl1
+	3dH8Ca21ZF10GyUqZ+iXHsbVhk13H07WUZG/CiHPV2vtP/oApaoNbrAmGXy63IQN
+	uQOl/RXgSBMyigvbNHQiALbX7uu2aP1Mzj1lLLhtUIYhIDu3YT47Qvp36mMmNxTc
+	i8CmQRDCKPHD5v3k4A20POFOReBlkqXFhZk9QMX6JmnsSDNdQw9B7pP9ORJX8QZB
+	8pXEr2hCLqVXvpeRaKUIIWYBWl9vycdJTiJ4RS7OaoFhWL/inXXBLxqO5GjJ/zo8
+	bOplNeLyXI9jknHWa7ZFg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796206361; d=arndb.de;
+DKIM2-Signature: i=1; m=1; t=1796206461; d=arndb.de;
 	mf=PGFybmRAYXJuZGIuZGU+;
 	rt=PGlvLXVyaW5nQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:qogh/FdjviOoJvqvhFdv5IQlCyTQA+84JJ+zQNDVhOEAYwp
-	R0aK1VMOGNs7azFhEwMskyQwgnm70aWdS3YDwK11SiQtLC+5shcYpmn47EYr+hSg
-	QMzS8UODd850E4LcP1Ghm/YOvlqQwnRkLhy87cdu+X4UO96LrYTZUnHO2QAyTUmm
-	UxqfG6Ik70q1XWdHN7DtqK/pXIyt/kBr1sFTyKuoZENhkX6yX1Ak+OEKJxx140g6
-	UlDiUVWKmHRLg+M1ziEErwy0XcV3zW2uvsCH88CYP+2UMaEb2w2TXaSiid5KLJTC
-	iqvleiA/D/GxKO6iznhbxs58k9EEnOt15ep3iYQ==;
+	s=fm3:rsa-sha256:Ask4MqJ/usFpVTmRuL+gxuKQvN35mT5CKWqNBzX7DGj/kkL
+	r+U8SDx0enGa/4aO9/r8cUByxQuSJ1nZATqjgwlCGTPFf8qgZB/NaBLkDUzip/6N
+	QQH5oWbSaDFX/7TInqsawmTDeLdtgif5AY8HL/RIZ229CGLrbGKG4lfvFR7F+jZW
+	n2693U3KF70rXxRWYORHGq/K4k1QdVbsJnWn47uLFYNbKkYpNwyaN77xRYAUko3I
+	l5pFt3OdcPeAbh19EB0KXnKUdxCbT6o9o0rYQK+x41ZqI6pQujSvffwcCyNVve2N
+	0icHZrzxRikc0cbDCxtDk1L3gjr4du6efJnYQUA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:CVm7yMYDeSSwHulXY2PBOfZncHrSlEZvGtLfpUsCaqQ=:4riRNexaJ9OvAhaqSVW1jxJvgd9E7J3DQgRvlFnexO0=;
-X-ME-Sender: <xms:De8Pa2ZpYo0iXx9Oj0VUWWZdEqlRaLIvPo56F2RP-ozs2mrF1BlgPQ>
-    <xme:De8Pa0NYLxc_0SOvSu8IltSSNIiakeE98jG4VH2XfRCmHQnZvMCtzZw2ORaoPG0ep
-    OlSAKP6hmvibbXAHEQXPJNxBTtxO2Ti7_x5GhfzEw4RaS4sxc292QlX>
-X-ME-Proxy-Cause: dmFkZTGBEQlhQB1LyXve94kGK5Hk2HEvNuzuza5zv0eZO8CrHj3HRzih/OjIvt8jiyMkHp
-    CEMtWzRtMax8lChOT5lH8aU4uGEDwhR7qfUBtYeYtd/20352VgOnn9FdxZ4Y0xRuoEUqew
-    cktea6zh7YVQZPz1bNf360H4GnRBOKHg1jsu+8mWRBHzNzHHz8FOFyal240jFFNC7kwKjt
-    kIWRJrp170dFtWNEe7MbYP2uH0IKemVDkoKxf32wBrStvvZ4vGit3XFHrSEy/Wi9noBmBF
-    eH21drexfjdd2L8y8BwyEJMz/FgvXl0v6JZ48UIP8Za4T6CLDQwGbIPUwVTTxIQWzbpHj1
-    89hjrEOU4UebyY2nuYLWQv6AfNU91s+RN1kUqi9AoB4arandGbWImP7btjxYWxkj0tWJJ2
-    yORRu6p6G2dPXcyTODccL+loUw5ZMTJBy2iFo3nl1lhNbAgATwVHxKraOAgVYVdVaXb0hb
-    CquIdbVenYjZeVM+IzHPljftF+/nJQ5LvT9w1d6//HHcGmBVVNhCUEMVI6NQvTGlbTF3vh
-    qmr+tDi+tq37JIq1pp5WYKVf1YxXmdHLaMzO/cWe881EhlljMcWB9TvQ9uMtG2KWiGZhew
-    m0ukph3Nt5T4P6XZnkJ9VTndvRTMUx0zs3djL9VwC1iaVcPh63uKwfHPdXiQ
-X-ME-Proxy: <xmx:FO8Pa_ljqTI8U08EIa76nQM1mhz4fzVnJ0Pc8kCoRS03tC4tVY21fw>
-    <xmx:FO8PaxF38bCpS54AirFJWIKhSS0VNn-uBjwqqXoBJ3Pfcgl1LKy85A>
-    <xmx:FO8Pa-zvPWjhKYFwq0rEdf_jKB3KQdm-JHuuQ12UUmpRu2Pj91M1Rg>
-    <xmx:FO8Pa4xZEmtzTKb0UkDk4xO_TmPEYsnyjgM7UUkjY-SHDU-Hz2Jl4Q>
-    <xmx:Ge8Pax79ydBshHxt68FItWu0YtwUzUaJt29Va2K0yGVxLDztIBzbsQ8Z>
+Message-Instance: m=1; h=sha256:4KpaSy2/iodt+y/d7EMvOEEDqySHIY+J58iMjnsg8Nc=:vS+Z7fIpqmfOj4TA66pIPFcvS1yf26/lGiDxD7RKgJ8=;
+X-ME-Sender: <xms:cO8Pa_ozdqXopgN44zaUxqfOtJmBLVs_JsRJDjefuz09tcd2LidNJQ>
+    <xme:cO8Pa0eRDTh_DTQXL8-MEr91zSfQBZbPkvarIi-Lw9Yx9kZ9B233WSybUI9Wejm9A
+    5K3s883BozxxkR6Ep0LFlsZk3caWCRZNcRmEL7q7cHuHtKIfjNYFngM>
+X-ME-Proxy-Cause: dmFkZTERGTMJQGctYk8j+JN/q13HAUX55r4Owc3e4+4QjHv44jV9X8JDSgLzRfohX/Nz4+
+    dn9c+XFNjOPnFzygunxlsfAPEm8OTkRxBJAUx64WQ2rQzxG71VuWLHDpjxKXTsPOCqQ4ra
+    yRbQZuafKYUu5GXB/xuz9QC77n6J/Xrm35Ut+BiyzgdW69kItJOzhRsWih7A9spVmJEVbm
+    IL9OPs3qVdYUQ4eak5Gp87P7Ktp8Q9wEgLZJXjOP4Z2H8SAQ5rssnmazKTh+fhel5qCzUD
+    e/I+VAw5s+qU6FKiKBR/yYkCQ9iG/1lxeIOxqbrWW7A1jTafdYXqD6J1cZVNnjpVOYVVV/
+    STArJUfEg3yyw/9znAFdPYgZOPl9hU3z6rcjUhaPuob9wUqUpAk65AvalP1KSh0rGtGwfb
+    HIe3uoM7nN2nmXgi6Vvv389GF/3DtPLFOylQrdOkxtc3aLvhZbI8Bt0WnHu/6Ix7ujrj6a
+    3xOfQT2wmC5v8saHY6Um3UybiDzSLB/ALCEeqGOtvwhqhZ7JIPr8SB7zU8cOe2jg77aapx
+    tDXtcaFqWo28j4orQOASmkxWr5dICFi6QcRQAgdkkA6AZPCCtluEf0Q3QCbLQuX56KvotO
+    LA1Jcvv7muJSAX+4Z/8r9Rs45QYezCOqoW+gRRd1F2NNOnVIU2xauvRzA70g
+X-ME-Proxy: <xmx:eO8Pa617vs35Lug0fYU6LItF9XOAS3tUe8gKdAVSYCC2DUKYVUmRAg>
+    <xmx:eO8Pa7VGKJ47zl9dFmDBMYfdJXkWtt-99swi_RoBY1cvoxmEb7sj6A>
+    <xmx:eO8Pa8CwUUpJWDg6abPmPI70fmvnF_OAl4G_fnU-W6AHTilh8VweAw>
+    <xmx:eO8Pa9DrKQiBWNChWtLdN4LUXw0CXL0M-Ckg58kM2fkKmOZXOwc6Ew>
+    <xmx:fe8Pa2nhW9lmTgytIhyOtTHGkWjzv_JAvyerMADVxpgvcLNfrlH4xW9p>
 Feedback-ID: i56a14606:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 014A832A0099; Wed,  2 Dec 2026 05:12:28 -0500 (EST)
+	id B94E832A0099; Wed,  2 Dec 2026 05:14:08 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
@@ -115,8 +115,8 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AmLOnDnrtCF7
-Date: Wed, 02 Dec 2026 11:11:58 +0100
+X-ThreadId: Ar1eZHMG_OgJ
+Date: Wed, 02 Dec 2026 11:13:27 +0100
 From: "Arnd Bergmann" <arnd@arndb.de>
 To: "James Houghton" <jthoughton@google.com>,
  "Andrew Morton" <akpm@linux-foundation.org>,
@@ -151,38 +151,50 @@ Cc: "Sean Christopherson" <seanjc@google.com>,
  linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
  linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <6b1c50c6-9f10-41d2-b92a-100e6de84274@app.fastmail.com>
-In-Reply-To: <20261202023920.595207-6-jthoughton@google.com>
+Message-Id: <9bde8682-9327-4ef4-9824-9264bdf95d9a@app.fastmail.com>
+In-Reply-To: <20261202023920.595207-8-jthoughton@google.com>
 References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-6-jthoughton@google.com>
-Subject: Re: [PATCH v2 05/12] perf/core: Don't unwind the user stack without an mm
+ <20261202023920.595207-8-jthoughton@google.com>
+Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
 On Wed, Dec 2, 2026, at 03:39, James Houghton wrote:
-> get_perf_callchain() only checks is_user_task(current) when the regs it
-> is given aren't user mode regs. That's fine for perf events: a task's
-> own events are torn down by perf_event_exit_task() before exit_mm(), and
-> samples from CPU-wide events go through perf_callchain(), which already
-> skips the user callchain if current isn't a user task with an mm.
+> Probe events (kprobe, eprobe and fprobe events) fetching user memory,
+> event filters on user space strings (filter_pred_pchar_user()) and
+> synthetic events with user space string fields can fire in any context,
+> including kernel threads and tasks that have already gone through
+> exit_mm(). There is no user memory to access there, so these accesses
+> should simply fail.
 >
-> However, BPF's bpf_get_task_stack() (and bpf_get_task_stack_sleepable())
-> call get_perf_callchain() directly, passing task_pt_regs(current) when
-> called on the current task. Those are user mode regs for a user task even
-> after it has gone through exit_mm(), e.g. when the helper is called from
-> a program attached to exit_files() or to the dying task's final
-> sched_switch.
+> They currently call the user nofault helpers regardless. Without an mm,
+> those don't reliably fail: the user half of the address space belongs
+> to whatever mm happens to be lazily loaded, if any, so the event may
+> record another task's memory.
 >
-> perf_callchain_user() then unwinds the user stack without an mm. That
-> access does not reliably fail: the user half of the address space
-> belongs to whatever mm happens to be lazily loaded, if any, so the
-> unwinder may read another task's memory. This affects e.g. arm64,
-> riscv, loongarch and csky, whose perf_callchain_user() doesn't check
-> current->mm itself.
+> Check for a NULL current->mm before these accesses, and fail as if the
+> access had faulted.
 >
-> Check is_user_task(current) regardless of the regs' mode.
+> A NULL mm here isn't a kernel bug, as these events don't choose the
+> context they fire in, so this also keeps them from triggering the
+> warning that a later patch in this series adds to the uaccess helpers.
 >
-> Fixes: fa28dcb82a38 ("bpf: Introduce helper bpf_get_task_stack()")
+> Each of these has read user memory without checking for an mm since it
+> was added: user memory fetches in probe events in commit e65f7ae7f4da
+> ("tracing/probe: Support user-space dereference") and commit
+> 88903c464321 ("tracing/probe: Add ustring type for user-space string"),
+> user space strings in event filters in commit 77360f9bbc7e ("tracing:
+> Add test for user space strings when filtering on string pointers"),
+> and user space strings in synthetic events in commit 0934ae9977c2
+> ("tracing: Fix reading strings from synthetic events").
+>
+> Fixes: e65f7ae7f4da ("tracing/probe: Support user-space dereference")
+> Fixes: 88903c464321 ("tracing/probe: Add ustring type for user-space 
+> string")
+> Fixes: 77360f9bbc7e ("tracing: Add test for user space strings when 
+> filtering on string pointers")
+> Fixes: 0934ae9977c2 ("tracing: Fix reading strings from synthetic 
+> events")
 > Signed-off-by: James Houghton <jthoughton@google.com>
 
 Reviewed-by: Arnd Bergmann <arnd@arndb.de>
