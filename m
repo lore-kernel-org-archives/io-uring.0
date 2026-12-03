@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299822;
-	b=X45TLu6o+Kqj+XH4GR0/iPCIbXkuOP+R0gi7nIpMNB6+gOrtJX6cQRfT6GA00UGRIqBn
-	 KPy4BBSyUZBnqrG7+/ivPxoIE+/5ILUlzQX0TYxgpB0fyQT78DaGi89q6t6L1QhzyG9UI
-	 SrEtyC7uT9bxuNR1H+fnPZZJuc6s89eQ0QIEDhu/8Pw+6eFAfZ56OcFcCqGmtDzuEe7uG
-	 k6boQd5zXYuJGcE5Znxflhh0bCj2bvsIsYQx1pkbmKbzAN4Q1ZIkTCK/n3FN3VlDWQICx
-	 qPtEm/I5y37Z8u0widYApp/EFAj8uCC9dd9XP+y5ggdAavcpa3fuhqnZXdNVPA8TowA==
+	t=1796300358;
+	b=AtM4dJWnnb4BezXecCIV/TxrIcUELX/9iaQ2KcH4C3piVwJ9LPAx7tNRTD/gD7zeFnT9
+	 +7Lb8jLjcIvkLv9JzIBmDiI7R+a1jvGJabRjWKrkv8IOYSGPu9l9bd/0n4QstFyGfbYqE
+	 VuQV8b0bFlTd3DhQ8EF8c281rJ1hE0k92zEsW7pzHeAnkGoCTbG1/3PTIVileD54zdCW+
+	 K2fYudlrVPt0jhcHDqG/KPT8oS0ugBmGf3BtP4dDaiD8ZptwLdnzPEjG2cNDcQu4HR+zX
+	 uBmONOxyfpd46vkvOj/LZJ+HbOg2scatYhTIili3iM/Cu4HwKhl282AWzTtmk74u9CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300358;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=cepxpcSTNMHpca5qzxe5bKfTYvgsYkjLCog1H+JoOc8=;
-	b=gmQyT0Hib5wJrGLlG1a9WB9hWYKEHJ7+NrXfxWFvHiZ74Qxwmn2VAnHg8DqRkxhx+mVw
-	 SeKxhZ/5AMyIz/6zCbibTsDRWEM3aKXxLMHi5xDD4fvxCPw6UYeHtqbomqx5fHiB2pOOZ
-	 kSJ3KI50XTmIXNpgq9BOKlNOiI67/XVTVkOza20phlY1djaXOexrkm9dusDkMq9W7IcQn
-	 bh1M44GI7y35GPDzymF55jzV79MfQVWOTVaHz3yNnHm8ebufEPBF+m37tyjnzSsruD9NT
-	 bblNgCsI+j+MwZ2cJa+VswIiMtaoFM+BOQyJ9rwiaLOe/+3C4r3J8MwbJ0NrL5Viy7A==
+	bh=xFR821R8YERkY4BLeq3uSBwcDRQxUvSMacQruDFmrVc=;
+	b=K8y92NlKzYk8wwRJtg8X7H1IvYamXIfsVERYAMGpu1oEKjbcoF0sX4/W9xHLTrWSLGTt
+	 5ZBGhSWpLzwudwtC1kP75wiEt2zM/QP9+Zi4xUBWEw79JHhyqEvhkIhX4sYxkU4WnVwt6
+	 lRxiDcRdqcrVAGjdMR426a0OQ0XzcfVQtfKTzPY5V7kI1qw3BER/wqGOuwmAEtK46K6AD
+	 GsC4IhYxixZ22f5WsuvaXXMEyn/AU9OsIrsznIpXh1GRlRLol0rE17bndpWP1qNKJgYvz
+	 yEG9FMcRWHAiNA29zIbHUb9fkTsgLWIMyyroWDnheGLWvxkM7o73sha4abYFUgl6VEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jsI/bttV";
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0YI8SGA;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BEE2606CE0E
-	for <io-uring@vger.kernel.org>; Thu,  3 Dec 2026 12:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BEE2606CE0E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A48C606A32D
+	for <io-uring@vger.kernel.org>; Thu,  3 Dec 2026 12:19:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A48C606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsI/bttV
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so10838753f8f.0
-        for <io-uring@vger.kernel.org>; Thu, 03 Dec 2026 04:10:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W0YI8SGA
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so134522425e9.3
+        for <io-uring@vger.kernel.org>; Thu, 03 Dec 2026 04:19:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796299820; x=1796904620; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796300357; x=1796905157; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cepxpcSTNMHpca5qzxe5bKfTYvgsYkjLCog1H+JoOc8=;
-        b=jsI/bttV6yinVJfcTMmvR5bejTcR+3SQniiVbteDDuwpp7Ks4ovGa5nQV+scI8sOc5
-         Ohj8ua8xmtwN/jEytKUeictSXnk2aw7Kt1iYRj+3O3tc05f5hkU60bbx1Z1yQOreb5zn
-         ur0ZGUEmqLxL9onUxi+d8Fet68WaV7Q7YQ7bdylJGmiaJiH4AmUXCujQ6Zxx9KUkraFt
-         Dxz+HEuLqErnZl5MFoMSpyJxkOw1xCzaa0MkdSPifBjSbLLKkvxZqtrLmTysCYY6JwZ0
-         im/s0HS+RB/g55k9eXEKOgNMbTNHrk5nCYumW+AN+0yEsDXvMkd7/yCtbuNDROJWrMh5
-         qoTg==
+        bh=xFR821R8YERkY4BLeq3uSBwcDRQxUvSMacQruDFmrVc=;
+        b=W0YI8SGAuxdM6xYBx2IsN+rgnqbLxhUyLFMGvrFS+2X1nbBpm9Py228mYLkyughE/G
+         QH2G6BmOaZ7yz8zNb/45VPUV4SpgCa+38K6VyVEQpvCUF+vI/JYWJQj3/guH51GBjQjG
+         vK+Az/q1nY6SD+ghKJgMz6TV81ez+8g3NiZ37qBuFONtODL6ph3yBL48hD36yvPWkQvC
+         MjxdTHirjOeopqb+rMEFXr17DlOWuPrnsyyXxCFs5m/qu6yB3kYOf5ORMdU3si/FFnfo
+         3icBP2yu29Ez5ZC+LNrxpttN9ZlC7pJRriv39CV9p+jT3Mnh5pvkJBVuda6PkQPt8yUd
+         APEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299820; x=1796904620;
+        d=1e100.net; s=20260707; t=1796300357; x=1796905157;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cepxpcSTNMHpca5qzxe5bKfTYvgsYkjLCog1H+JoOc8=;
-        b=rFLhPGe/OEK6MX1933iDeGuk3LZaYUjpRKSanbBSEgjm2RL/PZI7xkV5UYcXpoz3Vh
-         31+XO/P4NLyT8uLiSFmWvO6ak4KlgFd3tgAaCescfQVCM5fU/1XxXOtQ6wNu6yT0UaSi
-         2rAwzdTD5kuqy8rx31XC7E+CAFy8SohMGfpSYJD4RPRihpynLlnYtlRImj2WYKUNq89S
-         e0cLze0cXnhye2iew5ZN3Pd5rw7P/Bf+I23RS0CbeAjq3dE/xtHUIZtE/HCQnfQHfuYw
-         MyZrjxtzW5ROrmw8P+IGZk7HQ+XwrUTcEb8DiebnLRiwcZrg2zp+Z2pIVIKN7W506OLY
-         8hbw==
-X-Gm-Message-State: APuU4Z+KW4H1IGP9mPadb3V2WuEb03R0r/py/Y7n7ey9qQ2JcRCzGKMP
-	j7I+N61AdIgma+DItEfqmNut4n8S5etcNa0NMIdGYKx8MPj3udi6aJ8X
-X-Gm-Gg: AZFdTZfKYL+wGgUesyzBdV0B/OUA/AJepTnt8aEl5/5T/q4mCZp/DR/KR09bSCA03IE
-	EwA7ssp8yZdknqGN4wiqjcBMWSkvH05pKTBCUzfrkRuudg97U3U5wYhZW33458UBmFfFgpEXDQp
-	HYE8pIVJNQkgyRWHXMTji+AgVpjSLCSrfeO9MEFpBClPRN9h1v/9kXtxa70rutNzb8Awlgym2dY
-	C0JPzyZlr9xtCzMaoM/ppFNOGjPmfWyG68yk/fbw1SWBhRWhz7+sWPr2GVcTOWrGduMKByON3Tr
-	1xEn3A6theZmi/47sClfXJ3Haz+iIhyiDOTDy07zxrw3iJOBACqv2mPjOEmK9dLsurJv7ja553t
-	fSQEZHO4iepd9VvkLqiuhqmoXTZJvSUBLbG7anI5OFOA4rBxEnQz+tdTLyfxNlV88rQuINqSFLv
-	KJr8Q9f+5l49IjZcHUbMFP/xKOiHPHVvUkchrqAcTzOgFwTLHeY84fxKhrHOmvu5Bp6cDKYIOH5
-	83a35jiwYvtYp5U4FKwuySTUNCxktFmpKKfrq3d3U4GI/iSyrATM7drFwozcBhl9Ty7KDVCH9fp
-	lHrclUcrqae64nKYGeHyp5+1/s9POwkRgwAuST3DBGBCt5AcsMcv7+m6KM8O8dKaLouAPSb+jd1
-	U/kb5hCWUX0TEXIz0IRFQsY9n7mTi2ekFWBzvOLzZ+oNtdUvJxlheJWhSnhKywdz+aYxoTc8XpT
-	l3OJoYQx/uhoE+P2VaK3P65lY=
-X-Received: by 2002:a05:6000:1846:b0:4af:e519:ccce with SMTP id ffacd0b85a97d-4afe519cec9mr89000508f8f.6.1796299820460;
-        Thu, 03 Dec 2026 04:10:20 -0800 (PST)
+        bh=xFR821R8YERkY4BLeq3uSBwcDRQxUvSMacQruDFmrVc=;
+        b=Mix13AcB4x9vgMVVdWV0HaUDew0sa9L+7A2D7mdGTCdReAYr9FRu3sH+LIRiVz69Ca
+         Jn9yuqnOVtBczPiPCDLhcpjt4ibNH8gEF/YIsdqmr3K+4QPIA4qfoYyS+ncPkfUG9Xnj
+         9q6DXDpB+RcWCuD6ir3zps9kPuaTLvrxzg16B3laEhRa5IufjxbhhuigBZC1maftNi/p
+         JEFZVKC49l+AUD1tu/Z5CI7sVKxkc1Dc/ngquDcQCu9XNMpCMnewVJ44fM5jzfmeWW/x
+         PuVIQPRIShYLNoz9UbU0/kGizjHz+j7KBDJ6c6miK29x86FgrCjymov6MdOP1bVoqjFt
+         hpZw==
+X-Gm-Message-State: APuU4Z8AzuFldvKRas9ev/ro1phIEeP5+oP/+iV3+uubfyHdTCL6OLRG
+	SDbtZ8StzjqFx0ys74OMe+gWfPwOr6bRiMoppPrbqZ4xgLuPf5KqFTdF
+X-Gm-Gg: AZFdTZefTt85eWqWCkTK/qDAqeqx9qowXcHf0PN2AGnPYe+gTJhJs5d0Rarj/9bWggJ
+	HtQgl+XAMXDOelNfbIEb3qgM7vb6HP9TiYJNU/G7n/Xck5iKQz7odBIy9pOG9i0HlCkkM3sOAyA
+	HtaXdZE/iBkz/9LDkq9zT3G07+npaGAh3tOJx/wDMia4UoSzh1AQ/0dbjNFdq4R04Fm7tEfri/+
+	k7X39kutkjPLTf/vqygpzyWsqhzJzC4HHZch764rhjuLRs5RCZyiEFSPPMANQdRg0h8iD1CnTp1
+	fdna8AjZIZ72ZvKY4fXSL3Fl3Tf3EgqEMUb2ha62bsXRcr9xE9MZsJmnxf4C3ZWcDn/L46kWdRy
+	aEJcVwBh3KS0HVwT4gs2bisPwx2zTI4yjf55KigmJ3rpUeYBf+ufBY0+QasTKACSPUEgk+iXSzE
+	kqb8rakvQafHBdN9yE9Z/4DAmxSn6xbNFD4ynlJBrab5rXjxncOJ3ULMZ7cgvymef5YxpNzRm1h
+	tgXeaGiI+YG8vRavdZvaNGYoGv4AFBpCL3Ao9J2x89XaTNeysl4EQnXrH8S2JTcHfQDIWfgDs5t
+	sloVU4CJpzv1wR1grq8bH1DiyehsULIxtcTp2dU8zEdf7Qnlzh83yXHpgUeueJOZJT9ldlX5eFN
+	Xes3mCFLScHVcAawpAn6g8fU+gDm1Q9tVyX9d81oQumjW5laaa5RuBpS7T4eIgsFtnKTs7fSQPD
+	TKTx8=
+X-Received: by 2002:a05:600c:4e93:b0:4a2:190f:cf6a with SMTP id 5b1f17b1804b1-4bb8894283emr848653905e9.35.1796300356688;
+        Thu, 03 Dec 2026 04:19:16 -0800 (PST)
 Received: from ?IPV6:2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c? ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ad644140b5sm80094640f8f.17.2026.12.03.04.10.19
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm55792635e9.15.2026.12.03.04.19.15
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 04:10:19 -0800 (PST)
-Message-ID: <fe5fc41e-60e0-4d3c-96c7-ff01151123ad@gmail.com>
-Date: Thu, 3 Dec 2026 12:10:17 +0000
+        Thu, 03 Dec 2026 04:19:16 -0800 (PST)
+Message-ID: <c4a43fb9-f787-40be-86a1-8c5628a03ed3@gmail.com>
+Date: Thu, 3 Dec 2026 12:19:14 +0000
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -93,56 +93,35 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] io_uring/dma-buf: release the I/O context before the
- target file
-To: Diangang Li <diangangli@gmail.com>, axboe@kernel.dk
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org,
- Diangang Li <lidiangang@bytedance.com>
-References: <20261130072837.4191677-1-diangangli@gmail.com>
+Subject: Re: [PATCH] io_uring/dma-buf: reject dma-bufs larger than UINT_MAX
+To: Bilal Hashim <AeeSec@126.com>, Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179610714926.42980.6300011710027404841@126.com>
 Content-Language: en-US
 From: Pavel Begunkov <asml.silence@gmail.com>
-In-Reply-To: <20261130072837.4191677-1-diangangli@gmail.com>
+In-Reply-To: <179610714926.42980.6300011710027404841@126.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 07:28, Diangang Li wrote:
-> From: Diangang Li <lidiangang@bytedance.com>
-> 
-> io_release_dmabuf() drops the target file before destroying the I/O
-> context. If the final file release runs via delayed_fput_work, it can
-> drop the importer's module reference before the ->unmap() and ->release()
-> callbacks have completed.
+On 12/1/26 06:39, Bilal Hashim wrote:
+> __io_register_dmabuf() currently validates dmabuf->size using
+> io_validate_user_buf_range(0, dmabuf->size), which permits buffers up to
+> SZ_1T (1 TiB) on 64-bit systems.
 
-Looks good. There is a discussion for 2/2, but I'd merge this
-one first.
+As Anuj mentioned, it's a problem of the block layer and
+Keith already patched it there.
 
-Reviewed-by: Pavel Begunkov <asml.silence@gmail.com>
-
-> Release the context first so the target file pins the module throughout
-> teardown.
+> However, when dma-buf I/O is submitted to the block layer,
+> bio_iov_iter_set() assigns the 64-bit iter->iov_offset directly into
+> bio->bi_iter.bi_offset, which is a 32-bit unsigned int in struct
+> bvec_iter. Similarly, nvme_rq_setup_dmabuf_map() computes the DMA page
+> index from the 32-bit bi_offset, and bio splitting/advancement performs
+> 32-bit arithmetic on bi_offset.
 > 
-> Fixes: 62e4bf5b25d4 ("io_uring/rsrc: add dmabuf backed registered buffers")
-> Assisted-by: LLM
-> Signed-off-by: Diangang Li <lidiangang@bytedance.com>
-> ---
->   io_uring/dma-buf.c | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/io_uring/dma-buf.c b/io_uring/dma-buf.c
-> index 61825d59e384..255767cdb1ca 100644
-> --- a/io_uring/dma-buf.c
-> +++ b/io_uring/dma-buf.c
-> @@ -4,8 +4,9 @@ static inline void io_release_dmabuf(void *priv)
->   {
->   	struct io_buf_dma *bd = priv;
->   
-> -	fput(bd->target_file);
-> +	/* the open target file keeps the importer's module loaded */
->   	dma_buf_io_ctx_release(bd->ctx);
-> +	fput(bd->target_file);
->   	kfree(bd);
->   }
->   
+> If userspace registers a dma-buf larger than 4 GiB and submits fixed
+> read/write requests at an offset >= 4 GiB (or crossing the 4 GiB
+> boundary), bi_offset silently truncates modulo 4 GiB, causing NVMe DMA
+> to access the wrong region of the dma-buf and corrupt data.
 
 -- 
 Pavel Begunkov
