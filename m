@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425834;
-	b=1FJVw1IbV6R3vP4APiwkRQBYhWfY44YHCHLV2RsN/kPL1HLPu1Dv70RzDWZdG5/avV6/
-	 X7xGnJAnOXkXYH2ik3bIWVbfRfWjfxiYl2l+BykJtxz2uan4uBl3f33vTeicv9YzfdiTa
-	 cvZYOm6nslLuhmJLaSpv8hoEx9bR4L176XAbhv0eRzZewj7MPqod8pEXRs9mUlorMQlS6
-	 WfgPEERmBKCRA9eHe2cd6sjaofimZ5mm2appyh2JpYKolwNSZqMLcuaGTDDV+4UMVb0jC
-	 G2uGpVDxVtsXSbkyWZfs9TmO2V6UKfAxtQi9xxM7YcTpFg/YxEalHFG0Sp0VO5X7CvQ==
+	t=1796425836;
+	b=YV1ohkiXVVu+eZUC9CTE2Mzv9Psdy0++EbL+LbvrSxCYemyTipd51pn4ib+gMs8cYt+Z
+	 mLuO8VtymNS+G4fZsYpvjpHnrvf80qnSu4Wh3vyeFNwSmiKfNXN8afsf/2u+foPUT+KRs
+	 J5jdKdpAVEA14NehkvVWLVGoJN+08l6FObrFSIRAEjHoQ1/c2YbZPIeNvj273SvqhSU7d
+	 AC65TfOyxBHGRiBghcuotkfd3kbCxqE2adUHqnYDBEBGwBRo0tK2GPKCFAjxeFVijgUpG
+	 OawynRhF1HNzXk2Bm7e43j6D3yHo46q8S24xK5+c2ANmOsb3R6t3AyE2rfElTLAYP7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425836;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=JZfj855Kby4v9Kvv8frLY7Cm/Wi8yBXY6c5yGYaT1RU=;
-	b=jsoMnPjf5aQt/B4CRd6fF6o879fPLbdRwObqzNxWMeHAyun330rGCHvcUNoUklco6Uh8
-	 J/+PNVvxnYeEcotAT7SHsBObcJCivsgL7kWRmdQF+d9N0eMt7AnQnoiDItc7VhBYLO4pM
-	 cXlOwdhfBRYKE8HYdtuRBRGd8wYYxNB6ej6SYxv8hg7/prgu8jyieihs1NNU/f3rDYhH6
-	 +Hx9S48CgAc5QUU3Mf9oXzUl17IIxsFGczSP5wY3H14SoCErwf5MLmfvXdZbQ5rEPa3ZX
-	 i6xnXpfQjcCi9a1gJ0pY+Py2YAQHikrqY2P4WyPKYplfZB9b8TofyNP3d1FUmW2qcUA==
+	bh=KTRP0W1shRcXIMIjgBKg3D6uCuco1lUFCSE52ETni/0=;
+	b=Td4ACszLHq3wqREU9UYmVvaSYYAV8yQD8L2+a8JqRuDLfMUDiNy4wG0xKJUoAOBBusGd
+	 d9qUGxbziBX1UHVrkB3JVhQx1Gv/Frtz30zGXEOx9LI9aHqxYGHEXFhIqDYGJK10h4Ckh
+	 DdL/Ae6QzXlqIeC50WPlfDud42eonaEdCnR4/5L8O6UBaSwnMm6hKCopuml7MLDeW/4rg
+	 m2SyRlvZl/DRFnmHB0mEYWYfwbm1WUpFR5yzaBcHDSHa0yTOUW4FdFtVBd7cxm4R6wZ/2
+	 aMiKqDv7gGjYAJzrw2WoecLPBpunthnhHRJ7o8fa/A1FHJqr7ki61ygB5sish4/AACA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="p/dFKp4w";
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MqXXftfm;
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E58EE606A682
-	for <io-uring@vger.kernel.org>; Fri,  4 Dec 2026 23:10:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E58EE606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E43606A337
+	for <io-uring@vger.kernel.org>; Fri,  4 Dec 2026 23:10:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78E43606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p/dFKp4w
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-30bcb065bfdso2046974eec.0
-        for <io-uring@vger.kernel.org>; Fri, 04 Dec 2026 15:10:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MqXXftfm
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-6f4d828b9eeso1096101eaf.1
+        for <io-uring@vger.kernel.org>; Fri, 04 Dec 2026 15:10:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796425833; x=1797030633; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796425834; x=1797030634; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JZfj855Kby4v9Kvv8frLY7Cm/Wi8yBXY6c5yGYaT1RU=;
-        b=p/dFKp4wttVyQo2V3vCjjoVf+srLVT9YAx1emuHqn9JPzGAhQbCQuBGiPUlv0Sd9pn
-         CB07r20gIttlged8p4uiEAS/ktto3wxtHry05Feaw0A+mKe9NC9uF7Jtv90SZLOXRiF+
-         3lVVRt2jS4rOy6S0sV3HXv7ZMVuob8VmKs43x2a1WQwAHqCTMRRd6nk+ImumYk//tFBw
-         otzWS4wM2YCUFNOz446MkvI7nRhtkSFzuWXEgcYgIQL9wq42Cpc9NzAsRvbSuFNCor/O
-         RMgUwWeU90+7lPMqZBvSgNDpEPnOXeXcq3gu9tR9JYV50MFIVWv02xBg8lQJtGW43WN0
-         WIHw==
+        bh=KTRP0W1shRcXIMIjgBKg3D6uCuco1lUFCSE52ETni/0=;
+        b=MqXXftfmc/RRC+NUN9n6fHnSnhIIPbf9aFRuN2Yl3WgL8Ml7YM0vJ6Goxso1bUIMmA
+         jXbSP0Aefw+A36itxUzX4FWoc+EM7cJR7VxTd4Ae5/V658PRfP4ACnh09TblB+xlbBsA
+         C8GCB8lySjFHmU0fesNrG4w4fEGmaS1wlK1RdtOHTnrxmTnn6ZWDmIzRXdc+H1w6+YtH
+         7e1Uatml8APx/80mAvKspSglMhxWt42xyEsKN/ZzsMvJICePAsZ1wRGA0NrRyJJkeLhf
+         ORl4Ar7rJjfwCI2ko9NKj35rajGkmhirHs/u+t1CN89WE5p1RqYkq62LxBlmg8SqYzpv
+         GCBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796425833; x=1797030633;
+        d=1e100.net; s=20260707; t=1796425834; x=1797030634;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JZfj855Kby4v9Kvv8frLY7Cm/Wi8yBXY6c5yGYaT1RU=;
-        b=NoCiF3rlhvP0CiHESEii2lvZXhUhudE8IYeVCap7cFIvysUNWh6iCdxRL6FS9fZwDP
-         EAOxQnHZLRATUaCL3vnNzU1tH1Y7O44pCa6cmZFQ8iMzQgqXt9x+EnoHjU4oKY/98SFj
-         jm8PnOpfvXMFC7Z4GLipjV3h2brxR7FK6iBbkb3+ImJGQ+XM4uInYUfrWP62lfiiOIAE
-         Tgpg6OO8t7FvMRCrN/iyounxmUpgcH0yvAT9SCiUZdsUYJOdNV1g9DWsgiomLr5i07s+
-         It+Gnnwd0GMhGiIS8LODRGKV9WxGA/EtUCmJ1syNvGm6YotMQo8ocpCuYEPugj06HnS/
-         cTZA==
-X-Forwarded-Encrypted: i=1; AL+hErFQ//14CDbj+S4LCawfwKrOmpBo3m1PhEiGxmHpoAM2hpyPox5vm5rGDMf2R7DHm/1BinrSn8x/Bw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/IKdjuIxtN9Ta42gj7RT0a7bnouVPP0/eQzL3EVfy7k/c3ohz
-	3MbyJazC15zO3ah/06lOFKDEcyBOv8f6L8UPTKe68CVp833itFLHaDJBQP44ky1DlhGHIYViDvu
-	r8P/wGH+/5hXNKqLYSgEEG4sTpQ==
-X-Received: from dybih51.prod.google.com ([2002:a05:7301:30b3:b0:353:7f27:8a45])
+        bh=KTRP0W1shRcXIMIjgBKg3D6uCuco1lUFCSE52ETni/0=;
+        b=UG10QP3hEu6fiIkvYHBohYej3ygJVxMR6HwY0Xr4iV2h95bZEWlJT9mtMGld53wLS4
+         gZa9h3REOIQocakLXK04tO9NcKyxYmRzlm5Tolh2KYvkTSyQoXAACtPhYGeVUNEUtOMw
+         9P9UmRE56CDFlgPVxm7lcUorq2ydRGrIAxDnA5+u76C96Pe9inconz5TwIaNtf1zbcvx
+         3Ii2CUZ3CFBR90Rd26fy204sg/cYFb8GHSCRXALCPOY/wcpQgOIWtF+DDBQ4lrA94njF
+         /GYgZSQ3T8nnntChhItJNe+AqD3JjEZko73NSmzqy0KoYMxCvIT7bojwHihNUcwuez/2
+         86vg==
+X-Forwarded-Encrypted: i=1; AL+hErFcdvH3o2/8ISdFZCKkwTWoOhYY0fFBkz6XMcN2XQAl7lRNYP4juW3wcg4dRIZA5ydeLRbOt1lvqQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+UGinMjDteQDYc+HDiK/Z+b3d2ML8yAOJXYx2PYmiYuqCd9vOz
+	TDt2vX4w6zSoVLQ5K4VsrcYdLKxTzHDdPbR+TClfjl4kQhI37MyqjjyfL+UyH78uxpouS/lB9XM
+	KWKFACxSkbig4DEtVtZhArRnBUw==
+X-Received: from ilbeu3-n1.prod.google.com ([2002:a05:6e02:2f03:10b0:54e:91a3:243d])
  (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7301:9c90:b0:376:b957:bfb with SMTP id 5a478bee46e88-3875218d7ecmr4864873eec.17.1796425832845;
- Fri, 04 Dec 2026 15:10:32 -0800 (PST)
-Date: Fri,  4 Dec 2026 23:10:26 +0000
+ 2002:a05:6820:c5d4:10b0:71b:e3e7:82c8 with SMTP id 006d021491bc7-71bf20a0644mr2445507eaf.46.1796425834297;
+ Fri, 04 Dec 2026 15:10:34 -0800 (PST)
+Date: Fri,  4 Dec 2026 23:10:27 +0000
 In-Reply-To: <20261204231030.3815575-1-almasrymina@google.com>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204231030.3815575-1-almasrymina@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204231030.3815575-3-almasrymina@google.com>
-Subject: [PATCH net-next v5 2/6] net: devmem: fold net_devmem_lookup_dmabuf()
- into net_devmem_get_binding()
+Message-ID: <20261204231030.3815575-4-almasrymina@google.com>
+Subject: [PATCH net-next v5 3/6] net: devmem: resolve leased RX queues to
+ physical device on bind
 From: Mina Almasry <almasrymina@google.com>
 To: netdev@vger.kernel.org
 Cc: Mina Almasry <almasrymina@google.com>, "David S. Miller" <davem@davemloft.net>, 
@@ -94,147 +94,474 @@ Cc: Mina Almasry <almasrymina@google.com>, "David S. Miller" <davem@davemloft.ne
 	Daniel Borkmann <daniel@iogearbox.net>, David Wei <dw@davidwei.uk>, 
 	Pavel Begunkov <asml.silence@gmail.com>, Jens Axboe <axboe@kernel.dk>, 
 	Weiming Shi <bestswngs@gmail.com>, io-uring@vger.kernel.org, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
-	Stanislav Fomichev <sdf@fomichev.me>
+	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
 Content-Type: text/plain; charset="UTF-8"
 
-net_devmem_lookup_dmabuf() has only one caller, net_devmem_get_binding(),
-which currently enters two separate RCU read-side critical sections: one
-inside net_devmem_lookup_dmabuf() to find the NET_DEVMEM_BINDING_LIVE
-entry and acquire a reference, and a second in net_devmem_get_binding()
-to verify dst_dev against binding->dev and binding->vdev.
+Currently, netdev_nl_bind_rx_doit() stores the virtual leasee (e.g.
+netkit) in binding->dev and its virtual RX queues in binding->bound_rxqs,
+relying on netif_mp_{open,close}_rxq() to redirect each queue operation to
+the underlying physical device. This breaks netdev unregistration for
+leased RX bindings in several ways:
 
-Because the lookup and device checks are split across two RCU read-side
-critical sections, waiting for synchronize_net() after clearing
-NET_DEVMEM_BINDING_LIVE does not guarantee that in-flight
-net_devmem_get_binding() callers have finished validating the binding
-and returned.
+- When the physical device unregisters first,
+  dev_memory_provider_uninstall(phys_dev) passes phys_rxq to
+  mp_dmabuf_devmem_uninstall(), which searches binding->bound_rxqs for
+  virt_rxq, fails to match, and leaves the dmabuf mapped.
+- When the virtual device unregisters first, mp_dmabuf_devmem_uninstall()
+  skips unmapping whenever rxq->lease is set, leaking the DMA mapping on
+  the physical device until the netlink socket closes.
+- Leaving rxq->mp_params clearing to each memory provider (done by
+  io_pp_uninstall() but not mp_dmabuf_devmem_uninstall()) causes the
+  cascaded netif_rxq_cleanup_unlease() on physical device unregister to
+  invoke ->uninstall() a second time on an already-uninstalled queue.
+- netdev_nl_sock_priv_destroy() locks binding->dev (virt_dev) while
+  physical device teardown locks phys_dev, leaving unmap/unbind
+  unsynchronized across the two lock domains.
+- Calling netdev_queue_get_dma_dev() and netif_mp_open_rxq() without
+  holding netdev_lock(phys_dev) continuously leaves a TOCTOU window where
+  phys_dev can begin unregistering mid-bind.
 
-Fold net_devmem_lookup_dmabuf() into net_devmem_get_binding() so the
-entire lookup, validation, device check, and
-net_devmem_dmabuf_binding_get() run inside a single rcu_read_lock()
-section. The binding stays alive for the duration of the RCU read-side
-critical section because net_devmem_unbind_dmabuf() calls
-synchronize_net() after clearing NET_DEVMEM_BINDING_LIVE and before
-percpu_ref_kill(). Deferring net_devmem_dmabuf_binding_get() until all
-checks pass also eliminates the error-path reference put.
+Resolve leased RX queues to their physical net_device and physical
+rx_queue indices once at bind-rx time, holding netdev_lock(virt_dev) ->
+netdev_lock(phys_dev) continuously across DMA device lookup, dmabuf
+mapping, and queue opens:
 
-Acked-by: Stanislav Fomichev <sdf@fomichev.me>
-Reviewed-by: Nikolay Aleksandrov <razor@blackwall.org>
+- Store phys_dev in binding->dev and phys_rxq in binding->bound_rxqs so
+  RX teardown paths (dev_memory_provider_uninstall(),
+  netif_rxq_cleanup_unlease(), netdev_nl_sock_priv_destroy(), and
+  net_devmem_dev_unregister()) serialize on netdev_lock(phys_dev).
+- Reject direct bind-rx on leased-out physical queues, unleased or mixed
+  virtual queues, and queues spanning multiple physical devices up front
+  in netdev_nl_resolve_rx_phys(), and reject any queue returning a NULL
+  DMA device in netdev_nl_get_dma_dev().
+- Expose __netdev_queue_get_dma_dev() and __netif_mp_{open,close}_rxq()
+  internally so devmem operates directly on the already-validated and
+  locked phys_dev, while netif_mp_{open,close}_rxq() continues to proxy
+  for io_uring/zcrx.
+- Clear rxq->mp_params centrally in __netif_mp_uninstall_rxq() (dropping
+  the now-redundant clearing from io_pp_uninstall()), pass phys_rxq to
+  __netif_mp_uninstall_rxq() in netif_rxq_cleanup_unlease(), and drop
+  the !rxq->lease guard in mp_dmabuf_devmem_uninstall() so virtual-first,
+  physical-first, and same-batch teardown all unmap once bound_rxqs
+  empties.
+
+These issues were identified by code inspection and selftest development
+while extending devmem unregister teardown to leased queues; they have not
+been observed in production or tested on real hardware. Verified with
+netdevsim and netkit selftests in nl_netdev.py and nk_qlease.py.
+
 Signed-off-by: Mina Almasry <almasrymina@google.com>
 ---
- net/core/devmem.c | 38 ++++++++++++--------------------------
- net/core/devmem.h |  6 ------
- 2 files changed, 12 insertions(+), 32 deletions(-)
+v4 -> v5:
+- Drop v4's dual-device bind_dev/map_dev split in favour of resolving
+  leased RX queues to phys_dev and phys_rxq at bind-rx time while
+  holding netdev_lock(virt_dev) -> netdev_lock(phys_dev) continuously
+  (Willem).
+- Clear rxq->mp_params centrally in __netif_mp_uninstall_rxq().
 
+---
+ io_uring/zcrx.c            |   4 --
+ net/core/dev.h             |  10 ++-
+ net/core/devmem.c          |  36 +++++-----
+ net/core/netdev-genl.c     | 130 +++++++++++++++++++++++++++++++++----
+ net/core/netdev_queues.c   |   4 +-
+ net/core/netdev_rx_queue.c |  35 ++++++----
+ 6 files changed, 166 insertions(+), 53 deletions(-)
+
+diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
+index 21e042b3ccb97..20597bfa146d6 100644
+--- a/io_uring/zcrx.c
++++ b/io_uring/zcrx.c
+@@ -1459,15 +1459,11 @@ static int io_pp_nl_fill(void *mp_priv, struct sk_buff *rsp,
+ 
+ static void io_pp_uninstall(void *mp_priv, struct netdev_rx_queue *rxq)
+ {
+-	struct pp_memory_provider_params *p = &rxq->mp_params;
+ 	struct io_zcrx_ifq *ifq = mp_priv;
+ 
+ 	guard(mutex)(&ifq->pp_lock);
+ 	io_zcrx_unmap_areas(ifq);
+ 	io_zcrx_drop_netdev(ifq);
+-
+-	p->mp_ops = NULL;
+-	p->mp_priv = NULL;
+ }
+ 
+ static const struct memory_provider_ops io_uring_pp_zc_ops = {
+diff --git a/net/core/dev.h b/net/core/dev.h
+index 4e9e8cd156977..183c580006b54 100644
+--- a/net/core/dev.h
++++ b/net/core/dev.h
+@@ -119,12 +119,16 @@ bool netif_rxq_has_mp(struct net_device *dev, unsigned int rxq_idx);
+ bool netif_rxq_is_leased(struct net_device *dev, unsigned int rxq_idx);
+ bool netif_is_queue_leasee(const struct net_device *dev);
+ 
++struct device *__netdev_queue_get_dma_dev(struct net_device *dev,
++					  unsigned int idx);
++int __netif_mp_open_rxq(struct net_device *dev, unsigned int rxq_idx,
++			const struct pp_memory_provider_params *p,
++			struct netlink_ext_ack *extack);
++int __netif_mp_close_rxq(struct net_device *dev, unsigned int rxq_idx,
++			 const struct pp_memory_provider_params *old_p);
+ void __netif_mp_uninstall_rxq(struct netdev_rx_queue *rxq,
+ 			      const struct pp_memory_provider_params *p);
+ 
+-void netif_rxq_cleanup_unlease(struct netdev_rx_queue *phys_rxq,
+-			       struct netdev_rx_queue *virt_rxq);
+-
+ /* netdev management, shared between various uAPI entry points */
+ struct netdev_name_node {
+ 	struct hlist_node hlist;
 diff --git a/net/core/devmem.c b/net/core/devmem.c
-index 3714364b5d9a5..f00c1d8fcc2d2 100644
+index f00c1d8fcc2d2..3a894ff06b32b 100644
 --- a/net/core/devmem.c
 +++ b/net/core/devmem.c
-@@ -211,7 +211,7 @@ void net_devmem_unbind_dmabuf(struct net_devmem_dmabuf_binding *binding)
- 	xa_clear_mark(&net_devmem_dmabuf_bindings, binding->id,
- 		      NET_DEVMEM_BINDING_LIVE);
+@@ -219,21 +219,24 @@ void net_devmem_unbind_dmabuf(struct net_devmem_dmabuf_binding *binding)
+ 	if (binding->list.next)
+ 		list_del(&binding->list);
  
--	/* Ensure no tx net_devmem_lookup_dmabuf() are in flight after the
-+	/* Ensure no tx net_devmem_get_binding() are in flight after the
- 	 * mark is cleared.
- 	 */
- 	synchronize_net();
-@@ -519,23 +519,6 @@ net_devmem_bind_dmabuf(struct net_device *dev, void *vdev,
- 	return ERR_PTR(err);
+-	xa_for_each(&binding->bound_rxqs, xa_idx, rxq) {
+-		const struct pp_memory_provider_params mp_params = {
+-			.mp_priv	= binding,
+-			.mp_ops		= &dmabuf_devmem_ops,
+-		};
+-
+-		rxq_idx = get_netdev_rx_queue_index(rxq);
+-
+-		if (netif_mp_close_rxq(binding->dev, rxq_idx, &mp_params))
+-			busy = true;
+-	}
++	if (READ_ONCE(binding->dev)) {
++		xa_for_each(&binding->bound_rxqs, xa_idx, rxq) {
++			const struct pp_memory_provider_params mp_params = {
++				.mp_priv	= binding,
++				.mp_ops		= &dmabuf_devmem_ops,
++			};
++
++			rxq_idx = get_netdev_rx_queue_index(rxq);
++
++			if (__netif_mp_close_rxq(binding->dev, rxq_idx,
++						 &mp_params))
++				busy = true;
++		}
+ 
+-	if (binding->direction == DMA_FROM_DEVICE && binding->dev && !busy) {
+-		net_devmem_dmabuf_binding_unmap(binding);
+-		WRITE_ONCE(binding->dev, NULL);
++		if (binding->direction == DMA_FROM_DEVICE && !busy) {
++			net_devmem_dmabuf_binding_unmap(binding);
++			WRITE_ONCE(binding->dev, NULL);
++		}
+ 	}
+ 
+ 	percpu_ref_kill(&binding->ref);
+@@ -296,7 +299,7 @@ int net_devmem_bind_dmabuf_to_queue(struct net_device *dev, u32 rxq_idx,
+ 	if (err)
+ 		return err;
+ 
+-	err = netif_mp_open_rxq(dev, rxq_idx, &mp_params, extack);
++	err = __netif_mp_open_rxq(dev, rxq_idx, &mp_params, extack);
+ 	if (err)
+ 		xa_erase(&binding->bound_rxqs, xa_idx);
+ 
+@@ -693,8 +696,7 @@ static void mp_dmabuf_devmem_uninstall(void *mp_priv,
+ 
+ 		xa_erase(&binding->bound_rxqs, xa_idx);
+ 		if (xa_empty(&binding->bound_rxqs)) {
+-			if (!rxq->lease)
+-				net_devmem_dmabuf_binding_unmap(binding);
++			net_devmem_dmabuf_binding_unmap(binding);
+ 			ASSERT_EXCLUSIVE_WRITER(binding->dev);
+ 			WRITE_ONCE(binding->dev, NULL);
+ 		}
+diff --git a/net/core/netdev-genl.c b/net/core/netdev-genl.c
+index 87dac9c5e84c3..5150e8b0a0c57 100644
+--- a/net/core/netdev-genl.c
++++ b/net/core/netdev-genl.c
+@@ -1003,6 +1003,91 @@ static int netdev_nl_read_rxq_bitmap(struct genl_info *info,
+ 	return 0;
  }
  
--struct net_devmem_dmabuf_binding *net_devmem_lookup_dmabuf(u32 id)
--{
--	struct net_devmem_dmabuf_binding *binding;
--	unsigned long xa_idx = id;
--
--	rcu_read_lock();
--	binding = xa_find(&net_devmem_dmabuf_bindings, &xa_idx, id,
--			  NET_DEVMEM_BINDING_LIVE);
--	if (binding) {
--		if (!net_devmem_dmabuf_binding_get(binding))
--			binding = NULL;
--	}
--	rcu_read_unlock();
--
--	return binding;
--}
--
- void net_devmem_net_iov_inc_ref(struct net_iov *niov)
- {
- 	net_devmem_dmabuf_binding_get(net_devmem_iov_binding(niov));
-@@ -550,19 +533,21 @@ struct net_devmem_dmabuf_binding *net_devmem_get_binding(struct sock *sk,
- 							 unsigned int dmabuf_id)
- {
- 	struct net_devmem_dmabuf_binding *binding;
-+	unsigned long xa_idx = dmabuf_id;
- 	struct net_device *dst_dev;
- 	struct dst_entry *dst;
--	int err = 0;
++static int netdev_nl_resolve_rx_phys(struct net_device *netdev,
++				     unsigned long *rxq_bitmap,
++				     struct net_device **phys_dev_out,
++				     unsigned long **phys_bitmap_out,
++				     struct netlink_ext_ack *extack)
++{
++	struct net_device *phys_dev = NULL;
++	unsigned long *phys_bitmap;
++	u32 rxq_idx;
 +	int err;
- 
--	binding = net_devmem_lookup_dmabuf(dmabuf_id);
-+	rcu_read_lock();
-+	binding = xa_find(&net_devmem_dmabuf_bindings, &xa_idx, dmabuf_id,
-+			  NET_DEVMEM_BINDING_LIVE);
- 	if (!binding || !binding->tx_vec ||
- 	    !net_eq(sock_net(sk), read_pnet(&binding->net)) ||
- 	    !uid_eq(sk_uid(sk), binding->uid)) {
- 		err = -EINVAL;
--		goto out_err;
-+		goto out_unlock;
- 	}
- 
--	rcu_read_lock();
- 	dst = __sk_dst_get(sk);
- 	/* If dst is NULL (route expired), attempt to rebuild it. */
- 	if (unlikely(!dst)) {
-@@ -588,15 +573,16 @@ struct net_devmem_dmabuf_binding *net_devmem_get_binding(struct sock *sk,
- 		goto out_unlock;
- 	}
- 
-+	if (!net_devmem_dmabuf_binding_get(binding)) {
-+		err = -EINVAL;
-+		goto out_unlock;
++
++	if (!netif_is_queue_leasee(netdev)) {
++		for_each_set_bit(rxq_idx, rxq_bitmap,
++				 netdev->real_num_rx_queues) {
++			if (netif_rxq_is_leased(netdev, rxq_idx)) {
++				NL_SET_ERR_MSG(extack,
++					       "rx queue leased to a virtual netdev");
++				return -EOPNOTSUPP;
++			}
++		}
++		*phys_dev_out = netdev;
++		*phys_bitmap_out = rxq_bitmap;
++		return 0;
 +	}
 +
- 	rcu_read_unlock();
- 	return binding;
++	for_each_set_bit(rxq_idx, rxq_bitmap, netdev->real_num_rx_queues) {
++		struct netdev_rx_queue *rxq = __netif_get_rx_queue(netdev,
++								   rxq_idx);
++
++		if (!rxq->lease || !rxq->lease->dev->dev.parent) {
++			NL_SET_ERR_MSG(extack,
++				       "rx queue belongs to a virtual netdev");
++			return -EOPNOTSUPP;
++		}
++		if (phys_dev && rxq->lease->dev != phys_dev) {
++			NL_SET_ERR_MSG(extack,
++				       "Cannot bind queues from different physical devices");
++			return -EOPNOTSUPP;
++		}
++		phys_dev = rxq->lease->dev;
++	}
++
++	if (!phys_dev)
++		return -EINVAL;
++
++	if (!netdev_lock_if_alive(phys_dev)) {
++		NL_SET_ERR_MSG(extack, "Device is being unregistered");
++		return -ENODEV;
++	}
++
++	if (!netif_device_present(phys_dev)) {
++		err = -ENODEV;
++		goto err_unlock_phys;
++	}
++
++	phys_bitmap = bitmap_zalloc(phys_dev->real_num_rx_queues, GFP_KERNEL);
++	if (!phys_bitmap) {
++		err = -ENOMEM;
++		goto err_unlock_phys;
++	}
++
++	for_each_set_bit(rxq_idx, rxq_bitmap, netdev->real_num_rx_queues) {
++		struct netdev_rx_queue *phys_rxq =
++			__netif_get_rx_queue(netdev, rxq_idx)->lease;
++		unsigned int phys_rxq_idx = get_netdev_rx_queue_index(phys_rxq);
++
++		if (WARN_ON_ONCE(phys_rxq_idx >=
++				 phys_dev->real_num_rx_queues)) {
++			err = -ERANGE;
++			goto err_free_bitmap;
++		}
++		bitmap_set(phys_bitmap, phys_rxq_idx, 1);
++	}
++
++	*phys_dev_out = phys_dev;
++	*phys_bitmap_out = phys_bitmap;
++	return 0;
++
++err_free_bitmap:
++	bitmap_free(phys_bitmap);
++err_unlock_phys:
++	netdev_unlock(phys_dev);
++	return err;
++}
++
+ static struct device *
+ netdev_nl_get_dma_dev(struct net_device *netdev, unsigned long *rxq_bitmap,
+ 		      struct netlink_ext_ack *extack)
+@@ -1013,8 +1098,11 @@ netdev_nl_get_dma_dev(struct net_device *netdev, unsigned long *rxq_bitmap,
+ 	for_each_set_bit(rxq_idx, rxq_bitmap, netdev->real_num_rx_queues) {
+ 		struct device *rxq_dma_dev;
  
- out_unlock:
- 	rcu_read_unlock();
--out_err:
--	if (binding)
--		net_devmem_dmabuf_binding_put(binding);
--
- 	return ERR_PTR(err);
+-		rxq_dma_dev = netdev_queue_get_dma_dev(netdev, rxq_idx,
+-						       NETDEV_QUEUE_TYPE_RX);
++		rxq_dma_dev = __netdev_queue_get_dma_dev(netdev, rxq_idx);
++		if (!rxq_dma_dev) {
++			NL_SET_ERR_MSG(extack, "Device doesn't support DMA");
++			return ERR_PTR(-EOPNOTSUPP);
++		}
+ 		if (dma_dev && rxq_dma_dev != dma_dev) {
+ 			NL_SET_ERR_MSG_FMT(extack, "DMA device mismatch between queue %u and %u (multi-PF device?)",
+ 					   rxq_idx, prev_rxq_idx);
+@@ -1031,11 +1119,11 @@ netdev_nl_get_dma_dev(struct net_device *netdev, unsigned long *rxq_bitmap,
+ int netdev_nl_bind_rx_doit(struct sk_buff *skb, struct genl_info *info)
+ {
+ 	struct net_devmem_dmabuf_binding *binding;
++	unsigned long *rxq_bitmap, *phys_bitmap;
+ 	unsigned int niov_shift = PAGE_SHIFT;
++	struct net_device *netdev, *phys_dev;
+ 	u32 ifindex, dmabuf_fd, rxq_idx;
+ 	struct netdev_nl_sock *priv;
+-	struct net_device *netdev;
+-	unsigned long *rxq_bitmap;
+ 	struct device *dma_dev;
+ 	struct sk_buff *rsp;
+ 	int err = 0;
+@@ -1104,23 +1192,29 @@ int netdev_nl_bind_rx_doit(struct sk_buff *skb, struct genl_info *info)
+ 	if (err)
+ 		goto err_rxq_bitmap;
+ 
+-	dma_dev = netdev_nl_get_dma_dev(netdev, rxq_bitmap, info->extack);
++	err = netdev_nl_resolve_rx_phys(netdev, rxq_bitmap, &phys_dev,
++					&phys_bitmap, info->extack);
++	if (err)
++		goto err_rxq_bitmap;
++
++	dma_dev = netdev_nl_get_dma_dev(phys_dev, phys_bitmap, info->extack);
+ 	if (IS_ERR(dma_dev)) {
+ 		err = PTR_ERR(dma_dev);
+-		goto err_rxq_bitmap;
++		goto err_unlock_phys;
+ 	}
+ 
+-	binding = net_devmem_bind_dmabuf(netdev, NULL, dma_dev, DMA_FROM_DEVICE,
+-					 dmabuf_fd, niov_shift, priv,
+-					 NETLINK_CB(skb).sk, info->extack);
++	binding = net_devmem_bind_dmabuf(phys_dev, NULL, dma_dev,
++					 DMA_FROM_DEVICE, dmabuf_fd, niov_shift,
++					 priv, NETLINK_CB(skb).sk,
++					 info->extack);
+ 	if (IS_ERR(binding)) {
+ 		err = PTR_ERR(binding);
+-		goto err_rxq_bitmap;
++		goto err_unlock_phys;
+ 	}
+ 
+-	for_each_set_bit(rxq_idx, rxq_bitmap, netdev->real_num_rx_queues) {
+-		err = net_devmem_bind_dmabuf_to_queue(netdev, rxq_idx, binding,
+-						      info->extack);
++	for_each_set_bit(rxq_idx, phys_bitmap, phys_dev->real_num_rx_queues) {
++		err = net_devmem_bind_dmabuf_to_queue(phys_dev, rxq_idx,
++						      binding, info->extack);
+ 		if (err)
+ 			goto err_unbind;
+ 	}
+@@ -1132,6 +1226,11 @@ int netdev_nl_bind_rx_doit(struct sk_buff *skb, struct genl_info *info)
+ 
+ 	err = genlmsg_reply(rsp, info);
+ 
++	if (phys_dev != netdev) {
++		bitmap_free(phys_bitmap);
++		netdev_unlock(phys_dev);
++	}
++
+ 	bitmap_free(rxq_bitmap);
+ 
+ 	netdev_unlock(netdev);
+@@ -1142,6 +1241,11 @@ int netdev_nl_bind_rx_doit(struct sk_buff *skb, struct genl_info *info)
+ 
+ err_unbind:
+ 	net_devmem_unbind_dmabuf(binding);
++err_unlock_phys:
++	if (phys_dev != netdev) {
++		bitmap_free(phys_bitmap);
++		netdev_unlock(phys_dev);
++	}
+ err_rxq_bitmap:
+ 	bitmap_free(rxq_bitmap);
+ err_unlock:
+diff --git a/net/core/netdev_queues.c b/net/core/netdev_queues.c
+index c796957c07f4b..19ef14d58e045 100644
+--- a/net/core/netdev_queues.c
++++ b/net/core/netdev_queues.c
+@@ -6,8 +6,8 @@
+ 
+ #include "dev.h"
+ 
+-static struct device *
+-__netdev_queue_get_dma_dev(struct net_device *dev, unsigned int idx)
++struct device *__netdev_queue_get_dma_dev(struct net_device *dev,
++					  unsigned int idx)
+ {
+ 	const struct netdev_queue_mgmt_ops *queue_ops = dev->queue_mgmt_ops;
+ 	struct device *dma_dev;
+diff --git a/net/core/netdev_rx_queue.c b/net/core/netdev_rx_queue.c
+index e3ae99210caeb..dc918f6cd4eeb 100644
+--- a/net/core/netdev_rx_queue.c
++++ b/net/core/netdev_rx_queue.c
+@@ -10,6 +10,8 @@
+ #include "dev.h"
+ #include "page_pool_priv.h"
+ 
++static void netif_rxq_cleanup_unlease(struct netdev_rx_queue *phys_rxq);
++
+ void netdev_rx_queue_lease(struct netdev_rx_queue *rxq_dst,
+ 			   struct netdev_rx_queue *rxq_src)
+ {
+@@ -28,7 +30,7 @@ void netdev_rx_queue_unlease(struct netdev_rx_queue *rxq_dst,
+ 	netdev_assert_locked(rxq_dst->dev);
+ 	netdev_assert_locked(rxq_src->dev);
+ 
+-	netif_rxq_cleanup_unlease(rxq_src, rxq_dst);
++	netif_rxq_cleanup_unlease(rxq_src);
+ 
+ 	WRITE_ONCE(rxq_src->lease, NULL);
+ 	WRITE_ONCE(rxq_dst->lease, NULL);
+@@ -184,9 +186,9 @@ int netdev_rx_queue_restart(struct net_device *dev, unsigned int rxq_idx)
+ }
+ EXPORT_SYMBOL_NS_GPL(netdev_rx_queue_restart, "NETDEV_INTERNAL");
+ 
+-static int __netif_mp_open_rxq(struct net_device *dev, unsigned int rxq_idx,
+-			       const struct pp_memory_provider_params *p,
+-			       struct netlink_ext_ack *extack)
++int __netif_mp_open_rxq(struct net_device *dev, unsigned int rxq_idx,
++			const struct pp_memory_provider_params *p,
++			struct netlink_ext_ack *extack)
+ {
+ 	const struct netdev_queue_mgmt_ops *qops = dev->queue_mgmt_ops;
+ 	struct netdev_queue_config qcfg[2];
+@@ -278,8 +280,8 @@ int netif_mp_open_rxq(struct net_device *dev, unsigned int rxq_idx,
+ 	return ret;
  }
  
-diff --git a/net/core/devmem.h b/net/core/devmem.h
-index c4f476947dfaa..d3a5a482d99bf 100644
---- a/net/core/devmem.h
-+++ b/net/core/devmem.h
-@@ -98,7 +98,6 @@ net_devmem_bind_dmabuf(struct net_device *dev, void *vdev,
- 		       struct netdev_nl_sock *priv,
- 		       const struct sock *nl_sk,
- 		       struct netlink_ext_ack *extack);
--struct net_devmem_dmabuf_binding *net_devmem_lookup_dmabuf(u32 id);
- struct net_device *
- net_devmem_lock_dev(struct net_devmem_dmabuf_binding *binding,
- 		    netdevice_tracker *dev_tracker);
-@@ -183,11 +182,6 @@ net_devmem_bind_dmabuf(struct net_device *dev, void *vdev,
- 	return ERR_PTR(-EOPNOTSUPP);
+-static int __netif_mp_close_rxq(struct net_device *dev, unsigned int rxq_idx,
+-				const struct pp_memory_provider_params *old_p)
++int __netif_mp_close_rxq(struct net_device *dev, unsigned int rxq_idx,
++			 const struct pp_memory_provider_params *old_p)
+ {
+ 	struct netdev_queue_config qcfg[2];
+ 	struct netdev_rx_queue *rxq;
+@@ -338,20 +340,25 @@ int netif_mp_close_rxq(struct net_device *dev, unsigned int rxq_idx,
+ void __netif_mp_uninstall_rxq(struct netdev_rx_queue *rxq,
+ 			      const struct pp_memory_provider_params *p)
+ {
+-	if (p->mp_ops && p->mp_ops->uninstall)
+-		p->mp_ops->uninstall(p->mp_priv, rxq);
++	struct pp_memory_provider_params tmp = *p;
++
++	if (!tmp.mp_ops)
++		return;
++
++	memset(&rxq->mp_params, 0, sizeof(rxq->mp_params));
++	if (tmp.mp_ops->uninstall)
++		tmp.mp_ops->uninstall(tmp.mp_priv, rxq);
  }
  
--static inline struct net_devmem_dmabuf_binding *net_devmem_lookup_dmabuf(u32 id)
--{
--	return NULL;
--}
--
- static inline struct net_device *
- net_devmem_lock_dev(struct net_devmem_dmabuf_binding *binding,
- 		    netdevice_tracker *dev_tracker)
+ /* Clean up memory provider state when a queue lease is torn down. If
+- * a memory provider was installed on the physical queue via the lease,
++ * a memory provider was installed on the physical queue while leased,
+  * close it now. The memory provider is a property of the queue itself,
+- * and it was _guaranteed_ to be installed on the physical queue via
+- * the lease redirection. The extra __netif_mp_close_rxq is needed
++ * and it was _guaranteed_ to be installed on the physical queue while
++ * the lease was active. The extra __netif_mp_close_rxq is needed
+  * since the physical queue can outlive the virtual queue in the lease
+  * case, so it needs to be reconfigured to clear the memory provider.
+  */
+-void netif_rxq_cleanup_unlease(struct netdev_rx_queue *phys_rxq,
+-			       struct netdev_rx_queue *virt_rxq)
++static void netif_rxq_cleanup_unlease(struct netdev_rx_queue *phys_rxq)
+ {
+ 	unsigned int rxq_idx = get_netdev_rx_queue_index(phys_rxq);
+ 	struct pp_memory_provider_params p = phys_rxq->mp_params;
+@@ -360,5 +367,5 @@ void netif_rxq_cleanup_unlease(struct netdev_rx_queue *phys_rxq,
+ 		return;
+ 
+ 	__netif_mp_close_rxq(phys_rxq->dev, rxq_idx, &p);
+-	__netif_mp_uninstall_rxq(virt_rxq, &p);
++	__netif_mp_uninstall_rxq(phys_rxq, &p);
+ }
 -- 
 2.56.1.915.g69d5ec7298-goog
 
