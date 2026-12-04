@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425836;
-	b=2lYdrFsKOjDZPqlOA/6+cQS6CBl82g8Aawf8viAejor3dIs7WcwtQ4P4K+CJZHc62MjY
-	 D71VhimUyPR3iwDkud601UUWYPQghwWJSjAFqoutXplXEfK0QPAEeRW40MbrXQUwELq3g
-	 P/Ogb4P6HFJF5v1VQu6xblJtUM10Om95vHyBUfarGZO9qKVr7mFWr6UNP3v5I45vmvw6T
-	 HrYjMqOXLis+sPGbH1IxwB3burmns+/U0UCmeYNSivG3v1/jNZHpjst0kDZEKgdng4hFQ
-	 nZ5Mm0uDxhZlukfW8H0AIi3kEgnDz3sonINoQvpXor5MNurVVZ12LmmRG03Hwt3mQ8Q==
+	t=1796425839;
+	b=MqQKGPivuSm85zvFvvAn83Wpji/Ppbf8pUABPojvkdabGuoOxIa4spXCiGGAp9Jbh2aD
+	 96Jr28NAmTiXIxEkG/9qEXQCHVy9SD+djcqro+0hxccqEcJONE1Vmrn47gbcvKgc9XlbN
+	 LM6JJct0BxaRQvDamnQpZIYEd0Yt8oadccOxlzViw5Fy4LQcB6ZHf2G3XLlgizzwLr/Dh
+	 xXVFFOHeIRm+5gYgXWKLqEPGAsbzmMbV+Dlwr8oV8oEDCu/hDGIXZSznF6bN8CST8rQwG
+	 5nIatEg4kzP1XzQ9VDMKwneMPP2bYbCqXepQbs5sCXjeI8CLovGWY0zlN+lpWW9bZug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425839;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=v+fPT2ISJzs3hx4SGuo2HK2sUhcDgfHMeJf3isBf2MU=;
-	b=AF73p7ZfctlFnW8m2giToGWd6rmTOzM8u7xG3sfMdPMrTMCPnfZ0HT1R0W0SciqJnV7Q
-	 D5Cc+PR4XS47K7+c5vvtVSO1G05nwbLUD0bidQ1vEVpPKf96FTinACq5wsEjFSCfrG57U
-	 Zyw1ZEk0ZssE7R2f7XzElyeAJXVYtVe3d7BPRPncZ/+xH+ahONXVU39pD9TvsOhGrkjWr
-	 LwLVBQ/gqHe1MO1ckqKUEmtz/Fup1YPHL+vTZQ/1taWmK5YovNvt+WB/CCui2kz3YzVus
-	 WFRtrhe2MNY0QjknUJsi/VS3UvNi2qdwBHraRrACfoe7ZkP2d8cmmSOJDCyUpTMWvXQ==
+	bh=+4ZUHr/ODbcGpgVCJ2dkRO9bcWefxP6ynR0Sp7R3UsE=;
+	b=MItJv8cnSDrjW3y1jWDiINdXix5XX+zRCQ+nfzleRillAh91qtyGUDbxbs1kPrN9ms4l
+	 O+D3CuKMxkfcqs/J5ngOtEIPQsOs+laTVG+T3+DN5oPHSKs07M/lJJAgnDwFhY7W6YNEv
+	 JQFdLXbFRIBiG19tXcI4+QqrZaL4xh5UfKJCmZH9xf783nufgd5nTmDcOrgAWgQWRLYEL
+	 tf7LUONSKhFcrZ4f5RSLkmIZP+Q6sTXXKtk0M6RpPO/zGuWJ+PUCuSF6L/KonUTban8Oi
+	 Fi5TSp4pY+rOv8F/r+z2zIVPGG2xblXxgMpqhYyCXM05DEnHRZJW74fWUgUsDBuB8LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h8dWOgcy;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aGiKzKTd;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590B1606A688
-	for <io-uring@vger.kernel.org>; Fri,  4 Dec 2026 23:10:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 590B1606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D4C606A685
+	for <io-uring@vger.kernel.org>; Fri,  4 Dec 2026 23:10:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1D4C606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h8dWOgcy
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3875029077eso4515706eec.0
-        for <io-uring@vger.kernel.org>; Fri, 04 Dec 2026 15:10:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aGiKzKTd
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so2624977eec.0
+        for <io-uring@vger.kernel.org>; Fri, 04 Dec 2026 15:10:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796425835; x=1797030635; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796425838; x=1797030638; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=v+fPT2ISJzs3hx4SGuo2HK2sUhcDgfHMeJf3isBf2MU=;
-        b=h8dWOgcyqrXRVdFxRBcDLIK+4X71SqJdRg6rjuJ1BMmD2tDKh9QsG6IscMWoY70euk
-         Z/qziprU2aPo4vug3MR7FGUcg/ggB8MLkJqmvcPDUmbtLSq8d3IKFUS6sT07x3u2QSsT
-         ECGrcEqP9EOaeRTjZjAleXgz8hy2P69nW4hyA3R1m9Cv0AauNGsZ7Qrm7CbM/iqpeHyv
-         LIO9812hV6sRaYIzWxtaM48fpHf89Memc2eGOvgOYtuSw9HW3n2OB4cMIEeZxFZEAnFK
-         4TWfKg+zx9wCMec3w09bukPo+B5BvzXUtUFwFC0M/UZMfxTy76lFdmdGD/lOe94F6uts
-         Jmbg==
+        bh=+4ZUHr/ODbcGpgVCJ2dkRO9bcWefxP6ynR0Sp7R3UsE=;
+        b=aGiKzKTdTlnc7HRkMCDnBzaF0lLoWZ37xV6KStZZoTF8wKFIDblIEO1H9iQ8JAzLpR
+         0Q3H1h2+WAwhRxx3LluNsP77BZTsGz4fxB34zbgp0CGEL2lGlayb0iK6XsMdumAbcUsq
+         3ia9bmfRM02TgDWBV0u3fhIXWvfsKqHWmGVQDb++XfaQXT4FOcJrjN7z8M8cxgWKeZ9j
+         Q68yCxPbkECHY/w9INGDKvdNlS742MmSktIxSSWqNlotUj9HtqYWlkyxxtnmda7Nda+a
+         ww1S8HsvjWiGRNRnP6rrALrGXZSvAl39KA9clKY339bb7JZQngs6MASRKRwTjovdrR2K
+         9otg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796425835; x=1797030635;
+        d=1e100.net; s=20260707; t=1796425838; x=1797030638;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v+fPT2ISJzs3hx4SGuo2HK2sUhcDgfHMeJf3isBf2MU=;
-        b=bQkvmLz5nkH/o7NZI8pUL5G5nQqYDNyWH/8WLoEDfTB6fpWPsShFa3YXm7GGXzSZ1k
-         vHrKWPbgewdN6w+mihd3acFxGzt5769cMyQ5ycneJ7VFEVJfZrtTBvQwCswLt6UrrtV2
-         37N+EUZuR4fhF8KNo9XnUpjMdCEjyv9CDriAIFetD0bNwUUuaADnCdnvAxC1uTmgqHgn
-         OBtFEQK2+3/lCFsi6iovVVJEU2XkSvD7Ob4CKqUjYmghiY3i62X7kM/h0mGyaiDiqf5i
-         6ZkxhyaQriZ7jx5hhhxYoqpXAcO9hw1xOdMvWnXrT2v1yCtXXGlY42miDy0coUYc2gK1
-         weyw==
-X-Forwarded-Encrypted: i=1; AL+hErEcBn2Fv2YsHD53slXlDBkS4Vkh3kX0JgNdPM3/Nq0xjWpZQhK4QAkT5SsdByNqqC0yj/E0nFoH7Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXvumPiyNYFuHKid3faVyDVE9d3QDQ8PizfMiC3pMzMe1/D9Zv
-	639JlyRcXVWfN4BWbfHDyAqpxqAn6VYy4jNk999eKdju4HhikQw9XhpngN9Uz7FGSxxo7HnfjTs
-	PVI33z6oR96E+XTO6npagdnxHzg==
-X-Received: from dychz24.prod.google.com ([2002:a05:7301:8618:b0:36e:f67b:23ab])
+        bh=+4ZUHr/ODbcGpgVCJ2dkRO9bcWefxP6ynR0Sp7R3UsE=;
+        b=1PnHBOjnXnHbWrL4+jlisvpUqYXwI2w+qclydt3k9ru5jspxosAUbHlgeAEdOn2Nl4
+         8P5dX240ws401JEyZnD0e7RnY2BmzomYnFdGu8QH5RbNweFd/f42hjZ0/buNkVCFhRGU
+         4O5LSFE8R30XKqwdRHkU+Nwp40T4ynyebYD7YT8d8fE0FjEV8l80sP0uilw467TsZ4I1
+         Fc0KZJ2+TGmuAFjdVEfHVS1yr1zJj+UsgS2b/s56NB6IF12V2G7hwFu7xNIGdRCtHpnZ
+         piA5UYcvNXXJIJFflrRMNxRga2VB6Z7lHJrrhrw39375N7KkJ2k4ruusxxJt4Xmg3Zt0
+         8Mog==
+X-Forwarded-Encrypted: i=1; AL+hErGSSXzcoWcOY9gkFICuDYKD4izU1QWKyqOe4EWWBbL5NFafxouoXaMihoqBkJSZqxNSW5K78vw/VA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QtAE1KGqF7/NyNwZ5Yfy6nf+LjTJfAgihX6orYpduiltRPYht
+	x+7zsVMHNhABnCkPiKdVtmUmTyCEJLfZQObfcu/z6FrRYGKDQk+dXjE+aPycljkTupvyrIRRDHr
+	bB9jY3/gRBj0J/ZLp9lU7b5fkOw==
+X-Received: from dlea12-n1.prod.google.com ([2002:a05:701b:420c:10b0:1a2:fac5:d706])
  (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:693c:394a:b0:387:42b9:913e with SMTP id 5a478bee46e88-38752173a35mr4192900eec.31.1796425835117;
- Fri, 04 Dec 2026 15:10:35 -0800 (PST)
-Date: Fri,  4 Dec 2026 23:10:28 +0000
+ 2002:a05:701a:ccd5:20b0:179:a1d0:be39 with SMTP id a92af1059eb24-1b5d724773bmr2613144c88.29.1796425837778;
+ Fri, 04 Dec 2026 15:10:37 -0800 (PST)
+Date: Fri,  4 Dec 2026 23:10:30 +0000
 In-Reply-To: <20261204231030.3815575-1-almasrymina@google.com>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204231030.3815575-1-almasrymina@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204231030.3815575-5-almasrymina@google.com>
-Subject: [PATCH net-next v5 4/6] net: devmem: synchronize and unmap all device
- bindings on unregister
+Message-ID: <20261204231030.3815575-7-almasrymina@google.com>
+Subject: [PATCH net-next v5 6/6] selftests: net: add leased devmem RX and TX
+ netdev unregister tests
 From: Mina Almasry <almasrymina@google.com>
 To: netdev@vger.kernel.org
 Cc: Mina Almasry <almasrymina@google.com>, "David S. Miller" <davem@davemloft.net>, 
@@ -97,131 +97,298 @@ Cc: Mina Almasry <almasrymina@google.com>, "David S. Miller" <davem@davemloft.ne
 	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
 Content-Type: text/plain; charset="UTF-8"
 
-net_devmem_dev_unregister() currently has three issues when tearing down
-devmem bindings:
+Extend nl_netdev.py to cover netdev unregistration and validation for
+devmem RX and TX bindings on a virtual netkit device leasing an RX queue
+from netdevsim:
 
-1. For TX bindings, it clears NET_DEVMEM_BINDING_LIVE and immediately
-   calls net_devmem_dmabuf_binding_unmap() without waiting for an RCU
-   grace period, racing with in-flight net_devmem_get_binding() lookups
-   (both direct on dev and leased via binding->vdev).
-2. For RX bindings, it skips bindings that still have
-   NET_DEVMEM_BINDING_LIVE set. If an RX queue fails to close while
-   userspace still holds the netlink socket open and defers unmapping,
-   net_devmem_dev_unregister() would skip it too, leaving the dmabuf
-   mapped past physical device unregistration.
-3. It checks !netif_is_queue_leasee(dev), which is now obsolete since
-   binding->dev always points to the physical device for both RX and TX
-   bindings.
-
-Split net_devmem_dev_unregister() into two passes separated by a single
-synchronize_net():
-
-- First pass clears binding->vdev for any binding referencing dev (both
-  when unregistering a virtual device and when unregistering the
-  physical device) and clears NET_DEVMEM_BINDING_LIVE for all bindings
-  with binding->dev == dev.
-- If any bindings match binding->dev == dev, call synchronize_net() once
-  to wait for in-flight net_devmem_get_binding() RCU readers to finish.
-- Second pass unmaps every binding with binding->dev == dev (both TX and
-  any deferred-unmap RX bindings, regardless of whether LIVE was set)
-  and clears binding->dev to NULL.
-
-These issues were identified by code inspection while extending devmem
-unregister teardown to leased queues; they have not been observed in
-production or tested on real hardware. Verified with netdevsim and
-netkit selftests in nl_netdev.py and nk_qlease.py.
+1. devmem_lease_bind_rx_unregister_check: verifies direct bind-rx on a
+   leased-out physical queue and mixed unleased/leased bitmaps on netkit
+   are rejected with EOPNOTSUPP, and verifies clean immediate dmabuf
+   detach both when netkit is deleted first (while netdevsim stays up)
+   and when netdevsim is unregistered directly (cascading unregistration
+   to netkit).
+2. devmem_lease_bind_rx_netns_check: binds a leased RX dmabuf, moves
+   netkit into a child netns, and verifies clean dmabuf detach and
+   physical queue cleanup when the netns exits while the netlink socket
+   remains open.
+3. devmem_lease_bind_tx_unregister_check: binds a TX dmabuf to a netkit
+   device backed by a leased netdevsim queue and verifies the physical
+   TX mapping remains attached when netkit is deleted first and detaches
+   immediately when netdevsim is unregistered.
 
 Signed-off-by: Mina Almasry <almasrymina@google.com>
 ---
 v4 -> v5:
-- Split out net_devmem_dev_unregister() cleanup into its own patch.
-- Add single synchronize_net() between clearing NET_DEVMEM_BINDING_LIVE
-  and unmapping to close the TX net_devmem_get_binding() race (Paolo).
-- Unmap all remaining bindings with binding->dev == dev (including live
-  deferred-unmap RX bindings) and drop the now-obsolete
-  !netif_is_queue_leasee(dev) check.
+- Add negative checks for direct bind-rx on leased-out physical queues
+  and mixed unleased/leased bitmaps on netkit.
+- Add devmem_lease_bind_rx_netns_check for netkit netns exit teardown.
+- Update devmem_lease_bind_tx_unregister_check to verify the physical TX
+  mapping remains attached when netkit is deleted first.
 
 ---
- net/core/devmem.c | 36 ++++++++++++++++++++++--------------
- net/core/devmem.h |  5 ++---
- 2 files changed, 24 insertions(+), 17 deletions(-)
+ tools/testing/selftests/net/nl_netdev.py | 223 ++++++++++++++++++++++-
+ 1 file changed, 219 insertions(+), 4 deletions(-)
 
-diff --git a/net/core/devmem.c b/net/core/devmem.c
-index 3a894ff06b32b..a395f100d2f33 100644
---- a/net/core/devmem.c
-+++ b/net/core/devmem.c
-@@ -246,6 +246,7 @@ void net_devmem_dev_unregister(struct net_device *dev)
- {
- 	struct net_devmem_dmabuf_binding *binding;
- 	unsigned long xa_idx;
-+	bool unmap = false;
+diff --git a/tools/testing/selftests/net/nl_netdev.py b/tools/testing/selftests/net/nl_netdev.py
+index dd0321c0b463a..bfc1e165df633 100755
+--- a/tools/testing/selftests/net/nl_netdev.py
++++ b/tools/testing/selftests/net/nl_netdev.py
+@@ -12,8 +12,10 @@ import os
+ import struct
+ from os import system
+ from lib.py import ksft_run, ksft_exit, KsftFailEx, KsftSkipEx
+-from lib.py import ksft_eq, ksft_ge, ksft_ne, ksft_raises, ksft_busy_wait
+-from lib.py import EthtoolFamily, NetdevFamily, NetdevSimDev, NlError, defer, ip
++from lib.py import ksft_eq, ksft_ge, ksft_in, ksft_ne, ksft_not_in
++from lib.py import ksft_raises, ksft_busy_wait
++from lib.py import EthtoolFamily, NetdevFamily, NetdevSimDev, Netlink
++from lib.py import NetNS, NlError, RtnlFamily, cmd, defer, ip
  
- 	netdev_assert_locked(dev);
  
-@@ -254,26 +255,33 @@ void net_devmem_dev_unregister(struct net_device *dev)
+ def empty_check(nf) -> None:
+@@ -423,12 +425,22 @@ def _dmabuf_attach_count(dmabuf_fd) -> int:
+     raise KsftFailEx(f"dma-buf {ino} not found in {path}")
  
- 	xa_lock(&net_devmem_dmabuf_bindings);
- 	xa_for_each(&net_devmem_dmabuf_bindings, xa_idx, binding) {
--		if (binding->direction == DMA_FROM_DEVICE) {
--			if (READ_ONCE(binding->dev) != dev ||
--			    xa_get_mark(&net_devmem_dmabuf_bindings, xa_idx,
--					NET_DEVMEM_BINDING_LIVE))
--				continue;
--		} else {
--			if (READ_ONCE(binding->vdev) == dev)
--				WRITE_ONCE(binding->vdev, NULL);
--			if (READ_ONCE(binding->dev) != dev)
--				continue;
-+		if (READ_ONCE(binding->vdev) == dev)
-+			WRITE_ONCE(binding->vdev, NULL);
-+		if (READ_ONCE(binding->dev) == dev) {
- 			WRITE_ONCE(binding->vdev, NULL);
- 			__xa_clear_mark(&net_devmem_dmabuf_bindings, xa_idx,
- 					NET_DEVMEM_BINDING_LIVE);
-+			unmap = true;
- 		}
-+	}
-+	xa_unlock(&net_devmem_dmabuf_bindings);
+ 
+-def _devmem_bind(bind, attrs) -> None:
++def _devmem_bind(bind, attrs, phys_attrs=None) -> None:
+     """Run a devmem bind op, skip the test if the device can't do devmem."""
+     try:
+         bind(attrs)
+     except NlError as e:
+         if e.error == errno.EOPNOTSUPP:
++            if phys_attrs is not None:
++                try:
++                    bind(phys_attrs)
++                except NlError as probe_e:
++                    if probe_e.error == errno.EOPNOTSUPP:
++                        raise KsftSkipEx(
++                            f"devmem binding not supported: {probe_e}"
++                        ) from probe_e
++                    raise e from probe_e
++                raise
+             raise KsftSkipEx(f"devmem binding not supported: {e}") from e
+         raise
+ 
+@@ -483,6 +495,206 @@ def devmem_bind_tx_unregister_check(_nf) -> None:
+     nf_priv.close()
+ 
+ 
++def _create_netkit_single(rxqueues=2):
++    """Create a single-device netkit interface for queue lease tests."""
++    ifname = f"nk{os.getpid()}"
++    try:
++        with RtnlFamily() as rtnl:
++            rtnl.newlink(
++                {
++                    "ifname": ifname,
++                    "linkinfo": {
++                        "kind": "netkit",
++                        "data": {
++                            "mode": "l2",
++                            "pairing": "single",
++                        },
++                    },
++                    "num-rx-queues": rxqueues,
++                },
++                flags=[Netlink.NLM_F_CREATE, Netlink.NLM_F_EXCL],
++            )
++    except NlError as e:
++        if e.error in (errno.EOPNOTSUPP, errno.ENOENT):
++            raise KsftSkipEx(f"netkit single mode not supported: {e}") from e
++        raise
++    defer(cmd, f"ip link del dev {ifname}", fail=False)
 +
-+	if (!unmap)
-+		return;
++    link = ip(f"-d link show dev {ifname}", json=True)[0]
++    return ifname, link["ifindex"]
 +
-+	/* Ensure no tx net_devmem_get_binding() are in flight after the
-+	 * mark is cleared.
-+	 */
-+	synchronize_net();
- 
--		xa_unlock(&net_devmem_dmabuf_bindings);
--		if (!netif_is_queue_leasee(dev))
-+	xa_lock(&net_devmem_dmabuf_bindings);
-+	xa_for_each(&net_devmem_dmabuf_bindings, xa_idx, binding) {
-+		if (READ_ONCE(binding->dev) == dev) {
-+			xa_unlock(&net_devmem_dmabuf_bindings);
- 			net_devmem_dmabuf_binding_unmap(binding);
--		xa_lock(&net_devmem_dmabuf_bindings);
--		WRITE_ONCE(binding->dev, NULL);
-+			xa_lock(&net_devmem_dmabuf_bindings);
-+			WRITE_ONCE(binding->dev, NULL);
-+		}
- 	}
- 	xa_unlock(&net_devmem_dmabuf_bindings);
- }
-diff --git a/net/core/devmem.h b/net/core/devmem.h
-index d3a5a482d99bf..4036aab286c4d 100644
---- a/net/core/devmem.h
-+++ b/net/core/devmem.h
-@@ -44,9 +44,8 @@ struct net_devmem_dmabuf_binding {
- 	 * The binding undos itself and unmaps the underlying dmabuf once all
- 	 * those refs are dropped and the binding is no longer desired or in
- 	 * use. RX bindings are unmapped earlier when their queues are closed or
--	 * uninstalled, unless a leased or busy queue may still use the binding.
--	 * TX bindings are also unmapped earlier if their device is
--	 * unregistered.
-+	 * uninstalled, unless a busy queue may still use the binding. Bindings
-+	 * are also unmapped earlier if their device is unregistered.
- 	 *
- 	 * net_devmem_net_iov_inc_ref() on dmabuf net_iovs will increment this
- 	 * reference, making sure that the binding remains alive until all the
++
++def _queue_lease(nf, nk_ifindex, phys_ifindex, phys_qid=1):
++    try:
++        return nf.queue_create({
++            "ifindex": nk_ifindex,
++            "type": "rx",
++            "lease": {
++                "ifindex": phys_ifindex,
++                "queue": {"id": phys_qid, "type": "rx"},
++            },
++        })
++    except NlError as e:
++        if e.error == errno.EOPNOTSUPP:
++            raise KsftSkipEx(f"queue lease not supported: {e}") from e
++        raise
++
++
++def devmem_lease_bind_rx_unregister_check(nf) -> None:
++    """Verify leased RX devmem bindings detach cleanly on virt/phys unregister."""
++    for remove_virt_first in (False, True):
++        dmabuf_fd = _create_udmabuf()
++        defer(os.close, dmabuf_fd)
++        nf_priv = NetdevFamily()
++        defer(nf_priv.close)
++        nsimdev = NetdevSimDev(queue_count=2)
++        defer(nsimdev.remove)
++        nsim = nsimdev.nsims[0]
++
++        ip(f"link set dev {nsim.ifname} up")
++        with EthtoolFamily() as ef:
++            ef.rings_set({"header": {"dev-index": nsim.ifindex},
++                          "tcp-data-split": "enabled"})
++
++        nk_ifname, nk_ifindex = _create_netkit_single(rxqueues=2)
++        ip(f"link set dev {nk_ifname} up")
++
++        res = _queue_lease(nf, nk_ifindex, nsim.ifindex)
++
++        _devmem_bind(nf_priv.bind_rx, {
++            "ifindex": nk_ifindex,
++            "fd": dmabuf_fd,
++            "queues": [{"id": res["id"], "type": "rx"}],
++        }, phys_attrs={
++            "ifindex": nsim.ifindex,
++            "fd": dmabuf_fd,
++            "queues": [{"id": 0, "type": "rx"}],
++        })
++        ksft_ge(_dmabuf_attach_count(dmabuf_fd), 1)
++        phys_q = nf.queue_get({"ifindex": nsim.ifindex, "id": 1, "type": "rx"})
++        ksft_in("dmabuf", phys_q)
++        ksft_in("lease", phys_q)
++
++        if not remove_virt_first:
++            # Reject direct bind-rx on a leased-out physical queue.
++            with ksft_raises(NlError) as e:
++                nf_priv.bind_rx({
++                    "ifindex": nsim.ifindex,
++                    "fd": dmabuf_fd,
++                    "queues": [{"id": 1, "type": "rx"}],
++                })
++            ksft_eq(e.exception.error, errno.EOPNOTSUPP)
++
++            # Reject mixed unleased + leased queue bitmaps on the virtual device.
++            with ksft_raises(NlError) as e:
++                nf_priv.bind_rx({
++                    "ifindex": nk_ifindex,
++                    "fd": dmabuf_fd,
++                    "queues": [
++                        {"id": 0, "type": "rx"},
++                        {"id": res["id"], "type": "rx"},
++                    ],
++                })
++            ksft_eq(e.exception.error, errno.EOPNOTSUPP)
++
++        if remove_virt_first:
++            ip(f"link del dev {nk_ifname}")
++            phys_q = nf.queue_get({"ifindex": nsim.ifindex, "id": 1,
++                                   "type": "rx"})
++            ksft_not_in("dmabuf", phys_q)
++            ksft_not_in("lease", phys_q)
++            ksft_eq(_dmabuf_attach_count(dmabuf_fd), 0)
++            nsimdev.remove()
++        else:
++            nsimdev.remove()
++            ksft_ne(cmd(f"ip link show dev {nk_ifname}", fail=False).ret, 0)
++            cmd(f"ip link del dev {nk_ifname}", fail=False)
++        ksft_eq(_dmabuf_attach_count(dmabuf_fd), 0)
++
++        nf_priv.close()
++
++
++def devmem_lease_bind_rx_netns_check(nf) -> None:
++    """Verify leased RX devmem bindings detach cleanly on netns teardown."""
++    dmabuf_fd = _create_udmabuf()
++    defer(os.close, dmabuf_fd)
++    nf_priv = NetdevFamily()
++    defer(nf_priv.close)
++    nsimdev = NetdevSimDev(queue_count=2)
++    defer(nsimdev.remove)
++    nsim = nsimdev.nsims[0]
++
++    ip(f"link set dev {nsim.ifname} up")
++    with EthtoolFamily() as ef:
++        ef.rings_set({"header": {"dev-index": nsim.ifindex},
++                      "tcp-data-split": "enabled"})
++
++    nk_ifname, nk_ifindex = _create_netkit_single(rxqueues=2)
++    ip(f"link set dev {nk_ifname} up")
++
++    res = _queue_lease(nf, nk_ifindex, nsim.ifindex)
++    _devmem_bind(nf_priv.bind_rx, {
++        "ifindex": nk_ifindex,
++        "fd": dmabuf_fd,
++        "queues": [{"id": res["id"], "type": "rx"}],
++    }, phys_attrs={
++        "ifindex": nsim.ifindex,
++        "fd": dmabuf_fd,
++        "queues": [{"id": 0, "type": "rx"}],
++    })
++    ksft_ge(_dmabuf_attach_count(dmabuf_fd), 1)
++
++    with NetNS() as netns:
++        ip(f"link set dev {nk_ifname} netns {netns.name}")
++        ip(f"link set dev {nk_ifname} up", ns=netns)
++
++    ksft_busy_wait(lambda: _dmabuf_attach_count(dmabuf_fd) == 0, deadline=10)
++    phys_q = nf.queue_get({"ifindex": nsim.ifindex, "id": 1, "type": "rx"})
++    ksft_not_in("dmabuf", phys_q)
++    ksft_not_in("lease", phys_q)
++    nf_priv.close()
++
++
++def devmem_lease_bind_tx_unregister_check(nf) -> None:
++    """Verify leased TX devmem bindings detach cleanly on virt/phys unregister."""
++    for remove_virt_first in (False, True):
++        dmabuf_fd = _create_udmabuf()
++        defer(os.close, dmabuf_fd)
++        nf_priv = NetdevFamily()
++        defer(nf_priv.close)
++        nsimdev = NetdevSimDev(queue_count=2)
++        defer(nsimdev.remove)
++        nsim = nsimdev.nsims[0]
++
++        ip(f"link set dev {nsim.ifname} up")
++
++        nk_ifname, nk_ifindex = _create_netkit_single(rxqueues=2)
++        ip(f"link set dev {nk_ifname} up")
++
++        _queue_lease(nf, nk_ifindex, nsim.ifindex)
++
++        _devmem_bind(nf_priv.bind_tx, {
++            "ifindex": nk_ifindex,
++            "fd": dmabuf_fd,
++        }, phys_attrs={
++            "ifindex": nsim.ifindex,
++            "fd": dmabuf_fd,
++        })
++        ksft_ge(_dmabuf_attach_count(dmabuf_fd), 1)
++
++        if remove_virt_first:
++            ip(f"link del dev {nk_ifname}")
++            ksft_ge(_dmabuf_attach_count(dmabuf_fd), 1)
++            nsimdev.remove()
++        else:
++            nsimdev.remove()
++            ksft_ne(cmd(f"ip link show dev {nk_ifname}", fail=False).ret, 0)
++            cmd(f"ip link del dev {nk_ifname}", fail=False)
++        ksft_eq(_dmabuf_attach_count(dmabuf_fd), 0)
++
++        nf_priv.close()
++
++
+ def main() -> None:
+     """ Ksft boiler plate main """
+     nf = NetdevFamily()
+@@ -498,7 +710,10 @@ def main() -> None:
+               page_pool_ifindex_leak_check,
+               page_pool_stats_ifindex_check,
+               devmem_bind_rx_unregister_check,
+-              devmem_bind_tx_unregister_check
++              devmem_bind_tx_unregister_check,
++              devmem_lease_bind_rx_unregister_check,
++              devmem_lease_bind_rx_netns_check,
++              devmem_lease_bind_tx_unregister_check
+               ],
+              args=(nf, ))
+     ksft_exit()
 -- 
 2.56.1.915.g69d5ec7298-goog
 
