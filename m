@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411964;
-	b=TQrDmq85KZ/gJG5Zr9ai8JoCyhNeA3h/4jPQbjiaebE3vzy6A+BD46vquOKK/6/uT8cW
-	 ntg/5yEQZzdzyk+IORXa3zbyMsxdXM0cAzImPQkW1npdSu/Pi0LzZuO0bXrkIvVq3rWF4
-	 sZkkUaARZxEAkwltSkAROVrZgauLINxvQLxUtHMNEGqxnvNOtxQoKxgyG5+woe1eTaRGq
-	 MscekVBUxYz1JTgVM/mxet0ujo+TN2+gdz9XXOl2Ims0GONXgii4iQWwrQQhmeph4YrSd
-	 SIlq9rFEiPuofzab/VQv/c8weQHUgvsY9zHgBUgYov8byGLBcCpf+bZC9f33z+XFczA==
+	t=1796411965;
+	b=j4RSyL3qMk1mAoUDyCjD1QrPxqnwlCk0UTkM8DcnAPAzmvdRaM3HdgTswng/+6AI9u89
+	 dqLlR7pNjdhDd35/IUNIOZYyk47ANmrxpxtcgGzXmwM3iSwFjius3mq1Ug71faBtypupO
+	 Z4Y0ubgSpSAWFqurnPL1Fl+2ek7BMWPhSP0IxdCVUxqv8ggyrdGWr4Oa/XW+slC4ySKQH
+	 y/+mhYXbOXhcH+9or9nlTu51wFsoJprsg3AbCvUpxYSFDrzqxizf20H5hcRxhpkqr3aRL
+	 OpgZKFEXR4qz66CtTjR9zqpT9E6ZTXDUzQRJDu9QsKlOBHQzfjK7gzACk2T2cItzV7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411965;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=gjYTCoJFlWeLOrZ+x4D5ETMOBFtzFAc+SGc/1ItauJ8=;
-	b=LyzqjTnM+m90rBkhz9TKB3kyizL3QGfPCqITJouNnVGDWwBRypPQgHR9VY0z3tnKaZ0e
-	 4RZaNLEqad/o4a3NNIat4STulhySiiR5w/lkVKLiDl8EqsnUDG6GWWZs6Cc+mQ27WTtMJ
-	 Ke2pMTznaz1pMluqYyDgBz4PeSiib/CU1xeNC+0mUrvd4+MqkyuzBzb4AIDfMHAOyH6WI
-	 x16gYgfx56EP4AI8lMTvNshKGdWrwheB3nTtSMjxlqcNzzz4KrR2Wg127UFEBgmXeQakn
-	 gM3zOet0iLgX6nbxnMpvgYgDRyhq3QUfSTFNq2wYK8dNEOFjbWjVB6JJDBuqNP0gT8A==
+	bh=gS4Rb1XYT+dynI166WALzjBGWRRA179sHMJXc5QP/PM=;
+	b=r9+Q+C3j+yJHDeXjESFdtTD/o6qlF3I4n9ja133gA4lAXuzhblAFl3zmlj8Z6U/trLb7
+	 xD867+SuKsPKZPn2Nt2lhj54lgEqEhVyNkV+69fFQY96JBCY6jhCWSebRIv5MewZHjWjw
+	 PPizu0XlyWfHByIKyJ+SBFSqGmLCFkKq38lJNaNjdcyzWOtaOvszvCgJJm4EooPz7TttW
+	 4d7HyCMUKpY974SzUUnSErDzrKs/UjtsIVzz8VLWz9C6NeWSeUiMGSCOOAFvlOUCgI2/J
+	 /KV1P8qUdaLCG93iwV5et5hZfFw7LPDBDYQcUSCwMSrzHPW6Ia3U+wOgHmuanW1dRPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=gM0tnaZf;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=eiRTIAqp;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD4D606A32C
-	for <io-uring@vger.kernel.org>; Fri,  4 Dec 2026 19:19:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDD4D606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB252606A322
+	for <io-uring@vger.kernel.org>; Fri,  4 Dec 2026 19:19:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB252606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=gM0tnaZf
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38699cf08dfso1684398eec.1
-        for <io-uring@vger.kernel.org>; Fri, 04 Dec 2026 11:19:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=eiRTIAqp
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-170135e43c7so2696237c88.0
+        for <io-uring@vger.kernel.org>; Fri, 04 Dec 2026 11:19:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796411963; x=1797016763; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796411964; x=1797016764; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gjYTCoJFlWeLOrZ+x4D5ETMOBFtzFAc+SGc/1ItauJ8=;
-        b=gM0tnaZfIQl/HpvWRBv+gIHpfHo5cyIRxLIdsPNzWB8YtTFcpkbVC8KCXFdqEnbwry
-         hkOa0V5R9WXbxwsj2hEQCUtL/ZWNA3c39t/d6D0wXx5yqwsrzthP5QRJtwp5vLkET/tL
-         EzMLYWqs23nJRdYPBNfes8mJu/cu7zZgjm6Z15kgO2PKh1huBEs1K9x6/+Rxg4c3M5/S
-         ews91dm79iWfuA2vi7hGaPN7iYwC8GDrx1ue8QcwRSJ7xc6wAKNuiw6DGuwrG+wu7WM0
-         Qg2Jn97xDXnr7aFSPNfu9iFvpdDXk2o4cwqCMN85V4U8yjjncKUlHqb84V6vfFzLyQCh
-         RJ1A==
+        bh=gS4Rb1XYT+dynI166WALzjBGWRRA179sHMJXc5QP/PM=;
+        b=eiRTIAqpFP5uTntX15iHDsX5XCzQ/mkpuT7OyeCPY8FDobDBwrRA+qNVzgYXdOFcTF
+         AN/9Y7SqGA/FwEub07xwE7YFm5IzsiXOs6l7ZNBB5ne+mO4QVzeFH5NakbR8FxhZUAH0
+         wcA7uuDGepLXd+g9c4u7vUO2TFf+sUGK4I6e/Rjh3irFoc8tN2sdF8GoxZ8afZaeZUg5
+         pebNCUht8J7bD1mLG63prOTlASqJNjczUwfw4KGrgE9YkIsYyx5oEXixnbFnuWu93Hca
+         OYV0+g/gjQIfH/j1N2qYwt4X6UD78rPa6Sl0CT63Y/ljznv+d6bgVH1dKCHwDAPw0Cc4
+         p+hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796411963; x=1797016763;
+        d=1e100.net; s=20260707; t=1796411964; x=1797016764;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gjYTCoJFlWeLOrZ+x4D5ETMOBFtzFAc+SGc/1ItauJ8=;
-        b=IiVFdBTchQymKIlOr+J0yQMypki6iXdvDTrg+4JAn3nrTwitTUVXEoqyyBMI7m4rms
-         Ws6Qak5dCnVJVAoBKoYAK/BFrBXv1y7lxiDZaX20hwSZdwgQ1hPeFujrW8wowmSSWcdX
-         wDmzaZcgnilCkWDjxitEwavjw+++igEtwP6cYAKS/L7R8QeM+jwLec6eABnxfR7+dSdq
-         3jC9fYEUQnWB9KKk3UfOtNLfgShbTF/CzaaHAMLO+7NjKIT7GZczrA4bqMZVUGJ0vNUo
-         0+Ob944hIxzZnwuEFZkH2IUpo1RJUFZ4/Pe9EFqZpBAM5WCh7d6l79Vcm/yrBMwrDY0R
-         klPQ==
-X-Forwarded-Encrypted: i=1; AL+hErF9y3ICB/gDXGVErmw51TunLYDRkuQ92wTFEDxSiPgV2r+RyBx3dzmoYXFQ1m0K7pNhKjDJ7Rw6aw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCyuCLAwua38U8p6/8RWNNNuk0rIV048GQsYjh7yH8rqNjxSff
-	Itabz/aZcmdKLWWpInuqsSr3y6fhxSQdqXuln0acEpQ1XDxJJH6QJ76zIJ0DQCoBqek=
-X-Gm-Gg: AZFdTZf501jC35GPftUmPnhdkr0T/uv/b+41sFhbQ3vKS6anTkXLH2FbiWj6ne0Sd7q
-	rJ1nmo2oERqpoVfaR9DEklkLbZYLCwTF6W0+0ihI3GRLJc99XDbajgLrvVTm662LBlD4LIWzgOi
-	35ELwcqQeEttUM+WU1IGFJiaADkx60vAnMczu+pu8qeJq1b1PBA59P2kPMAPfGZm4P25NfcV+ks
-	dbd/66sD7zIbk65PFhqkDa6mSmxNALNLfSLF7v1noEI1WJ4GkeybbBkS+Urq6DX7fZtSfxUVr86
-	40Xz4aUzZSD7pOvvZidf1GK4BgqmUB5Ls3RoIuof6ovoHwscfjfB6xM4jNp9NCfSTatN/nRiiZ0
-	yqG5qmRMIxDrt0d6zUHhCsnYk+tKvMxbbHJpZu8E5fl/2rF7RHUtESfSfDe5wVucDlGc0VXb24V
-	FE/WjOs0jswz63gqhV4FEh4jC+0AJAvT2yazyKcKDpcnSXtCaoIQAxqBqkG7mn9KiiymwO7pVtv
-	rBUf6dMas8pKbjxA//Hb9VkDRKiqkZIr/4IiqdcE+L7voTWAsXauCiVGZNgrIJdVroB9POUACoB
-	Vu/BdDwjCqeKHnqIOikmI3zrsCbPiu9aUJqRYE2Ze4jPDFOUf+0c9VOPxdbdZQD19B/7+Z7L4y1
-	H+3s5NyjAbe8dmcVhCp4EnnBNdNFXaRa6PfyYP6Ydr5C+Vxfh
-X-Received: by 2002:a05:7300:3f1a:b0:386:c6dd:261e with SMTP id 5a478bee46e88-3875211d653mr2795012eec.19.1796411962632;
-        Fri, 04 Dec 2026 11:19:22 -0800 (PST)
+        bh=gS4Rb1XYT+dynI166WALzjBGWRRA179sHMJXc5QP/PM=;
+        b=HRf/+1ffrqYPjjGeP6jWb6GfjLZn4oWKGg1djw6GrACEHZPzR3vBrpXndJJqd2+h9M
+         uO2tse/SWV1MlmaElrXqluFBbTGbG6ZQ26MRdMQoA7sjfy614bnxVxbVuwBPL/z3W3sW
+         cOKKd2ASU48QhsBPloM/6C41qLwpjPQSzp5ar8QyogV2saJgDXxRyKQsCudGLjmDOKGY
+         9zUH9awSPtymxsAEbfwHM70kHPE16mUzV1sG5f9nGug1Wh67rs5kfsKqJs5U3Z2B0M2H
+         3ZfmYRW3yeLIL06PChpU1bV4et2w3xN6O1uDc80kSV5AMDGph0aNzLlN2s791FiTGDcJ
+         hINw==
+X-Forwarded-Encrypted: i=1; AL+hErFSwRozb4jjqt5Ma5NnWbR6T1Op7Z2LM6mfiEuYoecuacpo4W44jTzyomdyYnZy9Zpbo/HzBUkKoQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXVA0AoooiQLRfobtcDsAlHQQVoFiGauwMC8fpWSPK9MOhnJxW
+	2QEbMgbOWUvW3+GQxmtngAdBhwBKMmuwAfK/NksrzNhleDvu3A+niSgF1rhc9DQ5m8A=
+X-Gm-Gg: AZFdTZdcC5TOXu8qu1nYb7IWwdDpj9+ArmRieGH0WSaWZWkZox04+pRuLtk8g+32oys
+	eHiVfikbWYpuqsVk2cuZ8jeYHbrpoQ9eoguvcGK0Q7l9Jm85gPqCh4k4I0TTflSEzKhUbRWPkSp
+	GgJIIy1dokvF0IzJAaWvVdUBdfDqKXgRwRuB3JJ4e3UlVcxb1OnqccOjaQ43/j4jFIyVnOKeFkY
+	FMeFbb1jdPoSrpUp+v7p/PjztZOUt8ACStSEx1WzAzyHZM/7UkEcCiv66oaITMEEgQ7tc3AP0Vd
+	W3efJc/1O6PGo1gLLx4yS0Y3xn/+zYOaN/3IuEk6swO+S0MOQA5eUJ9rjpi/X0OxoKfdkbGfplV
+	IfBdSEkRknCmTkNxyGkuGbn6IMUeOPreFsR1ExvCQXbnazq0l37b8cbx025RBjZCZeWZmhyOb4A
+	ihkbIEvBhO8m9ulSCIGlb2P/9IlrabwrKyqbsRxt8Z25k9I/ZjLFXTGCySZyH96E0igpGP0WBRD
+	5WmR9oyH68b79/b+JXWsd1lVrp/s0IjVFy4d6Z0HBki9qb7KFUEzcAmkWGVPF4y6iERQffiq7Nn
+	BX2g3rigSpBvMgkRAG75qRLATolIi/1c6IllHXxcfq50p9LKc4WU2pHako0JgI0B0hei0Hcck5R
+	Pwzw99uk4YYlvlUWUMl9cbbjJW2MXReS/iQU428SJUJzxAu7w
+X-Received: by 2002:a05:7300:dd46:b0:381:9593:9984 with SMTP id 5a478bee46e88-3875218c5d7mr2631593eec.37.1796411963656;
+        Fri, 04 Dec 2026 11:19:23 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm10917097eec.19.2026.12.04.11.19.21
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm10917097eec.19.2026.12.04.11.19.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 11:19:22 -0800 (PST)
+        Fri, 04 Dec 2026 11:19:23 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: Andrea Parri <parri.andrea@gmail.com>
 Cc: Pavel Begunkov <asml.silence@gmail.com>, 
- Caleb Sander Mateos <csander@purestorage.com>, io-uring@vger.kernel.org
-In-Reply-To: <20261204174710.131485-1-parri.andrea@gmail.com>
-References: <20261204174710.131485-1-parri.andrea@gmail.com>
-Subject: Re: [PATCH] io_uring: close poll activation race when enabling
- rings
-Message-Id: <179641196188.96022.5648021473177594169.b4-ty@b4>
-Date: Fri, 04 Dec 2026 12:19:21 -0700
+ Josef Bacik <josef@toxicpanda.com>, 
+ Cen Zhang <cenzhang@linux.microsoft.com>, io-uring@vger.kernel.org
+In-Reply-To: <20261204184949.185716-1-parri.andrea@gmail.com>
+References: <20261204184949.185716-1-parri.andrea@gmail.com>
+Subject: Re: [PATCH] io_uring/cancel: arm local work wakeups only for
+ submitter
+Message-Id: <179641196277.96022.3880227224632287953.b4-ty@b4>
+Date: Fri, 04 Dec 2026 12:19:22 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -104,24 +105,23 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
 
-On Fri, 04 Dec 2026 18:47:09 +0100, Andrea Parri wrote:
-> An epoll waiter can hang with completions pending when polling a
-> disabled SINGLE_ISSUER ring races with IORING_REGISTER_ENABLE_RINGS:
+On Fri, 04 Dec 2026 19:49:49 +0100, Andrea Parri wrote:
+> io_uring_try_cancel_requests() arms cq_wait_nr on every DEFER_TASKRUN
+> ring it visits, so that io_req_local_work_add() wakes the caller.  The
+> wakeup goes to submitter_task, which need not be the caller.  A
+> cancelling task can visit a ring whose local work belongs to another
+> task, and ring release and io_ring_exit_work() call in as well.
 > 
->         CPU0                            CPU1
->         ----                            ----
->         io_activate_pollwq()
->           submitter_task == NULL
->                                         submitter_task = current
->                                         wq_has_sleeper() == false
->         poll_wait()
+> A cancelling task can also visit a ring that is still disabled, where
+> submitter_task is NULL.  A later ZCRX event then passes it to
+> wake_up_state():
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] io_uring: close poll activation race when enabling rings
-      commit: e20a070b2a2ba35411251850c8969c1ac1838433
+[1/1] io_uring/cancel: arm local work wakeups only for submitter
+      commit: 709d9af776febf3a0773727939742460a55e14e2
 
 Best regards,
 -- 
