@@ -1,93 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422652;
-	b=5SqLYumW74GYBxU5y9z9BTBps+9JgL+1Jl5NbMNCXn187lreeb3a4Lg/aMNYbKayrneE
-	 qeGfoBvAm/RUWNqfeTS9FqGHFEFg3MI50+UaEX/Evu6umuKAp+qFM8U6iOcmZSgQLpMRw
-	 usDE/oPEO+4MVQ+0zo3EKHI1LpeK6Qh9xWYyaPcHdI07SRweMYZtcYYAvpD54MBxwYuSk
-	 tWKGL0hXVoBitGEyR8x2XKcTCupoPlrPir9uMzFl/39M5oPjJcmG7AQ3Ves2yw51wcotE
-	 C7Rt8eY6OAqDO2Zx/4tdgWWVBA5scrjm0nd3bMeL5u0fTyjdnRhuB9WyVy5pIpulEvw==
+	t=1796425833;
+	b=Q+j4rIGgMrCmZ9ydfrlgbUK4px/z2mCQn0sFTjmnzz/jJ1pIJNauIVFTfcWddLkEtC65
+	 oP06W1HSh202fSDWKyIwCtWkGuY2tnzpz7J7Ghov2ttmJPRQM/FrfTnzOGJoGJKOaH3y1
+	 k6sX8f8jTFCCZC3DNgd+ybu9P5LDd3J6XGWQYbxxxIXBN2sWvJj0naET41b6X3Cv5RN4Q
+	 +9xg4hQUSjBM49K/zVH8hDTfhnitAVoMvbggPuVzm8idXatd2wCjTYMC2UYKEmatqvULX
+	 dfRNWSzT6Uz7UIEWY62gUx7MFkzEIeL6G/jFzmW7Fch0e7g3kUkO2JZpSUlkduvGk4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425833;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=cZ5Kl8OEhpL8jVxTG4GPfuZhI5zoOpOIZvg/zGwkCqw=;
-	b=HHGzYgZzAEpnEJPjJjSNK6gAW9l09ueZYPoPkN6En6Ys2MbJJGIKeWx42oAsWNth0jEA
-	 6lnXQIUek0dddUeVOuC7fjKBH1cIQTFK+PIkjwHlraQInTo916XntOVlDbX2ENM/CM1+s
-	 3/vwLcxMYCCxSmINhWzGxK+B2B2fWKVQRWdmuNpJDMK1k9XOziF1Irnq71hzYKF/QdB/0
-	 LBRSRQMqQjrwhFq/9VTqc9iGeFLDwR9hRjFawjaoG/RPyzcLgjlnWb52hHPn6Xxq3jsbL
-	 SoC5VmhRiP5kJvgEGNvo7rgO47/32RjgKYQ+SWYk9A2kfv4iCS82M+Z7oqEwjoP13GQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ZP7aMaJCKxd5evXou+dLPmZ+FWNTyz3F4kjeImyjsrg=;
+	b=adc7Tg1arA8pbjFSwAyHhu/zimsuJvSkcwGuILUkPO0oAtK54Cp3NQ/66tgRJyiWdhvE
+	 FlNx2TkFsJozk7OouZeiFTlXXski+GDW4NhsmD//atbDRMxm+e6qgoyNgZJ2N+Vd7IVEi
+	 sGFqX5iW8CLzwasnEnjc/pU52RtGqA81esVRxMp9liCw+Nx3qgrkXcGQnfPuiNBNVVKYw
+	 knUvZ1JC0kA0QHdBLAk4Sn5tFdpEKffxztaa6zbFhspS03h0DPw0x2ISqv2JtpzrD29Z5
+	 G20hTaI8In+H6yo1VJkd6ewjcZWfU64yltk0Mjxyj4AdY/ulq2ZUkgBNBng5gtoHsRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=HmJGfbNe;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Juo1lkEm;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D07606A322
-	for <io-uring@vger.kernel.org>; Fri,  4 Dec 2026 22:17:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13D07606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DCA5606A32D
+	for <io-uring@vger.kernel.org>; Fri,  4 Dec 2026 23:10:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DCA5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=HmJGfbNe
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386ab9ab619so2356191eec.1
-        for <io-uring@vger.kernel.org>; Fri, 04 Dec 2026 14:17:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Juo1lkEm
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-384c78aa0dbso2104351eec.0
+        for <io-uring@vger.kernel.org>; Fri, 04 Dec 2026 15:10:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796422651; x=1797027451; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cZ5Kl8OEhpL8jVxTG4GPfuZhI5zoOpOIZvg/zGwkCqw=;
-        b=HmJGfbNeboSRWbhM/S/9kVKysr/ChNOhdOKjIhNFdeYJXh0i6L+H3gwmdkol6qG1bj
-         VSFzPZ6Dq0nGiclHiDoGnqWudJUDmuwyPBw2/3wQA9UuUgZl1wjU4PDSE+CacrK30JQE
-         7ThIK8PeaQF4/56NeGcvh60JxV6cEXapapUbksO8+P4wEPYQMmB27ktD4oENPkzF8iNa
-         GEndG++QaRfkJdDkhIVc4CZf+OKEWxqctbiUlOxcYdLP8MpTzWYCTjlkmHmx+gDFEI1g
-         u1PIo2jjyyL7OWYEmxwV8820jpMUoyaF76dOcky85rSZki0iBo5b2EEmRWo0NRkjgGDY
-         cosg==
+        d=google.com; s=20260707; t=1796425831; x=1797030631; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZP7aMaJCKxd5evXou+dLPmZ+FWNTyz3F4kjeImyjsrg=;
+        b=Juo1lkEmh/MdWzGtk/IU3GW8Uw+6DUNxIodHImhh+D4TU8Y0n2jr/CznrI1ah2HnJP
+         IS4ov6JNC1jaPTY/nxlzqPjoHs1lAAac+k2jZt3ET/jcrUTb+IH9hPd7dZoHcLCjA/p3
+         h8Kqh4NtifU1agPXH9peyijVYoBqaGirJdSDPCnqIB5jj5Z4XkoRE2VvnICzlAHLLmzm
+         rZFHGq+aOkcMyCSKMNh9uv339xvmUEBA/vfAguX8TsxGa9PSHovp/f5DjLmAWs+jv9U5
+         702RH8GTtJBb02LROHQeBe3gQwoU3vaWgXE/g/c8wv0AjIGR8RKnuZpTP8Ohmg0m9S8a
+         Ircg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796422651; x=1797027451;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796425831; x=1797030631;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cZ5Kl8OEhpL8jVxTG4GPfuZhI5zoOpOIZvg/zGwkCqw=;
-        b=qKPZwjRitsjMEbnFQP7Us8Tipv4X/nOgm1WSOwDdbBoOgFIHUe5SruE1NzvbHXdzfJ
-         PfrTfj8AakFBf4IEwnlb1ZtfzESHwwrsVCQ413YomznHYQVevZBWGJ+Nxf1uNhCezBzu
-         OsFNBJEI77wzhZWua7lO911AxeMvUtYKC5+2eafJd3+oeuKf1vPjwx4LNkQo8WwsVKqw
-         oRcowpDU1JBWvBMPefMTwomnUQXRUWFM3uns1OSlnIZcxhwHtmVpajKWaCNk+litJWrH
-         eT8oEM5nMV6teMvnL+D3Kgk3WQ5+NODJvF4nuNk+ByNIvrjs+8zIRKTEeVY+MtglKFAr
-         Emng==
-X-Gm-Message-State: AB4q+uFyxh/Lvd0yf9fp9qMT1Vwt1ITrMO4p8mzd5PamLDZZtI/5hqnY
-	RKQE8uE2Z8pH0e1bUmm7gfTZm3YY3IFX92YZPYB6G+YVWAM53kSU0Hi+9rujPchGqUD4UZinn72
-	mizcluyA=
-X-Gm-Gg: AZFdTZdjtnNbce2r+OSg5H+PEosnRGNrqp2wOLSg6IDCgyMQV1Mn0eQ5yV8vs0uIzfl
-	d7Iac38NcGiioqZ2eDyQO6bTqRMDFvD7lJk+sfL+5ZHzkPE15w7cAHUYRTkt9O+S8l/SBnQ3Za+
-	j33WphhXKrShppcc41+lfMiwLw6jHsLnm90ricnWUIXondmj8Tez4TWw2LNxxw3908Su4OvDNKZ
-	/7KuJV3OhrdZ+wgCWnwL9+E3GBZpgIzKzGLxfOi91ey1hMPbsQZl16bytWu+cyheGRL1D6oLDP6
-	bPROzoM4lWXyuDnWsdkRUFWy5ZCAV4WWBw+8QQPaC9XOo+zYNckV10yyOeHZSJej8vj/zT3Rj44
-	2dSaEexGSXl7p/RTXpGnlObAxmjhshr1GLLR21j4RtTPD9khMgngE9AuoE/WhepAihvYIWuwDnI
-	B9xjTomnCRTxc3hbn4r2Jw7zyOuDZ5qr1Q381d8Lv7/joBAFxmoW8cTUwjlXQ3NuHDLY5aCHCpe
-	uP3sqx7RzyM5YzhEO2kQkB9p9JAFXKAheps1Ep+4yFuC+SYUqEOgJTwKiYFO5Zgfd5Hw+J5pj4r
-	G3XX8m1hIvvB2mttPX+JflaaOCr9NGU50LB0hsT1F1pXaaAZaUM+9qfAtqG/Pxz2WfzcNr+Als0
-	0owGgWtVxSpRFBowwgTaRTg6iOO2tg4t6Jwglnp94fZV7W/YU
-X-Received: by 2002:a05:7300:df04:b0:386:b070:6f1c with SMTP id 5a478bee46e88-387521080eemr4606263eec.21.1796422651044;
-        Fri, 04 Dec 2026 14:17:31 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c102esm10933749eec.13.2026.12.04.14.17.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:17:30 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: io-uring@vger.kernel.org, Pavel Begunkov <asml.silence@gmail.com>
-Cc: netdev@vger.kernel.org
-In-Reply-To: <8e93a756a3b8fea2be7935d34e1b833fd98e40ea.1796301395.git.asml.silence@gmail.com>
-References: <8e93a756a3b8fea2be7935d34e1b833fd98e40ea.1796301395.git.asml.silence@gmail.com>
-Subject: Re: [PATCH io_uring v2 1/1] io_uring/zcrx: don't sync dma-bufs
-Message-Id: <179642265020.177269.17391335634661435645.b4-ty@b4>
-Date: Fri, 04 Dec 2026 15:17:30 -0700
+        bh=ZP7aMaJCKxd5evXou+dLPmZ+FWNTyz3F4kjeImyjsrg=;
+        b=J0m/EDYfYdtT8jvWQOCcZrbokX0z9Hb4Ukqmw9CTyVfYA8rKhi2UGlILJ4ZkyZ+3qd
+         60wZsyewGQalB++iatVtT6YV2/lYK4KbMrcjL0eVf8GQBtsy7GD7RAzq0wAVr7/qYnhV
+         XFF93YDAFsC1ZYiFRP+vnaqikCcwWUmbbF6hNhT8ql4nEg50w9VGm+gjih7uQvd3RRkm
+         jABxttDVV2CBmgnMDVx8BQF9cf8m1z47Z3vFPeUhOBvAD6Mb0kLC103p+dpZb+IPsqnj
+         1aviwLJSIP9CZD1LTwkKZj0i06qb4stWpUN92BFOld0vTxALQDnM2YWX55ChXdvnPmPN
+         f0oQ==
+X-Forwarded-Encrypted: i=1; AL+hErFSOHklvyAM9Q5UEDwxALbv+Jzrgxlsb1PdvOJveGtcqT4jGhtZXyaE6M2AN0nJjsnwfWVRtB9IGQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHt42x/Z5BiqnqxVFvx75Vee9IkUzxiXhppGSKF9bOsDy497rHo
+	FpxowkNnXEo/MBjqUcnPUB6KPSobmdeXm6vfiZl31w/WVX2dvS4xiQLWmDygJnT020QnmULuj8t
+	J+I3yQxx4kZ/9AsXgzSDg5tl0Sw==
+X-Received: from dybnq7.prod.google.com ([2002:a05:7300:e507:b0:351:4a2a:1ece])
+ (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:693c:830d:b0:386:c4bd:7ff0 with SMTP id 5a478bee46e88-3875212957fmr3140504eec.13.1796425830959;
+ Fri, 04 Dec 2026 15:10:30 -0800 (PST)
+Date: Fri,  4 Dec 2026 23:10:24 +0000
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -96,26 +75,149 @@ List-Subscribe: <mailto:io-uring+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204231030.3815575-1-almasrymina@google.com>
+Subject: [PATCH net-next v5 0/6] net: devmem: support leased RX and TX queues
+ on netdev unregister
+From: Mina Almasry <almasrymina@google.com>
+To: netdev@vger.kernel.org
+Cc: Mina Almasry <almasrymina@google.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	linux-kselftest@vger.kernel.org, Stanislav Fomichev <sdf.kernel@gmail.com>, 
+	Bobby Eshleman <bobbyeshleman@meta.com>, Nikolay Aleksandrov <razor@blackwall.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, David Wei <dw@davidwei.uk>, 
+	Pavel Begunkov <asml.silence@gmail.com>, Jens Axboe <axboe@kernel.dk>, 
+	Weiming Shi <bestswngs@gmail.com>, io-uring@vger.kernel.org, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+
+Support leased RX and TX devmem bindings when either the virtual device
+(e.g. netkit) or the physical backing net_device is unregistered, using a
+single-device design that resolves leased RX queues to their physical
+device and physical RX queue indices at bind-rx time:
+
+1. Introduce netdev_lock_if_alive() and guard leased-queue operations
+   (netdev_queue_get_dma_dev(), netif_mp_open_rxq(),
+   netdev_nl_bind_tx_doit(), and __netif_mp_close_rxq()) against a
+   physical backing device that has entered unregistration.
+2. Fold net_devmem_lookup_dmabuf() into net_devmem_get_binding() so the
+   xarray lookup, validation, device check, and reference acquisition
+   run under a single rcu_read_lock() section.
+3. Resolve leased RX queues to phys_dev and phys_rxq indices once at
+   bind-rx time while holding netdev_lock(virt_dev) ->
+   netdev_lock(phys_dev) continuously across DMA lookup, dmabuf mapping,
+   and queue opens, storing phys_dev in binding->dev and phys_rxq in
+   binding->bound_rxqs and clearing rxq->mp_params centrally in
+   __netif_mp_uninstall_rxq().
+4. Update net_devmem_dev_unregister() to synchronize with in-flight TX
+   net_devmem_get_binding() lookups via a single synchronize_net() and
+   unmap all remaining bindings with binding->dev == dev (including live
+   RX bindings whose close failed) while preserving TX binding->vdev
+   behaviour on virtual device unregister.
+5. Propagate a bool busy flag through memory_provider_ops->uninstall()
+   into binding->rxq_busy so devmem defers DMA unmapping whenever any
+   queue close fails.
+6. Add kselftests in nl_netdev.py covering leased RX validation, RX
+   virtual-first / physical-first / netns unregistration, and TX
+   virtual-first / physical-first unregistration.
+
+These issues were discovered during code review (including Sashiko) of
+the earlier non-leased devmem unregister series and subsequent mailing
+list review, and confirmed by code inspection (not observed in production
+or tested on real hardware). Verified with netdevsim and netkit selftests
+in nl_netdev.py and nk_qlease.py.
+
+v5:
+- Rebase onto latest net-next/main.
+- Drop v4's dual-device bind_dev/map_dev split in favour of resolving
+  leased RX queues to phys_dev and phys_rxq at bind-rx time while holding
+  netdev_lock(virt_dev) -> netdev_lock(phys_dev) continuously (Willem).
+- Replace netif_lease_valid() with netdev_lock_if_alive() and guard
+  netdev_queue_get_dma_dev(), netif_mp_open_rxq(), and
+  netdev_nl_bind_tx_doit() (Paolo).
+- Clear rxq->mp_params centrally in __netif_mp_uninstall_rxq() and
+  propagate a bool busy flag from netif_rxq_cleanup_unlease() through
+  memory_provider_ops->uninstall() so devmem defers DMA unmapping on
+  busy queue close failures while still unmapping on phys_dev unregister
+  or binding free.
+- Preserve TX binding behaviour when the virtual device unregisters
+  (clearing binding->vdev without tearing down the underlying physical TX
+  mapping) (Paolo).
+- Expand nl_netdev.py selftests with negative leased-queue validation,
+  netkit netns exit teardown, and TX virtual-first retention checks.
+- v4: https://lore.kernel.org/netdev/20261120045918.1239746-1-almasrymina@google.com/
+
+v4:
+- Rebase onto latest net-next/main.
+- Fold net_devmem_lookup_dmabuf() into net_devmem_get_binding() under a
+  single rcu_read_lock() (deferring net_devmem_dmabuf_binding_get()
+  until after all checks pass) and update net_devmem_dev_unregister() to
+  use a two-pass loop with a single synchronize_net() after clearing
+  NET_DEVMEM_BINDING_LIVE and before unmapping bindings with
+  map_dev == dev (Paolo).
+- Document issue discovery, validation, and testing in commit messages
+  and the cover letter (netdev-bot+sinfo).
+- v3: https://lore.kernel.org/netdev/20261115022607.348112-1-almasrymina@google.com/
+
+v3:
+- Rebase onto latest net-next/main.
+- Add netif_lease_valid() helper and keep lease validity checks in the
+  lease-aware callers (netif_mp_open_rxq(), netif_mp_close_rxq(),
+  netif_rxq_cleanup_unlease(), and net_devmem_bind_dmabuf()) rather than
+  inside __netif_mp_open_rxq() / __netif_mp_close_rxq(), and document why
+  mp_params is cleared directly when !netif_lease_valid(dev) (Stanislav,
+  Sashiko).
+- Guard the bound_rxqs loop in net_devmem_unbind_dmabuf() with
+  if (binding->bind_dev), keep the !netif_is_queue_leasee(dev) guard in
+  net_devmem_dev_unregister() in patch 4/6 until patch 5/6 resolves
+  binding->map_dev to the physical device so the series is bisectable at
+  every commit, and document the use-after-free in dma_unmap_sg_attrs() on
+  physical netdev teardown in patch 5/6 (Sashiko).
+- In nl_netdev.py, verify dmabuf and lease on the physical queue after
+  binding, skip when queue_create returns EOPNOTSUPP, probe the physical
+  device on EOPNOTSUPP so a broken lease lookup is not masked as SKIP, and
+  clean up nk_ifname between loop iterations (Sashiko).
+- v2: https://lore.kernel.org/netdev/20261108055809.2122934-1-almasrymina@google.com/
+
+v2:
+- Split patch 3/4 from v1 into 3 smaller commits (patches 3/6..5/6).
+- Clear rxq->mp_params and return 0 in __netif_mp_close_rxq() whenever
+  dev is already unregistering, avoiding queue reconfiguration on an
+  already-shut-down map_dev during cascaded lease teardown (Sashiko).
+- Drop unnecessary xa_erase() in net_devmem_unbind_dmabuf() and use a
+  local map_dev variable in net_devmem_get_binding() (Stanislav).
+- Restore ASSERT_EXCLUSIVE_WRITER(binding->bind_dev) in
+  mp_dmabuf_devmem_uninstall(), drop redundant bind_dev->reg_state check
+  in net_devmem_bind_dmabuf(), and expand commit message rationale
+  (Dragos, Stanislav).
+- v1: https://lore.kernel.org/netdev/20261103232659.1340283-1-almasrymina@google.com/
+
+Mina Almasry (6):
+  net: guard leased queue ops against physical netdev unregister
+  net: devmem: fold net_devmem_lookup_dmabuf() into
+    net_devmem_get_binding()
+  net: devmem: resolve leased RX queues to physical device on bind
+  net: devmem: synchronize and unmap all device bindings on unregister
+  net: propagate busy status on memory provider uninstall
+  selftests: net: add leased devmem RX and TX netdev unregister tests
+
+ include/net/netdev_lock.h                |   9 +
+ include/net/page_pool/memory_provider.h  |   7 +-
+ io_uring/zcrx.c                          |   7 +-
+ net/core/dev.c                           |   2 +-
+ net/core/dev.h                           |  13 +-
+ net/core/devmem.c                        | 114 ++++++------
+ net/core/devmem.h                        |  12 +-
+ net/core/netdev-genl.c                   | 144 +++++++++++++--
+ net/core/netdev_queues.c                 |   7 +-
+ net/core/netdev_rx_queue.c               |  60 +++---
+ tools/testing/selftests/net/nl_netdev.py | 223 ++++++++++++++++++++++-
+ 11 files changed, 477 insertions(+), 121 deletions(-)
 
 
-On Thu, 03 Dec 2026 12:38:24 +0000, Pavel Begunkov wrote:
-> dma-bufs follow different synchronisation rules comparing to normal
-> memory, the user accessing it must use proper API like
-> DMA_BUF_IOCTL_SYNC. Don't sync dma-buf backed buffers with the
-> dma_sync_*() family of helpers.
-
-Applied, thanks!
-
-[1/1] io_uring/zcrx: don't sync dma-bufs
-      commit: 7e3dc305a86e40ce1f9cd926ecd06d339468f5cb
-
-Best regards,
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
 -- 
-Jens Axboe
-
-
+2.56.1.915.g69d5ec7298-goog
 
