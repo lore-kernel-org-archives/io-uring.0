@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351735;
-	b=crxzUYMXAjFW1NlI75vyi4EV0JnEhq489j5BZ9r5wH8gCgq/vBrHuT3PWaKO65v9LMzy
-	 r3NLjLF4zDHd2HORZDFcPmPqOMPTQAopfylIL/ULPFDKtCSmaS9QlyOeu4Vji1nEl7WuO
-	 E4IgbOoA8P4qIcrKBELPZWbMYqHMQTGykRCb3O67JC2Pc2xNH39wofIzZ258ynfiysWw2
-	 BkxtczW9ebhOKBUX3r2IiSd+zExC2uCmiYjP+rNUk7j09Mq0Q1k3UlzIIv/0n4sLdoZV6
-	 iVy3xi6pYEW8Iue0pNnB/Ex/wFERhcDrVnOlG686Nw+n6n3+WFW5rlNOPe/FZujGueg==
+	t=1796370190;
+	b=M5GR+v1+msDmHou7N9BHky1ShIjjN4rLR5cXlyzJwMHdlIce9pN+IFLMjbDq6OyQCzHH
+	 mHM2MxR8s7wmrItUqCgiAMnYQ1wPhaKbu23nRnp9I5yl4UTmWAk4bXJDXVuSK8mOGBHNL
+	 +GVnqE8p5jLKB4ffuAZvOkFTZ+Cc29xPAesSlINX05TCqIZfLqwG7jJJ0bduOrc7yEs0k
+	 LMjFLzgFiiuadDPgjfXIZBz2HAk508f1O2jW6Vz8UoFqwNKXZTBvvk1TPKi8EZtQ+tGOC
+	 ZpPsUkgrgZYjS0PnJ1TEzcQDkplCVJvV1J+ICFIu8TVixN8h37CYb4A0DGtrCFAJ2VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351735;
-	h=DMARC-Filter:DKIM-Signature:From:Content-Transfer-Encoding:
-	 Message-Id:User-Agent:X-Original-From:Content-Type:References:
-	 X-Lms-Return-Path:Date:Cc:Subject:Mime-Version:Content-Language:
-	 In-Reply-To:To;
-	bh=j25ZnPA2yqW6cQ+TP3xBzLd3zxT6jTmWZgWCAkE0cHA=;
-	b=Ch6cWBoqluewMah59YiAZeLpig8Xoak9F16GK0QFY/4bIDqtf0qa8BBqjqvXtwRwdjf9
-	 y6ee6B5U9DjuLFmzT59RfMchjANzcaE+lnpAo+Kvw+CRbYPKB4ZuNqbNNsTAi0BZb76ix
-	 KZ0uvmU0gewpf3kVA4TC8+nDKQUSuNaazAQAxZ2/ENgW09yPJW5MYn7XTq3WuQn/ttjmr
-	 twlhAs3sN2Xtc2K3/NYg9orYzUSAzWnin+B2tAJ91UkkatlcBer9hlKphkXtFZ9O6UKfA
-	 bkajmZHMmNcq9+6weiz88jpuDWqaDyt0oY1x/BrXI6idec62IgnUBITcuNhNaLcJsXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370190;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
+	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
+	 X-CFilter-Loop:X-CMS-RootMailID:References;
+	bh=qwJHAKdQp73bahtzQD+Pw85HwxyPx7qgoAm7GTk2Zj8=;
+	b=zjnEGanjgvAPrztlJPpU8isTTjvbLLLLlWDRRC98/XJoZwo51G2rS1HrXLCFZZHQGEfn
+	 o7YGzOqqkM5WkHbmP5TRhCvTz7LjdLD0RI4zTUAZ5Mm4qT/V+Ri1ffxBykLXA+JN31n/0
+	 8hlYaR+0UFB7vb/YhF1dvgwziYPBXh/GiwwOQ8zKmjOg3SP57Jv3BAA+OUDaIp8NyBj/Y
+	 m9+u+0mVTyVMj04a5e9gIyF45CiBQlc8+nKWa6Qmw+pFafOQ71zqg+Cq5Vt6+hWQPf73x
+	 8sDETTEZ1jPX0N0hoS5yXF/BYuDIg78SvVA2oTpJm6b6tbnjN91mCC0V8TCkmAtuGXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=QiSi7p1h;
-	arc=none smtp.remote-ip=209.127.231.114
-Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=fAtWSAlG;
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E63606A322
-	for <io-uring@vger.kernel.org>; Fri,  4 Dec 2026 02:35:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5E63606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95960606A333
+	for <io-uring@vger.kernel.org>; Fri,  4 Dec 2026 07:43:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95960606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=QiSi7p1h
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796351728; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=j25ZnPA2yqW6cQ+TP3xBzLd3zxT6jTmWZgWCAkE0cHA=;
- b=QiSi7p1hJvqarqsDCHWNUqDkMQ17qN1Wilc+mnyKTbEcEdUJRCyUZ4L/YgGrvppzW4+WiF
- t7kxLICik0Gv0gdP4pRC3jRgC4hbFC8ifBVX7kVdBIuJxG06/w4q6UiS6jteXZqyBON0ai
- jlHr2KL407DJCOK+/TrDnBHBWbHGXyALYnpCBmnz9zRz2P/9vIGz5Pvu715nfOOYSuJiy0
- ENMJgfJbd+BlZT99M/jfjQLXlmuTqWx+Qv2Ogngt0WAwmwV81xJmERX8pVYYQc9lqtKUwn
- TboAQIojoALbqyn5Hg10AmFNEW31X8vN0nNS/QXzQjlnrxhOyerXwseejB6ZPQ==
-From: "Diangang Li" <lidiangang@bytedance.com>
-Content-Transfer-Encoding: 7bit
-Message-Id: <e2d9424d-37a3-4d31-85d9-141e93fb0504@bytedance.com>
-User-Agent: Mozilla Thunderbird
-X-Original-From: Diangang Li <lidiangang@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-References: <20261130072837.4191677-1-diangangli@gmail.com> <20261130072837.4191677-2-diangangli@gmail.com> <bd9b1fc4-a3ec-4b2c-b041-fe3acd9efdf7@gmail.com>
-X-Lms-Return-Path: <lba+26b1226ee+671451+vger.kernel.org+lidiangang@bytedance.com>
-Date: Fri, 4 Dec 2026 10:35:15 +0800
-Cc: <io-uring@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 2/2] io_uring/rw: honour RWF_NOWAIT when a dma-buf map is missing
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=fAtWSAlG
+Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261204074300epoutp02ec96b88e661b7fc01c9582acd9835f4b~t-Sl2M7ot1285612856epoutp02I
+	for <io-uring@vger.kernel.org>; Fri,  4 Dec 2026 07:43:00 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261204074300epoutp02ec96b88e661b7fc01c9582acd9835f4b~t-Sl2M7ot1285612856epoutp02I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796370180;
+	bh=qwJHAKdQp73bahtzQD+Pw85HwxyPx7qgoAm7GTk2Zj8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=fAtWSAlGs+F57S6VlWRUzf/HKOAMCDo3nMARrZ8YkT3GDq9kclaS9BEMw7A9i5K6Y
+	 ocZ//GIi+bXyNAUouug8dR1bu99eyimz52brf4zrb1xLgqMI+JqfLC1KHIHXrOvFd/
+	 ppN/FRVwSkgTZ0C8iKbilVVSApTXsdkjRU5S7zIM=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
+	20261204074300epcas5p2c9225ac5b2fc4e9b8131397a33e95093~t-Slh26ZD0479804798epcas5p2A;
+	Fri,  4 Dec 2026 07:43:00 +0000 (GMT)
+Received: from epcas5p4.samsung.com (unknown [182.195.38.86]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jgk4M3vxbz6B9mK; Fri,  4 Dec
+	2026 07:42:59 +0000 (GMT)
+Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261204064341epcas5p1f7e5cfe690bbaabe97ae1fe5f69e2760~t_ezN41SW2827828278epcas5p1I;
+	Fri,  4 Dec 2026 06:43:41 +0000 (GMT)
+Received: from localhost.localdomain (unknown [107.99.41.245]) by
+	epsmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261204064340epsmtip24209135074b2804056851e00b1819c52~t_eySRT5o2239222392epsmtip2F;
+	Fri,  4 Dec 2026 06:43:40 +0000 (GMT)
+From: Anuj Gupta <anuj20.g@samsung.com>
+To: Yun Wang <arsenova@a7snv.com>
+Cc: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>,
+	Hao Xu <haoxu@linux.alibaba.com>, Mengmeng Zhao <mengmeng.zhao@linux.dev>,
+	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] io_uring: clear REQ_F_FORCE_ASYNC when reissuing a
+ request
+Date: Fri,  4 Dec 2026 12:12:43 +0530
+Message-Id: <20261204064243.2668383-1-anuj20.g@samsung.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261129183214.3303492-3-arsenova@a7snv.com>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -63,39 +79,19 @@ List-Subscribe: <mailto:io-uring+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Language: en-US
-In-Reply-To: <bd9b1fc4-a3ec-4b2c-b041-fe3acd9efdf7@gmail.com>
-To: "Pavel Begunkov" <asml.silence@gmail.com>, <axboe@kernel.dk>, 
-	"Anuj Gupta" <anuj20.g@samsung.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261204064341epcas5p1f7e5cfe690bbaabe97ae1fe5f69e2760
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261204064341epcas5p1f7e5cfe690bbaabe97ae1fe5f69e2760
+References: <20261129183214.3303492-1-arsenova@a7snv.com>
+	<20261129183214.3303492-3-arsenova@a7snv.com>
+	<CGME20261204064341epcas5p1f7e5cfe690bbaabe97ae1fe5f69e2760@epcas5p1.samsung.com>
 
-On 2026/12/3 23:07, Pavel Begunkov wrote:
-> On 11/30/26 07:28, Diangang Li wrote:
->> From: Diangang Li <lidiangang@bytedance.com>
->>
->> On nonblocking issue, io_attach_dmabuf_map() returns -EAGAIN if no map is
->> available. This happens before io_rw_init_file() sets REQ_F_NOWAIT, so
->> an RWF_NOWAIT request is punted to io-wq and can block instead of
->> completing with -EAGAIN.
->>
->> Set REQ_F_NOWAIT on this path to prevent the retry. Requests issued
->> directly from io-wq can still create the map in blocking mode.
-> 
-> I'm curious, are you using it for something with nowait? Async with
-> nowait is a bit of a debatable topic, so I was wondering what's the
-> use case.
-> 
-
-Hi Pavel,
-
-No real use case yet, I just spotted this while reading the code and 
-writing some tests. We're looking at io_uring dma-buf for GDS-like 
-workloads, though we'd still need ext4 and nvme-rdma support before 
-using it for real.
-
-So it was just a consistency fix. Happy to keep it as-is, fold in Anuj's 
-change for v2, or just drop this patch if you think it's not worth 
-bothering with.
-
-Thanks,
-Diangang
+Looks ok to me:
+Reviewed-by: Anuj Gupta <anuj20.g@samsung.com>
