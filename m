@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512251;
-	b=TR2BFqdI+uEVAGeshHowiRnpuHPy/7iyq6zxi6QNE37HsUlbRaUHGjoZRC/G/vq0QXNx
-	 739SPRRl1rfM5s8KMYRFn2+0uTj+Jg4RXR77Tv+I9MyKvtljIR/6RS79zm2C/sZbdGj+9
-	 s+h/02r677pQrtdBakoVuSUekBlNe6u76RsjsWYynXRanEvWYKf9UeZwOcNCQiy9TmGWa
-	 owWKSYbtRnn6uodtGUswQbBHRD/IZ9DTaW0+/oc0D9Xl0EiAXeqWBqV7pdHwNyieeT0W3
-	 H7zOoNR4Si3RpQj3qDkbPElpVEvdNccUCBzPCyOme82XiAYzQDV/gFrZ+2K53Hipt5Q==
+	t=1796512253;
+	b=lrF05EZ6Ys3iP7yCYBNm3O43bRnkk4uJr9OEKKDgn4UW2VDyRupPDzoAegvGNjyqV0L7
+	 iZmibFV6qUUfD++HZjY8qAUUlVYL1bzc2z1b3mLFFzZ0eqYQIPjt88UGFX5GU+Mxtmkwx
+	 jZ4qtYiyY7v5B/WWUVOnUjewDCKoEhvqYEefYSu7YglDxVhT42pNi6RG4OQ8BvX3+iFyO
+	 Okd1zMYFDEul4qEZ+8+Yvk15X9JpnzR19fQ7AM1UScBEsBsFXm+hsf7M8h4td1vhwINMe
+	 TkBV8ERyTuF8S0HC6sbn7bYgFugGdOIpIWeLe4eiTdSp0a1BKD99kZuhc5ig5KlkPuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512253;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NwPK6diCbtvWSwJ5/u6TE4ZlvcPH4Ni1z+9q07mclts=;
-	b=p/b27eVMUW6rUi8s6fqgPOL+f2VdGDpZB6V22CtyW/4OGXIs8tR3hFGc6YszwvEp+bOG
-	 LL/A7Ai84NMv76WmIRfCjhBcJ9Urf39bAgLYNa+DOkjbvQ6PBWlvSq/69fEHiP9hqQ4WQ
-	 Ynva9W6LwHYNUgJqBQkDlxXHJLIKybmuJkO01/r9wuC5DpGtDkbCITbVVSm49oHLqtyw6
-	 Ya66iXJNbUNHNgEgeidTMQ3C2gKKvrWJb7GFGFf026ldNr5ILQ1P23crwnrEbdYFUyaXy
-	 5p1B5ZLF8NmHJABNBI/eSTbtZyW2McdqgATNcTbRbu61rjrgP4DFJNprnROp/9V5/TA==
+	bh=5JORpzL/XndRXjzy6iGQkrA6QJfbFIt/i5d0QCxnltw=;
+	b=v0TW2UFcEgU+jZLYxs3SK4F34gy0mgwFIKP0QIlxEYK1xmT3SlJjcmEhm9FcxCTLO7vr
+	 MHPc/g0lwj8kGlpzEaEHM/Sz4LsvRd5CJBxZLGQ/cJbypOdktdiK/r7Z8FTPy9cdzfogi
+	 m2gaBWni2mL8nmD3BgZM+PkKCaEeomhVY+Mqjxozpe+u6SiK1IxFtHhv+om1ECvJqw8qN
+	 yN9gMiH8Mzfp9vpn/n7d0uSOPN+/Z8IL37Soq4ripKyBmPc85+hTtjy4ameiaBUYXGWMh
+	 ToaUFDsVdFBIJRAh+knDvu+zr4RfyHxramB3bjQM5ADbw7k58N4j99BdVkRlfdtxTcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=aZBenUXH;
-	arc=none smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=X0evGgKG;
+	arc=none smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3662D606A322
-	for <io-uring@vger.kernel.org>; Sat,  5 Dec 2026 23:10:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3662D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647A2606A322
+	for <io-uring@vger.kernel.org>; Sat,  5 Dec 2026 23:10:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 647A2606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=aZBenUXH
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-843b6f8e2c7so3244372a34.1
-        for <io-uring@vger.kernel.org>; Sat, 05 Dec 2026 15:10:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=X0evGgKG
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-86298f9267fso1285157a34.0
+        for <io-uring@vger.kernel.org>; Sat, 05 Dec 2026 15:10:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796512250; x=1797117050; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796512252; x=1797117052; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NwPK6diCbtvWSwJ5/u6TE4ZlvcPH4Ni1z+9q07mclts=;
-        b=aZBenUXHbJ9xlZtV0Wxp+Qsy/aKfvT69hPhuzmmwffECsotLP7KKvZ+DHEexwT5D6c
-         exGAzVl6DTE/JEqMQBVkGRzGFEhYVm1+XEzQmpmjl7FjHU/+1amwW1VHn/s6oEn+12xV
-         DKbZbnNp3rRu6iubyUrJjgqG2wE5bPw/ZOfk3ehe24kg3P/VvIvVqYwYii1oDb7ziez9
-         klQ4lzlQ20kXCVtB73tJxPBRwiD0Sb4BfMgC/ZuUJzvK2F6TnBqOZURDbmrtpL81HPxU
-         4viCem78uShS6ZCnKiwCjUX/cg9FrN/1Y/VUlNR7zAnssNIF3c80SvPyZ/AZp1sx4p+S
-         KNxQ==
+        bh=5JORpzL/XndRXjzy6iGQkrA6QJfbFIt/i5d0QCxnltw=;
+        b=X0evGgKG9K4g3OH7aPFrDfFhjNDyAIb6k64uTcEIbew9IXDdA6FP8q9U4Ex4WKoWpl
+         CVbNq8nu0j2yui6tRk/4yjlHjfw3CGSq9k3Pq/9CNMC1oTN/D5wz5gOul/bvlp10Rhjh
+         e6eDliBU7LQwXmjtxdTEiz3GZPyUbFWhrqMy0EEHwh3Ubjz4h/DxsOovCeWS85UDwPfm
+         dppG0/jkBUBI3iosUn6OeYAp9EcvVpiZHiWVPWVTGzuaCrCgLx3QFdAMN1PG2o1xXJbd
+         jnhi0qXt59cvdLIHacGPL/RDk+9EZrGWuXpAx8pVEMNTRduLADJce7uqtNp+8bd7C7FF
+         fRjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512250; x=1797117050;
+        d=1e100.net; s=20260707; t=1796512252; x=1797117052;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NwPK6diCbtvWSwJ5/u6TE4ZlvcPH4Ni1z+9q07mclts=;
-        b=wyMrloN92XXYfxEqO4cptQgdB7Go27qZ+2CmBaoN/Xv3fNMxw+uk3XAg4bDT5pLgXj
-         TmXnIxpWvgx0fTrm084jCVYqD2g+esBYPOImfrB2lcOoHoBmKTO2UYmnemjz5yjMHMkb
-         DwsJ+uDXU9JUYydF246P7SmYJcL/ulLtkojWWcIYxYXURuf0VPAAUISpkC6EbY5RSvKC
-         CReyPUFIj24DMGsWN9Dwv7LjggtRG4IBnGSXnWiA9jiYa0z/0fvDgdPA8vL4m5gEwAEI
-         IsW+wjoWGS8tg1BQNbaQtrXKLFyU4saYLvl1VqDE9DEPLthc4A7h+RiMyUwIvDOUbXZp
-         cZdA==
-X-Gm-Message-State: APuU4Z9q3USTLETO1vsjOdQdq5kcpQcDGkXX903jJPm2DJxQmRI7QhoZ
-	/H/jkAtvIJA4i0FrB5JsDJN41rJg4cSxMVjgDn40T4IrZCFuAmegbcUlXwAZ1/wSKZE=
-X-Gm-Gg: AZFdTZdF01q4Ff4/QwJu4ysvQ7veSCW0e6T+6eIljvJ5FIzTE+CAP0WMbXgJUywY5wU
-	hCqDOsaR6AnfIxEy7UDfdBl1HK1TMy3JwMMayCp+Hlh3TmgJwohCPzSOZ5WBGwjzdHvH7EnP0hi
-	Ljlk0nnBPXxqxo6t+jI4YbXx5dgUNzVWTvOs33tWkfDPkeF6nazdoiDwv2Wu30ujhbjX0ra07iB
-	pf/K+Ur98Ee3Gg44d56XQVcesKHircX9lyQ3Mi1wIaXxc3NG0UpBIkvrD23SDBIz1vnwionDcft
-	57v/2QUPqHv4cJgnS7Cr/G2dWluCGMwQM1Cfy5bJwwom5MsUCL9+3JO0HynyhmvPRfHN4vMI17J
-	89ETqGNa78UjoM3B7zHdzAat98NSonG0EImd3qiLqkBqBioYjlPDbnVd67QrD+axPhmVXCm9Aab
-	kgEu5rxEPuEVTyaSap5/2TOOm/v8ysu07DN/8C0jb+fRomW1ghSBm4xzfsVmq0I1IAzI6C13Pnd
-	d4aC+pBER0Hm0wTY+FojtjbL69Fnz/No2pqr1E/LtUXpyJn3KvBmj3HTx9cZzltbyzYtqvaurdn
-	rZ9l0TJMAnixQ81opvVNrcywM1vCoFAV7nhhBnq6jxunaZ0vJzb+B57X2SI2cYVshZi1JjS4BPQ
-	/R9AjZEMUJcHzX0mYS8gQBEJGA1aZJ7pmuYde
-X-Received: by 2002:a05:6830:3155:b0:822:6f0d:d04d with SMTP id 46e09a7af769-863f89a54c7mr6150397a34.16.1796512250252;
-        Sat, 05 Dec 2026 15:10:50 -0800 (PST)
+        bh=5JORpzL/XndRXjzy6iGQkrA6QJfbFIt/i5d0QCxnltw=;
+        b=pc5fOQlBecZ+VpWJaxWJOlla8dazeLjBwT5G6atzLUtLlnSST89tcE9/OWpg6ZB3KR
+         16x1YSUGTQg6SNh+q5Rp5Ldt0VzpGGL+bkkM6iHIsuvyFtqaLcSdCNZm1K/90gMxmqhZ
+         g6JH7jagjfWHONbhwVt6rFx7Y7D9oJxEnQesgQ8hII+ZVlfu7Rlm7BBrhKg8qaFSo8Mx
+         Z7LdxhDX/bDXA9RBRQjLv8co8CCmdLcvLfFYpOHjw37jLupmThoE/UyhpIt4h5i4Cnps
+         SustigiC2aq7Z3V/3XiBG5bwRTDYiVkpLJB+PjCAbKR1+KmIfJMW2xHKLg9OzoVkbBx1
+         slbw==
+X-Gm-Message-State: APuU4Z9JY38fRbqvnMQiay3xbWNusBvMzorPOxCVpz+1Y5mu2T0u+CqF
+	x0ka1+gDNS5bPkXQlLfB8CCBr4SQxuxaCpG8JU27vJl9H60yC1cRwUDetaqroR8v3gM=
+X-Gm-Gg: AZFdTZe2ZIBVRv9JKfSioR0eXlEc3htoDTUfyn5ZOuL5mAyuA6x82y6EVJG+mw+Sjvo
+	Xhbus6OAAAXw2sbhRyVsmaLumHjqC7yTbwyfLJ5o8CpU6AEBum2h6ChYNO/cClCxo5r+keAXKbL
+	w2fk9f/o8aBFeEPoz+Q9D7wWcq+8x6qDguoKaJOkEDuLt5hmPX8MSPeTCKH8hCDi1WcIQ8oHekw
+	U+5yl6vVLUFCDRicvhd26YWowIv/RH2v2rvOpZ+H7rZ4YbMqlLpktKfCvloC9zBpo16fRxiGz03
+	fqhrNgcIGR3R6iZc6vBXuuffFg7LKtV/HYopI43TeTBXfUywIub+X/5vSDqwo3gZVoOnpatD43n
+	YIqk5gOkJfLOT1NiTCSem5E0MJr3SFenvmCH7dbPqBhbirUpfJft+FDgDBrlvvJjJKTyBg+r8sa
+	YVIqvGgFves0/KgynBfzunpGG5g9rfMU1u5WqRZHebZQIaEGhJT46ydU5ZYMXfvW6WMbodJ9qUq
+	xxM2xh7xHE3Wk9xR3ZHgGHrpadjmRPjhNqdyzjKwcaqL46+aVbGX+iOY3fW1s6tnj0BYh7BPKOy
+	9twgz+Elg6w8KGlloy8W79cgesU3rnBmk6WIXfzpvuMoHXE7VjnSrxaSRNcKOgT6C3IOc6Nn4bo
+	UlFyqhvmfv8Gv8fbWenN5xHbdZkBCGrPs5q7b
+X-Received: by 2002:a05:6830:2b08:b0:862:bda5:b876 with SMTP id 46e09a7af769-863f89eb9a8mr7266867a34.12.1796512252371;
+        Sat, 05 Dec 2026 15:10:52 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm6309624a34.16.2026.12.05.15.10.28
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm6309624a34.16.2026.12.05.15.10.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:10:29 -0800 (PST)
+        Sat, 05 Dec 2026 15:10:51 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.1.y 8/9] io_uring/cancel: always walk links under timeout_lock
-Date: Sat,  5 Dec 2026 23:10:11 +0000
-Message-ID: <20261205231012.3977993-9-axboe@kernel.dk>
+Subject: [PATCH 6.1.y 9/9] io_uring/net: restore the cmsg buffer on recvmsg retry
+Date: Sat,  5 Dec 2026 23:10:12 +0000
+Message-ID: <20261205231012.3977993-10-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205231012.3977993-1-axboe@kernel.dk>
 References: <20261205231012.3977993-1-axboe@kernel.dk>
@@ -101,79 +101,90 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-Commit a6b53de207d3472f209e71fd4990be3dd3133d1f upstream.
+Commit 437e79d6a2a7aba81d56c11198576a72574e6d52 upstream.
 
-The exit of a single thread that races with the close of its
-IORING_SETUP_DEFER_TASKRUN ring can cause a use-after-free of a linked
-timeout, if io-wq is the first to issue the request that the timeout is
-linked to.
+A single-shot IORING_OP_RECVMSG that is retried after -EAGAIN can report
+the control messages of the failed attempt, and hide those that came
+with the data. On an AF_UNIX stream socket with SO_PASSCRED, the caller
+gets SCM_CREDENTIALS with pid, uid and gid 0, and never sees the
+descriptors that an SCM_RIGHTS message installed.
 
-When io-wq calls io_match_task_safe(), ->timeout_lock alone protects the
-walk of the link chain against the removal of a linked timeout. The
-function takes the lock only if the head has REQ_F_LINK_TIMEOUT. But the
-first issue sets that flag. If that happens in an io-wq worker,
-cancellation can find the request as the current work of the worker
-before the flag is set:
+io_recvmsg() passes the msghdr that was set up at prep to each attempt,
+so a failed ->recvmsg() has to leave msg_control and msg_controllen as
+they were. recvmsg(2) doesn't depend on that, since it copies the user's
+msghdr for each call. unix_stream_read_generic() calls scm_recv_unix()
+whatever its result is, with a zeroed scm_cookie if the queue was empty,
+and put_cmsg() advances the control buffer. ____sys_recvmsg() then
+counts the reported length from where its call started, but the caller
+reads from the head of its buffer:
 
-    io_match_task_safe()          io-wq worker, timer, task_work
-    ====================          ==============================
-    REQ_F_LINK_TIMEOUT is clear
-    io_match_linked()
-      req = head->link
-                                  __io_issue_sqe()
-                                    __io_prep_linked_timeout()
-                                    io_queue_linked_timeout()
-                                  io_link_timeout_fn()
-                                  io_req_task_link_timeout()
-                                  __io_req_caches_free()
-      req = req->link
+    msg_control = C, msg_controllen = 64
 
-The fix used here is to take ->timeout_lock for every walk, whatever the
-flags of the head say.
+    first attempt, the queue is empty
+      put_cmsg(SCM_CREDENTIALS {0, 0, 0}) at C
+      msg_control = C + 32, msg_controllen = 32
+      return -EAGAIN
 
+    second attempt
+      cmsg_ptr = C + 32
+      put_cmsg(SCM_CREDENTIALS of the sender) at C + 32
+      msg_control = C + 64, msg_controllen = 0
+      put_user(msg_control - cmsg_ptr = 32, &umsg->msg_controllen)
+
+The fix used here is to save the control buffer before each attempt, and
+to restore it if the attempt fails with -EAGAIN and will be retried.
+
+The tradeoff: with MSG_WAITALL, a retry whose control buffer the failed
+attempts had used up went on after a short receive until the data buffer
+was full. It now completes short, as every recvmsg with a control buffer
+does since commit 78d0d2063bab ("io_uring/net: disable partial retries
+for recvmsg with cmsg").
+
+Fixes: e54937963fa2 ("net: remove cmsg restriction from io_uring based send/recvmsg calls")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.1 has io_match_task_safe() in io_uring.c]
+[axboe: 6.1 retries through io_setup_async_msg(), which copies the
+msghdr on the first -EAGAIN. Restore the control buffer before that
+call]
 ---
- io_uring/io_uring.c | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ io_uring/net.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 3ccc108cf835..3464997b90a8 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -187,6 +187,7 @@ static bool io_match_linked(struct io_kiocb *head)
- bool io_match_task_safe(struct io_kiocb *head, struct task_struct *task,
- 			bool cancel_all)
- {
-+	struct io_ring_ctx *ctx = head->ctx;
- 	bool matched;
+diff --git a/io_uring/net.c b/io_uring/net.c
+index 78ae996840c2..4e06ecbf00ac 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -779,6 +779,8 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 	int ret, min_ret = 0;
+ 	bool force_nonblock = issue_flags & IO_URING_F_NONBLOCK;
+ 	bool mshot_finished = true;
++	void __user *control;
++	size_t controllen;
  
- 	if (task && head->task != task)
-@@ -194,16 +195,13 @@ bool io_match_task_safe(struct io_kiocb *head, struct task_struct *task,
- 	if (cancel_all)
- 		return true;
+ 	sock = sock_from_file(req->file);
+ 	if (unlikely(!sock))
+@@ -826,6 +828,8 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 		flags |= MSG_DONTWAIT;
  
--	if (head->flags & REQ_F_LINK_TIMEOUT) {
--		struct io_ring_ctx *ctx = head->ctx;
--
--		/* protect against races with linked timeouts */
--		raw_spin_lock_irq(&ctx->timeout_lock);
--		matched = io_match_linked(head);
--		raw_spin_unlock_irq(&ctx->timeout_lock);
--	} else {
--		matched = io_match_linked(head);
--	}
-+	/*
-+	 * Protect against races with linked timeouts. REQ_F_LINK_TIMEOUT can't
-+	 * tell if there is one: an io-wq worker may set it during the walk.
-+	 */
-+	raw_spin_lock_irq(&ctx->timeout_lock);
-+	matched = io_match_linked(head);
-+	raw_spin_unlock_irq(&ctx->timeout_lock);
- 	return matched;
- }
+ 	kmsg->msg.msg_get_inq = 1;
++	control = kmsg->msg.msg_control_user;
++	controllen = kmsg->msg.msg_controllen;
+ 	if (req->flags & REQ_F_APOLL_MULTISHOT) {
+ 		ret = io_recvmsg_multishot(sock, sr, kmsg, flags,
+ 					   &mshot_finished);
+@@ -840,6 +844,12 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
  
+ 	if (ret < min_ret) {
+ 		if (ret == -EAGAIN && force_nonblock) {
++			/*
++			 * Don't depend on the control buffer being untouched, a
++			 * protocol may post a cmsg before it finds no data.
++			 */
++			kmsg->msg.msg_control_user = control;
++			kmsg->msg.msg_controllen = controllen;
+ 			ret = io_setup_async_msg(req, kmsg, issue_flags);
+ 			if (ret == -EAGAIN && (issue_flags & IO_URING_F_MULTISHOT)) {
+ 				io_kbuf_recycle(req, issue_flags);
 -- 
 2.55.0
 
