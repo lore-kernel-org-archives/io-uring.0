@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425838;
-	b=inDNnr8WSnr6ju6FQHn3hIA5kA80Q0sMMecTESg5/J+JADHN1fbrIXi/4rEnmKhBhb1F
-	 3q9flHFwGKEKOpTXn/DGJcVsCri4GvX1LdmpSJiO4PZ/mGRDMu9ihKNfeuhGYf53cJpts
-	 pm9hRedoW6UObM4NvO0rtxfXnYwWfQMj4nnl7FZP6WKb1Z6/WvTfGsXlC21XjEFWcSMrC
-	 70DzRxIFh6iek8UZOf+SolHplZwWtifDSNWuP6igO2Nr6pkX50i/Y8Wst4Q5+ohxm3Kza
-	 eWycP67FkehdluEJ7VCL6C9e9Hio1DfAqv9c7Pwybc0hzBYWzAR7yMEjmzwfU1c/evw==
+	t=1796443739;
+	b=WrWwXioaP2pywo7up9fbhmFbPCNTdTJZSHUnliainxWrtc/Vl1nAuuf37ZH13+93xevj
+	 +pXtI7COsRkp7sM1c0mJqaDyv+pGHxAv3a1lRGP896kZ+URKZ0d2hjX4RCKzy6NGviqc5
+	 +wt90ECkVa5v3SJmoYejvOj11jgHL9aqSyPvPf6llvLr93aLgK9A4IFW/FHDlP73xzela
+	 XZwtTD8ZBsKOurR1Vv1XNe63yxa47blbktRAX+ec4MAchW64NS7ulYbLMqyb/9dR+xlBn
+	 54CPuiR2aBh0sH1ECh5og0e5XKaP7cTWSOMGeEA6hF1BdbPhTtcBHf7OHC8hHqdVo+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425838;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=nXaRxSCqKSuRBV9uVaZSUtVg/L6RcSuphaOqhS/LDWs=;
-	b=Z1EUeW5sAv/cHjf6iMQSP+Ww3pIFebpwwsT7WNd6BF4uBn9shw6tX3S3U7oPkM9tL/KL
-	 Hmok9XNoAceyRFIIrGwueCrk+o2hxsqnl6vbnoqV2N3KANrChMYyvomUmjOc8Pd2v9gWy
-	 TEn4elCLDR+Rly28GmjtzoRGw8pcK07s/6WaDw/BYMEgOEAg6IuGjNdL/92FTEk5+eXDs
-	 cRTdiehpy8vFrA3g1l9J1IprwC2jv1a3StHeqHlaWV1vEH+PYFLgs2sgGgamDlp4DS3QN
-	 ZKelBXtUTneyBtF4v+lFp1943MSqZTyCXUTk8s+mclOZ9M2VwPfideWuK/xQzCE39hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443739;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=r5HKR88JS6B1ky788Y1PISctRPC+K2x5eh1daLJq5O8=;
+	b=j+utQmyScRBMKE/MCyAyGYCWZazajWbY3Nx1VBin/9GadubkPdRmtSDG8JATC31lpzBK
+	 SBEGFitBxf3Ue8IBrt3eZ4ieOKihN+JzxScTgaZWOXmd++KXOiNvHBvkGIZjRSdKUP+Qe
+	 C9MBD3QxIjfAKw2/kSvXKnNZnv6VmBmp/iwyPrQJJWqYyJXiX0opiKid46y/CD3DJbu8H
+	 P9sVtb3ipyuCN/RpRCr0wg+qG+wPatyffYwgk7gqx54CeG6QmzSrj5T2lBc0TWt7U3bL0
+	 pTDwsG/Jmn1YneSo+Y240N7oz+r4CipR9xKjIIU1hdiauT9ZiuPAVlGwbnzueTA7C9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WybKnQze;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="hs89V/br";
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D976606A693
-	for <io-uring@vger.kernel.org>; Fri,  4 Dec 2026 23:10:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D976606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6027E606A322
+	for <io-uring@vger.kernel.org>; Sat,  5 Dec 2026 04:08:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6027E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WybKnQze
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-139b62317d0so4482036c88.0
-        for <io-uring@vger.kernel.org>; Fri, 04 Dec 2026 15:10:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796425837; x=1797030637; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nXaRxSCqKSuRBV9uVaZSUtVg/L6RcSuphaOqhS/LDWs=;
-        b=WybKnQzeBHNR/ve+a8lHNrfwGYIOjDlUwSVHy2bJIj+BGFYtsZRcAJO56U2uFUZzrz
-         +7eNyYAk4KNIReRBTkAWVulIarKmwiiMqcceE8OLyF9DcHhH80c5iMnsGU0KiBg0bE2V
-         QGlMB+qPsDBXqWT1VaOpSp8vD8J5snOjPttNN7Txxh6lrq9sB0MXcoMhRez63dj1A9//
-         Cr6RT21Cq5pgdcLGPAzQ6Ct83eDd0f2hhIfT+aRf68sgNWMrgc0D9O1GjB3sWJm7LKi6
-         dtO6saMT9ghIC1L9CZe/DaXH0/HtzUnTJLPX1Q5j/DGrIkv68s0xi7yMFxgwiPfYikM0
-         EsnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796425837; x=1797030637;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nXaRxSCqKSuRBV9uVaZSUtVg/L6RcSuphaOqhS/LDWs=;
-        b=d2NUvpMkWVwm8RA4fR0rNp2liTagC7PJoQWc3i7ezjqM+6cZTl+h+YzY0MJ0t29HM8
-         lXytdpuKiNsDY/un8YmX7FQvMLq+HTCFUurMkB6PFUpsrGuJT3Bdf699hjriLCtkzZ08
-         6gPZnjNPYvH5b2b8sLaGwrdYvh2xceyOtlLx9IZX/boSWg8VagRIpv6HWm3Vzij/o1q9
-         TYFfH/g3bhTIoNGXXujKc+Po/Ea1o3OkAORrb56c4HTr1RouVbzOF1QUNfYNffu5tE4+
-         UtNfZ/LUABRn/6a4C0A5EuLVO+NKvQAh6eVpUJWKpv1KJKNJJzCHOmOykNilaCwFgOSU
-         1Chw==
-X-Forwarded-Encrypted: i=1; AL+hErHHPgFgm0TrC8y3J5r+Cjj5H0yoCiNR4BFc4BlFaubPhnrRDIQ27l/5MzTEshwa/ryPeLwGWLPw+w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+DQYgPw4X+pg6wptADTloW8oxVdT7rj2aTA7/BxsNNA8+aWHOa
-	BCKXWT3Jbi0xi4eldMpTdLxyGSrs7ysTFCuI6M+W46U0fXUYrOZ9vv29uMfOt4ysuriL8ldmQUP
-	gS/5QAKSOwoBXliO5Kw1FAxWWKQ==
-X-Received: from dlfz5-n2.prod.google.com ([2002:a05:701a:8445:20b0:1b5:d170:5d40])
- (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7022:120:b0:1b5:e9d:c641 with SMTP id a92af1059eb24-1b5d70f2ce2mr4479256c88.18.1796425836137;
- Fri, 04 Dec 2026 15:10:36 -0800 (PST)
-Date: Fri,  4 Dec 2026 23:10:29 +0000
-In-Reply-To: <20261204231030.3815575-1-almasrymina@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hs89V/br
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=r5
+	HKR88JS6B1ky788Y1PISctRPC+K2x5eh1daLJq5O8=; b=hs89V/brz5hUW43vd/
+	7Iol/7GNE0oUun2GRtMwDQqUEIoV9ftMDLPFJZaKXmv/0lPdpYZXqje0JaSgR+mH
+	vz+/VFbjUAacfCoWk9BoD6UgkAnit7OHVBAkknO2LpDageykrkA7CjwBioZbCvco
+	o4pZ8Pax0xT082LXcAmtK88+o=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBn6pVNjhNryzUUKA--.26329S2;
+	Sat, 05 Dec 2026 12:08:45 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: io-uring@vger.kernel.org
+Cc: axboe@kernel.dk
+Subject: [PATCH] io_uring: enforce task restrictions on blind MSG_RING
+Date: Sat,  5 Dec 2026 04:08:43 +0000
+Message-Id: <20261205040843.2911303-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -78,216 +57,148 @@ List-Subscribe: <mailto:io-uring+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204231030.3815575-1-almasrymina@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204231030.3815575-6-almasrymina@google.com>
-Subject: [PATCH net-next v5 5/6] net: propagate busy status on memory provider uninstall
-From: Mina Almasry <almasrymina@google.com>
-To: netdev@vger.kernel.org
-Cc: Mina Almasry <almasrymina@google.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	linux-kselftest@vger.kernel.org, Stanislav Fomichev <sdf.kernel@gmail.com>, 
-	Bobby Eshleman <bobbyeshleman@meta.com>, Nikolay Aleksandrov <razor@blackwall.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, David Wei <dw@davidwei.uk>, 
-	Pavel Begunkov <asml.silence@gmail.com>, Jens Axboe <axboe@kernel.dk>, 
-	Weiming Shi <bestswngs@gmail.com>, io-uring@vger.kernel.org, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgBn6pVNjhNryzUUKA--.26329S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZF48Ar43Xr1fAF4xCryDKFg_yoWrtry7p3
+	yFk3W5tFyq934xWa1kJF4DC3y3CF4Fyr4xJrWfuw1Fyry2vFnagFn7tFy3Xa45trykAr1a
+	qrsaqrs8uw1DAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U4CJdUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8g5WZGsTjk7N0QAA3q
 
-netif_rxq_cleanup_unlease() currently discards the return value of
-__netif_mp_close_rxq(), so memory providers cannot tell whether closing
-a leased queue failed and hardware may still be using the page pool.
-Tracking failed closes in a local variable in net_devmem_unbind_dmabuf()
-is also insufficient once leased-queue uninstalls span multiple queues
-or precede userspace socket close.
+IORING_REGISTER_SEND_MSG_RING executes an embedded MSG_RING SQE
+without going through normal submission. This bypasses per-task SQE
+opcode restrictions and BPF filters.
 
-Pass a bool busy flag (!!err from __netif_mp_close_rxq()) through
-memory_provider_ops->uninstall() and record failed closes in a new
-binding->rxq_busy flag on struct net_devmem_dmabuf_binding. Both
-mp_dmabuf_devmem_uninstall() and net_devmem_unbind_dmabuf() then defer
-unmapping whenever any queue of the binding failed to close, leaving
-cleanup to net_devmem_dev_unregister() or
-__net_devmem_dmabuf_binding_free(). Existing io_uring/zcrx uninstall
-behavior is left unchanged.
+Apply the same checks to the embedded request before sending the message.
 
-These issues were identified by code inspection while extending devmem
-unregister teardown to leased queues; they have not been observed in
-production or tested on real hardware. Verified with netdevsim and
-netkit selftests in nl_netdev.py and nk_qlease.py.
+Tested on x86-64 QEMU with CONFIG_IO_URING_BPF=y.
 
-Signed-off-by: Mina Almasry <almasrymina@google.com>
+Fixes: ed82f35b926b ("io_uring: allow registration of per-task restrictions")
+Link: https://gist.github.com/shaos26/5175f691637a55377f1ce5c1e4b57dba
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
-v4 -> v5:
-- Split out busy queue-close propagation into its own patch, adding
-  bool busy to memory_provider_ops->uninstall() and binding->rxq_busy.
+ io_uring/io_uring.c | 28 ++--------------------------
+ io_uring/io_uring.h | 21 +++++++++++++++++++++
+ io_uring/register.c | 21 +++++++++++++++++++++
+ 3 files changed, 44 insertions(+), 26 deletions(-)
 
----
- include/net/page_pool/memory_provider.h |  7 ++++++-
- io_uring/zcrx.c                         |  3 ++-
- net/core/dev.c                          |  2 +-
- net/core/dev.h                          |  3 ++-
- net/core/devmem.c                       | 12 +++++++-----
- net/core/devmem.h                       |  1 +
- net/core/netdev_rx_queue.c              | 10 ++++++----
- 7 files changed, 25 insertions(+), 13 deletions(-)
-
-diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_pool/memory_provider.h
-index bceb5f7740e2f..82eac3feefc94 100644
---- a/include/net/page_pool/memory_provider.h
-+++ b/include/net/page_pool/memory_provider.h
-@@ -26,7 +26,12 @@ struct memory_provider_ops {
- 	void (*destroy)(struct page_pool *pool);
- 	int (*nl_fill)(void *mp_priv, struct sk_buff *rsp,
- 		       struct netdev_rx_queue *rxq);
--	void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq);
-+	/* Called under netdev_lock(rxq->dev) on device unregister or queue
-+	 * unlease. If @busy is true, closing @rxq failed and hardware may
-+	 * still be using the page pool.
-+	 */
-+	void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq,
-+			  bool busy);
- };
- 
- bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr);
-diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
-index 20597bfa146d6..ed44835a783b5 100644
---- a/io_uring/zcrx.c
-+++ b/io_uring/zcrx.c
-@@ -1457,7 +1457,8 @@ static int io_pp_nl_fill(void *mp_priv, struct sk_buff *rsp,
- 	return 0;
- }
- 
--static void io_pp_uninstall(void *mp_priv, struct netdev_rx_queue *rxq)
-+static void io_pp_uninstall(void *mp_priv, struct netdev_rx_queue *rxq,
-+			    bool busy)
- {
- 	struct io_zcrx_ifq *ifq = mp_priv;
- 
-diff --git a/net/core/dev.c b/net/core/dev.c
-index b7757f91fdf92..55af817b61e5a 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -12774,7 +12774,7 @@ static void dev_memory_provider_uninstall(struct net_device *dev)
- 	for (i = 0; i < dev->real_num_rx_queues; i++) {
- 		struct netdev_rx_queue *rxq = &dev->_rx[i];
- 
--		__netif_mp_uninstall_rxq(rxq, &rxq->mp_params);
-+		__netif_mp_uninstall_rxq(rxq, &rxq->mp_params, false);
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index be5a4f9505e09..b37a6e20d84f1 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -1824,31 +1824,6 @@ static void io_queue_sqe_fallback(struct io_kiocb *req)
  	}
  }
  
-diff --git a/net/core/dev.h b/net/core/dev.h
-index 183c580006b54..2132cbde9d232 100644
---- a/net/core/dev.h
-+++ b/net/core/dev.h
-@@ -127,7 +127,8 @@ int __netif_mp_open_rxq(struct net_device *dev, unsigned int rxq_idx,
- int __netif_mp_close_rxq(struct net_device *dev, unsigned int rxq_idx,
- 			 const struct pp_memory_provider_params *old_p);
- void __netif_mp_uninstall_rxq(struct netdev_rx_queue *rxq,
--			      const struct pp_memory_provider_params *p);
-+			      const struct pp_memory_provider_params *p,
-+			      bool busy);
- 
- /* netdev management, shared between various uAPI entry points */
- struct netdev_name_node {
-diff --git a/net/core/devmem.c b/net/core/devmem.c
-index a395f100d2f33..01621c0f8b485 100644
---- a/net/core/devmem.c
-+++ b/net/core/devmem.c
-@@ -206,7 +206,6 @@ void net_devmem_unbind_dmabuf(struct net_devmem_dmabuf_binding *binding)
- 	struct netdev_rx_queue *rxq;
- 	unsigned long xa_idx;
- 	unsigned int rxq_idx;
--	bool busy = false;
- 
- 	xa_clear_mark(&net_devmem_dmabuf_bindings, binding->id,
- 		      NET_DEVMEM_BINDING_LIVE);
-@@ -230,10 +229,11 @@ void net_devmem_unbind_dmabuf(struct net_devmem_dmabuf_binding *binding)
- 
- 			if (__netif_mp_close_rxq(binding->dev, rxq_idx,
- 						 &mp_params))
--				busy = true;
-+				binding->rxq_busy = true;
+-/*
+- * Check SQE restrictions (opcode and flags).
+- *
+- * Returns 'true' if SQE is allowed, 'false' otherwise.
+- */
+-static inline bool io_check_restriction(struct io_ring_ctx *ctx,
+-					struct io_kiocb *req,
+-					unsigned int sqe_flags)
+-{
+-	if (!(ctx->int_flags & IO_RING_F_OP_RESTRICTED))
+-		return true;
+-	if (!test_bit(req->opcode, ctx->restrictions.sqe_op))
+-		return false;
+-
+-	if ((sqe_flags & ctx->restrictions.sqe_flags_required) !=
+-	    ctx->restrictions.sqe_flags_required)
+-		return false;
+-
+-	if (sqe_flags & ~(ctx->restrictions.sqe_flags_allowed |
+-			  ctx->restrictions.sqe_flags_required))
+-		return false;
+-
+-	return true;
+-}
+-
+ static void io_init_drain(struct io_ring_ctx *ctx)
+ {
+ 	struct io_kiocb *head = ctx->submit_state.link.head;
+@@ -1946,7 +1921,8 @@ static int io_init_req(struct io_ring_ctx *ctx, struct io_kiocb *req,
  		}
+ 	}
+ 	if (unlikely(ctx->int_flags & (IO_RING_F_OP_RESTRICTED | IO_RING_F_DRAIN_ACTIVE | IO_RING_F_DRAIN_NEXT))) {
+-		if (!io_check_restriction(ctx, req, sqe_flags))
++		if (!io_check_restriction(&ctx->restrictions, req->opcode,
++					  sqe_flags))
+ 			return io_init_fail_req(req, -EACCES);
+ 		/* knock it to the slow queue path, will be drained there */
+ 		if (ctx->int_flags & IO_RING_F_DRAIN_ACTIVE)
+diff --git a/io_uring/io_uring.h b/io_uring/io_uring.h
+index c8592f4ef5108..8da1a2d030ea3 100644
+--- a/io_uring/io_uring.h
++++ b/io_uring/io_uring.h
+@@ -217,6 +217,27 @@ bool __io_alloc_req_refill(struct io_ring_ctx *ctx);
  
--		if (binding->direction == DMA_FROM_DEVICE && !busy) {
-+		if (binding->direction == DMA_FROM_DEVICE &&
-+		    !binding->rxq_busy) {
- 			net_devmem_dmabuf_binding_unmap(binding);
- 			WRITE_ONCE(binding->dev, NULL);
- 		}
-@@ -692,7 +692,7 @@ static int mp_dmabuf_devmem_nl_fill(void *mp_priv, struct sk_buff *rsp,
- }
+ void io_activate_pollwq(struct io_ring_ctx *ctx);
+ void io_restriction_clone(struct io_restriction *dst, struct io_restriction *src);
++
++/* Check SQE restrictions (opcode and flags). */
++static inline bool io_check_restriction(const struct io_restriction *restrictions,
++					u8 opcode, unsigned int sqe_flags)
++{
++	if (!restrictions->op_registered)
++		return true;
++	if (!test_bit(opcode, restrictions->sqe_op))
++		return false;
++
++	if ((sqe_flags & restrictions->sqe_flags_required) !=
++	    restrictions->sqe_flags_required)
++		return false;
++
++	if (sqe_flags & ~(restrictions->sqe_flags_allowed |
++			  restrictions->sqe_flags_required))
++		return false;
++
++	return true;
++}
++
+ void io_poison_req(struct io_kiocb *req);
  
- static void mp_dmabuf_devmem_uninstall(void *mp_priv,
--				       struct netdev_rx_queue *rxq)
-+				       struct netdev_rx_queue *rxq, bool busy)
+ static inline void io_lockdep_assert_cq_locked(struct io_ring_ctx *ctx)
+diff --git a/io_uring/register.c b/io_uring/register.c
+index 62f492e6472ff..6f491ba9c44cb 100644
+--- a/io_uring/register.c
++++ b/io_uring/register.c
+@@ -1036,7 +1036,10 @@ static int __io_uring_register(struct io_ring_ctx *ctx, unsigned opcode,
+ 
+ static int io_uring_register_send_msg_ring(void __user *arg, unsigned int nr_args)
  {
- 	struct net_devmem_dmabuf_binding *binding = mp_priv;
- 	struct netdev_rx_queue *bound_rxq;
-@@ -702,8 +702,10 @@ static void mp_dmabuf_devmem_uninstall(void *mp_priv,
- 		if (bound_rxq != rxq)
- 			continue;
++	struct io_restriction *restrictions = current->io_uring_restrict;
+ 	struct io_uring_sqe sqe;
++	struct io_kiocb req = {};
++	int ret;
  
-+		if (busy)
-+			binding->rxq_busy = true;
- 		xa_erase(&binding->bound_rxqs, xa_idx);
--		if (xa_empty(&binding->bound_rxqs)) {
-+		if (!binding->rxq_busy && xa_empty(&binding->bound_rxqs)) {
- 			net_devmem_dmabuf_binding_unmap(binding);
- 			ASSERT_EXCLUSIVE_WRITER(binding->dev);
- 			WRITE_ONCE(binding->dev, NULL);
-diff --git a/net/core/devmem.h b/net/core/devmem.h
-index 4036aab286c4d..cd65c16c4337d 100644
---- a/net/core/devmem.h
-+++ b/net/core/devmem.h
-@@ -83,6 +83,7 @@ struct net_devmem_dmabuf_binding {
- 	struct net_iov **tx_vec;
+ 	if (!arg || nr_args != 1)
+ 		return -EINVAL;
+@@ -1048,6 +1051,24 @@ static int io_uring_register_send_msg_ring(void __user *arg, unsigned int nr_arg
+ 	if (sqe.opcode != IORING_OP_MSG_RING)
+ 		return -EINVAL;
  
- 	unsigned int niov_shift;
-+	bool rxq_busy;
- 
- 	struct work_struct unbind_w;
- };
-diff --git a/net/core/netdev_rx_queue.c b/net/core/netdev_rx_queue.c
-index dc918f6cd4eeb..78eee3d243f75 100644
---- a/net/core/netdev_rx_queue.c
-+++ b/net/core/netdev_rx_queue.c
-@@ -338,7 +338,8 @@ int netif_mp_close_rxq(struct net_device *dev, unsigned int rxq_idx,
++	if (restrictions) {
++		/* Apply per-task SQE policy to the embedded operation. */
++		if (!io_check_restriction(restrictions, sqe.opcode, sqe.flags))
++			return -EACCES;
++
++		req.opcode = sqe.opcode;
++		req.flags = (__force io_req_flags_t)sqe.flags;
++		req.cqe.user_data = sqe.user_data;
++		if (restrictions->bpf_filters) {
++			struct io_bpf_filter __rcu **filters =
++				restrictions->bpf_filters->filters;
++
++			ret = io_uring_run_bpf_filters(filters, &req);
++			if (ret)
++				return ret;
++		}
++	}
++
+ 	return io_uring_sync_msg_ring(&sqe);
  }
  
- void __netif_mp_uninstall_rxq(struct netdev_rx_queue *rxq,
--			      const struct pp_memory_provider_params *p)
-+			      const struct pp_memory_provider_params *p,
-+			      bool busy)
- {
- 	struct pp_memory_provider_params tmp = *p;
- 
-@@ -347,7 +348,7 @@ void __netif_mp_uninstall_rxq(struct netdev_rx_queue *rxq,
- 
- 	memset(&rxq->mp_params, 0, sizeof(rxq->mp_params));
- 	if (tmp.mp_ops->uninstall)
--		tmp.mp_ops->uninstall(tmp.mp_priv, rxq);
-+		tmp.mp_ops->uninstall(tmp.mp_priv, rxq, busy);
- }
- 
- /* Clean up memory provider state when a queue lease is torn down. If
-@@ -362,10 +363,11 @@ static void netif_rxq_cleanup_unlease(struct netdev_rx_queue *phys_rxq)
- {
- 	unsigned int rxq_idx = get_netdev_rx_queue_index(phys_rxq);
- 	struct pp_memory_provider_params p = phys_rxq->mp_params;
-+	int err;
- 
- 	if (!p.mp_ops)
- 		return;
- 
--	__netif_mp_close_rxq(phys_rxq->dev, rxq_idx, &p);
--	__netif_mp_uninstall_rxq(phys_rxq, &p);
-+	err = __netif_mp_close_rxq(phys_rxq->dev, rxq_idx, &p);
-+	__netif_mp_uninstall_rxq(phys_rxq, &p, !!err);
- }
--- 
-2.56.1.915.g69d5ec7298-goog
 
