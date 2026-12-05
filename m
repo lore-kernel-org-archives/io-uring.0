@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512297;
-	b=TC1z1PRgajHodOQkt5IioCfsGLVKIQoznmYnUISlpL54TpH/VgzUnz1ICrtqm6dca1XW
-	 vZUfR+sPGPmq+89BgMN2CLotnPb+iu/2TUf/Xb7dIXLxUMVZaLjYksC9nxRtn7T/M1yKK
-	 z67n3tbdR3xaBpaYeD6/luMhGxVnx3ZEf9sYDJj2DtBXObZLyWwT07z7n5tV7rxot+flg
-	 exNoExnO42p2SVkm0BrNcff2Bt/REq1qM8u2QTgYyUqIartO+cx6gKRs4qt8ji+WF8OWV
-	 kSNLJqn+Aa4Uvl/bF26/x0GJRQvZhs+b5YcwUyVlM2BfuBE6O+9UpgpLiOowVx9vsfw==
+	t=1796512300;
+	b=ZfeaiKaQwKme5Xy0URs46FWdUIdp6ALw6pcVWagmZ7Wur+AlNKr3KN6sj4Eb2RckKxud
+	 y2sqlPMHTqBjOBQyNRhW5WaDmqxArOigtJO84PkTaMDNApd9H4f3qbINJkbwp91Wdo/2R
+	 jiDLH+CXn7wxSRgsJ2W2oXd9ZvNAzoEDhWci/lERH1/YRSaWeqFhVaKoKmKhchy1osBmC
+	 UJY4Dhugcv6anK2Dt5XYS1u4T30ecxcoCP8a7vP/HSk/nJigk+bNLt0WDfIyVf//ioJGn
+	 NLtbqzRBFwSkxRzTel0ogSyT8rfbBKiDbnvnPVWyPAReh2zaWp1es3+E4awSRzcQfCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512300;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ngGHs1rW18SDqgNc4UCw+i6O9H+1uJuXlZceePsdb/A=;
-	b=2pk888EzQ81XubDRtykfpXU1/IjN1uMyDWXz0dnbuvp8sZEUIFlX14RQy1UG83OY2BWG
-	 bmeYR4O7bGh7XBWmHpaW/XLVmvNR0j6PL1ghgwtkbpo5luOEXHV7Uc2ITuUxjNRXFupXj
-	 XgJ6hbFBWLWOLNwLFF/mA4j6YITqN5oH7PU84a6PetLo5qOTU+Cs1mZImBUzPIDGsQG6i
-	 R+N0YB2HQiq413Y4msYz/HfTD/urNZoRYOOXZXASOCDPa/4ybj5m2SFB4xVgELtMQI79H
-	 7VMoSQvIRMPNI/Urm/1gu7A2g/R6Ik2fySPh35V6OcEoqgYyWHU7SRTuhGjYtV8O1NA==
+	bh=pk2glOTjUvgyxbOrDo4Gg1kxPVJLKw8rPX6mQu76ukU=;
+	b=2+W38BlhZOrUbCQLQpMRKzvTBfGJvnH2hvc4OSuWhL3cJezlYqUUoLcYa7GKY5KnBOZM
+	 vZoE2oYarFwYmDmRaotTeH3MeRA4smzUGuiraEzUjLFOPRf5cZZaBq6xpsVTniUoJI+nj
+	 5uQLA2K92ce4XB1/azFIarCjGDMqqqBqoNYOhnAUVBmd9YjLZo2nQbk+J9o+AVeIYRi/t
+	 604xihaScpOYC02Y7IxTMcMCI4TR/ubybN3RYT4vdTF4ddwWd6w8pw21hYBe8DQWix2+H
+	 L5ewpCpJ1tLF7pN6tXNhsbrRpxpvG3OGKNKFVzlJQCZqgvb7ChrOALpUsprJF/FEP6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=L0z5qN2+;
-	arc=none smtp.remote-ip=209.85.167.172
-Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=txWPKInV;
+	arc=none smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D57D606A322
-	for <io-uring@vger.kernel.org>; Sat,  5 Dec 2026 23:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D57D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12FC5606A32F
+	for <io-uring@vger.kernel.org>; Sat,  5 Dec 2026 23:11:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12FC5606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=L0z5qN2+
-Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-4ed6d69bdfaso1413040b6e.3
-        for <io-uring@vger.kernel.org>; Sat, 05 Dec 2026 15:11:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=txWPKInV
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-843cf077f10so3234791a34.1
+        for <io-uring@vger.kernel.org>; Sat, 05 Dec 2026 15:11:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796512296; x=1797117096; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796512298; x=1797117098; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ngGHs1rW18SDqgNc4UCw+i6O9H+1uJuXlZceePsdb/A=;
-        b=L0z5qN2+UFyltQk5LZFvyJwEYRegJc7kUkw7z6egdzYM/NtO5Oqinm0CvYPYhJ6ghl
-         0JZn5pX3HP6jPbNzYXRbIaOKY3RJslx6W+yT/xxsA9gtJ/KuVZL9PMIRbwgZVEeQigYt
-         6/RjOl5xrCg3fSAEu16DdpCG9Qy6TfAdsguG/UxlzCEMZbq1h2JSctJmrL0LR1qh2SoB
-         tM9q5myy9hvl9w0YQwG7jayHZOLZ2A2Sd0nixONz2wuUy+2bubd/wCi70G0brkUo/183
-         LRA8h7Z35r7WrYCcANK3r/2Vw+0oTasZO5mzsBrqbxDW0TlclJgQT79odt3PWoWV1Oug
-         n+Vg==
+        bh=pk2glOTjUvgyxbOrDo4Gg1kxPVJLKw8rPX6mQu76ukU=;
+        b=txWPKInV5iIDfmKELzHdeCENLGLR/dYfNwBHxQ1bsXsuUq2PLCjCDxMzmGy7CZVfIw
+         Hekq4QYi9S0ObWuo4CsxOAsoCVRq4rnRBPb8YgSbKmQw3cX7qCsEDwHf8wrKUdpx6Nm6
+         qfNJkuKshCIfyJsYolI4yrMArBCn84p5IvJK6AK0rTYiXCrby5mtlRMplNph1HQ6Wlby
+         T421U5QYIAhN+B0R95fwNcEj0A7c/qGN7dNLE/gezTu647fvG9TIOoa00TqQB3ge0O8L
+         sDHHj5SaSjPH03yrcm1JqFQADqLyixT6r8i7+RenLNu0kZklDN5eMxKZegsgU+h1zP7h
+         f5rA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512296; x=1797117096;
+        d=1e100.net; s=20260707; t=1796512298; x=1797117098;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ngGHs1rW18SDqgNc4UCw+i6O9H+1uJuXlZceePsdb/A=;
-        b=MbKLHZmChFcUy2pCv6fZGQ8QbLl58K89RTibUqXYLezhR8MtahiCm8IBr5z2QmwM0k
-         q+kZGQzm00uccQM0Lu+KUUTguhofnJzaUusCJ2XkQlft3UBwb6TQeojT5jG153UP1wNg
-         KdcJ7yarbS/tXDkOyAHb6Wv29AuODTPXYAcB0p0rPbIZ+CdRiBlYW45kCP/FywWD4CYG
-         NjjJgQORDy4FQJJTGHNI46qPxzvy3G1cdYBaM1gHNjbV1cDwzA2Jfpul1mpuzPWSfaKP
-         +/Ho25vmdLqkH/Fu+fTxA15zJNey3mX23lVz19dE80Wmht0LUuzUu4hIqOYFVuHK0y9r
-         xSFg==
-X-Gm-Message-State: APuU4Z9d2MED0w8qx8Sf+mAFeexIz3xPorgIGN7wMD7Ys9agTZXtNk71
-	ezfkA5PxZtIm0ndjv/JHfFWVGO82hIg/xFrNkZETXX+AYN75+h3xPYG3Z0wFnKGsqaEig4/y8z2
-	n+P5TsPg=
-X-Gm-Gg: AZFdTZf9T4MUs62mQT2amOl2mz+0fIhBt6HuaeVvzAKZQYVumpSvubBv3gGdlbMkJdY
-	mvYa+c0BVBPqgKW2dfH2UCr4zSXNuYc6u7yLizJLMSiEGfX2kqsTd1M5rq6K59kMwDaV0gxnWM7
-	O2y9Q+EUL2yc18GdUZOTBnsmlIqcADFY+RTo0B0Q7lCOCzAElc+3TCUBm7OdipMEdW/afLKgC8b
-	XxlPqS2THToECm9WC2l5Oi8Ek3HED81G3nCNxQzQHt81f5cBzYJfQpSkePFOwP3bhFXqm/6kgVq
-	sx+PxpAu1JmMbj1ckPjW+NomGOWvVa8woAGcQ6FcvHeh2cVe0piqB2vmLqDazWiX1RQHfXmiqc5
-	0Alu95xzGtrsbbhu+VDs3nGWlNwMYLyQ386EDZQfp6DWHTFuBhtKU9AwTVPMsB0yEedvAMzdAX9
-	MKE3wf96GYAUJiK42x5xqZVrrXXshOshY2k2mze5Ix6idllHvEt+sLXCCfVGOCw/bphi4Nc1IQ2
-	JaPvas7IBnvfVJ8m6dpPkxi4QARmE2WSJbmtINMEgDROxBm+18T92kCD9TAIY7iA/rFeESVnbUo
-	+P543Cu10BRsU6+d52KPYz/eRRz32R4Qyt2qrG9ezLuMexpsmYFHREGbYetCnqAoAXqL8U5PYan
-	z/Pg7qOKE+zmEmn1yHE4Y7n1RlOSrh2pIyxyk
-X-Received: by 2002:a05:6808:4fec:b0:4c3:7695:1177 with SMTP id 5614622812f47-57f203f15camr6478338b6e.6.1796512296401;
-        Sat, 05 Dec 2026 15:11:36 -0800 (PST)
+        bh=pk2glOTjUvgyxbOrDo4Gg1kxPVJLKw8rPX6mQu76ukU=;
+        b=VONDB+/7vTdubh1NXRPvIRDPm5p2orr+X9sRWBWYrwRjcKUWVUSMRIYxDPv79IGUz/
+         92SXbfwPpdFhdU6drbu9BMfzopAL57joZxfS69xV5E+GWlc+WXJ+Gz9klOOzkwR/9QPy
+         l7L+WfzpyPtPvjTeZCs1HendsmxOOArlA5/xdSwnvm0Tu20aytExLJtxF2/7nKhcNrO8
+         b/b/N4tNfgjGdLpCtziZ5p1AZ9qS5HCB0aeWIx1FjaDMJ5rG3SirPiWPXwYoYmwBTg3N
+         1/PBP74zhzJl74AjGRw9iYVIy55Kd9sQrizDneukUMDa9+ak5Y0rG9zEiSF6GqXsNS6a
+         14OQ==
+X-Gm-Message-State: APuU4Z/7hAkL75UCMaA2GoO5lS/RaiXAdjy0tGDUvdpsHQp58L39mXMa
+	VcYPK0JiYh1W3YM+mbQ1iLvMrnkGOV8WGl9cweFBhA1Fcun9vELKCPTnHDjKMjfs6Isfgg3mniD
+	h0Jwn1u0=
+X-Gm-Gg: AZFdTZdOHuZcp9rUB2y3v80JUAqnAqewvNcMA1TiBagTDcqtFtCQIJx70BCosvosDaW
+	d1jZkuBWdEU1U6iogdrsT8Z1ttno+UnKide0bwBF6GGBMjmnIayXtWhMQp/h/DgsN2dh1F6RllP
+	V9JFQUOF6peAcFq2yMh/qp4Sa99DjwkXnBSdeWfkuXptZz/lC0JkGJIOCamaimpp+U1Eq52LlgY
+	YIzYWbqOJO6c83bxHBCUugf4NVn3RndTgQGTWni8FNgMz527gadXVuTWStnZgB6uc1eYkFY9/no
+	fEIMykPRVIrZ/dQ5kzhyN/UXLYOq4Lt3/iQewXVFJuzR2If6/5Cp8nt4Q6FMsFSLRyyWFAYWXco
+	gHb3Oo+RT2rQcE1+KasWAlSpGof4Z7Htayc6lnsZ4PPPSUInxlakIrgS2uxv47eq11foaEz1tMb
+	cQqloI4nIhb995LBsfhR/d8T9QkiQUxEqE/ZNR5p/OioMwuAFebiiZMZjIphID1pBqHx+luwvlG
+	Cc5S4OHRWLHpB461JYMggSeiJJ9IT9IlYFsYicaQpNPczdKFs4Rz+sH/FWpKaImcXBvHPSfbG2b
+	oxg3k8XEycHiBE/GW32fZlZJAdp0anKmXaIWz1d8Xn5YCXfV5OWKYr+gcsvYkPQiIK6JvzJ6mC3
+	ju+AumQ9TL3xfVxWOnfjhG6ue9lQLvgDZdDL+
+X-Received: by 2002:a05:6808:4fd2:b0:4b3:7b31:8df7 with SMTP id 5614622812f47-57f2073ce0fmr5884018b6e.14.1796512298139;
+        Sat, 05 Dec 2026 15:11:38 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f65febbsm4163964b6e.6.2026.12.05.15.11.34
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f65febbsm4163964b6e.6.2026.12.05.15.11.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:11:35 -0800 (PST)
+        Sat, 05 Dec 2026 15:11:37 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.12.y 14/15] io_uring: close poll activation race when enabling rings
-Date: Sat,  5 Dec 2026 23:11:06 +0000
-Message-ID: <20261205231107.4023506-15-axboe@kernel.dk>
+Subject: [PATCH 6.12.y 15/15] io_uring/cancel: arm local work wakeups only for submitter
+Date: Sat,  5 Dec 2026 23:11:07 +0000
+Message-ID: <20261205231107.4023506-16-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205231107.4023506-1-axboe@kernel.dk>
 References: <20261205231107.4023506-1-axboe@kernel.dk>
@@ -102,69 +102,76 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrea Parri <parri.andrea@gmail.com>
 
-Commit e20a070b2a2ba35411251850c8969c1ac1838433 upstream.
+Commit 709d9af776febf3a0773727939742460a55e14e2 upstream.
 
-An epoll waiter can hang with completions pending when polling a
-disabled SINGLE_ISSUER ring races with IORING_REGISTER_ENABLE_RINGS:
+io_uring_try_cancel_requests() arms cq_wait_nr on every DEFER_TASKRUN
+ring it visits, so that io_req_local_work_add() wakes the caller.  The
+wakeup goes to submitter_task, which need not be the caller.  A
+cancelling task can visit a ring whose local work belongs to another
+task, and ring release and io_ring_exit_work() call in as well.
 
-        CPU0                            CPU1
-        ----                            ----
-        io_activate_pollwq()
-          submitter_task == NULL
-                                        submitter_task = current
-                                        wq_has_sleeper() == false
-        poll_wait()
+A cancelling task can also visit a ring that is still disabled, where
+submitter_task is NULL.  A later ZCRX event then passes it to
+wake_up_state():
 
-Neither side retries the activation.  The activation flag remains
-clear, so completion and deferred task work paths skip poll_wq wakeups.
+  BUG: kernel NULL pointer dereference, address: 00000000000008e4
+  RIP: 0010:_raw_spin_lock_irqsave+0x1b/0x50
+  Call Trace:
+   try_to_wake_up+0x51/0x790
+   io_req_local_work_add+0xbb/0x1b0
+   zcrx_send_notif+0xf9/0x120
 
-Cure this by registering the poll waiter before trying to activate
-poll_wq.  The full barrier in poll_wait() pairs with the barrier in
-wq_has_sleeper(), which ensures that either the poller observes
-submitter_task or the ring enable path observes the waiter.
+On an enabled ring, the same arm can replace the submitter's cq_wait_nr
+batch threshold and cause an early wakeup.  If the submitter is not
+waiting on the ring, a later local work add can still find the count
+armed and wake the submitter from an unrelated interruptible sleep.
 
-Tested in a 2-vCPU x86-64 KVM guest with a reproducer that races
-EPOLL_CTL_ADD on a disabled ring against IORING_REGISTER_ENABLE_RINGS.
-v7.4-rc5 missed the wakeup in each of three runs, at iterations 177,
-505 and 26826.  With this patch, three runs of 100000 iterations passed.
+Arm cq_wait_nr only when the caller is allowed to run the ring's local
+work.  The submitter-only rearm before cancellation sleeps already uses
+the same ownership check.
+
+ZCRX could skip disabled rings, as msg_ring does, but that leaves the
+wrong arm on enabled rings.  Work that ZCRX queues on a disabled ring
+waits there until the ring is enabled, or until io_ring_exit_work()
+drains it.
+
+ZCRX events are the only local work a disabled ring can receive, so the
+NULL pointer dereference needs commit 0719e10d826a ("io_uring/zcrx:
+notify user when out of buffers").  Older kernels only see the early
+wakeups.
+
+Tested in a 2-vCPU x86-64 KVM guest with a reproducer that execs with
+an io_uring request pending while ZCRX copy events target a disabled
+DEFER_TASKRUN ring.  v7.4-rc5 hit the NULL pointer dereference above.
+With this patch, 1000 runs completed.
 
 The bug was found with the help of an LLM, which was also used to write
 the fix, the changelog and the tests.
 
-Fixes: bca39f390585 ("io_uring: add lazy poll_wq activation")
+Fixes: 360cd42c4e95 ("io_uring: optimise io_req_local_work_add")
 Cc: stable@vger.kernel.org
 Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Link: https://patch.msgid.link/20261204174710.131485-1-parri.andrea@gmail.com
+Link: https://patch.msgid.link/20261204184949.185716-1-parri.andrea@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.12 has ctx->poll_activated rather than
-IO_RING_F_POLL_ACTIVATED in ctx->int_flags]
+[axboe: 6.12 has io_uring_try_cancel_requests() in io_uring.c]
 ---
- io_uring/io_uring.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ io_uring/io_uring.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 0ad03f222bf5..1f67e0596faf 100644
+index 1f67e0596faf..c27b0b3c4e7c 100644
 --- a/io_uring/io_uring.c
 +++ b/io_uring/io_uring.c
-@@ -2910,13 +2910,14 @@ static __poll_t io_uring_poll(struct file *file, poll_table *wait)
- 	struct io_ring_ctx *ctx = file->private_data;
- 	__poll_t mask = 0;
+@@ -3189,7 +3189,8 @@ static __cold bool io_uring_try_cancel_requests(struct io_ring_ctx *ctx,
+ 	bool ret = false;
  
--	if (unlikely(!ctx->poll_activated))
--		io_activate_pollwq(ctx);
- 	/*
--	 * provides mb() which pairs with barrier from wq_has_sleeper
--	 * call in io_commit_cqring
-+	 * The poll_wait() barrier pairs with wq_has_sleeper() on the CQ
-+	 * wakeup and ring enable paths.
- 	 */
- 	poll_wait(file, &ctx->poll_wq, wait);
-+	/* A stale flag only causes a redundant activation attempt. */
-+	if (unlikely(!ctx->poll_activated))
-+		io_activate_pollwq(ctx);
- 
- 	if (!io_sqring_full(ctx))
- 		mask |= EPOLLOUT | EPOLLWRNORM;
+ 	/* set it so io_req_local_work_add() would wake us up */
+-	if (ctx->flags & IORING_SETUP_DEFER_TASKRUN) {
++	if ((ctx->flags & IORING_SETUP_DEFER_TASKRUN) &&
++	    io_allowed_defer_tw_run(ctx)) {
+ 		atomic_set(&ctx->cq_wait_nr, 1);
+ 		smp_mb();
+ 	}
 -- 
 2.55.0
 
