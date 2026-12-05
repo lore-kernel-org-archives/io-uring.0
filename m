@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512363;
-	b=KCc1zZPNNW2ifVy+B/eS+hX/3SYg+PDsjMv/BRYGVyFKYjhJ9WEkAhoCoXojTMI1PGh+
-	 fWVAqysqK0nQoXQVA0Q/6OJln7UgPP/5zSmqb351fPXqEHFLJvSQe4UibA1KncNc3iQbl
-	 5StOOg78iI0hhW8QeTnhl9e6Ez6a6M3aotxUoNN/vVGyviKsLTvQ168NsD2TCPd1/Vtrn
-	 H5IKKwBSmbBG0HE37G4hP+DJgoYVWBvgLqSkMLbAWTFB1OQEnlmCN0OWZqT32/Xig/DVD
-	 IHWZ5a1otRAOAwYxU+r4esM4kDpmqZ8KWWzML7OfwCL0b736MoD4GRwRftj7p5To3Lg==
+	t=1796512365;
+	b=x+8oAOjPv+cHAG3qIu6p7OE7BL7/4hj2wJVj7hv1nHZ8mAx/q0enL5/aCDU/cE5pPgXf
+	 qKR3Y4lWV8FftA4hgG7qXpLzvHv9pH6UZIQFtC6zdSyXd01U763d1S0mQpmnjRJLf+VWu
+	 8s0W/pT52xT5FsV8fH6wqOnRAViGFJTbX9+gBP7klQ6ck3U7jCW0y0L8hF0c84np9C5mX
+	 x+xq0rwLPjr64yhMAcyQGfD9ggF8p9lFGMW4W7K0CQRo12uJsw8f8/5zMpPnsWvdFYfkC
+	 FD56PPm8sp3k3ehS37Ers9HcWL7cIkW5ccNpvJyC6Uv6UQSRyCxHLoYxljh6n2ZR0ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796512365;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GWJM+/KD1pMfEMqymHWh27PbEV7ZAtpZml/JbsURA84=;
-	b=WM/wnfoq5V4mHE8c3wayeLkA1hxZ6BkYMk05g5TZXgfcy02/xDS/py6IrvKhdabU/Qrq
-	 xx1yHPIiQ8MyPMf7XnFDtIScTHnLU7uY9ZmqidR0iA0Aqwm8vaEzeaxZhCKk9iez+c5CB
-	 syhFtXcZyWi/yj/x4XWiBksLZTkmEA/ytMYeZbQLv300Wa5bAtN1BvdeRx7CWC3h+CTv3
-	 F8BmLPciCBqdqPb5JJJ/BP750MNvu5557Tw8ahTGNObmgJir70NtxSeHJrQYXUZTXzkwf
-	 q/IrJzauSJsYGKyogI6UzmW0fM7C1rkQDJp/tv1uoDU+PDNeWSDn4VYXd84Kfw5kzdQ==
+	bh=Vybt+JWCVjipUDqRxsGbV19pW7YGWWgPfDI78C5Y7J8=;
+	b=2xpn9sxYBJxVF6XqxlHx7Frs55WO0PPxrVq6VrZ/Bll7x4NrOgWrsNKqS6KvZ0uO93ax
+	 BRyfKLT5LGuF9Px9jw0zmhT0s1hPU5b5/7taL6XWeO7+WYpm4ncglE9KQWA7ba59+XoMW
+	 DxCgDTkQvniRopq3sePXT7yBg7+TQuReUTTH/CEvl/lteN6sxPdABu1k+wyxvr92JUTwS
+	 0ZawrJgb+foAC0TBjhZSLGfdvw/0r7PpWkmRk7pxUoAc+E78KktQ2Jj2nLpB3hGWAcMui
+	 U4BqQ+2pMdVc43s7vLrFkR3e6vclatWOidaUEL5wkaMwd7rFGpjMcATXOHWYMbd23Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=RZWxa6Cp;
-	arc=none smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=O6xXnCwx;
+	arc=none smtp.remote-ip=209.85.210.41
+Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CDF4606A682
-	for <io-uring@vger.kernel.org>; Sat,  5 Dec 2026 23:12:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CDF4606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33C2606A32F
+	for <io-uring@vger.kernel.org>; Sat,  5 Dec 2026 23:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E33C2606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=RZWxa6Cp
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-862b9c2e78aso1164166a34.2
-        for <io-uring@vger.kernel.org>; Sat, 05 Dec 2026 15:12:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=O6xXnCwx
+Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-8629c7cc36eso1334780a34.3
+        for <io-uring@vger.kernel.org>; Sat, 05 Dec 2026 15:12:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796512362; x=1797117162; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796512364; x=1797117164; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GWJM+/KD1pMfEMqymHWh27PbEV7ZAtpZml/JbsURA84=;
-        b=RZWxa6Cp5+CvaHL2dP5IVTpteqo4IUXMLDmHFBD2qnSzn3ySi788+JwFBw/97Q0MyR
-         Nnp7bAZPnFdqj+lAflv2uZn0bQYuaQeuSsdFflPzIBI9STL5HGkHSMUPmVwOky+jZaqJ
-         yvx8cqofMuIX72xlXOPi19A0pQGhZU7A388H9sun+Yu/rLLHKkgIATeFVuloCvmBdSMz
-         hiNoDeXnwGD2COkSYmAA2moXSrBkHBaI+2W/0ElI6bmxSmI7EErR/TltaUSu5RVc2SIv
-         EcFZ3zxMwBPc/UE5Svarlmc70PT8Je6W5HtequErUXGPJg+mj8lOTWMufHhFZD5XjVQt
-         4Kvg==
+        bh=Vybt+JWCVjipUDqRxsGbV19pW7YGWWgPfDI78C5Y7J8=;
+        b=O6xXnCwx9Pmzk5sWILi0OoDu2LR8nAWAQBOs26ZJakOZWDPVVbESY4rxw4zhsShHV0
+         Yc1fU2uMKJY7Q1OYS4MQJQr4C6nbAdd1jIkMhaslsbGYMFx3+IvxV5A7y+5fHfRB/car
+         Bv25f/9TgA3oXMxeJqmHeLGJYuTLMGRv7M7FMwqkBFQt34IR+FeiAAvhXr84GgrfA12D
+         kIV1B3U0brl7n7SnPuyOoHRTUnk4eYTAnOSlU5bVP4wJfz3Lq39FB2myVi1+tWaoQwQX
+         XxJp5E16xlBL9c02YqIAk/L3pPbXpEr6ZSjt5imqLLS1ZS1NqWzAobndNQRvCnMDrzcM
+         Ezog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796512362; x=1797117162;
+        d=1e100.net; s=20260707; t=1796512364; x=1797117164;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GWJM+/KD1pMfEMqymHWh27PbEV7ZAtpZml/JbsURA84=;
-        b=R8O8pesu4z+tgzEoCMbz6i3rWymwBOit2J3HYCYUGOKq05LQpPVNGTNgKL7750sSLQ
-         rC6PPVaiVlxFBdhYheis6zxxaEtbeZWq3x6QoJWkGj9CLTYfvhFwCz8D4HKnO3f/Zl/f
-         8TM2hqSdixa/yBBFiBDSoc99Aww3cfskmkPZMp84wW098Bh4xhv8SWj4JYzCW9nejfnW
-         mF6fUn1JjiPlVhu4aI79hi+TF4aUEJW+NdGf2dFdGmfSsRNTc/xjAyw49lGc+koDbOr7
-         tsuvqLQWVWbBIhNe41NMVaT1cyea/AajLata/nSjv7E+nM7ZT6vI9WQvgOYy8K0LyJP6
-         XUdw==
-X-Gm-Message-State: APuU4Z97QzDCQR1sk6uCTGi1bsD2Eww/AumcMA3v5C3cdIh391aSvAyM
-	KIHheIy3INUU3mjCWSiwlaGjJ4IoL45wviJ3S99+mHE+mPpQz7Wwhw/bQXxAFIZPK8Ff4U27k3S
-	e4ifDr98=
-X-Gm-Gg: AZFdTZe9zn2bEEavWmxNg7HVBJQzpwh2Yw87Dlu4w9Zd85wO5nJCb5Y85HF4U2GAFQQ
-	3LHyQFgbs08NM4cPUvWzEBmOECtPVca0SWxaUDiliW51mE7MYe526X4sbW4SSopsM6cHXPrcMSl
-	e2aQcfXd1C3kgKHCz1MD3s2P3ciLoAiBNydxSyw0ttRFZXnmHNH/TOmnmTi1cKr2kpV/WUKnret
-	fc9Jk6YoewrB0iaGnDlhTpbtsfEVZ9QFJLu4QJ0hADrSp94sEb30gSFl9qDfcgRscyX/h2LsVS5
-	zWUZu4KJAVyAFF/O6qXDqPngvLntxsRRzTektU97GJ629mlYAYJKYhCeT+sbjnhBXfCb6UewEDK
-	PdBxiYZvPb0Ews0HweByogNeBhnKJ9GP4sadjq6QY0Gwx+n1c4ifFb8UVIFI3B5O4xJRIFWy83Y
-	l79iWjf9KLELIRSwNPjGe40u35+EUYq/UEBMxnW97W46QVQBeajZ92dEOBOyHgTZ/twW849Sq1r
-	gw3ux+D8lkuxE2vN9pRex4CFTwteQfJANyFfHjBmUzToOKk8xaIjdokKvfaSkZsSR6d0+m10ZF+
-	C+88W1yEthXnq7yDMA3u6E4D9vGZL9RWc/ghfeRB0V4Y0b0+9Ff5l3Ccnf+c5kHTbbvZKeS8SD2
-	PmFCEOLVdYjAh2KmPsro3nsIet97iDPuHTwV0
-X-Received: by 2002:a05:6830:6816:b0:863:43a6:24e7 with SMTP id 46e09a7af769-863f89f6d02mr7064271a34.23.1796512362279;
-        Sat, 05 Dec 2026 15:12:42 -0800 (PST)
+        bh=Vybt+JWCVjipUDqRxsGbV19pW7YGWWgPfDI78C5Y7J8=;
+        b=DEo1LaJn25P5t2iHWwyT9+KVIZ0IvtGXchgo3V8mdvoxvNP5A26Z7NOCyYKipqiDyv
+         wxedw1+/N2I4/JVAhsA1JeLD3UW/Po17UGqYNdsFAiFO1qamNp77IC7nBagbyInOUCC0
+         5Dsz9WjJFUTtjkwDgvIcPym3r7bp8L6bh8oJAWA62HpqadfGd3/cUDWWFKgQvTa17zZb
+         ZJu/pfO/GgZhdrKXTSCj2X2r9DebMJ3Wgq33HpD1PaRfBgToCt8WAHoGnLnupL0w640a
+         WiBx45T/u5ps+kz1/LDxPz2nQCEjGZ2lpcs25c1Kc/VPlex5AP8gGe2l9xwOR6k+Yvv4
+         KvTw==
+X-Gm-Message-State: APuU4Z8p4NUEXmh2gP+RQX3m9Xm4vN5be9aEdQHFi06l4HLA0qwj84xo
+	6AGpOVTUcZUQgX4794uDSwsNsx9mrQdXWcbkHBuRK/hbAykAT0m/zb60YfFnIwQO72IvBhYn/2X
+	dIoxH5+Y=
+X-Gm-Gg: AZFdTZeAHCyNjkGNSSjY/l92kn4xjL3m3rij5WMoe4ht3Am1BR+Y8jaDQT0MqgziY1P
+	F+DrbifQYwOOqMhJkmZk8BytI4q0vg/7HCtBP2mmhDH7acUdWqnicJ6eAStLRSVdZxwyAJys239
+	oKie5Qy/hK6fA3SLc+Ine0a39njdpy0NFw7b02zJkdW38kgx0pH51zdY9ihFJS7K5Un5cH0fE1y
+	saCwbuxbXWlb4oqwC38CGsKH/qahJFjg9l86TGX6XZQqDNB/Q9BcT11rk0cfnnrl9ipOEtxFKKl
+	qfVCvIrAOlqZGrtKctFSdaJIc3WXSyUKfVIcWiVXfXWUVW/4huc9CESVtzD4i26FCgQ+EqEXb7T
+	Vj2rVfEBWq9ckAWbm8dzFg+Eqzon+GUXDA6bvhXWvm6KJcNvBiTY62NeRyZvjT/9h/MoB+ekAIL
+	ExIid6FZV+7TYhSmQLORHn76m184e7uQ2oditgGziUow7YL37IuqqfXYvhdv/plQ/Ozht7KeUNK
+	OBfTk/jqO3e7G0JYW0mvgtqoEhpmMLWKkgcnH3TA1W8PDYT0yLJ4AXAIqAYFONFsKwiZ9AhyQJX
+	au7yZzwayL4Yeqc0qdsFeXtM5DVQeoGFL9LL+HE0FpBq5aa2sEVRE/4EuBTFqe5YaEugpLKDj6D
+	5hQwFBIna53CmLkCfjylZWuRIMgckzUKAfn91
+X-Received: by 2002:a05:6830:6412:b0:862:a901:21fe with SMTP id 46e09a7af769-863f8a47d16mr6771313a34.29.1796512364002;
+        Sat, 05 Dec 2026 15:12:44 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f7dd42a8sm6279788a34.0.2026.12.05.15.12.40
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f7dd42a8sm6279788a34.0.2026.12.05.15.12.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 15:12:41 -0800 (PST)
+        Sat, 05 Dec 2026 15:12:43 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.6.y 04/13] io_uring: free the task context after a grace period
-Date: Sat,  5 Dec 2026 23:12:24 +0000
-Message-ID: <20261205231233.4140988-5-axboe@kernel.dk>
+Subject: [PATCH 6.6.y 05/13] io_uring: free the ring after a grace period
+Date: Sat,  5 Dec 2026 23:12:25 +0000
+Message-ID: <20261205231233.4140988-6-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261205231233.4140988-1-axboe@kernel.dk>
 References: <20261205231233.4140988-1-axboe@kernel.dk>
@@ -102,79 +102,93 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-Commit 9f5315d3f4368590c9fe06d4313b7247470bcf15 upstream.
+Commit 0e433c705aff3846356f402e8b054d6e4ebbdbe0 upstream.
 
-A task other than the owner can free a request, io_ring_exit_work()
-running the local task_work of a DEFER_TASKRUN ring for example, or
-io_do_iopoll() reaping completions. io_put_task() then takes the else
-branch:
+On !PREEMPT_RT, a task that removes its tctx node on exit or exec can
+race with the exit work of a closed ring and cause a use-after-free of
+the io_ring_ctx.
 
-    percpu_counter_sub(&tctx->inflight, 1);
-    if (unlikely(atomic_read(&tctx->in_cancel)))
-            wake_up(&tctx->wait);
-    put_task_struct(tctx->task);
+A mutex has to stay allocated until mutex_unlock() has returned. But
+io_uring_del_tctx_node() holds no reference on the ring, only its node
+on ->tctx_list keeps it, and io_ring_exit_work() frees the ring once it
+has tctx_lock and finds the list empty. If the exit work has queued as
+a waiter, it can get there while the unlock still needs the mutex:
 
-The first line is what lets the owner leave io_uring_cancel_generic(),
-and on exec it frees the tctx right after. Nothing holds that off for
-the remaining three lines, the task reference only covers a tctx freed
-along with the task_struct. It used to work out because
-io_uring_del_tctx_node() took the uring_lock that the freeing side holds
-across io_put_task(), until that moved to tctx_lock.
+    io_uring_del_tctx_node()        io_ring_exit_work()
+    ========================        ===================
+    mutex_lock(tctx_lock)
+    list_del()
+                                    mutex_lock(tctx_lock)
+                                      lock wait_lock
+                                      set MUTEX_FLAG_WAITERS
+    mutex_unlock(tctx_lock)
+      clear the owner
+                                      __mutex_trylock() succeeds
+                                      unlock wait_lock
+                                    list_empty() is true
+                                    mutex_unlock(tctx_lock)
+                                    io_ring_ctx_free()
+                                      kfree(ctx)
+      lock wait_lock
+      waiter = lock->first_waiter
 
-Free the tctx with kfree_rcu(), and enter an RCU read section in
-io_put_task() before the count is dropped.
+Each node used to hold a file reference that was dropped after the
+unlock. Commit eebd2e37e662 ("io_uring: don't take task ring-file
+notes") removed it, and relies on the exit work to wait for the nodes.
 
-Fixes: 5623eb1ed035 ("io_uring/tctx: add separate lock for list of tctx's in ctx")
+The fix used here is to do the unlock inside an RCU read section, and to
+free the io_ring_ctx only after a grace period.
+
+Fixes: eebd2e37e662 ("io_uring: don't take task ring-file notes")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.6 drops the count in io_put_task_remote(), enter the RCU read
-section there]
 ---
- include/linux/io_uring_types.h | 3 +++
- io_uring/io_uring.c            | 2 ++
- io_uring/tctx.c                | 2 +-
+ include/linux/io_uring_types.h | 2 ++
+ io_uring/io_uring.c            | 2 +-
+ io_uring/tctx.c                | 3 +++
  3 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 8528eff2ae50..302552d8def1 100644
+index 302552d8def1..5ba3737c4725 100644
 --- a/include/linux/io_uring_types.h
 +++ b/include/linux/io_uring_types.h
-@@ -62,6 +62,9 @@ struct io_uring_task {
- 	atomic_t			inflight_tracked;
- 	struct percpu_counter		inflight;
- 
-+	/* the tctx is freed after a grace period, see io_put_task() */
+@@ -364,6 +364,8 @@ struct io_ring_ctx {
+ 	struct llist_head		fallback_llist;
+ 	struct delayed_work		fallback_work;
+ 	struct work_struct		exit_work;
++	/* the ctx is freed after a grace period, see io_uring_del_tctx_node() */
 +	struct rcu_head			rcu;
-+
- 	struct { /* task_work */
- 		struct llist_head	task_list;
- 		struct callback_head	task_work;
+ 	struct completion		ref_comp;
+ 
+ 	/* io-wq management, e.g. thread count */
 diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 3fdd48bf62ce..056c8a27df14 100644
+index 056c8a27df14..78b336e75061 100644
 --- a/io_uring/io_uring.c
 +++ b/io_uring/io_uring.c
-@@ -764,6 +764,8 @@ static void io_put_task_remote(struct task_struct *task)
- {
- 	struct io_uring_task *tctx = task->io_uring;
- 
-+	guard(rcu)();
-+
- 	percpu_counter_sub(&tctx->inflight, 1);
- 	if (unlikely(atomic_read(&tctx->in_cancel)))
- 		wake_up(&tctx->wait);
-diff --git a/io_uring/tctx.c b/io_uring/tctx.c
-index 1ff01d73e9dd..63c97eec3038 100644
---- a/io_uring/tctx.c
-+++ b/io_uring/tctx.c
-@@ -65,7 +65,7 @@ void __io_uring_free(struct task_struct *tsk)
- 	WARN_ON_ONCE(tctx->cached_refs);
- 
- 	percpu_counter_destroy(&tctx->inflight);
--	kfree(tctx);
-+	kfree_rcu(tctx, rcu);
- 	tsk->io_uring = NULL;
+@@ -3155,7 +3155,7 @@ static __cold void io_ring_ctx_free(struct io_ring_ctx *ctx)
+ 	kfree(ctx->cancel_table_locked.hbs);
+ 	xa_destroy(&ctx->io_bl_xa);
+ 	xa_destroy(&ctx->personalities);
+-	kfree(ctx);
++	kfree_rcu(ctx, rcu);
  }
  
+ static __cold void io_activate_pollwq_cb(struct callback_head *cb)
+diff --git a/io_uring/tctx.c b/io_uring/tctx.c
+index 63c97eec3038..9845bbd7551b 100644
+--- a/io_uring/tctx.c
++++ b/io_uring/tctx.c
+@@ -180,7 +180,10 @@ __cold void io_uring_del_tctx_node(unsigned long index)
+ 
+ 	mutex_lock(&node->ctx->tctx_lock);
+ 	list_del(&node->ctx_node);
++	/* keeps the ctx until the unlock is done, see io_ring_ctx_free() */
++	rcu_read_lock();
+ 	mutex_unlock(&node->ctx->tctx_lock);
++	rcu_read_unlock();
+ 
+ 	if (tctx->last == node->ctx)
+ 		tctx->last = NULL;
 -- 
 2.55.0
 
