@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796515661;
-	b=LvFhfXoCaAl6JsmfAzVYjg4ruMDLyYXegqiXf4mZzuxrR6OCVbeN0Yw+bjM3tKHVnOLI
-	 q0srpjk0Py34+G7UPW1KvNBuToL2ZzXQEiF3qLWL9tpHDtWeaA2PxN39FSoktOZzvDEHn
-	 kvnTvEtCg8KfBdgAUwgw/nbcXH5PlHwCNyNXOSsghJOE8roj/MyXwsE4yWOJJ0cTtaUz/
-	 EviniSoIuEHCft+m3xi1E1ke4YLuJCZLos36X8XxsOKkcuw5FIiNNLGo7cgc6UV0dJkdu
-	 z/V9M/fgJdNUhpELRZKqYQDOFDDsW0Mm6XeFRBd4V6dRgNj4SH0XoIr823m92tmcjIg==
+	t=1796515664;
+	b=bhJyAl911hWLZN6ChFxu7GMfMrKOJwnn919jpSK2an0xvR39rl0GgQCsVvViQAPSA9g5
+	 prh8GFEVyLOelZQOuzKBtpwNbK96dzClt/h7ad6jFN8fDESeERcVw/qI1wJJGlgT0+2Au
+	 rTxkt+vOqLKhdgEP8o0q+6g4BP7PjTgz+0rnH9UgDw6IMJT8wAq+nqdjYCZh6WW1RwGAp
+	 mK/RA8mcCUKwKklRRTzkqk/6IERohO/fZ2EcvzBhehHLI55d3Jg/1WtTyILKjyXzQCZBM
+	 REwAcIAhaqRqRrwbhfzXlmP56zJ9gffSmhEqEbfVpoHUoKEZUcLsbco8j9LnmFIA4Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796515661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796515664;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=slDtqJ2D7bDzTqjdczEzxkRXDZl4dFJU1G3V4NdNRAc=;
-	b=2/JKTEBwM2yvN2L5oLYSqqV6GYwkI2Knnx9Ptq2tOEyB9gp0Oczo9C7b9ni8HQwh47ox
-	 ZW5mz4m+D8MhpQ7M1/0pFhpyx/sRXUX0D1tIkLTRwJbE36i7iWLDIXyNndWCrN+A18/bQ
-	 M6AFLwMNOl6310Qjv2Bbymus3keWwEBCUkGttVNUUaU/R7SErfvjxJSRH0uDZ/QNpUCFS
-	 Ap/gMtPVxLzEVkdATbkikas6BcCEKJdtUmgYyuloypy8jLqtH7jUZS3mepnK0c3AieOqc
-	 2CxIPPscAYn15rUTc2gJ7SuvmIbuL8ttawHqex9yTrKfzeJoLx1xgHXR87bsixzH8Gg==
+	bh=URGnOM0EI0EtcSw3Nlsx6IkODxn07SrX0PuVEFd+NGw=;
+	b=JbpNjecXcTam+2H/tna4AH/A6EjbDkJ/5BE2+QUla8bbV+nqFuDa4rhbB+5V2c6KOEPZ
+	 8cPSMqU+GwclO4YNp1hAhhNHamtpx1BTqnf+pmLS0SXIea607UFKqdtp4JdM9ssRwkqsl
+	 ttc4KOQsxvfox39BJ5zlJmt30dl44rklK/2QFMNzmWrI9jpOu+evEoWo0aCWnRz/jZyTM
+	 M6Wq5STBnBretz56w3NLovc9orRIU1kpXpgCuLQZwyEjV/zjtDkd87BFg2LuD1qKUvFSq
+	 /40xgXkvuXrskoF2OKzkJa7bpEXMIIaWMacFFNU0FO2AxFOT7mkGB8npmnKlBPpSteA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvIm8Pmv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWBRjVuy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2ADD606A322;
-	Sun,  6 Dec 2026 00:07:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F6F606A32F;
+	Sun,  6 Dec 2026 00:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvIm8Pmv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32191F0092B;
-	Sun,  6 Dec 2026 00:07:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWBRjVuy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042481F0092B;
+	Sun,  6 Dec 2026 00:07:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796515660;
-	bh=slDtqJ2D7bDzTqjdczEzxkRXDZl4dFJU1G3V4NdNRAc=;
+	s=k20260515; t=1796515664;
+	bh=URGnOM0EI0EtcSw3Nlsx6IkODxn07SrX0PuVEFd+NGw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lvIm8PmveSpL/tggmX+ubwK5PTBBugmk6RNAnSNlkVRpzfkfYJPkXCJSS+YEW+sk0
-	 pcCPtltAAnmvAH4V9OXqgkxRhfY+qnqtrnNgw84iMIQ0CSzfdIXpUyIPs/volewbSR
-	 0DnnJ33elluD73sMBHsk+wv57nPO+qRJl2HKtGGati0bnyl4dwPylsxMwXC/uvc+Uz
-	 4qA6LUPYA3Sbkiz/HzEycDRVhYnQ2GLz4ZqnznwxM0EjOrxYkK4XSpYU8Y7FDse355
-	 wJBAnlEYNOwYO560SXdMCFX1+ks6XO9AQA/l0TaTd18Nezgt4/xPg0V0B5QRgp7mO0
-	 200xeqwsrwQWw==
-Subject: Re: [PATCH net-next v5 1/6] net: guard leased queue ops against
- physical netdev unregister
+	b=eWBRjVuyX2OvM754yqFOMq4YbLUQyGUaVcZuWOVKNlNIfMT5Lvj0LPYhxbz+D4GtX
+	 r7qi8hy3I8Iv4/nNhCCA6Ggq8Tu71hZhzouXpQslIPZvuUJWu0KqtL6PAs72XlZvx4
+	 kZadeCOXwvtRdRDuO+/DlfCZEbdQhU7H3XFDUlPkrgAbBywI741HrHAu4X+wXf9v4s
+	 wZ4TEM6bXYrMIBdTorWZANPWvFTIzNsv/exkWu/QEvT+7/kLhr53VqKiCRPKqyFrYb
+	 0cSt3XmCR2B057t7vEmhZ20Ia0e097/kKNzda6CpLIxEZG3ajIgERKLIYBSHT0NtXQ
+	 TA3fgBMeFOEtQ==
+Subject: Re: [PATCH net-next v5 4/6] net: devmem: synchronize and unmap all
+ device bindings on unregister
 From: netdev-bot+sashiko@kernel.org
 To: almasrymina@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  bobbyeshleman@meta.com, razor@blackwall.org, daniel@iogearbox.net,
  dw@davidwei.uk, asml.silence@gmail.com, axboe@kernel.dk, bestswngs@gmail.com,
  io-uring@vger.kernel.org, hawk@kernel.org, ilias.apalodimas@linaro.org
-Date: Sun, 06 Dec 2026 00:07:39 +0000
-Message-ID: <179651565922.3148.7652510579542585203@kernel.org>
-In-Reply-To: <20261204231030.3815575-2-almasrymina@google.com>
-References: <20261204231030.3815575-2-almasrymina@google.com>
+Date: Sun, 06 Dec 2026 00:07:42 +0000
+Message-ID: <179651566257.3148.13711388561537542637@kernel.org>
+In-Reply-To: <20261204231030.3815575-5-almasrymina@google.com>
+References: <20261204231030.3815575-5-almasrymina@google.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,123 +73,120 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit fixes concrete teardown races in recently merged
-  queue-lease code but carries no Fixes: tag.
-- [Low] The patch reports one condition, "physical lessor device has
-  entered unregistration", with different user-visible errors depending…
+- [Low] Issue #1 in the commit message is not a real defect, and the new
+  synchronize_net() does not change what can happen.
 
 --
 
-net: guard leased queue ops against physical netdev unregister
+net: devmem: synchronize and unmap all device bindings on unregister
 
-This adds netdev_lock_if_alive(), which takes the instance lock and fails
-if the device has entered unregistration. It is used when descending from
-a leasing virtual device to the physical lessor in netif_mp_open_rxq(),
-netdev_queue_get_dma_dev() and netdev_nl_bind_tx_doit().
-__netif_mp_close_rxq() now clears mp_params without reconfiguring the
-queue once the device is no longer alive.
+This commit splits net_devmem_dev_unregister() into two passes with one
+synchronize_net() between them. The first pass clears binding->vdev and
+the NET_DEVMEM_BINDING_LIVE mark. The second pass unmaps every binding
+whose binding->dev matches the unregistering device, including RX
+bindings that still had LIVE set, and drops the netif_is_queue_leasee()
+check.
 
-> These races were identified by code inspection while adding leased-queue
-> unregister support for devmem; they have not been observed in production
-> or tested on real hardware. Verified with netdevsim and netkit selftests
-> in nl_netdev.py and nk_qlease.py.
->
-> Signed-off-by: Mina Almasry <almasrymina@google.com>
-
-[Severity: Low]
-Should this carry Fixes: tags? It repairs teardown races in recently
-merged queue-lease code, and without the tags stable and backport tooling
-won't pick it up for kernels that already ship queue leasing.
-
-Going by blame on the lines being changed, the candidates look like:
-
-Fixes: 5602ad61ebee ("net: Proxy netif_mp_{open,close}_rxq for leased queues")
-Fixes: 222b5566a02d ("net: Proxy netdev_queue_get_dma_dev for leased queues")
-Fixes: 1abe839b34ae ("net: devmem: support TX over NETMEM_TX_NO_DMA devices")
-
-The unguarded netdev_lock() calls in netif_mp_open_rxq() and
-netdev_queue_get_dma_dev() were also reworked by 581d28606cdd ("net:
-remove the netif_get_rx_queue_lease_locked() helpers").
+> 1. For TX bindings, it clears NET_DEVMEM_BINDING_LIVE and immediately
+>    calls net_devmem_dmabuf_binding_unmap() without waiting for an RCU
+>    grace period, racing with in-flight net_devmem_get_binding() lookups
+>    (both direct on dev and leased via binding->vdev).
 
 [ ... ]
 
-> diff --git a/net/core/netdev-genl.c b/net/core/netdev-genl.c
-> index d2ccb1090496d..87dac9c5e84c3 100644
-> --- a/net/core/netdev-genl.c
-> +++ b/net/core/netdev-genl.c
-> @@ -1253,8 +1253,18 @@ int netdev_nl_bind_tx_doit(struct sk_buff *skb, struct genl_info *info)
->  		goto err_unlock_netdev;
->  	}
->  
-> -	if (bind_dev != netdev)
-> -		netdev_lock(bind_dev);
-> +	if (bind_dev != netdev) {
-> +		if (!netdev_lock_if_alive(bind_dev)) {
-> +			err = -ENODEV;
-> +			NL_SET_ERR_MSG(info->extack,
-> +				       "Device is being unregistered");
-> +			goto err_unlock_netdev;
-> +		}
-> +		if (!netif_device_present(bind_dev)) {
-> +			err = -ENODEV;
-> +			goto err_unlock_bind_dev;
-> +		}
-> +	}
->  
->  	dma_dev = netdev_queue_get_dma_dev(bind_dev, 0, NETDEV_QUEUE_TYPE_TX);
->  
-> diff --git a/net/core/netdev_queues.c b/net/core/netdev_queues.c
-> index 27cb6397bdd4e..c796957c07f4b 100644
-> --- a/net/core/netdev_queues.c
-> +++ b/net/core/netdev_queues.c
-> @@ -50,7 +50,8 @@ struct device *netdev_queue_get_dma_dev(struct net_device *dev,
->  
->  	hw_rxq = __netif_get_rx_queue(dev, idx)->lease;
->  
-> -	netdev_lock(hw_rxq->dev);
-> +	if (!netdev_lock_if_alive(hw_rxq->dev))
-> +		return NULL;
+> diff --git a/net/core/devmem.c b/net/core/devmem.c
+> index 3a894ff06b32b..a395f100d2f33 100644
+> --- a/net/core/devmem.c
+> +++ b/net/core/devmem.c
+
+[ ... ]
+
+> +	xa_unlock(&net_devmem_dmabuf_bindings);
+> +
+> +	if (!unmap)
+> +		return;
+> +
+> +	/* Ensure no tx net_devmem_get_binding() are in flight after the
+> +	 * mark is cleared.
+> +	 */
+> +	synchronize_net();
+>
+> -		xa_unlock(&net_devmem_dmabuf_bindings);
+> -		if (!netif_is_queue_leasee(dev))
+> +	xa_lock(&net_devmem_dmabuf_bindings);
+> +	xa_for_each(&net_devmem_dmabuf_bindings, xa_idx, binding) {
+> +		if (READ_ONCE(binding->dev) == dev) {
+> +			xa_unlock(&net_devmem_dmabuf_bindings);
+>  			net_devmem_dmabuf_binding_unmap(binding);
 
 [Severity: Low]
-When the lessor is dying, netdev_queue_get_dma_dev() now returns NULL.
-Callers already read NULL as "no DMA capable device". Does that hide the
-real error from io_uring zcrx?
+Is the race in item 1 of the changelog accurate? The changelog doesn't
+say what goes wrong when the unmap happens right after the LIVE mark is
+cleared.
 
-io_uring/zcrx.c:zcrx_register_netdev() {
+net_devmem_get_binding() reads the xarray entry, the LIVE mark, tx_vec,
+net and uid. It compares the dev/vdev pointers and then takes a ref:
+
+net/core/devmem.c:net_devmem_get_binding() {
     ...
-	ifq->dev = netdev_queue_get_dma_dev(ifq->netdev, if_rxq, NETDEV_QUEUE_TYPE_RX);
-	if (!ifq->dev) {
-		ret = -EOPNOTSUPP;
-		goto netdev_put_unlock;
+	if (unlikely(!dst_dev) ||
+	    unlikely(dst_dev != READ_ONCE(binding->dev) &&
+		     dst_dev != READ_ONCE(binding->vdev))) {
+		err = -ENODEV;
+		goto out_unlock;
 	}
+
+	if (!net_devmem_dmabuf_binding_get(binding)) {
     ...
 }
 
-This path holds only the netkit instance lock, not RTNL. A zcrx
-registration on a netkit leased queue can therefore land in the window
-between the physical device being set to NETREG_UNREGISTERING and the
-cascaded netkit unlease. In that case it fails with -EOPNOTSUPP.
+It never reads binding->sgt or binding->attachment. Those are the only
+fields net_devmem_dmabuf_binding_unmap() tears down.
 
-It never reaches netif_mp_open_rxq(), which this patch makes report the
-same condition as -ENODEV with "Device is being unregistered".
+A lookup that completed before __xa_clear_mark() also still returns a
+referenced binding. tcp_sendmsg_locked() keeps using it until
+net_devmem_dmabuf_binding_put(), and that can be after this second pass
+has unmapped it, with or without the new synchronize_net(). So waiting
+for in-flight lookups doesn't seem to change whether a binding can be
+used after it is unmapped.
 
-The netif_device_present(bind_dev) check added to
-netdev_nl_bind_tx_doit() above also returns -ENODEV without an extack
-message. The ifindex the user passed is the netkit device, which still
-exists. Would an extack message help there, since the device that went
-away is one the user never named?
+What keeps this safe looks the same as before the patch. The device is
+already closed by the time reg_state is NETREG_UNREGISTERING. Also,
+validate_xmit_unreadable_skb() drops skbs whose binding->dev no longer
+matches, and this pass sets binding->dev to NULL:
 
-At this commit, bind-rx also turns the new NULL into -EOPNOTSUPP "Device
-doesn't support DMA" via net_devmem_bind_dmabuf(). A later patch in this
-series, "net: devmem: resolve leased RX queues to physical device on
-bind", appears to fix that part. It routes bind-rx through
-netdev_nl_resolve_rx_phys(), which returns -ENODEV "Device is being
-unregistered". Both the zcrx -EOPNOTSUPP mapping and the missing bind-tx
-extack are still there at the end of the series.
+net/core/dev.c:validate_xmit_unreadable_skb() {
+    ...
+		if (net_is_devmem_iov(niov) &&
+		    (net_devmem_iov_binding(niov)->direction != DMA_TO_DEVICE ||
+		     READ_ONCE(net_devmem_iov_binding(niov)->dev) != dev))
+			goto out_free;
+    ...
+}
 
->  	idx = get_netdev_rx_queue_index(hw_rxq);
->  	dma_dev = __netdev_queue_get_dma_dev(hw_rxq->dev, idx);
->  	netdev_unlock(hw_rxq->dev);
+This also goes against commit ede1618064a9 ("net: devmem: detach TX
+bindings on NETDEV_UNREGISTER"), which said:
+
+    No grace period is needed: the device is already closed, so nothing
+    hands the DMA addresses to the hardware anymore, and concurrent
+    senders only compare against binding->dev.
+
+The changelog doesn't say why that reasoning no longer holds.
+
+The v4 -> v5 notes say the barrier was added at a reviewer's request.
+Could the commit message and the comment above synchronize_net() say
+what it actually guarantees, which is that no new TX references are
+taken after this point? As written, they suggest it closes a hazard
+with the unmap. Later patches in the series leave this code unchanged.
+
+> -		xa_lock(&net_devmem_dmabuf_bindings);
+> -		WRITE_ONCE(binding->dev, NULL);
+> +			xa_lock(&net_devmem_dmabuf_bindings);
+> +			WRITE_ONCE(binding->dev, NULL);
+> +		}
+>  	}
+>  	xa_unlock(&net_devmem_dmabuf_bindings);
+>  }
 
 [ ... ]
 
