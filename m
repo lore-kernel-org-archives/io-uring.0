@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681692;
-	b=l/pUV/FWXGwBmQN9BF5oRD0tlaVHxD5fxCpwSseoa+O0KtxKGyBwyQn1c3rV47zuVkLQ
-	 DbOwRT5mBqm6qDXgCfzIASWdxh7/t5XngFW/A1NlcLXutB4FgOTsEeTe/jKqqrWJuVXOG
-	 +O9CmLBtfLTQX3EPJS7nDzC5ALu1pfNjVzRAy41xWuv6v6T3n1nlkKpQNN2UKXXIe3LeV
-	 Ps/HRqQ/sWl3UEtPs2PgMHTP6XD3j/A663L7DRWwFXjCDbDa3h+2GyomfiR1F+ECMlZvO
-	 Dpjis6qEkGFkq4s+3W30eazUlA+qj4XAkl8+MoY4RsiYh/RE5XvWVxGBNUIuYQUGfrg==
+	t=1796681693;
+	b=e6HKLEXCNOCpq0f8Jin9R71zEikfylkWq0XrfUBVyclCqlbctlpOQQ4ZHqHLJNjckcqz
+	 WmoEizpFmfzSjrjxMYBkeDgN7BjUNamul27QbuU/j9lIx3Tq5SpNqp8k+06fbVvZtopzD
+	 Sg69WMTEyyhfS4LUXK46LQ/it/DWDg72ymeNkqrKQFQpR0PfqzVhtXEhmFb8KApDfJfUb
+	 +3aWPbTwO809Kj4pKISUo8Fwf3LYiAr9+nypHAFbq1LEIS6oBKMePNEkjkBGN3N9U4XmZ
+	 5dEZr1sxZymJtcu5o2EtFTUzReWShaK5IW7c0cWO1yX10DqVRfU/AOPRQ48NUMLRfww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681693;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+UGLwwGREw5CAxasKjo+5KK9CpSJUgpTvkwC28pLwno=;
-	b=2Pl2xzMBIlDF2+wW4le1Hagyp8QhgxM6baN2+cl/P6O2aM6Jjw40kgIXkHy+d4fUqT5i
-	 L/m+Lvbp9FQyVKICPhtsw94Wo0CKE3mgJga/7Ln4ym5+jOeH7vxrOrjtcPRSjTcx7yebv
-	 kwL52vRH06Ui3gb64+DXEIDMW6QBFxvRMoCrWjMYt04TO4nqmfXyLgY2xHyN42EOSOtrT
-	 en7lfbDSyl58qBNmqMHjVze4xRSpwqqYBHU3HPsq2YOdxX0tkRdnV4Hb9fpX1jJU3khez
-	 SHDBg71HluOL30lRRURtzu8gP9T9fRWKVVUFoJR8WL5DKPav+PoIjIXLaFuVaU0HEeA==
+	bh=HSstYRCjjDp9JUaRxGZ0y80a+ddmGpMj2vhdzw6v4t0=;
+	b=ZkaMffPTbcWbP4KqZ2z+ON++oMGCR6GGTdiaUF/eIanvf9uFpQ2/IYdZhQRcHzPiTY1Z
+	 lCshnXbqAreGrNKuMSlpUKwCtD0sCRjvpH5AkLMGJ7Z0eXuAr9bJRVHuqbPJqUnS1t5hy
+	 vDtE263eUA0aG1BEUHKQU2nOZ59biAdcP3vOY+Vq2fGGeR5Gkpf409qOcP05QE5DddvNA
+	 8787gTtYcw7gHhZPDJ89rnOrKdEMZyAD0v35PEoI0UkGtwV0J2cBTZoPcBd02vaBhOinW
+	 VR72bnwnMRlbeO3IxPxxsERN0Ib+bGLZ79QQ/Cz44VX4RLGF7ziWknbt1cxUwdo1G1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tVEDwiZu;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="ntkjYqq/";
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DD9606A32F
-	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 22:14:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04DD9606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C10AC606A33C
+	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 22:14:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C10AC606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tVEDwiZu
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso8503699eec.0
-        for <io-uring@vger.kernel.org>; Mon, 07 Dec 2026 14:14:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ntkjYqq/
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso8503725eec.0
+        for <io-uring@vger.kernel.org>; Mon, 07 Dec 2026 14:14:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796681691; x=1797286491; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796681692; x=1797286492; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+UGLwwGREw5CAxasKjo+5KK9CpSJUgpTvkwC28pLwno=;
-        b=tVEDwiZub+So1vCgxhjYeaxcjhZixmkR1sWapGnut7G912yWBvf9wX0fOD23AtGTJL
-         OWb+ifhtKLI4y92Euy59AGX12Of1ypTGL/F0gPP5FiVF4fDPkrJxBNJgWIArssUd0XEv
-         7xW+d2LUPPtvOIiCZK977wvBUTtcn8gyVD5dnIkDKfovXlal4Ib1L2v6lI67WQFVRNYZ
-         8ynvH2DDzLe1oLECFkzaOBHRAlAqc/KVq17jQOe5f0jI3xd35VwIrK93XoWLP+QOkgII
-         7aErtUXan3+sRGrj4FAgA4/nAe2maSc4LfbaYORANDBUWd0NLFW7696FM2aOrBoKazEO
-         sEJQ==
+        bh=HSstYRCjjDp9JUaRxGZ0y80a+ddmGpMj2vhdzw6v4t0=;
+        b=ntkjYqq/mOBEGhEIYOK5XYYBDQi+l8aoSnYmxZuOFwAoJWqdS8XFDlz3jf12UUv0S2
+         bhZ1tRPbNQvMHhxH3hJE0c4Ws4gXQXL/0x+f74ErVaZMEd1q/LpqnE/bJ15QmAgWrDoS
+         1OxBzALnOmYKp+htJrzSSBoN7CJgB6NHAQJQBSF056sA27tgslXFtupivgfwx5NJOQEz
+         efW8jpMIq9seJRRv4CkWwhPScBO6AFgizXvK2tYojvEiRmuFecbtkSGTlFpq8AsCdEEx
+         XIzpxgc/gC7okyNDAVdtkxfKWp1ZsvOQ8WBwd+yXLQPPvA7nbMbE805mhERr559ymC+O
+         lxOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681691; x=1797286491;
+        d=1e100.net; s=20260707; t=1796681692; x=1797286492;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+UGLwwGREw5CAxasKjo+5KK9CpSJUgpTvkwC28pLwno=;
-        b=vXLYK2IOtNfq15t8SuWaG6D8bcA79yNUCkBzoEc5FhYjavFTdJGXqP+SOduRiUcm6G
-         yz/Yw9Ac5LxBvpesBG6R+cudoT1IDqZ1i1Xb1iH6nZO54IL9J9x/kZFEt4HJcWnrM0mQ
-         Sr/sx8F9JkRXS/Tzw4TBIbgdZ2BKoOBRrB0Ucgv77K+HXaRhBTz+hd/WHVTw04kffGRn
-         srGLi9zLXezAF2FrDuOPw74UHp+yLxMSxx78qIoP0l2svSgvAGCB79QiYDjrH91a3tps
-         oJ85K4hp/3az30NeA641JXT2zfEPZj+SnxhdUBpCjGCZUPYeOjHyyYdJOOJbD4cbtN8L
-         3hBg==
-X-Gm-Message-State: AB4q+uHYsrliR1r3f2w+VRP5myCHVIQl861DKRsJ1oqkvKXR50JIEhFp
-	W52geqb7XDxq70ABeGFKV2kwMMW+fV5guRvvsduP7aQlobpYJ6sqyJIpixaz2KL0Zg9w/Wxk4U5
-	DqeHudPo=
-X-Gm-Gg: AZFdTZfg767hnrQTzucafFCnGmDoNV609MjQMax1tVstOJkY9hLnEmWClHrAZGaqFvR
-	BEsFsk9ysPyvK+BkixE9dfmRriErU9LetweoXMEUAtHj9whfs8FsPNVUv/IFjQuaRoclruKvGvw
-	TtmTp77pQvOx/U4SejuTDxDrpudKh5O6hqGdku9C52mAmCRQ3tEjuWp2SYC6VJ5922SalUB8Pv/
-	GHLvJ2qyxzTe0Y4EOM/ft7zggI47OZSpCM+OhHQ77NDYkz5WhOpvhylQLG7sttSR4QlKHPCYdBw
-	DyODQG4x9f8Un+S2QIHDLXsrMui2Sr8DwumiF8yRfTM5EJNU7SuPma7Rotv+Ge05DGfc3gBwXQD
-	Plt7qY4KXIwmJeo7XFoqiwJvCCsSb+DFEk8B5YsG3ZghH8cxb4coO+oO0uchTaWg61qLqg04wNO
-	s+kqqv0zRZaVDCWDNcUjg6ThfPYuXKmetrpHADC3BxHWIw4IQTCRUa065Py9wfAagrTtlXi3mQp
-	pPksnznndshpsZedXslRWxiT7K8tHYsjgyJ84eHxh1u8VbZTr8bWgk9PkApPLIebL6lxMOFg7hi
-	W0mtVJZFfsDvtACFq+7fjrJLCEGnpY+/FmCDqrM/yUl6c1CPpY5BsjqMrIRo5K1MBqO7jATFZ0f
-	t5BHgZ6TLxMrl1cTW7VK61xIBksDxdo200/4=
-X-Received: by 2002:a05:7301:907:b0:387:4cfc:7ea0 with SMTP id 5a478bee46e88-38751fc90e6mr12797992eec.2.1796681690945;
-        Mon, 07 Dec 2026 14:14:50 -0800 (PST)
+        bh=HSstYRCjjDp9JUaRxGZ0y80a+ddmGpMj2vhdzw6v4t0=;
+        b=2X5+wt9KnToxtqbNNq/dU+m0ieiblrkhvqHf7xkQFqxMshKgiwLn5Eft0sLDoKig2R
+         0512dwJRX82G60eaGllYGlV4ChH6YkHe8HOdFgWOM472SxMJm6PpFzeEvFjWB5pjQz84
+         eL6OCw5JriFtMCwRiJHa2BTFPcr3EQk7EQIlGg2jsm3ypxTcHtQqXrcE9Mpgv6jDwUop
+         lg9h6MXmQTvdINWOtYOHIHaAZ+0An6iEfhneA2eFt/X0EIBpIhhRfagoH4+evgUAHGJy
+         8pHLkKqEQUO4BZgrquim2GNYEdQe1Dz2nCSB4xbD2bQgs0zS2srzqMlV+HlTLrl53AIw
+         x6OA==
+X-Gm-Message-State: AB4q+uFmmuC8x+RBqIBjpRYtDCOWrANMe98v3qqntG/PER48NxrFR9vH
+	ebdGqmtbGqDfU0goRSZHPt2sDXSTQBjd6EPLeP7nhj0VNX23dvSamEmAg7vLEHxABA0M+tlmbaK
+	IvthL0zM=
+X-Gm-Gg: AZFdTZfrluYW/4O852VPzdAJ749owrjY5L3lxFdh9C01s1SUBdEIbW5LjgV6wVU4PIq
+	pvRbg5Heak58dmueXQzTY5B3v4c3wCLPm6mYcP5tQTR9b+brjJQ8929HlmRYhAx9fZo8js3z/VV
+	xHBmo0SBOKBTd+jyCNKKGZGUGUMukJhCpUl0yIZ+lQUpMkgOcCyilHZ8iIxKP3ENNHRkdrPQrhN
+	8MhRhiEH3jKzjN4HaWSNVjPvXLQN4TX85J6ek87CcndgRBnf5Sdj3h+oL35Yg5bgRibyS94V3d5
+	w8Zr8BsyK/wc3OLpdrsf7YDv4EvDzVFIfDmUBIyqvq496REqwA+6n/zVGzxmuAavqMR0johTuL4
+	oCXFfANzgXhU1fRYbuofmbJXKb4cqXbiPkGwBs+AholB0dQ67g75BtwW9dGJ4QuHq3oeJdVDx9E
+	8hKpFOCnQpfEBkX+H1mWBP+GV1GDeAOmhnRANQnw4QX8lotW+kHXmlvyu/PhmE+ScwgLS/cckU4
+	ATzqTE70k4cmC+l8NoNtwWrV2pgO6LdN7zJfEHZGR9X9dSGtxHtERbQdQub4YbMvauII40lBDzY
+	hZYCVupRseBiktt8fc7cvzh8FQDfBaLVkkbF6Zy5B2Oyw9d0uiVZT0b/Mhnxyf6ynDR0lJiMy1I
+	VeXnMwx0MBoqAnvrlev+7gleYSfAtSzlogN0=
+X-Received: by 2002:a05:7300:2215:b0:381:3a24:1be2 with SMTP id 5a478bee46e88-387520d057dmr17919628eec.13.1796681691743;
+        Mon, 07 Dec 2026 14:14:51 -0800 (PST)
 Received: from m5pro ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm50235987eec.19.2026.12.07.14.14.50
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm50235987eec.19.2026.12.07.14.14.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 14:14:50 -0800 (PST)
+        Mon, 07 Dec 2026 14:14:51 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: io-uring@vger.kernel.org
 Cc: Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 3/5] io_uring: set up the wait argument in the wait slow path
-Date: Mon,  7 Dec 2026 15:13:09 -0700
-Message-ID: <20261207221437.311540-4-axboe@kernel.dk>
+Subject: [PATCH 4/5] io_uring: keep the io_run_task_work() check inline, move the work out
+Date: Mon,  7 Dec 2026 15:13:10 -0700
+Message-ID: <20261207221437.311540-5-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261207221437.311540-1-axboe@kernel.dk>
 References: <20261207221437.311540-1-axboe@kernel.dk>
@@ -99,166 +99,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-io_uring_enter() zeroes and fills an ext_arg on its stack for every
-GETEVENTS call, including the common submit-and-wait where the
-completions are already there and io_cqring_wait() returns right away.
+io_run_task_work() is marked inline but is big enough that gcc leaves it
+out of line, so every caller pays a call plus whatever it has to keep
+live across it. In io_cqring_wait() that is five register saves on the
+path that returns right away because the completions are already there.
 
-Pass argp and argsz to io_cqring_wait() instead and have the slow path
-set up the ext_arg. With IORING_ENTER_EXT_ARG set, the argument is
-validated whether we end up waiting or not, as before, by taking the
-slow path unconditionally. That now happens after the task_work and
-overflow checks rather than before, which only changes which error is
-returned for a bad argument from a task that isn't allowed to wait.
+Make the inline part just the check for a pending notification, pending
+task_work or an io-wq worker, and move the body to tw.c as
+__io_run_task_work(). The common nothing-to-do case stays a few loads
+and tests in the caller, and io_cqring_wait() turns into a leaf that
+tail-calls the wait slow path.
 
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/io_uring.c | 12 ++++--------
- io_uring/wait.c     | 34 +++++++++++++++++++++++-----------
- io_uring/wait.h     |  4 +++-
- 3 files changed, 30 insertions(+), 20 deletions(-)
+ io_uring/tw.c | 38 ++++++++++++++++++++++++++++++++++++++
+ io_uring/tw.h | 45 +++++++++++----------------------------------
+ 2 files changed, 49 insertions(+), 34 deletions(-)
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index ebbdbff38109..458c35327e47 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -2788,8 +2788,8 @@ static int io_validate_ext_arg(struct io_ring_ctx *ctx, unsigned flags,
- 	return 0;
+diff --git a/io_uring/tw.c b/io_uring/tw.c
+index b4a9e28ce779..61f4324db70e 100644
+--- a/io_uring/tw.c
++++ b/io_uring/tw.c
+@@ -179,6 +179,44 @@ static void io_local_work_wake_poll(struct io_ring_ctx *ctx, unsigned int flags)
+ 	call_rcu_hurry(&ctx->poll_wq_rcu, io_poll_wq_wake_rcu);
  }
  
--static int io_get_ext_arg(struct io_ring_ctx *ctx, unsigned flags,
--			  const void __user *argp, struct ext_arg *ext_arg)
-+int io_get_ext_arg(struct io_ring_ctx *ctx, unsigned flags,
-+		   const void __user *argp, struct ext_arg *ext_arg)
++int __io_run_task_work(void)
++{
++	bool ret = false;
++
++	/*
++	 * Always check-and-clear the task_work notification signal. With how
++	 * signaling works for task_work, we can find it set with nothing to
++	 * run. We need to clear it for that case, like get_signal() does.
++	 */
++	if (test_thread_flag(TIF_NOTIFY_SIGNAL))
++		clear_notify_signal();
++	/*
++	 * PF_IO_WORKER never returns to userspace, so check here if we have
++	 * notify work that needs processing.
++	 */
++	if (current->flags & PF_IO_WORKER) {
++		if (test_thread_flag(TIF_NOTIFY_RESUME)) {
++			__set_current_state(TASK_RUNNING);
++			resume_user_mode_work(NULL);
++		}
++		if (current->io_uring) {
++			unsigned int count = 0;
++
++			__set_current_state(TASK_RUNNING);
++			tctx_task_work_run(current->io_uring, UINT_MAX, &count);
++			if (count)
++				ret = true;
++		}
++	}
++	if (task_work_pending(current)) {
++		__set_current_state(TASK_RUNNING);
++		task_work_run();
++		ret = true;
++	}
++
++	return ret;
++}
++
+ void io_req_local_work_add(struct io_kiocb *req, unsigned flags)
  {
- 	const struct io_uring_getevents_arg __user *uarg = argp;
- 	struct io_uring_getevents_arg arg;
-@@ -2982,12 +2982,8 @@ SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
- 				ret2 = io_iopoll_check(ctx, min_complete);
- 			mutex_unlock(&ctx->uring_lock);
- 		} else {
--			struct ext_arg ext_arg = { .argsz = argsz };
+ 	struct io_ring_ctx *ctx = req->ctx;
+diff --git a/io_uring/tw.h b/io_uring/tw.h
+index 6bc69a234f05..cee4416f64c7 100644
+--- a/io_uring/tw.h
++++ b/io_uring/tw.h
+@@ -50,42 +50,19 @@ static inline void io_req_task_work_add(struct io_kiocb *req)
+ 	__io_req_task_work_add(req, 0);
+ }
+ 
++int __io_run_task_work(void);
++
++/*
++ * Out of line only when there's a notification to clear or work to run,
++ * which keeps the common nothing-to-do check inline in the callers.
++ */
+ static inline int io_run_task_work(void)
+ {
+-	bool ret = false;
 -
--			ret2 = io_get_ext_arg(ctx, flags, argp, &ext_arg);
--			if (likely(!ret2))
--				ret2 = io_cqring_wait(ctx, min_complete, flags,
--						      &ext_arg);
-+			ret2 = io_cqring_wait(ctx, min_complete, flags, argp,
-+					      argsz);
- 		}
- 
- 		if (!ret) {
-diff --git a/io_uring/wait.c b/io_uring/wait.c
-index 8214c0c3d21c..48ff754fb87e 100644
---- a/io_uring/wait.c
-+++ b/io_uring/wait.c
-@@ -209,13 +209,21 @@ static inline int io_cqring_wait_schedule(struct io_ring_ctx *ctx,
- }
- 
- static noinline int __io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
--				     u32 flags, struct ext_arg *ext_arg)
-+				     u32 flags, const void __user *argp,
-+				     size_t argsz)
- {
-+	struct ext_arg ext_arg = { .argsz = argsz };
- 	struct io_rings *rings = ctx->rings;
- 	struct io_wait_queue iowq;
- 	ktime_t start_time;
- 	int ret, nr_wait;
- 
-+	ret = io_get_ext_arg(ctx, flags, argp, &ext_arg);
-+	if (unlikely(ret))
-+		return ret;
-+	if (READ_ONCE(rings->cq.tail) - READ_ONCE(rings->cq.head) >= min_events)
+-	/*
+-	 * Always check-and-clear the task_work notification signal. With how
+-	 * signaling works for task_work, we can find it set with nothing to
+-	 * run. We need to clear it for that case, like get_signal() does.
+-	 */
+-	if (test_thread_flag(TIF_NOTIFY_SIGNAL))
+-		clear_notify_signal();
+-	/*
+-	 * PF_IO_WORKER never returns to userspace, so check here if we have
+-	 * notify work that needs processing.
+-	 */
+-	if (current->flags & PF_IO_WORKER) {
+-		if (test_thread_flag(TIF_NOTIFY_RESUME)) {
+-			__set_current_state(TASK_RUNNING);
+-			resume_user_mode_work(NULL);
+-		}
+-		if (current->io_uring) {
+-			unsigned int count = 0;
+-
+-			__set_current_state(TASK_RUNNING);
+-			tctx_task_work_run(current->io_uring, UINT_MAX, &count);
+-			if (count)
+-				ret = true;
+-		}
+-	}
+-	if (task_work_pending(current)) {
+-		__set_current_state(TASK_RUNNING);
+-		task_work_run();
+-		ret = true;
+-	}
+-
+-	return ret;
++	if (likely(!test_thread_flag(TIF_NOTIFY_SIGNAL) &&
++		   !task_work_pending(current) &&
++		   !(current->flags & PF_IO_WORKER)))
 +		return 0;
-+
- 	init_waitqueue_func_entry(&iowq.wq, io_wake_function);
- 	iowq.wq.private = current;
- 	INIT_LIST_HEAD(&iowq.wq.entry);
-@@ -225,12 +233,12 @@ static noinline int __io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
- 	nr_wait = (int) iowq.cq_tail - READ_ONCE(rings->cq.tail);
- 	iowq.nr_timeouts = atomic_read(&ctx->cq_timeouts);
- 	iowq.hit_timeout = 0;
--	iowq.min_timeout = ext_arg->min_time;
-+	iowq.min_timeout = ext_arg.min_time;
- 	iowq.timeout = KTIME_MAX;
- 	start_time = io_get_time(ctx);
- 
--	if (ext_arg->ts_set) {
--		iowq.timeout = timespec64_to_ktime(ext_arg->ts);
-+	if (ext_arg.ts_set) {
-+		iowq.timeout = timespec64_to_ktime(ext_arg.ts);
- 		if (flags & IORING_ENTER_ABS_TIMER)
- 			iowq.timeout = timens_ktime_to_host(ctx->clockid,
- 							    iowq.timeout);
-@@ -238,14 +246,14 @@ static noinline int __io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
- 			iowq.timeout = ktime_add(iowq.timeout, start_time);
- 	}
- 
--	if (ext_arg->sig) {
-+	if (ext_arg.sig) {
- #ifdef CONFIG_COMPAT
- 		if (in_compat_syscall())
--			ret = set_compat_user_sigmask((const compat_sigset_t __user *)ext_arg->sig,
--						      ext_arg->argsz);
-+			ret = set_compat_user_sigmask((const compat_sigset_t __user *)ext_arg.sig,
-+						      ext_arg.argsz);
- 		else
- #endif
--			ret = set_user_sigmask(ext_arg->sig, ext_arg->argsz);
-+			ret = set_user_sigmask(ext_arg.sig, ext_arg.argsz);
- 
- 		if (ret)
- 			return ret;
-@@ -264,7 +272,7 @@ static noinline int __io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
- 							TASK_INTERRUPTIBLE);
- 		}
- 
--		ret = io_cqring_wait_schedule(ctx, &iowq, ext_arg, start_time);
-+		ret = io_cqring_wait_schedule(ctx, &iowq, &ext_arg, start_time);
- 		__set_current_state(TASK_RUNNING);
- 		atomic_set(&ctx->cq_wait_nr, IO_CQ_WAKE_INIT);
- 
-@@ -338,7 +346,7 @@ static noinline int __io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
-  * submitter task, which io_allowed_run_tw() ensures is the waiting task.
-  */
- int io_cqring_wait(struct io_ring_ctx *ctx, int min_events, u32 flags,
--		   struct ext_arg *ext_arg)
-+		   const void __user *argp, size_t argsz)
- {
- 	struct io_rings *rings;
- 
-@@ -354,10 +362,14 @@ int io_cqring_wait(struct io_ring_ctx *ctx, int min_events, u32 flags,
- 	if (unlikely(test_bit(IO_CHECK_CQ_OVERFLOW_BIT, &ctx->check_cq)))
- 		io_cqring_do_overflow_flush(ctx);
- 
-+	/* An extended argument is validated whether we wait or not */
-+	if (unlikely(flags & IORING_ENTER_EXT_ARG))
-+		return __io_cqring_wait(ctx, min_events, flags, argp, argsz);
-+
- 	/* Common for submit-and-wait: don't set up wait state if we're done */
- 	rings = ctx->rings;
- 	if (READ_ONCE(rings->cq.tail) - READ_ONCE(rings->cq.head) >= min_events)
- 		return 0;
- 
--	return __io_cqring_wait(ctx, min_events, flags, ext_arg);
-+	return __io_cqring_wait(ctx, min_events, flags, argp, argsz);
++	return __io_run_task_work();
  }
-diff --git a/io_uring/wait.h b/io_uring/wait.h
-index eb5ae8a6fc94..3c24164fb46a 100644
---- a/io_uring/wait.h
-+++ b/io_uring/wait.h
-@@ -38,8 +38,10 @@ struct ext_arg {
- 	bool iowait;
- };
  
-+int io_get_ext_arg(struct io_ring_ctx *ctx, unsigned flags,
-+		   const void __user *argp, struct ext_arg *ext_arg);
- int io_cqring_wait(struct io_ring_ctx *ctx, int min_events, u32 flags,
--		   struct ext_arg *ext_arg);
-+		   const void __user *argp, size_t argsz);
- int io_run_task_work_sig(struct io_ring_ctx *ctx);
- void io_cqring_do_overflow_flush(struct io_ring_ctx *ctx);
- void io_cqring_overflow_flush_locked(struct io_ring_ctx *ctx);
+ /*
 -- 
 2.55.0
 
