@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642951;
-	b=AOh+kzF/y2W838hxP6CNrpceMyinBaiptWfwClGC27dVIuya8U5hZihW2CX2xsArIsVX
-	 m9KU/6z92a9iu4zU39taI+rnTnCStB3MqVYYYv45FEf/Rro/MJZg2ZqkjhbZwW618PztC
-	 hiQplMom6Atx8WeCLWKdWtpZF7FXH232GtvS6XURFmaF1gnNcQWkL66PAKpNVSxxhM4S0
-	 PhGuemSCKRUerQ3hZNhq/YmNRSP6hRlyn8creV+lO+H/XDcZQjaum1otfpZVBW6y5kf91
-	 eNCMv0H1ioxqkRY6Gd4S+6HmNkb//WSQWZC94uYoyY5EcB2sknDhS3iPpngoVv0iwRA==
+	t=1796642966;
+	b=CWwx7KebxN7WOarHtxIZ4EWopLbLThHRdjMwTh85SIySU0634D9CbYXn2FGO/RbMnMTl
+	 EeFRBouTcQwGjcMhb0/IlB8pprA5UYDDxQZi3kedgyLVdIxvXCW4t4zMmVZOBJK4mKG3N
+	 V529zEqtvxGOA0hefSC2Zb8EM+lnkUqcnUWLAObG+i9z0+14Mx056fL6RPww3Kink1r19
+	 c1AGjrusJg5tYbAtQuZW8dIKmY2itXAPMPkj1uzbX7NzCrWzCZ6tnOlwNI8h7v9YVOsKb
+	 AlyAVqYgkGPRSaMsaZLI4UHXRPDGLzaoeW354KMSXRdwcDt1nyy1YFzHiGmeAmrK/3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642966;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=e0FWA2FQt/Jff3K9rRcHL/C6ROwEKWxMUIA4uwwPOos=;
-	b=Ud3sSu584Ma9ZU52Tj8CZoVNOdbdV8I3T/+VMAwWj/zvUZhflnFvPM21gQJl9aQc03VJ
-	 T8O6A73y1At4DYhRYC3bBgVbW9Mrd7TOUO0ZNm2yJdVWJJdQl0M5ZXRYGaFYyytHKtw4w
-	 bjfv6SnI/AAndgZeNxmjlQkXOjxbnFkJKg9P3DjySlJIbQphhGwLjkSLWQ6EW+jRKsjrp
-	 N11iArlX6XxSqga/oiQ62OXsux7rNu3h1lroos794gWjeAUdJtMktxVgY+kh8U4MFORTX
-	 5tOfNS7xh6uxy7+ct0+10gNfXDrpksC6mzkDXw3mMnCleqcoxUxIC0Na7vw25GlN0Bg==
+	bh=ZUXJ8qcMIq3ycoXJqNKg+JPbNM6uzz1nSCK7PcE8Ab0=;
+	b=YgQg2Ad5ZmxmtpSe1XS08U9YaZuPSbgrYOEtBEBaA7RRmvz2gnzMgRN+AvVinV5TXHxI
+	 8fsz2Clytk781qm66lzWvY+j34jgCNtMdCWORJx3NFXQ64uNhD4Az276bBtVFcIA5OwhT
+	 373gOGFhyauzDRYskt5dh+BnThG7enL3LabOxR8XYhHsBxd2jiQ47iqu9xTvfxORdS8tA
+	 g9KZ7wrlTtNU9k3z4R+pSm2NWPOrpG3XazfZF8o5Z0/PR6hvY3a8I72aoaU/a1obB77Xr
+	 x5Ij8j9A/bnFr8VjEjukZnjTi/hZY0dVxVhZjv9GrhcjSgAXSyqXxtiM9Bb0vPGIz0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=a7snv.com;
 	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=cgdfdrT4;
-	arc=none smtp.remote-ip=185.70.43.96
-Received: from mail-4396.protonmail.ch (mail-4396.protonmail.ch [185.70.43.96])
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=h149oc2E;
+	arc=none smtp.remote-ip=79.135.106.26
+Received: from mail-10626.protonmail.ch (mail-10626.protonmail.ch [79.135.106.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80651606A31D;
-	Mon,  7 Dec 2026 11:29:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80651606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7489E606A31D;
+	Mon,  7 Dec 2026 11:29:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7489E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=cgdfdrT4
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=h149oc2E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1796642948; x=1796902148;
-	bh=e0FWA2FQt/Jff3K9rRcHL/C6ROwEKWxMUIA4uwwPOos=;
+	s=protonmail; t=1796642963; x=1796902163;
+	bh=ZUXJ8qcMIq3ycoXJqNKg+JPbNM6uzz1nSCK7PcE8Ab0=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=cgdfdrT4ak1g6GKjRrnjzBqjwXVh8GZApAJolyOWiVentrzcKysdQhas+DJBXzXBn
-	 U2WMp2yT7UzDShkZNQQqqeiA4iVvnYl+iKs3f4mwgej3oYOJ+SC29zHrD4MR0mjri+
-	 XCcQMZmQAGWJn1ypBUR2xBywxblHT7Zlb+i12fEJE22VloBCaaQLpRjEiYFHXY07D/
-	 8FavEqIsy59XXxUxe+OMc281EVOF/w0eWAMmzDzTlTzWa9v+bbr/WddlO7USJe/1+6
-	 EZQDqt7zPvfQK4xBgNn1nRsPfIonn8Qrc0/AWxBiwGQQyd6ivm6qFgVk2BV46HRIbM
-	 AdoX3scnwex0A==
-Date: Mon, 07 Dec 2026 11:28:57 +0000
+	b=h149oc2EPpF1TPlPkd2XNj8gQVCW9GdGY3RLOuX27V2z7i1/p6kY4LyvGIP3TY4Z/
+	 TN+El1IPAEHqrZWxenlTYwEaWHG9mBt22y/HCVUHV3eD441EiLqD7eEBy0K4/Q+UqZ
+	 zDjS0yG5lNsGo4tpf643625+A/tKLtihsGN8p0YSZ1Fr8BN/LOxkJP8KL2OPc/uPXZ
+	 2G/w4QWJWLXKKibItJjh4P+hQuxAe5qgpf36RPFcQFc/QHWu9PvGXoBcX1qFvDZ2sr
+	 do0VC9OsWHoHjYT9d5+lF+iGG+yxWtEa2x372Rncm6OUxz6dhNo9mI3IB4pzrvMH2B
+	 co0mtdCDHYzGw==
+Date: Mon, 07 Dec 2026 11:29:14 +0000
 To: Jens Axboe <axboe@kernel.dk>
 From: Yun Wang <arsenova@a7snv.com>
 Cc: Pavel Begunkov <asml.silence@gmail.com>, Hao Xu <haoxu@linux.alibaba.com>, Anuj Gupta <anuj20.g@samsung.com>, Mengmeng Zhao <mengmeng.zhao@linux.dev>, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] io_uring/rw: don't reissue requests that were issued blocking
-Message-ID: <20261207112821.1026630-2-arsenova@a7snv.com>
+Subject: [PATCH v2 2/2] io_uring: clear REQ_F_FORCE_ASYNC when reissuing a request
+Message-ID: <20261207112821.1026630-3-arsenova@a7snv.com>
 In-Reply-To: <20261207112821.1026630-1-arsenova@a7snv.com>
 References: <20261207112821.1026630-1-arsenova@a7snv.com>
 Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 95edff45e94fe24cef7922bf35fdf62e0620e28e
+X-Pm-Message-ID: 6ab075a9dd46871359654e2efee9f896e3b9b68d
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -67,78 +67,52 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-io_rw_should_reissue() decides whether a read or write that completed
-with -EAGAIN or -EOPNOTSUPP is retried from io-wq. It uses
-io_wq_current_is_worker() to tell whether the request has already been
-issued from blocking context. That only works when ->ki_complete() runs
-in the io-wq worker that issued the request. When the completion runs
-anywhere else, for example in the block layer completion path, in the
-iomap s_dio_done_wq worker, or in a FUSE server thread answering an
-async direct I/O request, the check is false and the request is
-reissued even though the previous attempt was already a blocking one.
-If the lower layer keeps returning the same error, the request is
-reissued forever and its CQE is never posted.
+When a read or write is reissued, io_free_batch_list() clears
+REQ_F_REISSUE and queues the request to io-wq, but leaves
+REQ_F_FORCE_ASYNC set. For a request submitted with IOSQE_ASYNC on a
+file that implements ->poll(), io_wq_submit_work() then issues it with
+IO_URING_F_NONBLOCK again, so the retry that should be blocking is
+another nonblocking attempt with IOCB_NOWAIT set. io_rw_should_reissue()
+allows a reissue after a nonblocking attempt, so such a request is
+still reissued forever when its completion keeps returning -EAGAIN or
+-EOPNOTSUPP.
 
-Before v6.14 such completions were not reissued:
-io_rw_should_reissue() returned false outside the submitting thread
-group and outside task context, and a reissue flagged from an async
-completion was not acted upon. The two commits in the Fixes tags made
-these completions reissue from io-wq, which is what the nvme multipath
-retry from a kworker needs.
+REQ_F_REISSUE means the nonblocking attempt has been made and the
+request should now be issued from blocking context. Clear
+REQ_F_FORCE_ASYNC together with it, so that io-wq issues the retry
+blocking. The request is already being queued to io-wq at this point;
+the only other effect is that the retry no longer sets
+IO_WQ_WORK_CONCURRENT.
 
-The kiocb already records how the request was issued: __io_read() and
-io_write() set IOCB_NOWAIT for a nonblocking attempt and clear it for a
-blocking one. Use that instead of io_wq_current_is_worker(). A request
-that was issued nonblocking can still be reissued once from io-wq, so
-the nvme multipath case keeps working, and so does the LVM snapshot
-case, where REQ_NOWAIT bios fail with -EOPNOTSUPP while the snapshot is
-being created. That retry was restored by
-commit 927069c4ac2c ("Revert "io_uring/rw: drop -EOPNOTSUPP check in __io_c=
-omplete_rw_common()"").
-IOPOLL requests keep their current behaviour.
-
-This can be reproduced with NVMe fault injection. NVME_SC_INVALID_OPCODE
-with DNR set is mapped to BLK_STS_NOTSUPP:
-
-  cd /sys/kernel/debug/nvme0n1/fault_inject
-  echo 0x02 > opcode; echo 0x01 > status; echo 1 > dont_retry
-  echo 20 > times; echo 100 > probability
-  fio --name=3Dr --ioengine=3Dio_uring --direct=3D1 --rw=3Dread --bs=3D4k \
-      --size=3D4k --filename=3D/dev/nvme0n1
-
-Without this patch the single 4 KiB read uses up all 20 injected
-failures, then completes successfully, and fio reports no error; the
-loop is only bounded by the injection count. With this patch the read
-fails with -EOPNOTSUPP after two attempts, one nonblocking and one
-blocking. The same holds for an ext4 file on that device. A FUSE server
-with FUSE_ASYNC_DIO and FOPEN_DIRECT_IO that answers READ with -EAGAIN
-or -EOPNOTSUPP shows the same loop for IORING_OP_READ.
+FUSE regular files implement ->poll(). With a FUSE server that has
+FUSE_ASYNC_DIO and FOPEN_DIRECT_IO and answers every READ with
+-EOPNOTSUPP or -EAGAIN, an IORING_OP_READ with IOSQE_ASYNC is still
+reissued until the server stops failing with the previous patch alone.
+With both patches it fails after two attempts.
 
 Fixes: d803d123948f ("io_uring/rw: handle -EAGAIN retry at IO completion ti=
 me")
-Fixes: b08e02045002 ("io_uring/rw: don't gate retry on completion context")
 Cc: stable@vger.kernel.org
+Reviewed-by: Anuj Gupta <anuj20.g@samsung.com>
 Signed-off-by: Yun Wang <arsenova@a7snv.com>
 ---
- io_uring/rw.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ io_uring/io_uring.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/io_uring/rw.c b/io_uring/rw.c
-index cf20597ba6a8..ba07d361d471 100644
---- a/io_uring/rw.c
-+++ b/io_uring/rw.c
-@@ -490,8 +490,9 @@ static bool io_rw_should_reissue(struct io_kiocb *req)
-=20
- =09if (!S_ISBLK(mode) && !S_ISREG(mode))
- =09=09return false;
--=09if ((req->flags & REQ_F_NOWAIT) || (io_wq_current_is_worker() &&
--=09    !(req->flags & REQ_F_IOPOLL)))
-+=09if ((req->flags & REQ_F_NOWAIT) ||
-+=09    (!(req->flags & REQ_F_IOPOLL) &&
-+=09     !(rw->kiocb.ki_flags & IOCB_NOWAIT)))
- =09=09return false;
- =09/*
- =09 * If ref is dying, we might be running poll reap from the exit work.
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index e04c8690157a..c71ee65b85f4 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -1187,7 +1187,7 @@ static void io_free_batch_list(struct io_ring_ctx *ct=
+x,
+ =09=09if (unlikely(req->flags & IO_REQ_CLEAN_SLOW_FLAGS)) {
+ =09=09=09if (req->flags & REQ_F_REISSUE) {
+ =09=09=09=09node =3D req->comp_list.next;
+-=09=09=09=09req->flags &=3D ~REQ_F_REISSUE;
++=09=09=09=09req->flags &=3D ~(REQ_F_REISSUE | REQ_F_FORCE_ASYNC);
+ =09=09=09=09io_queue_iowq(req);
+ =09=09=09=09continue;
+ =09=09=09}
 --=20
 2.56.1
 
