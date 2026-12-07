@@ -1,96 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666008;
-	b=TMkHbzduM/fSufZJtxqkkrhg3GT0IddwsAg/fxUQiZCsV2jb28SLxoh+Aob8a1HZqPce
-	 aeaIAYh6+Oa0XTjuhixpnVKnx7ZZLHjw8gxLLHFvF66LMx83U1O0sMjrqDFFnYFglBK5w
-	 EoEzjGdMepsSacZbHD0zTwLYmVig4fWvCGKe+CHddWqh6hdfjHrIf1qqHa1HZZG9vuRvO
-	 nZZ+jA247bS08gT2xeocTGCvfM0aItu8L+z0qW3B4hcxpURmJbEtPkq0RzdOyienx0MsV
-	 YkznoUQjG+3GMUVLHSfJs0eSW0YbQUsKSMpOlFVInxhQC1fKUzM7aX5l3bWBcfgqCZg==
+	t=1796670721;
+	b=Qq/kywgMwlML7EkjZOh5Dzn9+rufJMRdpPhMGnRJkTrMu++jcGhX35sek6msoaRltLdy
+	 mggJyWxD084VrzS2YLraM+QASCoNSnO/shCLdGNloyLpj/Bkc3h14FpN/KGMwhtqjqoam
+	 U9XOFPKJb7xPw906yXuKgVEcViwBbAwujrgK4ONXNVQ9KqaijjFbjXicMKeXoB3sHVXU2
+	 55jlf/crUF4XcP4v5hh86rYZt0URTQ+JNoERNa9RfzRYgw+Nk6+GluFfI4EMz1XGIHI9O
+	 mCBxpooFClarjU6gVIHTlAk6MVtY0gQdfPejN85uWY98KLPJ2P+OndK9HUpwxjZKL9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666008;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=U89I/GoxC1qtDtZfj3kGcWdlqKDb6PKZX6hJDA8DIrg=;
-	b=1Q89WxrxF9cuYikJxqt5Bz60wRRcOfVi/UTIJU7B9X4Zohhq/7pmOXKYDzmHiJ1UvN/X
-	 6Wt+KO3CTEJNv1uFJWb8KvjLCdDJ634KF2YngjMTjkuPuken09S7EMtgT22P3K/2YDUO9
-	 PVdpgG2mvCNXglJxmMK+i+4DGm+EfTf/lSvEbSwNvkgogJLkx6dE2iLgQxTIKxgHC8Hck
-	 J9QEDasf0eB1EusbOVFeZJ3pYjWbm2niByjT63sAp6SSlrR3PMYvJJCRvDB3qNZYrEeEE
-	 CtUIy1LW54FbdJjqPecTQIiX1nntYGj+ReV4YLhYRAAz6jMnMZveWoKk6oqNYhMCwmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670721;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RsTLN1TEOT9XLqIRGZRtE5CDoNg64xsu8wN8e58FsLc=;
+	b=vN/n2XICfGcDhejH22hIcDZ89FN9E/TlhMrNN8gFqSdvLjfLkb1ypiNAUeme9Kq25ssn
+	 RXtVJjFOFCpUrUry+eF2jrxc9zNhdbNWz4ZIIR9p2TWBiN49KNLuTITMeq+qUxjm+1WAW
+	 ShhyfoHrbq1vl+P3X2KnAaFrL8VBkzrlUv34K++ZWK8mOC2aIAXxRlcH9f3O4HkA0TzuC
+	 2UTFrMbmX/REO5+z7fsPo+nNwwEdMHWvpdSOfMGVBaYqhGZv9TKGUwbRa6bc5hIbSqaJz
+	 UPxH9O8vcl6vDWkGu6ixo1bkluVJ1bdoiPEFWJWYVMw21wWlUW3moGMQ1g6nphgVWwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=JP1bDVmW;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=ikbZOayC;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lwhro85M;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF85606A682
-	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 17:53:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF85606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF1A606A338
+	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 19:12:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EF1A606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=JP1bDVmW
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386d1859e1cso82771eec.0
-        for <io-uring@vger.kernel.org>; Mon, 07 Dec 2026 09:53:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796666008; x=1797270808; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U89I/GoxC1qtDtZfj3kGcWdlqKDb6PKZX6hJDA8DIrg=;
-        b=JP1bDVmWNusJ45z/CraGWwQNGcBU/i2UdKH/i89pcokRK9wmyHTrNfZbFxt8BaMZMp
-         FQwfB+DIBOvFw+XRnZdpFG2s9NKjDa4gfEEp4ngQ0TpR7kKJTM+s3PiM7q1OguhZLWNW
-         PuTvuGFAweRKN1+PGMBbkVja3Dwb8ZwoUDiNpqCrbUIHRaWOwGBW2XcFQZmyWIX8/HuN
-         s+o9LvwXy2Syyx4TzoxiXQ4DM5qH40KaI6RvkgPY+fF0FIHqE52+P8BF/abhzowfeyoB
-         D30/MPsMJmhs/+rZBw0UAhPPe+fKqIcAx7bGMFXQUgNu0j4xAJ3fR/UV3oQuTV9AQOlQ
-         65JQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796666008; x=1797270808;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=U89I/GoxC1qtDtZfj3kGcWdlqKDb6PKZX6hJDA8DIrg=;
-        b=wYcUJR4Zr6hJoGlRKWw8mnooOmEba1NEyX6shKnYYTiMsdC3obOaO8BwvepuTkmcFD
-         x03SbpiylgRNiNNA7CIQFyZwv+UA8gHoOfGaGFqEevgvL4A1HXS53t5HroRZ6MmlS1qL
-         2AsBEst+rgA2wNiKzuqMBrP9EYDfbp5PKirfa+UTPlJn7BTyJYZ1xOD/Qlqd6zHV33m2
-         5oUFhh0w/cnxEalIx/NP1iBAbgteAJYSrVyfWEOgVOPMSpyZggavzI3SRYKIDRPM/jCy
-         gMypdCvkK8yxNVgLlGvnv5oBE3Yu8ZFI9hRr9E4XcqZSpboh4PmrSf0p5nc7mHpuVZwt
-         flcA==
-X-Gm-Message-State: AB4q+uFd55PgQen31UAelT5krfmzr++6LUzjWGWdP8pN5mKDxk+6oAiQ
-	ke2tLSJS0RI62EQ38dTC5lwU3XthO9Nu3SNYtieTDiHSO7lrKjRtOZJ2K9mU/NuvhnM=
-X-Gm-Gg: AZFdTZc5xcaseEPvRlxr1RIuX+9xaFlmxQE4voQsUwNaSJv/wCNBZ5/+ps4HwzUPqsT
-	TnUPAuP227JNUmWqGu72ib6GknY7SL1T2RXkn/JslINiSKtuJLCvf+e6n4I8Apz7nHAWB+5Q8PE
-	rRx+QRWG17I4/lD1E3GU4wqvtB4uce4bj4DdcbQ+EcwP1067sVegcQ2ESJ2ChO6NN2zL3lkoS3R
-	nZVoXsjxjTPIhw8WlCaaqqnLjwLhqIQsI1L9Bcq2ZsU0MUyJv2lBqkVOC7L72Au2xJiQGaHpV9Q
-	gTK8xZp7n+3qVE7hLUtthdJ4rU+qx86pCwcg4zsPQAnG2xFvlddlxjPUzvvq5BFw97oBjq69cjZ
-	P4pJIF6jYx98yRBHbgl70dlb8Fxj2/c+rUM1/YISjvBs9Z/qyuVswpvwc0uGvzydGjvTkz/IUBf
-	foATMDvJauTLrOtgcqyh3H/tpcjLXCIBd2GhMNDYXXqkvdZlTwyqmF4YPG7HsinCxNyMHN/TkFT
-	AuUdGPZpSeF78y7+yOE99s/JkeQuV8zx3RcNEfsxqTo3CTYY/zVFan5m03aUnJoBUL89GBW4bG7
-	OgrT32Fl+vmeXycyzk/JcWSmCfN59BVJ6co0AhHhcRKSbeFYM6OYmBCZZMce5CdLJbBlrMFO5W/
-	EAa6dK/vY52M0ayiOrr+rq+QrKW63XBFyUOyB9widhHtIlpIf
-X-Received: by 2002:a05:7300:430a:b0:382:2ae3:b1d0 with SMTP id 5a478bee46e88-389abf83f66mr232293eec.13.1796666007605;
-        Mon, 07 Dec 2026 09:53:27 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm45003069eec.5.2026.12.07.09.53.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:53:27 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Tao Cui <cui.tao@linux.dev>
-Cc: io-uring@vger.kernel.org, Chris Mason <mason@kernel.org>, 
- Caleb Sander Mateos <csander@purestorage.com>, 
- Josef Bacik <josef@toxicpanda.com>, 
- Hang Zhengyang <hang.zhengyang1010@gmail.com>, cuitao@kylinos.cn
-In-Reply-To: <20261207083100.467469-1-cui.tao@linux.dev>
-References: <20261207083100.467469-1-cui.tao@linux.dev>
-Subject: Re: [PATCH v2 0/2] io_uring: account remaining per-ring
- allocations to memcg
-Message-Id: <179666600691.41195.14568608721680972076.b4-ty@b4>
-Date: Mon, 07 Dec 2026 10:53:26 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=ikbZOayC;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lwhro85M
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfout.stl.internal (Postfix) with ESMTP id 67F4F1D001DD
+	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 14:12:00 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Mon, 07 Dec 2026 14:12:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm1; t=1796670720; x=1796757120; bh=RsTLN1TEOT9XLqIRGZRtE
+	5CDoNg64xsu8wN8e58FsLc=; b=ikbZOayCPZq+sInWJN7xk6S+mh9vZVZTEcqKQ
+	VLfynyqfQ+t6z8FC7EYBgPPDF5GIsG7Uv8O1FlJpOpyWGAwYPG/vmoGgXIzMcpGr
+	E9TvOzGyQTHvG4FRP9iiFUkEFBR7ntUhVjUtKBHNFBJWNL+lXbAFVvf/3+rJZG4y
+	mz9HQbyX2WdBjvYFlIMxoYe4FCezLwU+F01JaJMybxwSiRxZkSL22+ymlAGKFX+Q
+	hEvnrAu7vppJYI23/Grd08BYzNvjaKUlS1NNV7WbgVRW/hT5MfwgiAEbNhgZv3TW
+	U29hTYb6cEEn/FFqAEGDBnfg78Wq78opAMHZMrpXqvc/0dlYA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796670720; x=1796757120; bh=RsTLN1TEOT9XLqIRGZRtE5CDoNg64xsu8wN
+	8e58FsLc=; b=lwhro85MGLuyloYIsDvVQnr+KSBh0qXK+RFLQEyHzB2U80QfpLI
+	8/UrmQI/saLKfXQ/IU5S6bhxggHCHuTtv8Jyg0gq5jnC7WplSPQIvZgbjcteUfO1
+	+zCWJTLCm5NzKDEXijn9nuKo/1fwMZf0BUUnFRrM1fsycvONbVM8lS/g5Q9SSU0T
+	la/VlHqN+3QDoTeddYL1VOuo8fxFVkoW43Q9KP+cP+EbmfQB3/2DElCJZbHMhSRh
+	ULL94+Bx7mcTJU8a900qJ1QJ/8t/UqD0gL2rvKezct8Gm+DJoO6Xd1MIofn3YGwi
+	z4Q/QBGfHnGIeN/KjxQ3nkUqOGoeLIV2cOw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796670720; d=fastmail.com;
+	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
+	rt=PGlvLXVyaW5nQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:ctfaHrFKOzLj0WzI0O5Aj0owQ2k1jX6a5UmPJ6wXUMvTqzz
+	NyjrnKWpRvML0tDszPMAU28jq6oYCzkR2FGShs42MAeP4ndzYFSZMAU4K2sPGX1q
+	c9kXZ0nQHIvUssZZtgZUa8ui7A8sk2OKZ40Zq3MD5/0n5OkBQGQphUFI1wPxjAlf
+	16kSJoGjdOOeVwc580LKSB+OtgrwlTY54sk5yRB9Np8zbdyTRYKX3o8htQWdZP1y
+	8XTXqzSi3Kf69GAfVKSiQcTYUHeoBoVG+c2WE66Nz6x87TvUs1VjRqXh28fT7Fyy
+	qCy6o1irET4VrF9dbaGd9a2Jh+dQjbOHW35aaXA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:15UDTBpVIfBMJigkqsbh656d31uMjKdwNZtk4jWVH9w=:I0RH6YhHDfJgxnzRsXZlNrYS1ARR1WsDqsutTQgM/vQ=;
+X-ME-Sender: <xms:_wQXayntAglew9xBTzS7skMKs1sMZgdB4K107OEwctVdxpc381ftcA>
+    <xme:_wQXaw2RTAqewkLKZYL2-tNE81OUc0JNTl4tIN9_1UvwfBt43FUKwXUzhOe7Awm8Z
+    5EQVE9BXC0H3UPGt4O6y1t6LzGz9bamP1_plriCtXcYQ_JZ2GvW8g>
+X-ME-Received: <xmr:_wQXa1p-0ZhCsYIu1BnztCB4MmAuHJfMNvubgJn9pdf7unMvAHkGmSJPmUHgQbWi35cUQ-qZg01VtK_1vzk>
+X-ME-Proxy-Cause: dmFkZTFUGfa2j10ZZG4zqm3OhByw2Y9QJ2rP8bgzNQFOzQyN7lBvWAGEz8XDlW7WxlZNBz
+    TrIp0+OQVrG/vlQZ6lMp4RUsACQuK/MShwKCxNPuL3sUVEBsOni3m2kYKe7cDHxVhekO4P
+    D/B0T+hQJubm21W4ssJUm8UuoBvFnC3LcxIJYtwNWL38VOCflJJUb19E2alowQodiubbpt
+    FaM9b6NJQfdc/O7gc5HoI8e3sWy4DXdC9V++2WgdGZFvTxmlsclcoXaCWsFs1lISr3FvRI
+    l58cUjGOpfDUPv7jCZlRn+K1JEBz0iUhbQHKAG/+Vi8inRh7Px2UZLh3NiloiNdaMvOOQM
+    ibHW7tHbDdCBdVHZdLDUiqaCZyEy41deOftKCgbhMtCgFAHiEe1kVSQaVMqjUFV/DGMSB+
+    ghtf5gE8I5kBy87h9Ze/35y6oy2ROSe2UkWKgg4ghCHQOVrWy840ecX1c7r9XNC7K736F4
+    oOVDO7GI6VBBfkGapfR4qcJ8lzSR6mdX2IxJR32mfksZ5B71y9eBP0cGvs8tCcNT3/8wK7
+    nLQ5u0nLitIoCsw5u2wIkWsWx9hu8FLbJqwpeVB24n1Jq6ZWa/189LeuFVOeOQVTiw/+Xh
+    u2JGjS7CVZ3pKcO2xyw00U5zmklzVrGUcR1IX8kr9E39zPpiyvR4kZomghkg
+X-ME-Proxy: <xmx:_wQXa1e2z6hwvA76dywBeWvp8QMH4YdSMKAkZpPDt9dsR9kJPHFxeA>
+    <xmx:AAUXa8oCuLV6bSJChj61uLwZZBLSiFvBSN-iXIiOtdPjlR0H5N1Whw>
+    <xmx:AAUXa-H5qL7YKEMvgC9PhJKZsQARH-DjLQ3YbzVEhmYqXybJaZldsg>
+    <xmx:AAUXa0ueyf_M3IYNK9qAF_1kBs9t18VXCKFWOsTOlwBaTOCHDFRm7A>
+    <xmx:AAUXa5yA5EDQ-uYnb09HohOogr_4F5tYL0XzC2Feip1mxUd_zu6SpSDJ>
+Feedback-ID: i80b64ba7:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 14:11:59 -0500 (EST)
+From: Juanlu Herrero <juanlu@fastmail.com>
+To: io-uring@vger.kernel.org
+Cc: Juanlu Herrero <juanlu@fastmail.com>,
+	axboe@kernel.dk,
+	asml.silence@gmail.com
+Subject: [PATCH liburing] test/zcrx: cover fallback reuse of queued returns
+Date: Mon,  7 Dec 2026 11:11:47 -0800
+Message-ID: <20261207191148.1995653-1-juanlu@fastmail.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -100,32 +122,155 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
+Check that NODEV copy fallback reuses a queued buffer return when the
+pool is exhausted, without an explicit refill-ring flush.
 
-On Mon, 07 Dec 2026 16:30:58 +0800, Tao Cui wrote:
-> Rings and their per-ring objects still allocate with plain GFP_KERNEL,
-> so a container can park kernel slab outside memory.max by opening
-> rings it never uses.
-> 
-> v1 carried these two patches in a seven-subsystem memcg series; the
-> other pieces went their own ways, so the io_uring ones now come
-> standalone.
-> 
-> [...]
+Link: https://lore.kernel.org/r/20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com
 
-Applied, thanks!
+Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
+---
+Companion test for kernel fix c0711eab8db5.
 
-[1/2] io_uring: account the per-ring and task contexts to memcg
-      commit: 1cfb42cebc4a0fa8cfc997023706b238bf9128bb
-[2/2] io_uring: account the remaining per-object allocations to memcg
-      commit: ed5396dbee6eee2c1f913d6bf747ba93a252706c
+A/B validation with the same freshly built zcrx.t, 20 runs per kernel:
+- 7.4-rc1: queued return produces ENOMEM before; consumed and reused after.
+- 7.1.3: the same failure before and success after.
+- True exhaustion is verified before queueing the return in every run.
+- The original ZCRX suite passes on all four kernels; optional huge-page
+  tests are skipped because the VMs have no huge-page pool.
+- Withheld data and terminal completions each time out and report the
+  completion phase and fill-buffer index. These temporary controls are
+  outside the submitted patch.
 
-Best regards,
+Codex assisted with test preparation and validation.
+
+ test/zcrx.c | 103 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 103 insertions(+)
+
+diff --git a/test/zcrx.c b/test/zcrx.c
+index 210ee61a..75fb10c6 100644
+--- a/test/zcrx.c
++++ b/test/zcrx.c
+@@ -619,6 +619,103 @@ static void clean_server(struct t_executor *ctx)
+ 	clean_server_noring(ctx);
+ }
+ 
++static int recv_byte(struct t_executor *ctx, unsigned char value, bool transmit,
++		     __u64 *offset)
++{
++	struct __kernel_timespec timeout = { .tv_sec = 5 };
++	struct io_uring_zcrx_cqe *rcqe;
++	struct io_uring_cqe *cqe;
++	struct io_uring_sqe *sqe;
++	int ret;
++
++	sqe = io_uring_get_sqe(&ctx->ring);
++	test_io_uring_prep_zcrx(sqe, ctx->fds[0], ctx->reg.zcrx.zcrx_id);
++	sqe->len = 1;
++	if (transmit && send(ctx->fds[1], &value, 1, MSG_NOSIGNAL) != 1)
++		t_error(1, errno, "send byte");
++	ret = io_uring_submit(&ctx->ring);
++	if (ret != 1)
++		return ret < 0 ? ret : -EINVAL;
++	ret = io_uring_wait_cqe_timeout(&ctx->ring, &cqe, &timeout);
++	if (ret) {
++		fprintf(stderr, "receive data completion: %s (%d)\n", strerror(-ret), ret);
++		return ret;
++	}
++	ret = cqe->res;
++	if (ret == 1 && (cqe->flags & IORING_CQE_F_MORE)) {
++		rcqe = (void *)(cqe + 1);
++		*offset = rcqe->off & ~IORING_ZCRX_AREA_MASK;
++		if (*offset >= ctx->reg.area.len ||
++		    ((unsigned char *)def_area_mem)[*offset] != value)
++			ret = -EIO;
++	} else if (ret >= 0) {
++		ret = -EINVAL;
++	}
++	io_uring_cqe_seen(&ctx->ring, cqe);
++	if (ret < 0)
++		return ret;
++	ret = io_uring_wait_cqe_timeout(&ctx->ring, &cqe, &timeout);
++	if (ret) {
++		fprintf(stderr, "receive terminal completion: %s (%d)\n",
++			strerror(-ret), ret);
++		return ret;
++	}
++	ret = cqe->res || (cqe->flags & IORING_CQE_F_MORE) ? -EINVAL : 0;
++	io_uring_cqe_seen(&ctx->ring, cqe);
++	return ret;
++}
++
++static int test_fallback_reclaim(void)
++{
++	struct t_executor ctx;
++	__u64 offset, held = 0;
++	unsigned int nr_bufs, i;
++	int ret;
++
++	ret = prep_server(&ctx);
++	if (ret)
++		return ret;
++	nr_bufs = ctx.reg.area.len / ctx.reg.zcrx.rx_buf_len;
++	for (i = 0; i < nr_bufs; i++) {
++		ret = recv_byte(&ctx, i, true, &offset);
++		if (ret) {
++			fprintf(stderr, "fill buffer %u/%u: %s (%d)\n",
++				i + 1, nr_bufs, strerror(-ret), ret);
++			goto out;
++		}
++		if (!i)
++			held = offset;
++	}
++	ret = recv_byte(&ctx, nr_bufs, true, &offset);
++	if (ret != -ENOMEM) {
++		fprintf(stderr, "held buffers must exhaust the pool, got %d\n", ret);
++		ret = -EINVAL;
++		goto out;
++	}
++	puts("Unreturned buffers correctly exhaust the fallback pool");
++
++	/* Queue the return without flushing so allocation must reclaim it. */
++	ctx.rq.rqes[0] = (struct io_uring_zcrx_rqe) {
++		.off = held | ctx.reg.area.rq_area_token,
++		.len = 1,
++	};
++	io_uring_smp_store_release(ctx.rq.ktail, ++ctx.rq.rq_tail);
++	ret = recv_byte(&ctx, nr_bufs, false, &offset);
++	if (ret) {
++		fprintf(stderr, "queued fallback return was not reused: %d\n", ret);
++		goto out;
++	}
++	if (offset != held || io_uring_smp_load_acquire(ctx.rq.khead) != 1) {
++		fprintf(stderr, "fallback did not consume and reuse the returned buffer\n");
++		ret = -EINVAL;
++		goto out;
++	}
++	puts("Queued fallback return reclaimed without an explicit RQ flush");
++out:
++	clean_server(&ctx);
++	return ret;
++}
++
+ static int test_invalid_recv(void)
+ {
+ 	struct io_uring_cqe *cqe;
+@@ -1225,6 +1322,12 @@ static int run_tests(void)
+ 		return T_EXIT_FAIL;
+ 	}
+ 
++	ret = test_fallback_reclaim();
++	if (ret) {
++		fprintf(stderr, "test_fallback_reclaim() failed %i\n", ret);
++		return T_EXIT_FAIL;
++	}
++
+ 	for (i = 0; i < 4; i++) {
+ 		bool iowq = i & 1;
+ 		bool pin_zcrx = i & 2;
+
+base-commit: 60cf6d195693f5b79b650431227e9318d85f98c1
 -- 
-Jens Axboe
-
-
+2.53.1-Meta
 
