@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796614523;
-	b=lNCeHGkrKmofuwabYikIUEZN/8uAUfc96QS+IFZboAE2kCcp3oN2UPfcopjnDmSDCd8D
-	 98HqpQzjdzSiKCFO734f3tb1bzXFAz2Ixe80+9qjCkP9TgY87qLnftffY5shFOsvTmX79
-	 qxioPBe3mKVEDisT/cRUMMjWLuRBVLzRRtuImt1ecaZqbP/4EBv285GGX0NZ+I8gbio0/
-	 lAAqWHUL4QkBqCgakJO59NZiFFpJ2i6NskKVs1AHHDBXZscI7L/MhicLiH/4oMu9J2EYN
-	 op2MFxctdQICYWFH7Hv0oopIxJ4cDZAi+nuSvZlstcZN52rQNx7kxkWb4dQceBjlZUg==
+	b=V77Ly6Zk2oBJJlRb73r310HqjHMGiM50d6FGYe1r1fNmt9MMuAY/KoQM3Q+wRFXMDDv5
+	 3J+/piv09pTWYCyWrlbfEpyNLy7pPwRawNqYkLZwsgKh1po+EEk8Tt1MRS7TyYsbgo5Kn
+	 jqauEMOzI5dpTx5MGkjFMOZiRMjO7kfxxMEseY84D6z0cWOcwIZ2b/Os9P+n0g2iPG2VH
+	 3oIGq36c8XhvEprrHkpzuicL8/pOlED7iK1zJzWSK5iyL1MfwuPFga2ehCAbayp4PXMJQ
+	 jsoxG/Ug9YQm53BDKJI3x5UBDff7IKAnnoTldsEPQN6JSsBjFK6rdHZS+JQ6R/k1Ztw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796614523;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=kaEjGzCSCI5/KsoDJBI5YdPV+4YCgbjpM+f5XI+UssY=;
-	b=DEYgonyfyH9hLk6ceBZydp02VmrI9dbdPgqM2D0cdTlbeQlFn4RoQMceNsFf85okLwRy
-	 Ap1e2MfmHQOWz3A/kKIATUOtPSEQtKrQ4o6R1o2hJvH+ancL0HGhBDdCkoVWa/AQxsAUd
-	 sD8d87G8RssFPimEWi2KX9UPuofdhCu+Lbu234gR+iryt0xyZ7fdrHKrV0X8dgJ3JFITS
-	 6rhbnRxckA0ZmpL9P9pxNlPsXM2x2sVdq5LlvCAfAPeLyTd1w85yGtC9JDlgX64AREsHt
-	 eiNA1OqNlHiROWN7fqGBofw+kTumkvzWFh7Cjhfx1Z/4mkqVpSI8fgJVyQYYvdKcetw==
+	bh=m/5r/GtDfYE3wUanlFtSsEU5JyPgDm9WnF9NU7uvpOU=;
+	b=WFJz9TQ6rGr3H4JilrmLfUPOqbtj2lxKErK01gICk61A1eJwR/2X2NvMrxELeMopYcRU
+	 0VHxJg7pWCMdYbqJOIHvYQYNGNnPRdo+F6ZfonL5mgfIaPYqMVRSXWUYSetr79Oz1DGu+
+	 MRLcleYA+UP46WkkV/hBd8c8Z28pnZ54EiKLt58/CJED2JFFvuNlWv58pP10276LrBLUT
+	 lWdoZXTJikNs5+cZRzfZC3OVLMcYlviTUKHn+yt/+xMBH80vJgoGQVXsiWneYgHUdIzai
+	 UrEC60/kWmJYKdZV8P7B0sYWwkRcDFDNZsEo28GzdWPWUBL90LtTpWLM03aZ9RNfg1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=iBgCfrMw;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hsOI8y7x;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CE1606A31F
-	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 03:35:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2CE1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E59B606A681
+	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 03:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E59B606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=iBgCfrMw
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so4112479eec.1
-        for <io-uring@vger.kernel.org>; Sun, 06 Dec 2026 19:35:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hsOI8y7x
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3866a784546so4028347eec.0
+        for <io-uring@vger.kernel.org>; Sun, 06 Dec 2026 19:35:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796614522; x=1797219322; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796614523; x=1797219323; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kaEjGzCSCI5/KsoDJBI5YdPV+4YCgbjpM+f5XI+UssY=;
-        b=iBgCfrMwmCRrbCZdFB0c4s7jLmxSX0EzANpeZSzhdYyo/sH4JRfnN+J7Gd1DwAyqF5
-         JOfRFTP675QEvKufrPiHlR66THmjPvYU4eNEh3kj9Ls2FM2nhtIxzbeM4GlAFFUpqp1v
-         vF+G93Uy1+fPXvZDdbrtbBwlmRUSZ8UUGcXbe6p6Jytvkf8377M1+o87wyt4hzTghB4x
-         4ioL27d9TEqQolux09ZUSKCHYVZ4CndBAvbS5Xl9cyiW8zkHNNcnGXaA2v65d1a4y3ED
-         bzKWhDdL8gg9JRJAoRbecMJ0bhFkqyHZtheWXhKzn1k7hsnQt5I7avVcObI3JqUFWzXV
-         W0zg==
+        bh=m/5r/GtDfYE3wUanlFtSsEU5JyPgDm9WnF9NU7uvpOU=;
+        b=hsOI8y7x3wJ+PVuW791KilruIyOPQdsDuxQBalLGFtdHaFaCHKuYhcumMXpX+S5ct2
+         s3Id9xW/4g4LQ7yBxPKe3y7XTS26NsDtnNZ+Sm26BkYbwDOwBGWEqB22YYzt+OVGSpqd
+         gJBx6ISy3GDYj9bbdjanoLCsBnr87D5/9bv1SoeJlX7Jej3CRw/+K0vodyHGNEixDs+a
+         P4Uh8H61kbL21aFyc5EEUfND+6vJWABNmpFZYU2XG4Y00nhzDqZSuuk1+69BF0wxH6eF
+         Ve9cntN4Hx0oDRkx2hj79RydDsjYmZnGtnnZx8I5vw+ICrqcyJ/VdvJANNntL3KJvBnY
+         oyrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796614522; x=1797219322;
+        d=1e100.net; s=20260707; t=1796614523; x=1797219323;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kaEjGzCSCI5/KsoDJBI5YdPV+4YCgbjpM+f5XI+UssY=;
-        b=oB/OqkpGwPkYpgw/pyA9C+9wYXn5JkA7IaQo2C98VXjudG1E45W92urriYkMcztSoY
-         eJi6a2HxOweNV2tgNBWcc6crPScX/Dk9tGNC2bevFAPCoKXju+tfatYQyLR23HyNxmFy
-         cNdCyBD9BRiC6h0CqWtlnHeXea/fBV+7uk17rzcF+h9rUy4q5BPb8QAx6ogtQge5UA4t
-         X5a0ZwOrW6IdIa+UOQQCG25PqS+88i/EqGvKSkEGdwZYmJwMONiDOKP5Fmcw7KBh77iG
-         iRot/v+Hcb/HNEBVDBaJFKJpOPDA1vLPJ9PzSTluk8oJp4JhlqZgCW7yTGXqwTOyBtd7
-         lDQQ==
-X-Forwarded-Encrypted: i=1; AL+hErHaF1MBaPiogWZZUIoAVHBjt3satMiIT7D0p/F+5TpEfYHplRGoEJEZaDdL1LkclcXe3sowjzun9w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMwjPUeYWpbQkLpO9jYdSPITGycrU0+xuu33NjnqVa7e3bXR7+
-	88jZbs+vC8AZApcxkdFkyaqIku3gT71PWQesxVU/tBXncoFzusdAhK3e8drWqeu58FA=
-X-Gm-Gg: AZFdTZdjwyIID0+EATrGfcavhcYhySQenpOFV5z44qCBiCAFGmcCI2YBFibRVldPhw1
-	a5WEYa7rSpcPewRmKkdVHURQtRiUax1ay2ggI+KQ2R1t//eSTdj+S+j7eC3ndqSBVq90hsCoeBM
-	soHaaApcOxHF0WcEvg1+FycZHVpRsP/Ngn+97v6NLhRWz+K501noVl+iq6qxTHM/jrNmWinzUwd
-	xlw2/5za9E2CZ+26SlnzB/Y78tBhJFhqeAxYERB0XWYfWyo5kv6fm1aQSjIp/EWn0/39rDEN2k6
-	TUGJ8MXBYRty6321N0GC0BQdzFMdeHzELP31k3hifQUHLMSIQSHRiTQFWQr3Wk9OAGUTKX7kXz6
-	nTVeiMnwSpL9i8a5pf7BQ7RMiNAjN36p/C5BXG29+V45zf9wz+RfVQcz+WgV4Xp+LM4W5g3EbLB
-	KDdrFCxYkYGoNOsaJIYY8LMzIvBS9IYp5jtRvzr3lyzcdi+ANJNF/sPvsp7k0o9W7uUNQ1Y6zCW
-	J5gWipazdFzDplU+gw3qZ7pjJI36RLpuOK4Yo0KQi6sAk2lNvXLG5q9vHR8qcTk+fAjAoPW1ePK
-	iRRxgYYgt6U2hM5zdwrQo3Qz7LOrCWab0EIf5qGiXuTcM1k1DfrqY4EMVhuSI7fHHCRZ0KR4brz
-	Ara4lpuAmsdoKOtCHD4yIeqUAJK9Uw0j1YJjW0Dvkoi1AphmN
-X-Received: by 2002:a05:693c:821c:b0:387:2ecc:c5bc with SMTP id 5a478bee46e88-3875223f0d8mr10565058eec.41.1796614521831;
-        Sun, 06 Dec 2026 19:35:21 -0800 (PST)
+        bh=m/5r/GtDfYE3wUanlFtSsEU5JyPgDm9WnF9NU7uvpOU=;
+        b=p0qog3KR9SLghoblH9coTMGmhnS7Qf1TXcB72mk9BaYuz9I+Uo7voZefS+aYvRyO3i
+         TtKvSn3NX94zC3rtp0KP7F8qdr82ukaEUhr+a8I8pT+bgShzZqN/XA2L0z/85+v2Jv9N
+         wUofyoyP0C+znp34VorD34w6BgsxsMG0yxwtc28bGU0mHicoJq7OcoEMxXl3Q5QmqA1Q
+         cQbOiMBZG8/InCFx7i9KK94LE5WBO3XKc7Q1pjc1WmjyfdTUlSJIaUQMhpuUP0HHygv4
+         1LeSNpw1BunfRqD47Y5eIxd2gFaco82hKjVjF1MjroXSwYzAESYnxxfPztktiFjtpn2B
+         K4SA==
+X-Forwarded-Encrypted: i=1; AL+hErEP3jdW6qjoQztrNmCaxbU9I7/GfJ1fg9YBHo08NEWBsot/52/OKbmcDKyKbDnKf5HvKWBM4ZC/RA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPOiDy+4t7Juazvx1fyBYXbJ5pRzbdUKxQ7/V0mgrBDNDoopMw
+	uJMkrKCJniuXh+lO1SpB1VWKfZnEA4uy9l6lJnSMrTrbamoAGre7V3EXJRIOUisfBsKx2MpwG3V
+	OB9Um1VQ=
+X-Gm-Gg: AZFdTZcqdSmpYVUJDv7L9K+QS7Wm/Pv+dqimZWein+jRY2fp19099mRP0h4FIwfroX3
+	c/LIL8HbjZVlkSJKvfhYfqKhMT+hafoX94k0nVUanNZVbq8t0oEnKCibaIWOojGj2ehPHoLINkp
+	xwKJMYtc43tafH+msn1ENAXthDeu6jETfxt3ikSI7EXADwP7xyuQyPaKSTubf7tMK49yV/VQiLE
+	1a0uj7Jnoh45Kc2DkoJsiKIso5Hb/YS3woPfsjKjiDG6pReXyVWxyBLz9bHmuZtCrsJ3rlyIKV8
+	/FyjaWbLpile33bhTFuiQiLw4+vkxYAzcEk661JvFpP7Uo9xoqKGB2smy02m/Z1N+RZOlrdlj38
+	JKxaaUlq7VM9uSs3K0E2gddSsiS1sAwi4a8q4t/2EbTAuFGD9Xb5pbhPyr1oWa9a1HZuIxTLIf8
+	kN933xgZ1b1WdWSohn0iTAfeChOm8Wn5kmThUQDlFbD3UslgyHudhi+bJVTHpDTwWITQzay+u+H
+	LTrA4jDfXhwwQSFvt42olhBMJBrYgqjP7H45EvhfE+bvOifzyBsxUuwtsL0SHw31dpAvxJCWQHb
+	oKpK+p+j9tY7kB0dka0wXwvoT5+/31Ckx1nAlHnnCD+2acctV8b2Ky4t/R2VuX2Xn0XsPCbgN6g
+	NAHQ1BQ7kBJa4Un4LVXD37nsXAsQQfA41TUOzn/UPxw3DDmy4
+X-Received: by 2002:a05:7301:1a83:b0:387:4916:5f2c with SMTP id 5a478bee46e88-38752153968mr9911648eec.31.1796614522694;
+        Sun, 06 Dec 2026 19:35:22 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
         by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm38829966eec.28.2026.12.06.19.35.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:35:21 -0800 (PST)
+        Sun, 06 Dec 2026 19:35:22 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: Tao Cui <cui.tao@linux.dev>, io-uring@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261206100449.2060856-1-hang.zhengyang1010@gmail.com>
-References: <20261206100449.2060856-1-hang.zhengyang1010@gmail.com>
-Subject: Re: [PATCH 0/2] io_uring: charge request async data and iovec
- arrays to memcg
-Message-Id: <179661452112.271878.3483036994015121423.b4-ty@b4>
+Cc: Andres Berbescu <aberbescu@gmail.com>, io-uring@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261206093502.2059824-1-hang.zhengyang1010@gmail.com>
+References: <20261206093502.2059824-1-hang.zhengyang1010@gmail.com>
+Subject: Re: [PATCH] io_uring/kbuf: keep ring buffer selection length
+ within MAX_RW_COUNT
+Message-Id: <179661452197.271878.6862471997266687604.b4-ty@b4>
 Date: Sun, 06 Dec 2026 20:35:21 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
@@ -104,25 +105,22 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
 
-On Sun, 06 Dec 2026 10:04:47 +0000, Hang Zhengyang wrote:
-> Requests that wait, such as readv requests on an empty pipe, hold
-> allocations that aren't charged to memcg, so a cgroup can hold several
-> times its memory.max in unreclaimable slab. Patch 1 charges the async
-> data, and patch 2 the iovec arrays that vectored requests import.
-> 
-> The poll entries and the data of a single futex wait stay uncharged.
-> They are allocated with GFP_ATOMIC and GFP_NOWAIT. With __GFP_ACCOUNT,
-> the first is charged past memory.max, and the second fails there without
-> reclaiming, even if the cgroup holds reclaimable page cache.
+On Sun, 06 Dec 2026 09:35:02 +0000, Hang Zhengyang wrote:
+> io_ring_buffer_select() can select a length of 2G or more: ring entries
+> have a 32-bit length, and a request length of 0 takes the whole entry.
+> When the buffer is committed right away, for a file that can't be polled
+> or from io-wq, io_kbuf_commit() takes that length as a negative int. It
+> then clears REQ_F_BUFFERS_COMMIT without moving the ring head, and the
+> next selection hands out the same buffer again. With one 0x80000000-byte
+> buffer in the ring, two reads of a tmpfs file with a length of 0 both
+> get the same buffer ID.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] io_uring: charge request async data to memcg
-      commit: 549733b9cb93577617d0683d778eb42d7a1411f0
-[2/2] io_uring: charge imported iovec arrays to memcg
-      commit: 4bd421288e3704d5000695eb9baf15b875d0f23d
+[1/1] io_uring/kbuf: keep ring buffer selection length within MAX_RW_COUNT
+      commit: fcbb9cc2a2a69b28f2769618e633c949348be563
 
 Best regards,
 -- 
