@@ -1,118 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670721;
-	b=Qq/kywgMwlML7EkjZOh5Dzn9+rufJMRdpPhMGnRJkTrMu++jcGhX35sek6msoaRltLdy
-	 mggJyWxD084VrzS2YLraM+QASCoNSnO/shCLdGNloyLpj/Bkc3h14FpN/KGMwhtqjqoam
-	 U9XOFPKJb7xPw906yXuKgVEcViwBbAwujrgK4ONXNVQ9KqaijjFbjXicMKeXoB3sHVXU2
-	 55jlf/crUF4XcP4v5hh86rYZt0URTQ+JNoERNa9RfzRYgw+Nk6+GluFfI4EMz1XGIHI9O
-	 mCBxpooFClarjU6gVIHTlAk6MVtY0gQdfPejN85uWY98KLPJ2P+OndK9HUpwxjZKL9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670721;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RsTLN1TEOT9XLqIRGZRtE5CDoNg64xsu8wN8e58FsLc=;
-	b=vN/n2XICfGcDhejH22hIcDZ89FN9E/TlhMrNN8gFqSdvLjfLkb1ypiNAUeme9Kq25ssn
-	 RXtVJjFOFCpUrUry+eF2jrxc9zNhdbNWz4ZIIR9p2TWBiN49KNLuTITMeq+qUxjm+1WAW
-	 ShhyfoHrbq1vl+P3X2KnAaFrL8VBkzrlUv34K++ZWK8mOC2aIAXxRlcH9f3O4HkA0TzuC
-	 2UTFrMbmX/REO5+z7fsPo+nNwwEdMHWvpdSOfMGVBaYqhGZv9TKGUwbRa6bc5hIbSqaJz
-	 UPxH9O8vcl6vDWkGu6ixo1bkluVJ1bdoiPEFWJWYVMw21wWlUW3moGMQ1g6nphgVWwA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=ikbZOayC;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lwhro85M;
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796677010;
+	b=M6UX1SZZCcIMDyP70gARebpSvIXvhSOiHs0ACL11djekIK+0d6ke1ltrfwp1fthcsXOt
+	 MpcPuodH+fRWuwzX5Ght9Q0npLhTkJKOv8GCEjzTG1CVOtbAf6m0DyM37WschyTXrfVY+
+	 qIDrjCOgCNtF0PStln1zeh5FkXlNZjbIhZMx+m/P6k8fVUeM/xqSe43uXflMS4KX8WoGy
+	 4JhEokBWhslPRJOOebjXt1s5zfL0In0RJb/0ojHTS4Dn+8benXPWeyBmNQbHNjZyoVudx
+	 ET7nhXiggE/nhrESwaNphCcZhE0qTz1grNeUbdnX285i4o49+4z8lPe5DFZFFBGuzrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677010;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SPj7y72qj5/yFR349gqR54QC/xwNdZbMhUG7oiCBoWk=;
+	b=5PPRHQoqrJWDlwhhmDm/N/CcGMJgv0ZBNA7sfYwF3SYoeiN6s3DKjwbtj4y5BMBudSHU
+	 fbwvpLGybf+1zA8QJNdO7EcLww0B3G/UolKF7gouL1sgLThOw29GpD/qcwNW9KWXtI1e8
+	 f8YUHniSp5bHOvTITG53Dx/Mdi746UDs/zS2NihoS1fOmxgrYs4nsNwcE9jdRO4FSDT5Y
+	 4Lj38hvu6yLeTWNzc6zGCsxqpvpIGJ7V1tCRHyf5gMY7bFCrjQ5UBB8ygHQp5LrkSkiNZ
+	 A8GrXwJrWhqRuhk3VO9GNPvCCGqqSdoXBMCcUWZQJcSBqfAwQ6WS70oa2NxZG+fGC2Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQ+4tEp0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4D2606A333;
+	Mon,  7 Dec 2026 20:56:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQ+4tEp0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796677010;
+	b=YzT5ctlCOF8eji+6U68addFjfPDLViSfFj9U3V6ggsy/Ii8QU3ub37RncE5SqYLnGRKJ
+	 XPbZXSCCgUJPsAR6dbZCRznsVWntzhucrSLE3bSKKiPoOTnDSDHt8r5FesINX9zHDRACZ
+	 MJG5HfcKcDvEGJt4wrXBfLxcZtkRPAvYDW7z/BdCjq7V0AQjRw5HLCh73B71fuXENp6kB
+	 IOraSL2pKUeb5ojcYgdly5utPVBu0ia2ER/XHKT0Vrxg9/PoU7sIB0I1a6RUiJIoW/DY8
+	 9eAhjaY2YuIUTqSPoG9KtzZkOq4Ui4i3evCC/NGTxIai8JONFVNp+7uXO+aAMwSmaDA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796677010;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SPj7y72qj5/yFR349gqR54QC/xwNdZbMhUG7oiCBoWk=;
+	b=E2OiMp946aAQJusTX4sNTaIheOsIw93DECGqihLWE1j5pJZqHOHudQ3YAZOc9NcTZFnT
+	 R4NwmXg8dMBj5Abxdi46IY4PmPxv616bV1aqfamvGUOwvYVnsL/MrqxT2uaqBgR3lkPIa
+	 WhMtIhImuoXq0ylWS0QPEhGllE4jmsKS3bZFxvX/FMpzl4psndKuDEw0njEZSnRjjlcWX
+	 jXYbSO3Zx0q51Wm+WrJCaxJiPWl47+NW1tJek43J3DimyWlIqMYHl47r0l+LaZu3BNVZL
+	 Z/jlXYMgls1xmAzIL3gsbqlDS8Ypbi6bdbzvkJTvpiioDRcsbaPZocCbbjBhGzjgZWg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF1A606A338
-	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 19:12:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EF1A606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=ikbZOayC;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lwhro85M
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfout.stl.internal (Postfix) with ESMTP id 67F4F1D001DD
-	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 14:12:00 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-11.internal (MEProxy); Mon, 07 Dec 2026 14:12:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1796670720; x=1796757120; bh=RsTLN1TEOT9XLqIRGZRtE
-	5CDoNg64xsu8wN8e58FsLc=; b=ikbZOayCPZq+sInWJN7xk6S+mh9vZVZTEcqKQ
-	VLfynyqfQ+t6z8FC7EYBgPPDF5GIsG7Uv8O1FlJpOpyWGAwYPG/vmoGgXIzMcpGr
-	E9TvOzGyQTHvG4FRP9iiFUkEFBR7ntUhVjUtKBHNFBJWNL+lXbAFVvf/3+rJZG4y
-	mz9HQbyX2WdBjvYFlIMxoYe4FCezLwU+F01JaJMybxwSiRxZkSL22+ymlAGKFX+Q
-	hEvnrAu7vppJYI23/Grd08BYzNvjaKUlS1NNV7WbgVRW/hT5MfwgiAEbNhgZv3TW
-	U29hTYb6cEEn/FFqAEGDBnfg78Wq78opAMHZMrpXqvc/0dlYA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796670720; x=1796757120; bh=RsTLN1TEOT9XLqIRGZRtE5CDoNg64xsu8wN
-	8e58FsLc=; b=lwhro85MGLuyloYIsDvVQnr+KSBh0qXK+RFLQEyHzB2U80QfpLI
-	8/UrmQI/saLKfXQ/IU5S6bhxggHCHuTtv8Jyg0gq5jnC7WplSPQIvZgbjcteUfO1
-	+zCWJTLCm5NzKDEXijn9nuKo/1fwMZf0BUUnFRrM1fsycvONbVM8lS/g5Q9SSU0T
-	la/VlHqN+3QDoTeddYL1VOuo8fxFVkoW43Q9KP+cP+EbmfQB3/2DElCJZbHMhSRh
-	ULL94+Bx7mcTJU8a900qJ1QJ/8t/UqD0gL2rvKezct8Gm+DJoO6Xd1MIofn3YGwi
-	z4Q/QBGfHnGIeN/KjxQ3nkUqOGoeLIV2cOw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796670720; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PGlvLXVyaW5nQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:ctfaHrFKOzLj0WzI0O5Aj0owQ2k1jX6a5UmPJ6wXUMvTqzz
-	NyjrnKWpRvML0tDszPMAU28jq6oYCzkR2FGShs42MAeP4ndzYFSZMAU4K2sPGX1q
-	c9kXZ0nQHIvUssZZtgZUa8ui7A8sk2OKZ40Zq3MD5/0n5OkBQGQphUFI1wPxjAlf
-	16kSJoGjdOOeVwc580LKSB+OtgrwlTY54sk5yRB9Np8zbdyTRYKX3o8htQWdZP1y
-	8XTXqzSi3Kf69GAfVKSiQcTYUHeoBoVG+c2WE66Nz6x87TvUs1VjRqXh28fT7Fyy
-	qCy6o1irET4VrF9dbaGd9a2Jh+dQjbOHW35aaXA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:15UDTBpVIfBMJigkqsbh656d31uMjKdwNZtk4jWVH9w=:I0RH6YhHDfJgxnzRsXZlNrYS1ARR1WsDqsutTQgM/vQ=;
-X-ME-Sender: <xms:_wQXayntAglew9xBTzS7skMKs1sMZgdB4K107OEwctVdxpc381ftcA>
-    <xme:_wQXaw2RTAqewkLKZYL2-tNE81OUc0JNTl4tIN9_1UvwfBt43FUKwXUzhOe7Awm8Z
-    5EQVE9BXC0H3UPGt4O6y1t6LzGz9bamP1_plriCtXcYQ_JZ2GvW8g>
-X-ME-Received: <xmr:_wQXa1p-0ZhCsYIu1BnztCB4MmAuHJfMNvubgJn9pdf7unMvAHkGmSJPmUHgQbWi35cUQ-qZg01VtK_1vzk>
-X-ME-Proxy-Cause: dmFkZTFUGfa2j10ZZG4zqm3OhByw2Y9QJ2rP8bgzNQFOzQyN7lBvWAGEz8XDlW7WxlZNBz
-    TrIp0+OQVrG/vlQZ6lMp4RUsACQuK/MShwKCxNPuL3sUVEBsOni3m2kYKe7cDHxVhekO4P
-    D/B0T+hQJubm21W4ssJUm8UuoBvFnC3LcxIJYtwNWL38VOCflJJUb19E2alowQodiubbpt
-    FaM9b6NJQfdc/O7gc5HoI8e3sWy4DXdC9V++2WgdGZFvTxmlsclcoXaCWsFs1lISr3FvRI
-    l58cUjGOpfDUPv7jCZlRn+K1JEBz0iUhbQHKAG/+Vi8inRh7Px2UZLh3NiloiNdaMvOOQM
-    ibHW7tHbDdCBdVHZdLDUiqaCZyEy41deOftKCgbhMtCgFAHiEe1kVSQaVMqjUFV/DGMSB+
-    ghtf5gE8I5kBy87h9Ze/35y6oy2ROSe2UkWKgg4ghCHQOVrWy840ecX1c7r9XNC7K736F4
-    oOVDO7GI6VBBfkGapfR4qcJ8lzSR6mdX2IxJR32mfksZ5B71y9eBP0cGvs8tCcNT3/8wK7
-    nLQ5u0nLitIoCsw5u2wIkWsWx9hu8FLbJqwpeVB24n1Jq6ZWa/189LeuFVOeOQVTiw/+Xh
-    u2JGjS7CVZ3pKcO2xyw00U5zmklzVrGUcR1IX8kr9E39zPpiyvR4kZomghkg
-X-ME-Proxy: <xmx:_wQXa1e2z6hwvA76dywBeWvp8QMH4YdSMKAkZpPDt9dsR9kJPHFxeA>
-    <xmx:AAUXa8oCuLV6bSJChj61uLwZZBLSiFvBSN-iXIiOtdPjlR0H5N1Whw>
-    <xmx:AAUXa-H5qL7YKEMvgC9PhJKZsQARH-DjLQ3YbzVEhmYqXybJaZldsg>
-    <xmx:AAUXa0ueyf_M3IYNK9qAF_1kBs9t18VXCKFWOsTOlwBaTOCHDFRm7A>
-    <xmx:AAUXa5yA5EDQ-uYnb09HohOogr_4F5tYL0XzC2Feip1mxUd_zu6SpSDJ>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 14:11:59 -0500 (EST)
-From: Juanlu Herrero <juanlu@fastmail.com>
-To: io-uring@vger.kernel.org
-Cc: Juanlu Herrero <juanlu@fastmail.com>,
-	axboe@kernel.dk,
-	asml.silence@gmail.com
-Subject: [PATCH liburing] test/zcrx: cover fallback reuse of queued returns
-Date: Mon,  7 Dec 2026 11:11:47 -0800
-Message-ID: <20261207191148.1995653-1-juanlu@fastmail.com>
-X-Mailer: git-send-email 2.53.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 07FD01F00A04;
+	Mon,  7 Dec 2026 20:56:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796677010;
+	bh=SPj7y72qj5/yFR349gqR54QC/xwNdZbMhUG7oiCBoWk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=VQ+4tEp08KO5E8OFRTeDM+HcOmEjx3h3CmS82qjWNWUceE6lNpbaDSriKlwehd0CX
+	 2aXT2l1FIxRZk3nQvimy9nwNdquqxxjQQAzWHvheBqnlOF0VpUIfMgpRflKDEGpabP
+	 47Hqtek0pyLpvwZo1dm9/aOJcy7TECMqJGXs5j87XTLraxHh7/bFyawLp1R3nceI7W
+	 B0n5sPVHKgli3QzjfAVViLttCaVZokX3DT2NNGkurapkb4tfGno577x5V9qPwudady
+	 Xm3t2MbNZeLPQEIpdo83ncRg4755j3TrxoZy+nfTv1FK2HSUHFQAALTYqf+16RAw8/
+	 fUzd9v6ChH5gQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8C93050EE9;
+	Mon,  7 Dec 2026 20:56:49 +0000 (UTC)
+From: Henrik Ma Johansson via B4 Relay <devnull+dahankzter.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 21:56:47 +0100
+Subject: [PATCH RFC v2] io_uring: add support for copy_file_range
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -122,155 +82,189 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-cfr-rfc-v2-1-03a205e9c34e@gmail.com>
+References: <20261207-cfr-rfc-v2-0-03a205e9c34e@gmail.com>
+In-Reply-To: <20261207-cfr-rfc-v2-0-03a205e9c34e@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>, io-uring@vger.kernel.org
+Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Henrik Ma Johansson <dahankzter@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5760;
+ i=dahankzter@gmail.com; h=from:subject:message-id;
+ bh=qJysPPNGzE3AkKWjayLmfjFUsN/MIVgxF+U4GCePOVc=;
+ b=owGbwMvMwCXG83nVLZlv8sKMp9WSGLLFZSfEKKu4B/N8PXc/akE0y0XtvQYnHOIPK7VfmsJgH
+ XVs4//9HaUsDGJcDLJiiiyXalwXnmO4keuY8iEBZg4rE8gQBi5OAZjI1hKG//V3pE6qnzqlcP1W
+ 0z37N3d9rwZ+j7oUya4/Yzvj4fu7NwQyMtzTSXpbtXnH4VnF1dLNXFvPfQv+wu4dZWt3rqr1qtE
+ XViYA
+X-Developer-Key: i=dahankzter@gmail.com; a=openpgp;
+ fpr=D27C45A1CE00D86D4164F0600CF3AADA1CF61F13
+X-Endpoint-Received: by B4 Relay for dahankzter@gmail.com/default with
+ auth_id=1067
+X-Original-From: Henrik Ma Johansson <dahankzter@gmail.com>
+Reply-To: dahankzter@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Check that NODEV copy fallback reuses a queued buffer return when the
-pool is exhausted, without an explicit refill-ring flush.
+From: Henrik Ma Johansson <dahankzter@gmail.com>
 
-Link: https://lore.kernel.org/r/20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com
+copy_file_range(2) lets the filesystem decide how to copy: XFS, Btrfs and
+OCFS2 share extents instead of copying data (reflink), and NFS, CIFS and
+Ceph can have the server copy without data crossing the network. Neither
+is reachable through io_uring today. IORING_OP_SPLICE requires one end to
+be a pipe, so the only io_uring alternative is two linked splices through
+a pipe, which always copies bytes.
 
-Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
+Add IORING_OP_COPY_FILE_RANGE, eliminating the need for applications to
+keep a thread pool or offload mechanism just to issue copy_file_range
+without blocking. The SQE is packed like splice: fd_out in fd, off_out in
+off, off_in in splice_off_in and fd_in in splice_fd_in, where
+SPLICE_F_FD_IN_FIXED selects a registered file. An offset of -1 uses and
+advances the file position, like a NULL offset to the syscall. No
+copy_file_range flags exist, so splice_flags accepts only
+SPLICE_F_FD_IN_FIXED.
+
+There is no nonblocking path for copy_file_range, so the request is
+always punted to io-wq, like splice, fallocate and ftruncate. Writes to
+the same output file are serialized through hash_reg_file, as for those
+ops. As with other data transfer opcodes, auditing is skipped; the
+copy_file_range syscall is in no audit class either.
+
+The length is clamped to MAX_RW_COUNT, as the CQE result is 32 bits and
+->copy_file_range() and ->remap_file_range() may otherwise return more
+than INT_MAX. A short copy is allowed by copy_file_range semantics;
+callers loop, as they do for the syscall. As for other transfer
+opcodes, a result that doesn't match the (clamped) requested length
+fails the request for the purpose of links. A zero length is passed
+through, as vfs_copy_file_range() does its checks before returning 0,
+so errors match the syscall.
+
+Signed-off-by: Henrik Ma Johansson <dahankzter@gmail.com>
 ---
-Companion test for kernel fix c0711eab8db5.
+ include/uapi/linux/io_uring.h |  1 +
+ io_uring/opdef.c              | 11 +++++++++
+ io_uring/splice.c             | 57 +++++++++++++++++++++++++++++++++++++++++++
+ io_uring/splice.h             |  3 +++
+ 4 files changed, 72 insertions(+)
 
-A/B validation with the same freshly built zcrx.t, 20 runs per kernel:
-- 7.4-rc1: queued return produces ENOMEM before; consumed and reused after.
-- 7.1.3: the same failure before and success after.
-- True exhaustion is verified before queueing the return in every run.
-- The original ZCRX suite passes on all four kernels; optional huge-page
-  tests are skipped because the VMs have no huge-page pool.
-- Withheld data and terminal completions each time out and report the
-  completion phase and fill-buffer index. These temporary controls are
-  outside the submitted patch.
-
-Codex assisted with test preparation and validation.
-
- test/zcrx.c | 103 ++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 103 insertions(+)
-
-diff --git a/test/zcrx.c b/test/zcrx.c
-index 210ee61a..75fb10c6 100644
---- a/test/zcrx.c
-+++ b/test/zcrx.c
-@@ -619,6 +619,103 @@ static void clean_server(struct t_executor *ctx)
- 	clean_server_noring(ctx);
+diff --git a/include/uapi/linux/io_uring.h b/include/uapi/linux/io_uring.h
+index cf1afd11bb87..b24c71993c7b 100644
+--- a/include/uapi/linux/io_uring.h
++++ b/include/uapi/linux/io_uring.h
+@@ -319,6 +319,7 @@ enum io_uring_op {
+ 	IORING_OP_PIPE,
+ 	IORING_OP_NOP128,
+ 	IORING_OP_URING_CMD128,
++	IORING_OP_COPY_FILE_RANGE,
+ 
+ 	/* this goes last, obviously */
+ 	IORING_OP_LAST,
+diff --git a/io_uring/opdef.c b/io_uring/opdef.c
+index cf3aa2242cd7..2f4c869993b1 100644
+--- a/io_uring/opdef.c
++++ b/io_uring/opdef.c
+@@ -591,6 +591,13 @@ const struct io_issue_def io_issue_defs[] = {
+ 		.prep			= io_uring_cmd_prep,
+ 		.issue			= io_uring_cmd,
+ 	},
++	[IORING_OP_COPY_FILE_RANGE] = {
++		.needs_file		= 1,
++		.hash_reg_file		= 1,
++		.audit_skip		= 1,
++		.prep			= io_copy_file_range_prep,
++		.issue			= io_copy_file_range,
++	},
+ };
+ 
+ const struct io_cold_def io_cold_defs[] = {
+@@ -849,6 +856,10 @@ const struct io_cold_def io_cold_defs[] = {
+ 		.sqe_copy		= io_uring_cmd_sqe_copy,
+ 		.cleanup		= io_uring_cmd_cleanup,
+ 	},
++	[IORING_OP_COPY_FILE_RANGE] = {
++		.name			= "COPY_FILE_RANGE",
++		.cleanup		= io_splice_cleanup,
++	},
+ };
+ 
+ const char *io_uring_get_opcode(u8 opcode)
+diff --git a/io_uring/splice.c b/io_uring/splice.c
+index efa341c4fc55..2e54e3bde163 100644
+--- a/io_uring/splice.c
++++ b/io_uring/splice.c
+@@ -147,3 +147,60 @@ int io_splice(struct io_kiocb *req, unsigned int issue_flags)
+ 	io_req_set_res(req, ret, 0);
+ 	return IOU_COMPLETE;
  }
- 
-+static int recv_byte(struct t_executor *ctx, unsigned char value, bool transmit,
-+		     __u64 *offset)
-+{
-+	struct __kernel_timespec timeout = { .tv_sec = 5 };
-+	struct io_uring_zcrx_cqe *rcqe;
-+	struct io_uring_cqe *cqe;
-+	struct io_uring_sqe *sqe;
-+	int ret;
 +
-+	sqe = io_uring_get_sqe(&ctx->ring);
-+	test_io_uring_prep_zcrx(sqe, ctx->fds[0], ctx->reg.zcrx.zcrx_id);
-+	sqe->len = 1;
-+	if (transmit && send(ctx->fds[1], &value, 1, MSG_NOSIGNAL) != 1)
-+		t_error(1, errno, "send byte");
-+	ret = io_uring_submit(&ctx->ring);
-+	if (ret != 1)
-+		return ret < 0 ? ret : -EINVAL;
-+	ret = io_uring_wait_cqe_timeout(&ctx->ring, &cqe, &timeout);
-+	if (ret) {
-+		fprintf(stderr, "receive data completion: %s (%d)\n", strerror(-ret), ret);
-+		return ret;
-+	}
-+	ret = cqe->res;
-+	if (ret == 1 && (cqe->flags & IORING_CQE_F_MORE)) {
-+		rcqe = (void *)(cqe + 1);
-+		*offset = rcqe->off & ~IORING_ZCRX_AREA_MASK;
-+		if (*offset >= ctx->reg.area.len ||
-+		    ((unsigned char *)def_area_mem)[*offset] != value)
-+			ret = -EIO;
-+	} else if (ret >= 0) {
-+		ret = -EINVAL;
-+	}
-+	io_uring_cqe_seen(&ctx->ring, cqe);
-+	if (ret < 0)
-+		return ret;
-+	ret = io_uring_wait_cqe_timeout(&ctx->ring, &cqe, &timeout);
-+	if (ret) {
-+		fprintf(stderr, "receive terminal completion: %s (%d)\n",
-+			strerror(-ret), ret);
-+		return ret;
-+	}
-+	ret = cqe->res || (cqe->flags & IORING_CQE_F_MORE) ? -EINVAL : 0;
-+	io_uring_cqe_seen(&ctx->ring, cqe);
-+	return ret;
++int io_copy_file_range_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
++{
++	struct io_splice *sp = io_kiocb_to_cmd(req, struct io_splice);
++
++	if (READ_ONCE(sqe->addr3) || READ_ONCE(sqe->__pad2[0]) ||
++	    READ_ONCE(sqe->buf_index))
++		return -EINVAL;
++
++	sp->off_in = READ_ONCE(sqe->splice_off_in);
++	sp->off_out = READ_ONCE(sqe->off);
++	sp->len = min_t(u32, READ_ONCE(sqe->len), MAX_RW_COUNT);
++	sp->flags = READ_ONCE(sqe->splice_flags);
++	if (unlikely(sp->flags & ~SPLICE_F_FD_IN_FIXED))
++		return -EINVAL;
++	sp->splice_fd_in = READ_ONCE(sqe->splice_fd_in);
++	sp->rsrc_node = NULL;
++	io_req_set_flags(req, REQ_F_FORCE_ASYNC);
++	return 0;
 +}
 +
-+static int test_fallback_reclaim(void)
++int io_copy_file_range(struct io_kiocb *req, unsigned int issue_flags)
 +{
-+	struct t_executor ctx;
-+	__u64 offset, held = 0;
-+	unsigned int nr_bufs, i;
-+	int ret;
++	struct io_splice *sp = io_kiocb_to_cmd(req, struct io_splice);
++	struct file *out = sp->file_out;
++	loff_t pos_in, pos_out;
++	struct file *in;
++	ssize_t ret;
 +
-+	ret = prep_server(&ctx);
-+	if (ret)
-+		return ret;
-+	nr_bufs = ctx.reg.area.len / ctx.reg.zcrx.rx_buf_len;
-+	for (i = 0; i < nr_bufs; i++) {
-+		ret = recv_byte(&ctx, i, true, &offset);
-+		if (ret) {
-+			fprintf(stderr, "fill buffer %u/%u: %s (%d)\n",
-+				i + 1, nr_bufs, strerror(-ret), ret);
-+			goto out;
-+		}
-+		if (!i)
-+			held = offset;
-+	}
-+	ret = recv_byte(&ctx, nr_bufs, true, &offset);
-+	if (ret != -ENOMEM) {
-+		fprintf(stderr, "held buffers must exhaust the pool, got %d\n", ret);
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+	puts("Unreturned buffers correctly exhaust the fallback pool");
++	WARN_ON_ONCE(issue_flags & IO_URING_F_NONBLOCK);
 +
-+	/* Queue the return without flushing so allocation must reclaim it. */
-+	ctx.rq.rqes[0] = (struct io_uring_zcrx_rqe) {
-+		.off = held | ctx.reg.area.rq_area_token,
-+		.len = 1,
-+	};
-+	io_uring_smp_store_release(ctx.rq.ktail, ++ctx.rq.rq_tail);
-+	ret = recv_byte(&ctx, nr_bufs, false, &offset);
-+	if (ret) {
-+		fprintf(stderr, "queued fallback return was not reused: %d\n", ret);
-+		goto out;
++	in = io_splice_get_file(req, issue_flags);
++	if (!in) {
++		ret = -EBADF;
++		goto done;
 +	}
-+	if (offset != held || io_uring_smp_load_acquire(ctx.rq.khead) != 1) {
-+		fprintf(stderr, "fallback did not consume and reuse the returned buffer\n");
-+		ret = -EINVAL;
-+		goto out;
++
++	pos_in = (sp->off_in == -1) ? in->f_pos : sp->off_in;
++	pos_out = (sp->off_out == -1) ? out->f_pos : sp->off_out;
++
++	ret = vfs_copy_file_range(in, pos_in, out, pos_out, sp->len, 0);
++
++	if (ret > 0) {
++		if (sp->off_in == -1)
++			in->f_pos = pos_in + ret;
++		if (sp->off_out == -1)
++			out->f_pos = pos_out + ret;
 +	}
-+	puts("Queued fallback return reclaimed without an explicit RQ flush");
-+out:
-+	clean_server(&ctx);
-+	return ret;
++
++	if (!(sp->flags & SPLICE_F_FD_IN_FIXED))
++		fput(in);
++done:
++	if (ret != sp->len)
++		req_set_fail(req);
++	io_req_set_res(req, ret, 0);
++	return IOU_COMPLETE;
 +}
+diff --git a/io_uring/splice.h b/io_uring/splice.h
+index b9b2848327fb..83138fab8fe8 100644
+--- a/io_uring/splice.h
++++ b/io_uring/splice.h
+@@ -6,3 +6,6 @@ int io_tee(struct io_kiocb *req, unsigned int issue_flags);
+ void io_splice_cleanup(struct io_kiocb *req);
+ int io_splice_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
+ int io_splice(struct io_kiocb *req, unsigned int issue_flags);
 +
- static int test_invalid_recv(void)
- {
- 	struct io_uring_cqe *cqe;
-@@ -1225,6 +1322,12 @@ static int run_tests(void)
- 		return T_EXIT_FAIL;
- 	}
- 
-+	ret = test_fallback_reclaim();
-+	if (ret) {
-+		fprintf(stderr, "test_fallback_reclaim() failed %i\n", ret);
-+		return T_EXIT_FAIL;
-+	}
-+
- 	for (i = 0; i < 4; i++) {
- 		bool iowq = i & 1;
- 		bool pin_zcrx = i & 2;
++int io_copy_file_range_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
++int io_copy_file_range(struct io_kiocb *req, unsigned int issue_flags);
 
-base-commit: 60cf6d195693f5b79b650431227e9318d85f98c1
 -- 
-2.53.1-Meta
+2.56.1
+
 
