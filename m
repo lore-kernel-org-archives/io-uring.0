@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796677010;
-	b=3pPHkAjrykJUNhS2qsv6SPotHo2YHStIrC0vN6ygYm1JVkoZfrOXSDuIrQv7yFmTK+8t
-	 sJDQ+uy5p2IPGMtCQUGiMq7BWB8KFRoGvJnmz2ucyp4h7rm3PHpCt5NJb9+7hmpYEOOhl
-	 4xAOtp/D70nanXpHwt8Gp91vZR5w72ekfWcrRmOLTINFd/j0ss6eXqD0RQxxH6MzfToqn
-	 SCe7G6C3d6Hz74gyVgdtV8r8I4/Y1OGeaOycdJbo9gz/VlndCE1tEay7ed0suAnmZVkc7
-	 I3XjIQZb4/a0vzQHrReGc7HlIKSKhkQo3l7nP+oS+PXwPKoewUYUYZz0umxKWiQ0oCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677010;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=r3Kw7KzZ2q1HFfWA2fo+p74VFXiNG/rC6oUlwT3CBuk=;
-	b=Amu3w5VQyWn2aKdZNh3UhERK3r/umLRSaSHLsrjtBU4rfwfdschhlPj5LPTG3NvVrbyQ
-	 82AMX47djLNOVQYxw0bG4bM75d0vmxN3Qqavm/ZXEk/OqB68/jbcXyfZeEWbvW1im3ijZ
-	 Exg9Yj7sT9rQyglR9L3M32GAetTe3PegTFYPtslVLXwkFbsVlV2D5KH72BeNeMS2Vfuys
-	 f7BnpIQUR86nj3/EbxqTGgAOr2NqkG+pBiywtSNapSOYfuv/svSk04Nei1H0OVYnFGZUD
-	 LNLmcvCbMF66WU/gj+LayeKevMKLIfrmygueQc+ThmhMnuiYtcb6rS5loYLepsVG+cQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0xOjKE+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 547BF606A31C;
-	Mon,  7 Dec 2026 20:56:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0xOjKE+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796677009;
-	b=mHTffAqLBcSvHGoPSVi3nDHGw0qBOSB6sbZAeMZQbT8sU4GGpPRb4nH5+lCdV1ua5Dqt
-	 FuALXLO2ZclweCemSLZLMmPGlE6XPdryZ6DxfA9EqmFf6N52A52AfumlM1mJb30FwQN14
-	 ccUbel2Gw1ElpME3a+5Qgu4VM8/eRuJ/Xz3/EmxjHvoEOF/1BtPGT/gndwnXjn6xz3S4f
-	 3K7YBU1qpOPnGXGAp4GiaKENI5enochaWNQ+mBVS0Rt/i80FkUXb/J51wj6heGDaGecGN
-	 32EZj7YfFB1Z5NNajW3xwOw2ZiVP95SN7GTNu7gqD2agDdAzBfci8knc+e8m6UYmDdQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796677009;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=r3Kw7KzZ2q1HFfWA2fo+p74VFXiNG/rC6oUlwT3CBuk=;
-	b=muPS/1litD5nUlMbmaARSuut76G2mpDU5pS6sfTiysrAJsLyUI3kdDtj1Aj47WCf+iPJ
-	 VuI8jyuyv3vyU55GJ0XfKGgvKhMpaDuXAcAo3oQB9a9W2zCk1kZigLOAUk+sivUyQzEYN
-	 9hCY22uaaJ7TfcCqLwTT3iSvWRRyCyfo/Z0YSU6ozdqyve8BzL8lrOuTUIQ6bTY+fF3JQ
-	 r71LSQEIwa7Q87muDKcCeqozp5Z/ytsAQgu4zev2P9rQ9//wH3n7w+jqXkDCEAU1Zq1Zf
-	 1IQaH1f/Yfx+d1xUWzXXzJpZh9kHV1Onv2h4dTRqMVCiQrdh2LmYUNcsv7LiE2pnoZQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796677768;
+	b=aAEACYxDPN3eT38/MCffVoZ6lBBC/GO7xbfwDGt17bb3IUl1931o5rxwnwNDr8sB5y11
+	 ijIEI3npQmnDREN5SILSCUVVqs2x88soq9kqHGvlG2zq3kGnoBnfofxuL4yzib236jRWZ
+	 DgqSvCeBIbiI8XOiox881ngiaWVUP24TpnpaIzIZ1+tAsAtjHIuC3lyjl+CCAPMvDNWhD
+	 5HLUdm7bNDmlAiJCd95TfzmZP9B4qIBhjzz0EB4gPR/1nw4FhJyvKo+reikJN9Gb3kwgj
+	 4mn6oyL5amxXVxfVrHx8fjVpbrKFnazOQhPaDEFaK0ZCdVLPppqDmU2AKErYHwjoSMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677768;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=d6DZ8kYLf+ikO710dp+zAFg3Y/+DYYOjExy6qVsXzEQ=;
+	b=1OF0q0Z7KiUkC2AjGGqL9wqEYZZS4Zufvq4n493cMP4/6KYrA8F29h19PIdcEMa+f8e7
+	 m2+jJ9B3dyJBz1qE2ohAvtNJ3O2TWUI3iJ2DHfR8lhnErZih6NqIFHj5TPQbReQKKhgpt
+	 ZtS9TDiTBHRBl4zch/m2WUYpNUdfLBqtUU8k540AZiwLOnrP1HCEcNRJscZ61qo95I0md
+	 mn2rVFdIoqe/mX+tRGbDymaGReXwvOrIvIvLtiuN0K8+BKOmevN8zDhr237NoNbusA7ZZ
+	 71H77jTmg1oac3qIPxL6NCQFQZH8vCmM2GmVtYqE2BscaWwtBzOpii9J4EhAB5T7FLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=aA09cN2w;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5CFA01F00936;
-	Mon,  7 Dec 2026 20:56:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677009;
-	bh=r3Kw7KzZ2q1HFfWA2fo+p74VFXiNG/rC6oUlwT3CBuk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=o0xOjKE+3eVK7hps8UJToxCA7bihueE7k6pSdwEJMdwfMp0835AIWUHiFYOcBXGAi
-	 eW9xJX1eOJhmlJhA5YEe2eZEv3E3zM53MX/bSsvMVmr62TDXqXn5aKUEO0NshFDDvP
-	 Yk5NU0a2RQ1561NL9RgxCaHxL7mtWYtcwW6SxHvBmbYBZudzS3mtH023Vzd3BXXoxL
-	 mKmTbCmz6vZcD/QCiw4MU8hS2PQFTgzB2NmtwexGcqhuQMBti7g593oHu0Wr9gqREe
-	 lIYd9Qe4U0Ta5c7o6kUzmQTDfdq2Wta4oNyYR/OEor+VHMRBLkqIEcdbsz/Tvej0rz
-	 A9OQgbaAdZvkQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E633750EF7;
-	Mon,  7 Dec 2026 20:56:48 +0000 (UTC)
-From: Henrik Ma Johansson via B4 Relay <devnull+dahankzter.gmail.com@kernel.org>
-Subject: [PATCH RFC v2] io_uring: add IORING_OP_COPY_FILE_RANGE
-Date: Mon, 07 Dec 2026 21:56:46 +0100
-Message-Id: <20261207-cfr-rfc-v2-0-03a205e9c34e@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B77606A32D
+	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 21:09:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23B77606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=aA09cN2w
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso8392115eec.0
+        for <io-uring@vger.kernel.org>; Mon, 07 Dec 2026 13:09:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796677766; x=1797282566; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d6DZ8kYLf+ikO710dp+zAFg3Y/+DYYOjExy6qVsXzEQ=;
+        b=aA09cN2w69IMYhGAdRHafZy5yePEiwfJh2orYf97mRaieNkApeB1PU8qepZqj5Jwyv
+         WbZcx2FEJgUhsbuOwSyUeYNdSSp0RqxBszYSkMG4zprUQBHjPBZbK617OMcj8HRufy3P
+         yjFICA6lV/CMZgCZPXB95rlCxvXVjzNLnCM/WdUocNVcFtHUF09jUhCizVEnwiVzGFeC
+         WnJLqeQytdp8R/HoKkuB1lnmJ4BNVD29hogp6rhcmdJtQ91pwQE2chl+itfWy4uOduxL
+         mhaBJEthWDeR7m1CP0SFhtM0QP7gCGmXyjgx919eJGebTSPGYrtUBxwcX52ryd62DS4+
+         1ljg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796677766; x=1797282566;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d6DZ8kYLf+ikO710dp+zAFg3Y/+DYYOjExy6qVsXzEQ=;
+        b=DfGmSd4FP0fdnLhc8sj9447jUfh3Ms6qpkGrPqS7YubRRZ1xsr8SjvGydGy/4Rgire
+         al5RWA0qALMDO4n95SKpH9Vh3FoNX6h1rjOc5ws6alG/KNQ1g7PoJC4WBlEkVVE/FIJb
+         CnR4lRIsRQ2jX4z00W4DBy3biSfsLCjdp3p2bql1o7H+9uavMIaHkbdvh69bf/arXMQV
+         q7pbsaOUGmND89M1LtF/3z4ciwi0XCZq5oM02p7QZ5aaDZvcJQfo7r60OIxgk0aP3TBV
+         YP7i/C/K9N7Noi0YX8I9o8dL1I0JXoHbSxlj1yMNZpias5D2VsKteP1Kkn0ae/KkqFNo
+         aTgw==
+X-Forwarded-Encrypted: i=1; AL+hErEPvxlY2Hk6G/uc8FC8ZwiObMVKaYuz1vof27JhClmRUqfXGPDLJLCEptqGxye2fmmZiquWQQ1Liw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHm31wcHDLn+c4Qq53LTUSvnMQO2ZUKocYTD40R02EU5zCWo14H
+	22W+yDqgTq31Pcgc7yUjZH5d0eX0+kR6d/rOZdGnpN25sPpexEeICipAh4QeboUAkc8=
+X-Gm-Gg: AZFdTZdknRGv4J0cTnTJEZLBefWD6G1DcvlGrgcc8hH4BdPWQfCPsN3DGBe/07w5N6Y
+	ybMvEh4rRKnsoYcTBtzDpxd5+VeK4ANdZ4ll1vEpvzwVP5SM3fkJhbwnIDy6EDJN+V/b7uT5ab7
+	+tgz+KgZwnWGUStn8VfLfJPhCW4vuyChS3IwaGQT0ISezckddCImqBuZfp86choMoUMUJxU4Z5i
+	gAGZbL2PRwq7qKFIEI3MPRc+IE5Sl6kGWgPsRHBtALZA2pr0SSfB27lmCaxzECtwld2RPFzyREE
+	vHRvrN+s8w6zl2nCIDuuOkTqfmwTmqjVngmQraP8XKxcDNwLKEKsyRw3GyUPzltQ3m/YF+ZI4p9
+	6jQ5kR6e59qdeRuU1LWMOxSSWxaFKwMMh+zhenBk2LfVMHfGv2yJKpa2lXgkF7U9axc5X8F6gyq
+	Evf7yG0TW8r3IAGjhtLfRH6lo6vkz82BNIJVjxFFc1dZutI32iAVcVo1wmN1H1wiNf/LJv9RKv1
+	a+eIzpUx++fTC9UPgVn+77iwOUdoY+/JmcoeXjvFz0UePoCe/VA+arztRQZWjietrUb9OJdIYqk
+	RB9ZOMPGM6gUoMYT+3cS966sJjByvh4e+W2g5o6xEeWyEG6/Or065BX4DYmUV59BinmkJsUqPAA
+	JaWfmg03JKVKxpb4fhb2G26jDD9ltRvFhIH2BpwPXk9D2V7s=
+X-Received: by 2002:a05:693c:88c9:20b0:386:a0c0:5e59 with SMTP id 5a478bee46e88-38752127c2dmr13169215eec.20.1796677766194;
+        Mon, 07 Dec 2026 13:09:26 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875226fa94sm42092666eec.29.2026.12.07.13.09.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 13:09:25 -0800 (PST)
+Message-ID: <b15a186d-93fc-4eb5-81a0-63b6ad3b35ad@kernel.dk>
+Date: Mon, 7 Dec 2026 14:09:24 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -83,131 +93,55 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2] io_uring: add support for copy_file_range
+To: dahankzter@gmail.com, io-uring@vger.kernel.org
+Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261207-cfr-rfc-v2-0-03a205e9c34e@gmail.com>
+ <20261207-cfr-rfc-v2-1-03a205e9c34e@gmail.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261207-cfr-rfc-v2-1-03a205e9c34e@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNwQ6CMBAFf4Xs2ZpSsAZPJiZ+gFfDoS1bWAPUt
- Eg0pP9uwaPHeZnMWyCgJwxwyhbwOFMgNyYQuwxMp8YWGTWJQXAheSWOzFjPvDWswLyQyigrS4R
- kPz1aem+lO9yuF6h/Y3jpB5ppbaxaR2Fy/rP9zfkm/6XnnHF20FXTaORlxe25HRT1e+MGqGOMX
- +bA3a21AAAA
-X-Change-ID: 20260927-cfr-rfc-3e136acaf64e
-To: Jens Axboe <axboe@kernel.dk>, io-uring@vger.kernel.org
-Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Henrik Ma Johansson <dahankzter@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4663;
- i=dahankzter@gmail.com; h=from:subject:message-id;
- bh=sXY5s3DwyKnaGtdExsiLfIwYiYQYbfH5XQ0FHDFr/Lw=;
- b=owGbwMvMwCXG83nVLZlv8sKMp9WSGLLFZSd4a/ReDvMR22TRbf94ajNTirueqcCZ0LbOJceKN
- 3ofFNzZUcrCIMbFICumyHKpxnXhOYYbuY4pHxJg5rAygQxh4OIUgImwn2D4K560KWP3nu2bFu/4
- +XGCWOivk/Pa7jZGzqg1it8aqmzBWsHw3/G3xs4ZuvtL/jS3vJbUb+x/wqDYJR/bs3dDj+jk0Nu
- mnAA=
-X-Developer-Key: i=dahankzter@gmail.com; a=openpgp;
- fpr=D27C45A1CE00D86D4164F0600CF3AADA1CF61F13
-X-Endpoint-Received: by B4 Relay for dahankzter@gmail.com/default with
- auth_id=1067
-X-Original-From: Henrik Ma Johansson <dahankzter@gmail.com>
-Reply-To: dahankzter@gmail.com
 
-Hi,
+On 12/7/26 1:56 PM, Henrik Ma Johansson via B4 Relay wrote:
+> +int io_copy_file_range(struct io_kiocb *req, unsigned int issue_flags)
+> +{
+> +	struct io_splice *sp = io_kiocb_to_cmd(req, struct io_splice);
+> +	struct file *out = sp->file_out;
+> +	loff_t pos_in, pos_out;
+> +	struct file *in;
+> +	ssize_t ret;
+> +
+> +	WARN_ON_ONCE(issue_flags & IO_URING_F_NONBLOCK);
+> +
+> +	in = io_splice_get_file(req, issue_flags);
+> +	if (!in) {
+> +		ret = -EBADF;
+> +		goto done;
+> +	}
+> +
+> +	pos_in = (sp->off_in == -1) ? in->f_pos : sp->off_in;
+> +	pos_out = (sp->off_out == -1) ? out->f_pos : sp->off_out;
+> +
+> +	ret = vfs_copy_file_range(in, pos_in, out, pos_out, sp->len, 0);
+> +
+> +	if (ret > 0) {
+> +		if (sp->off_in == -1)
+> +			in->f_pos = pos_in + ret;
+> +		if (sp->off_out == -1)
+> +			out->f_pos = pos_out + ret;
+> +	}
 
-Rebased onto for-7.5/io_uring and resending as v2 to try to pick this
-back up -- v1 went out back in September and slipped past during 7.4.
+Let's please _not_ touch f_pos at all, it doesn't make any sense for an
+async API. Both conceptually, but also because it can race with other
+users/writers of it.
 
-This adds IORING_OP_COPY_FILE_RANGE, a thin io_uring front end for
-vfs_copy_file_range(). A liburing helper, man page and test are ready
-to follow once the kernel side is settled.
+And then the usual complaint on requiring io-wq to perform this, but
+probably not a huge issue for something like this where you'd presumably
+do larger copies.
 
-Why not splice: copy_file_range lets the filesystem choose how to copy.
-XFS and Btrfs share extents (reflink); NFS, CIFS and Ceph copy server
-side. IORING_OP_SPLICE needs a pipe on one end, so today's io_uring
-alternative is two linked splices through a pipe, which always moves
-every byte. It has been asked for in liburing issues #831 and #1383.
-
-4 GiB copy + fsync, virtme-ng guest (relative numbers only):
-
-                  this op            two linked splices
-  xfs             0.010 s, 0 MiB     3.17 s, 4+ GiB written
-  btrfs           0.010 s, 0 MiB     2.29 s, 4.0 GiB written
-  ext4            3.27 s             3.22 s   (no reflink; both copy)
-
-On loopback NFSv4.2 the copies show up as nfsd COPY operations.
-
-Semantics are the syscall's: the SQE is packed like splice, -1 offsets
-use and advance f_pos, and all checks are vfs_copy_file_range()'s, so
-there are no fs/ changes. The length is clamped to MAX_RW_COUNT since
-cqe->res is 32 bits.
-
-There's no nonblocking path, so it's always punted to io-wq, like
-splice, fallocate and ftruncate. This is not a throughput win: for
-cheap reflinks it is 1.6x (xfs) and 1.2x (btrfs) slower than a
-synchronous call in my runs, because of the punt.
-
-The point is what the punt buys a userspace runtime. Thread-per-core
-runtimes (I'm working on glommio) keep a per-shard blocking thread for
-syscalls the ring can't express, and copy_file_range is one of the last
-runtime-internal users of it, so user work queues behind runtime copies.
-Modelling that with 30 queued 16 MiB copies and a probe task:
-
-                  probe wait, p50     p90
-  thread pool     51-83 ms            52-87 ms
-  this op         28-40 us            45 us - 0.6 ms
-
-Userspace could split its queues instead (Seastar did), but on the ring
-the copy also links with open/fsync/close, completes on the same CQ,
-works with fixed files and can be cancelled: queued copies get
--ECANCELED, a running byte copy stops early with a short count. One
-caveat: io-wq workers inherit a pinned submitter's CPU mask, which shows
-up as ~3 ms tails, so pinned runtimes want IORING_REGISTER_IOWQ_AFF.
-
-Questions I'd like opinions on:
-
- 1. Should a short copy break an IOSQE_IO_LINK chain (as read/write/
-    splice do, and as this patch does), or only errors? EOF on the
-    source gives a short count in normal use.
- 2. audit_skip: set as for the other data transfer ops, since the
-    syscall is in no audit class. Right for an op that can allocate
-    blocks?
- 3. How should this fit with the thread identity handoff RFC? The issue
-    path works inline or from io-wq unchanged; cheap reflinks look like
-    a good fit for blocking inline issue, long byte copies less so.
-
-Testing: the liburing test passes on xfs, btrfs, ext4, tmpfs and
-NFSv4.2, on release and KASAN+lockdep kernels, and checks error parity
-with copy_file_range(2). No new failures in the liburing suite. Base:
-for-7.5/io_uring at ed5396dbee6e.
-
-AI assistance (Documentation/process/generated-content.rst): v1 (patch,
-test, man page, benchmarks and letter) was drafted with Claude, and the
-v2 rebase and cleanups with Gemini. I reviewed all of it, and I'm
-responsible for it.
-
----
-Changes in v2:
-- Rebased onto for-7.5/io_uring (ed5396dbee6e).
-- Switched req->flags assignment to io_req_set_flags() per commit
-  33e97a6c6080 ("io_uring: use io_req_{set,clear,switch}_flags()").
-- Dropped local -ERESTARTSYS -> -EINTR mapping (and RFC question #4)
-  now that io_issue_sqe() calls io_fixup_restart_res() on IOU_COMPLETE.
-- Also reject non-zero sqe->__pad2[0] in prep.
-- Dropped Assisted-by tag from the patch commit message per commit
-  1e035297ffda; tool disclosure stays in the cover letter.
-- Link to v1: https://patch.msgid.link/20260927-cfr-rfc-v1-0-5b9ddbe0490f@gmail.com
-
----
-Henrik Ma Johansson (1):
-      io_uring: add support for copy_file_range
-
- include/uapi/linux/io_uring.h |  1 +
- io_uring/opdef.c              | 11 +++++++++
- io_uring/splice.c             | 57 +++++++++++++++++++++++++++++++++++++++++++
- io_uring/splice.h             |  3 +++
- 4 files changed, 72 insertions(+)
----
-base-commit: ed5396dbee6eee2c1f913d6bf747ba93a252706c
-change-id: 20260927-cfr-rfc-3e136acaf64e
-
-Best regards,
---  
-Henrik Ma Johansson <dahankzter@gmail.com>
-
-
+-- 
+Jens Axboe
