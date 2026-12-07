@@ -1,95 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663588;
-	b=x6ciKLmYoTwpRpTh6TSWRlFNzUBJSWhVCDBfDHgkzHIro9jChkvb396KSiwx9fvHSfqR
-	 Ta/7vxkTKayHTFUWd4vPm1FI6cz/vqojy6F0MUwXeQcc4eB1Lv6viVq8k/vXhi1W4DWp6
-	 PJ26qZh6/BEf9qK5KWEH9tRbWX8l+GlKplQUfA7AOomdV6N3AZiDfnXsoEzZb1Kf2J3+J
-	 kZ8taUML+IV4Au92fILgALCfcH9zci8i39LkLoNj0mH4WU1eDqIfIUoOq/vfp9uvEnMZT
-	 sVrQWZTlf9O2l6YkQxP8ZynNuwghHTqH5Q/u+9vZbGaCUoL61xffR3W7HDVTG+9ZWeQ==
+	t=1796664336;
+	b=lq4tjYGXBfQl/at2ZYq/gzCH9TGyj2kSQOuZUu51H4WnvIensnklD/lBTZmFmzsoYQXK
+	 DiF4gJoa7fFV5bnd+O+O/VY6FH25S9fGxr4c8GAyxFEg+euIh5U5uNngfn0yz8ENgRaZ+
+	 kh//CFLb6RDBqjN/Xjy/Ccp3jcXmU4Rvopbs3sL9vA8XQKD5wh387KX31qv8q07F6rM6X
+	 wB3WlDsBl9knYzX4BKXaBUwAlDFE+F2Btn9Mu8sbC3oTB/8U2j0+FM4ZFLLvelfH23sZE
+	 YcWFAiA6rmOAnnLXDRREPcwmDOMiXqRG8LPFwsluk1TBaVPtJwxpDfod/P2soIIjJ7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663588;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=bnqVTN6BU3K0C5uhRinof0QyZE198zi0coR3CE3HiVM=;
-	b=lMA5PQsKu9veHdAYIGG7jzWVxmB61f4bm8FqY1gzzd9r8o+6Ddc4yTM5lZnyttZoFMMS
-	 pbQ40ai7rJ2ONB/BCZcjtv1zTP/eJs/rllJN3ED2f8m6HinQYYkJ3P4P//Y5KBvKNnARU
-	 Pc/Euyh5k8Dl5Y5NDyP4ldSuVoNNjePu6IIfuZqeTvUzK0KpT8UOeTHM9VykfSFp6vq5d
-	 ViFPxiTS+2waCyUsgcL3yggFEeNBEgDWpI5yDlnncoP1+nNazMC1Op93LOh5g9MKz8IdT
-	 5u1t5uIH7YF8Om84BpVTsKwGHR/GFkDetyGFBuEFem0iNvhwGrxlsB3uVuuZ90Sp8rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664336;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=TG+LhFY4M3VhOhu12bPatM31ebf4lV4fc/D/K52aX+c=;
+	b=YHrFZXis90RYUVW7qFbBRN2f5pAiLGAcaW+l+GeiZ3an7wWiYUwYCLtXIk0gyaDTZRkm
+	 GgvsUNvBiX5qnvr4X1AINd7mI+MJJFocTxVI1Dt7DpZsb1vxrGU/+bvCB20gbNEzXn8bt
+	 yepVCW/YbeSSb2cHUY6vIZSleVPQtJGtB1mt2IvsVHuqKLwIjgjyD8lLsuVpGpguKWhEA
+	 qZGwIpGv4MJuhpEk4r4allWZhHmZGFZd+vf17txK0yE9S5FD0myXSHP20/ZkZ51oDaFot
+	 icGTTGogJNpZdwwCQyAuH+B9SHrfRGM1TH7D8E6xygJ7jsaQiY72a7p+RomvS5d1+Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=XX0u5+Dw;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=WAv5UZYM;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yZ++Lop3;
+	arc=none smtp.remote-ip=103.168.172.154
+Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC25606A31F
-	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 17:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DC25606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9F54606A322
+	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 17:25:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9F54606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=XX0u5+Dw
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7916590eec.0
-        for <io-uring@vger.kernel.org>; Mon, 07 Dec 2026 09:13:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796663587; x=1797268387; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bnqVTN6BU3K0C5uhRinof0QyZE198zi0coR3CE3HiVM=;
-        b=XX0u5+DwG4YijnNha5+Jf/oE+6zzYSAY5iPsaASJDi3Or1tuu45OKtdRE/qW1BXLdN
-         joUyBmIUflr3qB6KHBZ8fPfGrcIokOWEUI9y5ABKneV+CuumTFr04490jEx3zN9RlArZ
-         jOp3gRyt/dH33KqVRZ9iBIKiWV2lqMxumpQxUL3zJ93Uyv2LpRyrnDQxVL5YuGunZeT2
-         BgvP9fOu9d9lj4/I99wH90LsJOv5AY4pf8f8OYqvHaXnvSltcKSBXJI0uz/3P0N1ZJrx
-         LZHGOb0zYxUVVt3k1X9AXBYmnj+NUGHarpJPZhMLWZG1HcqUgIP28mK+gUhBo27XrpAM
-         RQpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663587; x=1797268387;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bnqVTN6BU3K0C5uhRinof0QyZE198zi0coR3CE3HiVM=;
-        b=HHuY1VEDvlm8Tf5FpF/T7EDazqUVXPr+oDr5rcff2AM+WlvSP0LA53KIhx1yJJ/WfU
-         AHx6fHptq9rj5aBfuVu5fCYgVMGrzcqzSGyRN9eZIlJ6JLjWoOCmUuMO/n0vrQdZcURJ
-         n40i77lK5Zfzejcb0I8BGDZeYZ88U4BgRdWMKsUY8R5RlBySLY3/qGvG3aLHravtdnkS
-         fxchlBjMJur/1gN70//NZv9sEhr75wAuncJRY9m5lYR0BvEG5TZ6aDzeAqyYFpDfxQOE
-         cducQcgx7SZEiZSuJGihIbx3+Bl17fybaTolnYFHb2l+lH1b8E7+7ZqcitQLkILUmCbJ
-         rTnQ==
-X-Gm-Message-State: AB4q+uF/VCCbH7kz9ObPMM6STD33ySdkfouk+ymuYbDt0g4yGn5UJZ9O
-	PAuyh442FDLknPLY3Z9iR3YWsiwBwlN/Cru6NLX8+yaz//2D6iATv6eagTL0McFcnVg=
-X-Gm-Gg: AZFdTZeMDT2vVzM8i9/27NE1XcOzH71lZOeyz3g1bVko8RREPHYZrXzogblZ5x5zNP6
-	vAus+no97mt7HhPTvdegwDgWEt8mSjA2SSlQseSjNkbwPjKp5zmFF57TPX8LDEHNY8nZSe0yhuV
-	krRezSH7Ios0iwExp2g4eKW8OrSJwKZV5NTfOCJKZVwtEel/IGMX6lYU7uKBInHyniuL7UNuSsd
-	1Br08/k2wmv6CWFGBHiUWEa4JE4GpKRrt0hXI2qm0uXFkmVAQDsK1fmGSqNygS0B6vyZy0RIWdd
-	Kuma5GJ2YPOSYfbfs48kQYvDf9BsSkJpKb8US43GlGrDCDIq1Mal/EP+BTe0Wrnef5vC4JwcMgC
-	g+RnKtY0Jc7xBjXIerSrJ7NgZapZApNKWMFTDcN52JP1dK6IrSYA9sLSWbExWeomqi8BYE3N9UZ
-	0nX0Cdg2kb/QtQ9izNf5MJMnf3YZmQNaVGO35vMEYweajdlOpAdHb3O4tPSRrMrXVkmSOARXsFg
-	iX+fTC+RKH5qT3kX1HEmlUkcG6ceujP1QfzJO/tTVPPcrHzIeKA+fkpbxiv15DgwSKSsD+mDdg0
-	5z/YHc7zR1LCUnZBDm6xJNj8rR37LyeJkM9ZQWxEH39xzPNsTQ9llhhu7DHT7lY3Jn3eQ/0Lo4A
-	yLh6ML54rQgSoY0CvcKs4s7A+DWf3z0hYj5pqWXNv5omN/Gq2uw==
-X-Received: by 2002:a05:7300:d704:b0:385:c28b:a4d5 with SMTP id 5a478bee46e88-38752105afbmr17133138eec.17.1796663587093;
-        Mon, 07 Dec 2026 09:13:07 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm45783202eec.4.2026.12.07.09.13.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:13:06 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Tristan Tamanji-Stein <tristan.engr@gmail.com>
-Cc: io-uring@vger.kernel.org, 
- syzbot+fbbda44f5390494292c2@syzkaller.appspotmail.com, 
- syzbot+1348744d623585ce0fc4@syzkaller.appspotmail.com
-In-Reply-To: <20261207062617.215410-1-tristan.engr@gmail.com>
-References: <20261207062617.215410-1-tristan.engr@gmail.com>
-Subject: Re: [PATCH v2] io_uring: annotate remaining racy ctx->int_flags
- reads
-Message-Id: <179666358647.16275.2399975796886854015.b4-ty@b4>
-Date: Mon, 07 Dec 2026 10:13:06 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=WAv5UZYM;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yZ++Lop3
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 315E91400123
+	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 12:25:34 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 12:25:34 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1796664334; x=1796750734; bh=TG+LhFY4M3
+	VhOhu12bPatM31ebf4lV4fc/D/K52aX+c=; b=WAv5UZYMew5rcarXk9amim4pS8
+	sTvCNHl2FzQ7FVeuAhf7w20FfdzjlZL1VJcpTnld21q6NB8kHGbs1FdvsEiSczmg
+	Haqhj89Fm2Pz6pY+M1VATqjsaqOmMNhed2bBoR/xUY3zgvwlsiP4i5kt0mvYUy7c
+	ICxNozP6Qx8utw0fte+mviSVDc42YLKHLihS63Vd/H593212DF9nScKzh8PSWdUU
+	X2AkamMSDEdClMqauhSJj4S1eOTp4wWofvBHPAWFeu8mxvTO33JmcrIaJsbuVCu7
+	Ih6W7vl6c4v0M0EKGaBGYMJyI1tKU7fMqyRg/T+rYP0cgwJ+eQhIoMJORyVw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796664334; x=1796750734; bh=TG+LhFY4M3VhOhu12bPatM31ebf4lV4fc/D
+	/K52aX+c=; b=yZ++Lop3u2vFIClurWjUNtiM3mU/kLaziCoCu8ZlOGL/sFJc6MR
+	6PPKFyZoIjU2aq+ZE/G8gYdv6npVv9ApBDHHWLBFMeuuj8jFQ5AW2vLeP/shgPwM
+	/IgemiE/e9guJn5qPpqb/KQCFzxa9jhAnhnjDYp6uzCILAiNySNUi0cDFpPGaGc0
+	1nUQoLbARjRdzTwuVikqlX7bEW2dmiFrvZ7vE6OwTV5K07XZ7kzslsNGAIf+sD0/
+	9kIT0txudOnXqu1oee5xuzN/pYfWH4Ufhw0C6H9lFw1HzKgTvo78JSpkBifzHMBe
+	MXv6i46A6aSootrBX3f0bDHKtjdLCC++1Og==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796664334; d=fastmail.com;
+	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
+	rt=PGlvLXVyaW5nQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:VaFOM9ec0MhH46PqCEixCkQBWbITd8BN5wnjlzNyNCDRL7d
+	aqtvD1S11zxXZvx6JbtJk8di7H59crBZHSajMGeVHa0A37WV/w83lMzIxv8uwiJ7
+	zPBCoUERvSlR0kwRIwMMJX5FOAjdoVIhjEImn3ruC+yWbcYR7pj3mC9WVue0E0Kr
+	i84OF7R++R9367sTzHea3JZWwiVDXY5E4nUbPpEnXgIA7DIST0gD6FokVC5ZqZPQ
+	n9kyOhkRsYSeVXQF4Cmw2ZkPFJzX1OpxsxMbonzRHKbWnLjB4hYYO2zxE2hLS2tm
+	OLl7//R+Eu4uezdL0G2TmZadQtyhXTni4B9htqw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:wzlDWOvqpnvuFe8pTeyQryq8LaQuSqOgZCxvtqxR1Hg=:6vSfquV0kKW9QoxuMoDAFhvBq11NEvuEx03Q2wdXOeY=;
+X-ME-Sender: <xms:DuwWa6OiYwH0RkqXvF5HZq7jmTvsthU473UkJuWLRKTJ-GgsrdUUOg>
+    <xme:DuwWa4CsN_Ic2hcwGMkBmLm7Ug0CBdNsQnwOctmPYBZPuG36C7ASLX96E_W15kz5W
+    gVzoObs0hTMKYBDPVC33j8Ok1OopZs8Cefz5S1Bx_s8we0IFQtzG-F6>
+X-ME-Received: <xmr:DuwWa3cwPMA5ltrOaDtP0HOaZ4hvZ0HQiztxDxnCINcP1SCYGGRG1Et1jwbzcHIsfJJs90NyN4Tb6yK32KI>
+X-ME-Proxy-Cause: dmFkZTFiUAsdw7DGzg7Yfu1KNi6QtTYh+Sx7Nf3UlItexHv6V+B4ArBUna76pyd4qltSKp
+    95lCro58lB/N9ACz1zGcHrQm1/PHx+e0TZuC4QWCN7uwBxI0VHJCGTAZ+/j+AQmvLQc4Rm
+    /Me9h0aBsiXSkOiFZz7rWoMt6Qs6H9kGKTG32NAkL0Sy0rhpG4/5idInCQqbBAx3FmnLSt
+    /7lTdNU3hDyUsTMrc3ng0+8yqvJ1Ts7uNXrbDKomEIWBX3PIQGiH0vZ9RlSR92fyYFeqMZ
+    i/ObknTJGSPnEwW9K7VpJ2NBFGgrKPZC+VYw8/1DNctA4K9LwcZAEaxgyrJ58IvjUqoet0
+    Nk2/v7gm1tAwgjLN83W2VMIo9CEfny9m6JuUtet6Gg039AMpVaErWTe7SqA6qdVlV52YOo
+    AwMOarKMNRkzPCW/fLI8GGSWaq31LI32cFpwF09wHprGptcvKQEqc3IKJ1RNn7PP7YMz23
+    Jd9Z5+43iVDnTL0/LTCYxfIC+hGRwzzZftBySdex8SoM9sfdZts7+JLjrdOFFGlwCdBjhT
+    Zor0vduBdAucdt7TrMwBiC9ryAtsV7yJpHoSosSbDMsxRhfdP5HXEjefbbyZe6YbUoiLlg
+    SHZuHOIoPCyQBqnoFwaS/ec9IjYwFEvzWMipdpVNsetIqg4XoYvXhTsPLS3A
+X-ME-Proxy: <xmx:DuwWa3OqyEGDj0hGpSFksMOYg7S_wJWYwxCwOOIlBo6CDFf84N0KkA>
+    <xmx:DuwWa3Jz1k_7U3hD0iIKWbDw5kfHKIbwQMIrn9Sx0MqfS2yetk6KGA>
+    <xmx:DuwWa3KR19PTZSwm-YZAtTLNOut-w_DYiMdq2nnJx2emKj3hpRR_CQ>
+    <xmx:DuwWax6qUFPDmXQsCwyHd4hRPuimc6iUUEfYWsE3yavOf5suVR1Vcw>
+    <xmx:DuwWa1ad8K6EKD4FT7rwJqn8IzpE2ls2j-_mfjY8hfrvyE00t45t_FuY>
+Feedback-ID: i80b64ba7:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 12:25:33 -0500 (EST)
+Date: Mon, 7 Dec 2026 09:25:33 -0800
+From: Juanlu Herrero <juanlu@fastmail.com>
+To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>
+Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org, 
+	stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Yedidya Feldblum <yfeldblum@meta.com>
+Subject: Re: [PATCH] io_uring/zcrx: reclaim returned fallback buffers before
+ ENOMEM
+Message-ID: <axbrxm3vDONVez0e@devvm8761.dkl0.facebook.com>
+References: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -99,30 +123,128 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
 
-
-On Mon, 07 Dec 2026 06:26:13 +0000, Tristan Tamanji-Stein wrote:
-> KCSAN reports races between submission-side updates of the drain
-> bits in ->int_flags, done under ->uring_lock, and lockless reads of
-> other ->int_flags bits from io-wq completions and io_uring_enter().
+On Mon, Nov 23, 2026 at 10:07:04AM -0800, Juanlu Herrero wrote:
+> Copy fallback can return `-ENOMEM` with an empty freelist even when
+> reusable buffers are queued in the refill ring.
 > 
-> As noted in commit 8c557449199e ("io_uring: mark known and harmless racy
-> ctx->int_flags uses"), these races are harmless. Annotate the
-> remaining lockless reads with data_race() as well.
+> Drain pending returns on an allocation miss and retry once. Drop
+> `alloc_lock` before draining so buffer returns can acquire it.
 > 
-> [...]
+> Link: https://github.com/jlhe97/liburing/commit/0509277390db1e25a340b7b5bf5dedb158c702f3
+> Fixes: bc57c7d36c4c ("io_uring/zcrx: add copy fallback")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Yedidya Feldblum <yfeldblum@meta.com>
+> Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
+> ---
+> Drain queued returns when copy fallback runs out of free buffers.
+> 
+> Testing: premature `-ENOMEM` after reusable returns, 20 liburing trials
+> per arm:
+>   7.4-rc1:         20 before, 0 after.
+>   7.1.3 backport:  20 before, 0 after.
+> The existing ZCRX suite and regression use loopback `ZCRX_REG_NODEV`.
+> 
+> Regression test:
+> https://github.com/jlhe97/liburing/commit/0509277390db1e25a340b7b5bf5dedb158c702f3
+> ---
+>  io_uring/zcrx.c | 39 ++++++++++++++++++++++++++-------------
+>  1 file changed, 26 insertions(+), 13 deletions(-)
+> 
+> diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
+> index 6d7abb1636e7f..35ad924970064 100644
+> --- a/io_uring/zcrx.c
+> +++ b/io_uring/zcrx.c
+> @@ -1517,17 +1517,12 @@ static void zcrx_return_buffers(netmem_ref *netmems, unsigned nr)
+>  	}
+>  }
+>  
+> -static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
+> -			 struct zcrx_ctrl *ctrl)
+> +static void io_zcrx_flush_rq(struct io_zcrx_ifq *zcrx)
+>  {
+> -	struct zcrx_ctrl_flush_rq *frq = &ctrl->zc_flush;
+>  	netmem_ref netmems[ZCRX_FLUSH_BATCH];
+>  	unsigned total = 0;
+>  	unsigned nr;
+>  
+> -	if (!mem_is_zero(&frq->__resv, sizeof(frq->__resv)))
+> -		return -EINVAL;
+> -
+>  	do {
+>  		struct zcrx_rq *rq = &zcrx->rq;
+>  
+> @@ -1542,7 +1537,17 @@ static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
+>  			break;
+>  		cond_resched();
+>  	} while (nr == ZCRX_FLUSH_BATCH && total < zcrx->rq.nr_entries);
+> +}
+> +
+> +static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
+> +			 struct zcrx_ctrl *ctrl)
+> +{
+> +	struct zcrx_ctrl_flush_rq *frq = &ctrl->zc_flush;
+> +
+> +	if (!mem_is_zero(&frq->__resv, sizeof(frq->__resv)))
+> +		return -EINVAL;
+>  
+> +	io_zcrx_flush_rq(zcrx);
+>  	return 0;
+>  }
+>  
+> @@ -1656,20 +1661,28 @@ static struct net_iov *io_alloc_fallback_niov(struct io_zcrx_ifq *ifq)
+>  {
+>  	struct net_iov *niov = NULL;
+>  	unsigned area_idx;
+> +	bool reclaimed = false;
+>  
+>  	if (!ifq->kern_readable)
+>  		return NULL;
+>  
+> -	guard(spinlock_bh)(&ifq->alloc_lock);
+> -
+> -	for (area_idx = 0; area_idx < ifq->nr_areas; area_idx++) {
+> -		niov = zcrx_get_free_niov(ifq->areas[area_idx]);
+> -		if (niov) {
+> -			page_pool_fragment_netmem(net_iov_to_netmem(niov), 1);
+> -			return niov;
+> +retry:
+> +	scoped_guard(spinlock_bh, &ifq->alloc_lock) {
+> +		for (area_idx = 0; area_idx < ifq->nr_areas; area_idx++) {
+> +			niov = zcrx_get_free_niov(ifq->areas[area_idx]);
+> +			if (niov) {
+> +				page_pool_fragment_netmem(net_iov_to_netmem(niov), 1);
+> +				return niov;
+> +			}
+>  		}
+>  	}
+>  
+> +	if (!reclaimed) {
+> +		io_zcrx_flush_rq(ifq);
+> +		reclaimed = true;
+> +		goto retry;
+> +	}
+> +
+>  	return NULL;
+>  }
+>  
+> 
+> ---
+> base-commit: 0659e44ce739ecd856164c75a5325b7959a2921d
+> change-id: 20261120-b4-zcrx-fallback-reclaim-39d7a99f71dd
+> 
+> Best regards,
+> -- 
+> Juanlu Herrero
+> 
 
-Applied, thanks!
+Hi Jens, Pavel,
 
-[1/1] io_uring: annotate remaining racy ctx->int_flags reads
-      commit: c9401dde0b5e6eb1d9730a79553a81e811fba03e
+A gentle ping on this patch. Is there any additional testing or info I
+can give to help with the review?
 
-Best regards,
 -- 
-Jens Axboe
-
-
-
+Juanlu Herrero
