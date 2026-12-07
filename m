@@ -1,87 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679196;
-	b=jBXhZkosVxVXrfOg5mPA8Y1S5YCicARL8meO85JD39Vm0X4cfYSLHhflOm5qVW3JXNUN
-	 6UxnI5foS0DakQvf7q0zx9zRLzqdwO9du4CJa+1kVnviUTpd3UgBl09Lk6y32BWVQZsXH
-	 jFWMVADFleDge7VfV18ZUFR0tN1xqy8Tj8bazPMmNUpl7stHprlJMVc37udj57liWg9Fy
-	 irKxhuQnfsdQ2gkWrFo1PFaPHlN75yYQAhPohD7fe7jYPq2ouddM9TvHi2Z332XnSO2dH
-	 SjvAI5DBwk/OkVDpN3BxQPBWR8+FyhnKnAXCUA5v4+1/LYqPkRNQSQvw0ZoUEsbnVIw==
+	t=1796681689;
+	b=HrzOuQCsHpiJsALfd0sODuWdaFYY1LITnIF+kvC+8r1OsmQH0o+UzzuYeNzHTM4oyGEX
+	 VoAQaGAox/qP/jPinqvvnC38dNCuNhCAPjmA7pTIzGc/FszRLjotF9Q+YPv+w8yYgkQxh
+	 vk6aLSf2EpmGBssxWDu8oTuEM5088foTBLnBXz1/RX6NfukenvmC6ctbNuZbxgm7Cd7Ct
+	 2KN/qSanz0gbTNfZIuhZdpQRAU7ZXHmvYyj+VZMrSDlhbmcsqj7hMQfxhaCBDb9wlUFrf
+	 QB70tU8I42VPj6g2sHgUKLE/wfoN+vXAd4yTxHtwfwvS8zYTsFxd/SxxjIF6vv2Lerg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681689;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=tkxzpQvUS8WjOv34E8BlD/g5n3W93xj8UWqwZ9vDBaw=;
-	b=OF25hVyMkvwNZaRbLkwNO9iKMBHUJ6J0yID0jtBL6nNRoaRQoJL87CnzSRj3Xeqcmg5I
-	 lknE9IIR2Z90XohbQBgzJiGZjCvWijrits4MwGriOmokO/ulWj4Ph2jfsCfUE9pLRC1Jz
-	 L/1OCYdRd8iuAArU8iUBB5MhF8LFYAi7fQ9ldky8GhkOamcpIx9FHsii6f6rL+12olkfP
-	 Z2nnKWhR71LmEGU2Eg2YeSvlxANtWHgmP6ZmuA+oCYqihOxqhqBxmFxro9vr5jhil/S0S
-	 JTdUQCHEAnbaqD4Ys/GW04bUDx/1yQIf1+IKqvDiaoXY/v2fuLAwQiiIoZmu+4Rqryw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=xwSTEdiN56k8nH7875+RJ2EEQiGgAoZfy4aYD3vB2fg=;
+	b=v4dO9E0oWV/sazxJmkwdZjg/sP7CrHJogmFQAaNKBIgUPW6zMgBnJ/Hwme7Otgu4zJgH
+	 +N76d4cyErZofF7h9wstifaaQQRL1nmAzVTpZCrl/Iv0TE1eqgPFlKmUqlqErsAiAn3sV
+	 1zXJAflEZ+OVnjL7xixDEo5VGyVd1ZZmgcTW+wkmVcKxB6GwZ85GzhCtOhJMLjYFD0jEE
+	 LAepjCP8zyO9TZVKJCkM003FQHANeruT+rQ2sGBuOq3jMuq7+SIlHl/IAaTpOFyxrZtSw
+	 Zo0YoOlijYMDEGAxlkItnTsFlRv3ej8K/H2onpyX7YaAwEyXJPMdspwad6pH28iZJ9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=RawmKHFV;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=a1N4lyKW;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0B3606A31C
-	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 21:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A0B3606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8418606A32F
+	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 22:14:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8418606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=RawmKHFV
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b589050416so4014596c88.0
-        for <io-uring@vger.kernel.org>; Mon, 07 Dec 2026 13:33:16 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=a1N4lyKW
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-387504e1934so4177791eec.1
+        for <io-uring@vger.kernel.org>; Mon, 07 Dec 2026 14:14:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796679195; x=1797283995; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tkxzpQvUS8WjOv34E8BlD/g5n3W93xj8UWqwZ9vDBaw=;
-        b=RawmKHFV/UoRxD+Yl6OS8E+3AMdt75kcs7KcsM/nGUq7BCS3Ky43IzgQznjLCDQjw5
-         zlk7E6Gy1IeM4xonmaXKheQm0GZGTO3HvNcAHGrK33rmVKUaZJ17mRgEHVTS36NSRkMX
-         jEV8hBACn/PwF8QN8W5LcbRxukiwx4LQkIzxmNnfIYO1x5MYwv7PMD1h4VK+6l2s5aMw
-         p3pWpxZaIAalOjc38QAlkp6WCUkqZsuWVS5YIIPgwc5JvhzkvpS8zlOSHCSJFCw2YhIU
-         hShvsHVNXH//gCvPVA6ceRUY0aY361awdAi7h85NULkUXyznbVPAmhXRfYni67w+M2XH
-         l1/Q==
+        d=kernel.dk; s=google; t=1796681688; x=1797286488; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xwSTEdiN56k8nH7875+RJ2EEQiGgAoZfy4aYD3vB2fg=;
+        b=a1N4lyKWlo3pFwabWfM9E6AaYZNMX9BqkKxXpJmVyuyvaWj9D7OdlrS+IigxbylqMF
+         M9HGpUbstl7w9ixmvZKAykddrhdXmYpFIkrOz1j+Oh4rSxuVT3eS23B4SPYQc6wwggxP
+         agZgJV26L2uXFRZaPO+/T8QmAZCzJH5jTZiyohn6XrFvUmlLIe5fP4HdnTf+j6rqlJbM
+         o38i9hoYCm0mB2XwfgmbNMpWUwKbaC2j5cCb1Owidk+Q8GrZ0nyj9UokgGEg1XHT7mQO
+         pQ657lGD+jWhGWTNjJHLvDtZL1XGj4dwX4uOTErGHqvNzKR9YxeNLjom0dkwPznqEd4v
+         tWKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679195; x=1797283995;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=tkxzpQvUS8WjOv34E8BlD/g5n3W93xj8UWqwZ9vDBaw=;
-        b=SJBgjMEgCYmZUHyVRvrPS6rETNGEDN0BqGevMxXaI9ZIj7voFwjMKiQF6uutZbE0V/
-         CtRxVGqK0JC62CFmCGkZ4AuGrGqvEqeeLRBDTprW7oYw10vmmdirDnLoMcIudD3Xe7Zq
-         IbbEFBi6ZGdEcwOnl9k6aScbuGjql3/tTheZv9/rcglT6lYYYOekeQTzxrUyENuXGidc
-         szKpOvLopxav5qWpIzKVGY4cpLQNvvjSS1vdfXHvfEbudpFYHMn2JdE/FEpY71tJP8FA
-         HX+C3lZDRh32lhQIzAQCZaQkCEMoZeZhb6DGV3XVi7KR2MDN4nNEoFgU9Sbe4et1yxKK
-         lM7g==
-X-Gm-Message-State: APuU4Z9RxVkZyed1jVVVhnWGKy4WZlG+sfZChrBhERZcLM/peLa81uUc
-	hIFz47oY3t+qc8Ai7z3GccVGbxcg+d7BpKHFYA5FhUEl88Ii9R7E7ZZWvmoJmnkXihk=
-X-Gm-Gg: AZFdTZcJUFcxQBkyr1gmwFffFhPhXsYDOPljWzQPwLRoUHudTrbwnRyQgo6aUHkvwRv
-	GQU2JAh2Si7Hbz0LtqpYGEO3r1f8eg1CfrNFCFZPPo5Sg4eIRSWtQpCiuSHXp1RQ2oiG2bW8UW+
-	pnk1BNuoUuh8yfCoaiVATbL+VIkYR0FoNuz4jaHTC2ONIEB69+f0c2oUiNTneFunFymJvC2iB2i
-	F2N7CcvRhcp6kT4/ZSCAB71Al3clHpFrPLEfD0RpTCJrWVzlgqiZibl0YJLwg9gaQgg/F1fdZwL
-	pOA7z6nXC7wHVo2uHQRUWO4UNVVn0efOFAc1Ce5aFfrrBv44eoDE3V+UPrWBR6bov7JBZyZ6MbD
-	qxAVrClGTs6BCPeApSAyDZkxXqZ4AjlS07VOxFK7EDaT+bM1rbeWpKYjbFa8DSSIXnspWbb1VZA
-	F1uddh2chLzaXH842OxujSd2uxCnqe0r9OesfqMzrh/zUPSzEiJDKMkC8UeLPpsoauSRnHOKeIz
-	iYCLS7bdmso/z+kPO3IHHQqgH/P1GxPPCkBCQUyYpP4KHXVG6oeSESwyLtIlUj8GZ+Bkv0LszyW
-	CJBINCAZktTBRNIQMKvPKIRNO5T5hJ2sVPsZ1lgw17iTge8CStf+PPPGAYsGcmhS1GtgVToG8jk
-	Vw5v6rmA6IRBUSMuY1wSMZAVaKhDH3Nun1NOszVOwHEU9zvnO
-X-Received: by 2002:a05:701a:cc87:20b0:14a:8df8:56c5 with SMTP id a92af1059eb24-1b5d7104e86mr11014387c88.26.1796679194953;
-        Mon, 07 Dec 2026 13:33:14 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm42109057c88.8.2026.12.07.13.33.14
+        d=1e100.net; s=20260707; t=1796681688; x=1797286488;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xwSTEdiN56k8nH7875+RJ2EEQiGgAoZfy4aYD3vB2fg=;
+        b=MVDY2xMS8VEUBIr9dEpcD4Bebvp79f8jsyGdVzgdVaOnC+nP3pVLfVl2sRDOqx/SHa
+         llTfOXiCur+VWYYTSedmcQ8K5SRT/SQvEHbRmL1SNrn1/DcjzY61lB4b4pqED9IIpQbQ
+         Ue9CSIORjr/HFqjLDxn52WzR6uwYDEmtdY7QTs9fhAbV4sv4HiqP1SkJiAUwkRuFDHy3
+         LwYCc5MYEY5yEI9ynIlXJ+XxyFMjHIbLi708kGQmglk2+s/ahpU6O3MocJ4xEvKlpTt0
+         4l6j9pTp/A1bw+0ESE+6ta1vZgVFHu9AnnPbAchOPVTCVDRGq13ny1qdqBtoMrxZ5LfE
+         gqVg==
+X-Gm-Message-State: AB4q+uGHYCYykpuYNVqvR/xP0lNdngJzFcTdR4NlLN+bnyjmrm9PtSzn
+	D6HYpgEDrwOeEK+TLh8Un+KaBdiEBTE0KytiK1L3p5OrOJfEXyxGo+JrMl4nchscNnJKPJ6q8xk
+	0ec7fBaU=
+X-Gm-Gg: AZFdTZd7qEPJFztzrzarUaTxx0izlGEIH75ObLSAyHwRJ2wOiippioNAteqPzBTM85w
+	930VLEFf3orogbA68hZy6DlRrpac8txOAQDMGXPgiYwkZ4U4lvEoMpZdXzNKp0kYAM2ztCar+x3
+	pjDMjBOan+smfIkp4zbX/6MB+El9AWTp9dIB3q0eaGTalYEnsNfNzrix5YZDfVSQrwL7vzHVmIo
+	TWw6C09Hj++J2/Q7Om83XpGNz4T/OtxPi8UDIxzu70DE2FZ1IAeP63I8il9d7nflOJxzxdFXvv1
+	wFkxWztm2YfJlE+fYOQTD9HmOzd/HddxZ1/x+wMoe5OVLjjjhHePjRU/KzCz+M1y1QDjj/DXjRt
+	PoyV1vrEuHEu9jnWXe2CcH+EzyKykEvW08/yWAODoJu6ywsW/4aYJ1jqXz/kHKRRf9mzuSpaMCX
+	Ubmdb3il0+qPj6PxW75bJaL4P38+5xlNQmQsBtJGCT275uYnN++8vHRG1ioutkX0lBPUCckslzA
+	Nk3wNCHX7QoVlMfuBT2zxChl/ZtM8m0FoNZXI3cD97C1bZw0+7iC2cBQJs5hEAxcZlvRHNGlmLE
+	EVDp0tgwLTJ2uSGGRPRwTZ+ebFaJ+FTJXZWL9xrQ9oyfUGwtRGdRAgVXZhv/mR1Gm0n83D1/BkJ
+	UbMPk0ozN6w+SHsM09ofG38zq/smCI4kEIEk=
+X-Received: by 2002:a05:7300:d406:b0:386:b006:c8 with SMTP id 5a478bee46e88-387521ca799mr12444324eec.35.1796681687749;
+        Mon, 07 Dec 2026 14:14:47 -0800 (PST)
+Received: from m5pro ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm50235987eec.19.2026.12.07.14.14.47
+        for <io-uring@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:33:14 -0800 (PST)
+        Mon, 07 Dec 2026 14:14:47 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-Date: Mon, 07 Dec 2026 14:33:14 -0700
-Subject: [PATCH] io_uring/rw: hand IO on files without iter ops straight to
- io-wq
+To: io-uring@vger.kernel.org
+Subject: [PATCHSET 0/5] Inline completion optimizations
+Date: Mon,  7 Dec 2026 15:13:06 -0700
+Message-ID: <20261207221437.311540-1-axboe@kernel.dk>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -91,126 +93,23 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-nowait-io_uring-v1-1-b5c04815fcf0@kernel.dk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqAIBRA0a3EGyeYQb+tRITZ014DDe0H0d6zG
- p7BvRcE9IQBmuQCjzsFcjYiSxNQk7QGGY3RILgoMsFLZt0haWXk+s2TNWzIFS8kVlxXNcRq8aj
- p/I5t9ztsw4xqfTdw3w/h9rEQcwAAAA==
-X-Change-ID: 20261207-nowait-io_uring-b3c06ae80f89
-To: io-uring@vger.kernel.org
-Cc: Jens Axboe <axboe@kernel.dk>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-A file without ->read_iter or ->write_iter is read or written through
-loop_rw_iter(), which refuses IOCB_NOWAIT unless the file is O_NONBLOCK.
-For a pollable file, io_file_supports_nowait() still allows the
-nonblocking attempt once poll says the file is ready. The attempt fails
-with -EAGAIN, poll gets armed and fires right away, and that repeats
-until APOLL_MAX_RETRY runs out and the request goes to io-wq anyway. A
-blocking read of an inotify fd with an event pending takes 128
-task_work runs before it gets there.
+Hi,
 
-Check for that first and mark the request REQ_F_NO_APOLL, so
-io_arm_poll_handler() doesn't arm poll for it and the request goes to
-io-wq directly. That also covers files with FMODE_NOWAIT where only one
-direction is iter based, eventfd writes being one of them.
+This patchset has 5 patches that help improve the "opcode completes
+inline" case, which is an important one. Depending on the workload and
+opcodes, improvements are in the 2-7% range - not huge, but also
+nothing to scoff at.
 
-Cc: io-uring@vger.kernel.org
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
- include/linux/io_uring_types.h |  3 +++
- io_uring/poll.c                |  3 +++
- io_uring/rw.c                  | 20 +++++++++++++++++---
- 3 files changed, 23 insertions(+), 3 deletions(-)
+ io_uring/io_uring.c | 107 +++++++++++++++++++++++++++-----------------
+ io_uring/net.c      |  62 ++++++++++++++++++++-----
+ io_uring/tw.c       |  38 ++++++++++++++++
+ io_uring/tw.h       |  45 +++++--------------
+ io_uring/wait.c     |  95 +++++++++++++++++++++++----------------
+ io_uring/wait.h     |   4 +-
+ 6 files changed, 226 insertions(+), 125 deletions(-)
 
-diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 7a835113eac3..42ddb83530a6 100644
---- a/include/linux/io_uring_types.h
-+++ b/include/linux/io_uring_types.h
-@@ -624,6 +624,7 @@ enum {
- 	REQ_F_SQE_COPIED_BIT,
- 	REQ_F_IOPOLL_BIT,
- 	REQ_F_DMABUF_BIT,
-+	REQ_F_NO_APOLL_BIT,
- 
- 	/* not a real bit, just to check we're not overflowing the space */
- 	__REQ_F_LAST_BIT,
-@@ -721,6 +722,8 @@ enum {
- 	REQ_F_IOPOLL		= IO_REQ_FLAG(REQ_F_IOPOLL_BIT),
- 	/* there is a dma map attached to request that needs to be dropped */
- 	REQ_F_DMABUF		= IO_REQ_FLAG(REQ_F_DMABUF_BIT),
-+	/* don't arm async poll, the request can only make progress from io-wq */
-+	REQ_F_NO_APOLL		= IO_REQ_FLAG(REQ_F_NO_APOLL_BIT),
- };
- 
- struct io_tw_req {
-diff --git a/io_uring/poll.c b/io_uring/poll.c
-index 67bf39575238..df73fa6f7c55 100644
---- a/io_uring/poll.c
-+++ b/io_uring/poll.c
-@@ -743,6 +743,9 @@ int io_arm_poll_handler(struct io_kiocb *req, unsigned issue_flags)
- 		return IO_APOLL_ABORTED;
- 	if (!io_file_can_poll(req))
- 		return IO_APOLL_ABORTED;
-+	/* readiness doesn't help this request, see io_file_supports_nowait() */
-+	if (req->flags & REQ_F_NO_APOLL)
-+		return IO_APOLL_ABORTED;
- 
- 	if (def->pollin) {
- 		/* urgent data is an event for a reader only */
-diff --git a/io_uring/rw.c b/io_uring/rw.c
-index cf20597ba6a8..cfdff8284319 100644
---- a/io_uring/rw.c
-+++ b/io_uring/rw.c
-@@ -36,8 +36,22 @@ struct io_rw {
- 	rwf_t				flags;
- };
- 
--static bool io_file_supports_nowait(struct io_kiocb *req, __poll_t mask)
-+static bool io_file_supports_nowait(struct io_kiocb *req, int ddir,
-+				    __poll_t mask)
- {
-+	const struct file_operations *fops = req->file->f_op;
-+
-+	/*
-+	 * Without ->read_iter or ->write_iter, the IO goes through
-+	 * loop_rw_iter(), which can't do a nonblocking attempt unless the
-+	 * file is O_NONBLOCK. The file being ready doesn't change that, so
-+	 * don't arm poll for it either, have io-wq do it right away.
-+	 */
-+	if (!(ddir == READ ? fops->read_iter : fops->write_iter) &&
-+	    !(req->file->f_flags & O_NONBLOCK)) {
-+		req->flags |= REQ_F_NO_APOLL;
-+		return false;
-+	}
- 	/* If FMODE_NOWAIT is set for a file, we're golden */
- 	if (req->flags & REQ_F_SUPPORT_NOWAIT)
- 		return true;
-@@ -923,7 +937,7 @@ static int __io_read(struct io_kiocb *req, struct io_br_sel *sel,
- 
- 	if (force_nonblock) {
- 		/* If the file doesn't support async, just async punt */
--		if (unlikely(!io_file_supports_nowait(req, EPOLLIN)))
-+		if (unlikely(!io_file_supports_nowait(req, READ, EPOLLIN)))
- 			return -EAGAIN;
- 		kiocb->ki_flags |= IOCB_NOWAIT;
- 	} else {
-@@ -1136,7 +1150,7 @@ int io_write(struct io_kiocb *req, unsigned int issue_flags)
- 
- 	if (force_nonblock) {
- 		/* If the file doesn't support async, just async punt */
--		if (unlikely(!io_file_supports_nowait(req, EPOLLOUT)))
-+		if (unlikely(!io_file_supports_nowait(req, WRITE, EPOLLOUT)))
- 			goto ret_eagain;
- 
- 		/* Check if we can support NOWAIT. */
-
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261207-nowait-io_uring-b3c06ae80f89
-
-Best regards,
---  
+-- 
 Jens Axboe
 
