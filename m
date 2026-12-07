@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.88
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632288;
-	b=Ha0O8Veg8P87bN4wq5bGcayzZOFrhDrnGNnhBSJPvFSk0zceGI35MSaSyOCVL3Z9PA4o
-	 CAR5EVYA1+mB+eM2cDqM3JXiJpfsLy9dfPebl+mQFvdkTMfrfBTeWhctpKc/gplqwYth4
-	 MY4ONv/hmaK2gjmo6Q+vnceA99zRH+6ox7M7uKTzJC9QuNyYHO98reBcAZnOlN3om1QBj
-	 wpAiJpNTXPiUVUJA+uccZ2tkOqmJjdKQ4s9X6eFNkMiTrUeEsC8aPEB1t9AzdMbrDg7dl
-	 TXM+hCT8ZkNIrAL9Y8Ga02Cq0N2MI02GcBH9jjMjZVvv3satA8QNxnuR0tK6VXXtOZQ==
+	t=1796642933;
+	b=Xp/VbHhHXeeom7pe39Ogwy84OPhH4oZaVR1FlSpw5yV5R7zv/pY2mnXRchD46ENwIK0z
+	 r/sH5S5Ub3Ezzahhn1A2AlcUFjXPBdOw6+vT/4xzKDY54Gj8d4Q1+iT6KF0F6TDlOVGnq
+	 jPQujftFXMZkAuXQDCSV8GURZfb+M0Jnx5WZanUJx+HhIVw0bsQeINGBm/mma6MelzjzS
+	 144Z0LvREJtekWv9WubgP2NeVXoGIyU0uMIl1T0PTIEq5B9sQ/3CLpT70VhnmSV1tTtL5
+	 mbeQ+7K7BH1YY7sHEXNnKG6EAFBoYyM3M2JZuQ542w/f33xPhwpOKGsf2WqYqOOq/oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632288;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642933;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tMg9g2RQ7bbSd4s8DFlA1cRng/DxA8MmqK0rTJ0rXxA=;
-	b=ST35bcvNv1fizOcl6HvlC9qiPkpj59tsG7BqN2M1wvdgdxfw4jQePxWDBkACL7jB6gxA
-	 9Lf1d+voDO8D4evCZok0GGwQP4JV2mfk4u07yo86offmcCvijK2L9Cxg6QhJvRImpNjo8
-	 VaQ/jRwjD13QOPffoilJadaqbkbcZ9YPJp6TDt+RllXJtUkbjFtqymd/r6g/LfQWueo2V
-	 Up7IsFmaTWKbfkYJjyb+IkRx0Kw1qJCCo512L/7VsbF9ZLR4k7rmacl+/AAf/WF+kuihp
-	 u02MA8IKMyZvjCgMYYWTCirBZFnxDog9UQFAonjV8W6b5/oYpG6fFjjfRdTGXV9HUuw==
+	bh=TxWPWKW9dgjae8P77U7UZ9LPD+PBjiQpiN/b3F0KgcI=;
+	b=eQyBkEj2B2H9sq4/CEqxiNpOcRP42sJq1lxmgF1GC9v8TgQIxdKmk/6hjhNa6UvaR7h8
+	 h4cewOMmRKQ4TWhDblYQpbGQS3peMSosArbkT6Qj5OULYAl6hYsaQg16GAC4aiFTzGOpo
+	 C908tGaJr4BIY5Lc9NQs0lUfUCZkagXPP20mZa4X2Y5j6hHCk/nKUsgv97cJflVYO1i8Z
+	 AF83TqZFemjYMW1wXKQsW4ksUH1G3aHzwMD6oFb62MGXyem007tBySX3IwPCbQ0FLriwN
+	 otRrRbWys2stLnR7MCG80W8dZTkzKzUzujwylhhkRBGlP8EZmIiT+5aW2tZH/aEM8Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mB2yJ6OT;
-	arc=none smtp.remote-ip=91.218.175.88
-Received: from mta0.migadu.com (out-88.mta0.migadu.com [91.218.175.88])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=tXz6M8NJ;
+	arc=none smtp.remote-ip=109.224.244.22
+Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch [109.224.244.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB826606A33F
-	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 08:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB826606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 980FE606A31D
+	for <io-uring@vger.kernel.org>; Mon,  7 Dec 2026 11:28:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 980FE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mB2yJ6OT
-X-Envelope-To: io-uring@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gdMGA5l1BYpfo33TtTTl82xkOHEcqA9FmtI68lS6XXg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796632285; v=1; x=1797237085;
- b=mB2yJ6OTmZnOAxtZLiYY893b6cuTizLlmft7AVi+v7vKpvp32R2iaTLgbDh0rvVqQNq8KVlu
- /6sEuLO39vIe+IPzyqb97bbPcXnZBrIfsECOenDFi3ySK/xql78uxJRmgDBiVbx4ra3LbkOhzNG
- x1az1a14EXA251haYZDsonN0=
-X-Envelope-To: io-uring@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ca117917c6f7bfe4;
-	Mon, 07 Dec 2026 08:31:25 +0000
-X-Mizu-Trace-ID: ca117917c6f7bfe4
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=tXz6M8NJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1796642929; x=1796902129;
+	bh=TxWPWKW9dgjae8P77U7UZ9LPD+PBjiQpiN/b3F0KgcI=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=tXz6M8NJA6oS5MCkLBwniHGZGNTtc/5YyKEA/k43pmLItUSNYMlyuSxFiVc8VWsD0
+	 nCAm9ZneGCYzwVmBl7+xNPz9sfm4dtuk+vDTTBMA56v2CHuyokpZw0CMKCbKbcd5Nn
+	 ybBd2nZxAAYUh/5NemZJ6iipSFO7dVdBV89fQh0atNoPfay7Z6KotKwilJ1k449/CS
+	 mUf2Ct41+aS24wdJJUvjeACqqi6KFdkundngjmQ5fmKeU91rC/48k5houbKs/S4kXO
+	 tngDj7/fHw/CuYgRQch0ycPtUL8zUpfHO42BHFMJswIWoqsn8bvjai7ncIzeCHmjJr
+	 kUZa/iFHeEJEw==
+Date: Mon, 07 Dec 2026 11:28:43 +0000
 To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org,
-	Chris Mason <mason@kernel.org>,
-	Caleb Sander Mateos <csander@purestorage.com>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
-	cuitao@kylinos.cn,
-	cui.tao@linux.dev
-Subject: [PATCH v2 2/2] io_uring: account the remaining per-object allocations to memcg
-Date: Mon,  7 Dec 2026 16:31:00 +0800
-Message-ID: <20261207083100.467469-3-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207083100.467469-1-cui.tao@linux.dev>
-References: <20261207083100.467469-1-cui.tao@linux.dev>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, Hao Xu <haoxu@linux.alibaba.com>, Anuj Gupta <anuj20.g@samsung.com>, Mengmeng Zhao <mengmeng.zhao@linux.dev>, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] io_uring/rw: bound the -EAGAIN/-EOPNOTSUPP reissue
+Message-ID: <20261207112821.1026630-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 69846970585568ecc8f6f1f08d6922f25e10cfe4
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -71,105 +61,94 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Tao Cui <cuitao@kylinos.cn>
+A read or write that completes with -EAGAIN or -EOPNOTSUPP from a
+nonblocking attempt is reissued from io-wq. This series fixes two cases
+where that reissue has no bound.
 
-A handful of io_uring allocations still scale with user controlled
-counts on plain GFP_KERNEL: the per-ring io-wq and its workers, the
-alloc cache entry arrays, the provided buffer peek iovec arrays, the
-registered eventfd contexts, and the head-page array that registered
-buffer coalescing keeps.  The imu and node arrays of the same
-registration path are already charged by commit 075d5837bafc
-("io_uring/rsrc: charge buffer arrays and nodes to memcg").
+I found this while testing the ext4 dma-buf series [1] for bugs. A
+direct read into a dma-buf registered buffer that covers [mapped | hole]
+of a sparse file fails with -EOPNOTSUPP at the hole every time. The
+completion runs outside io-wq, so io_rw_should_reissue() lets the
+request be reissued again and again, and the CQE is never posted. An
+8 KiB read of 4 KiB of data followed by a hole took 348 device reads
+instead of 2 before it returned. A read of 2 MiB of data followed by a
+hole had not returned after 5 seconds and had read 15.6 GiB (15932 MiB)
+from the device by then. Only exiting the ring stops it.
 
-Charge what is left.
+The loop is not specific to dma-buf or ext4. It happens whenever the
+completion of a blocking attempt keeps returning -EAGAIN or -EOPNOTSUPP
+and does not run in the io-wq worker that issued it. It can be
+reproduced on a raw NVMe namespace with fault injection (see patch 1),
+or with a FUSE server that uses FUSE_ASYNC_DIO and FOPEN_DIRECT_IO. The
+loop exists since v6.14. Before that, these completions were not
+reissued at all.
 
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
----
- io_uring/alloc_cache.c | 3 ++-
- io_uring/eventfd.c     | 2 +-
- io_uring/io-wq.c       | 4 ++--
- io_uring/kbuf.c        | 2 +-
- io_uring/rsrc.c        | 3 ++-
- 5 files changed, 8 insertions(+), 6 deletions(-)
+Patch 1 makes io_rw_should_reissue() look at IOCB_NOWAIT in the kiocb
+instead of at the current thread. A request is still reissued once after
+a nonblocking attempt, so the nvme multipath case from commit
+b08e02045002 and the LVM snapshot case from commit 927069c4ac2c keep
+working.
 
-diff --git a/io_uring/alloc_cache.c b/io_uring/alloc_cache.c
-index 75cd0b07b97e..dd778f7f3d36 100644
---- a/io_uring/alloc_cache.c
-+++ b/io_uring/alloc_cache.c
-@@ -22,7 +22,8 @@ bool io_alloc_cache_init(struct io_alloc_cache *cache,
- 			 unsigned max_nr, unsigned int size,
- 			 unsigned int init_bytes)
- {
--	cache->entries = kvmalloc_array(max_nr, sizeof(void *), GFP_KERNEL);
-+	cache->entries = kvmalloc_array(max_nr, sizeof(void *),
-+				      GFP_KERNEL_ACCOUNT);
- 	if (!cache->entries)
- 		return true;
- 
-diff --git a/io_uring/eventfd.c b/io_uring/eventfd.c
-index 63fe6e5d79ba..52f5d5b85f30 100644
---- a/io_uring/eventfd.c
-+++ b/io_uring/eventfd.c
-@@ -132,7 +132,7 @@ int io_eventfd_register(struct io_ring_ctx *ctx, void __user *arg,
- 	if (copy_from_user(&fd, fds, sizeof(*fds)))
- 		return -EFAULT;
- 
--	ev_fd = kmalloc_obj(*ev_fd);
-+	ev_fd = kmalloc_obj(*ev_fd, GFP_KERNEL_ACCOUNT);
- 	if (!ev_fd)
- 		return -ENOMEM;
- 
-diff --git a/io_uring/io-wq.c b/io_uring/io-wq.c
-index 9609ae50dbd7..1fe513fac0ff 100644
---- a/io_uring/io-wq.c
-+++ b/io_uring/io-wq.c
-@@ -1016,7 +1016,7 @@ static bool create_io_worker(struct io_wq *wq, struct io_wq_acct *acct)
- 
- 	__set_current_state(TASK_RUNNING);
- 
--	worker = kzalloc_obj(*worker);
-+	worker = kzalloc_obj(*worker, GFP_KERNEL_ACCOUNT);
- 	if (!worker) {
- fail:
- 		atomic_dec(&acct->nr_running);
-@@ -1393,7 +1393,7 @@ struct io_wq *io_wq_create(unsigned bounded, struct io_wq_data *data)
- 	if (WARN_ON_ONCE(!bounded))
- 		return ERR_PTR(-EINVAL);
- 
--	wq = kzalloc_obj(struct io_wq);
-+	wq = kzalloc_obj(struct io_wq, GFP_KERNEL_ACCOUNT);
- 	if (!wq)
- 		return ERR_PTR(-ENOMEM);
- 
-diff --git a/io_uring/kbuf.c b/io_uring/kbuf.c
-index ee2bd37d2db9..d1db43bf073f 100644
---- a/io_uring/kbuf.c
-+++ b/io_uring/kbuf.c
-@@ -290,7 +290,7 @@ static int io_ring_buffers_peek(struct io_kiocb *req, struct buf_sel_arg *arg,
- 	 * a speculative peek operation.
- 	 */
- 	if (arg->mode & KBUF_MODE_EXPAND && nr_avail > nr_iovs && arg->max_len) {
--		iov = kmalloc_objs(struct iovec, nr_avail);
-+		iov = kmalloc_objs(struct iovec, nr_avail, GFP_KERNEL_ACCOUNT);
- 		if (unlikely(!iov))
- 			return -ENOMEM;
- 		arg->iovs = iov;
-diff --git a/io_uring/rsrc.c b/io_uring/rsrc.c
-index b51cdf8178fc..9b812549d3fd 100644
---- a/io_uring/rsrc.c
-+++ b/io_uring/rsrc.c
-@@ -839,7 +839,8 @@ static bool io_coalesce_buffer(struct page ***pages, int *nr_pages,
- 	unsigned i, j;
- 
- 	/* Store head pages only*/
--	new_array = kvmalloc_objs(struct page *, nr_folios);
-+	new_array = kvmalloc_objs(struct page *, nr_folios,
-+				  GFP_KERNEL_ACCOUNT);
- 	if (!new_array)
- 		return false;
- 
--- 
-2.53.0
+Patch 2 clears REQ_F_FORCE_ASYNC on reissue. Without it, an IOSQE_ASYNC
+request on a pollable file (FUSE) is issued nonblocking again from
+io-wq, and patch 1 alone does not stop the loop. Both patches are
+needed to fix the loop for every case.
+
+Testing, on io_uring-7.4 (fc66b07da5f4):
+- NVMe fault injection in QEMU, raw device and ext4: without the series
+  a single 4 KiB read uses up every injected failure and then succeeds.
+  With it, the read fails with -EOPNOTSUPP after two attempts, or one
+  with IOSQE_ASYNC.
+- FUSE reproducer, default and IOSQE_ASYNC, with -EAGAIN and
+  -EOPNOTSUPP: without the series the request is reissued until the
+  reproducer's server gives up after 20 failures (21 READs). With it,
+  the server sees 2 READs. Also run with KASAN and lockdep: no reports.
+v1 was also tested on a KIOXIA BG5 with NVMe fault injection, and with
+the ext4 dma-buf series, where the sparse-file read above returns after
+two device reads. The change in v2 does not affect either case: those
+completions do not run in an io-wq worker.
+
+The series is based on io_uring-7.4. Patch 2 conflicts with the
+io_req_{set,clear}_flags() conversion in for-7.5/io_uring. I can rebase
+it onto that if you prefer.
+
+Changes in v2:
+- Patch 1: drop the io_wq_current_is_worker() check. IOCB_NOWAIT alone
+  tells whether the previous attempt was blocking (Anuj Gupta).
+- Patch 2: add Anuj's Reviewed-by.
+- Drop v1 patch 3 (no -EOPNOTSUPP retry for dma-buf requests). It is
+  not worth a dma-buf special case in the core read/write paths while
+  dma-buf I/O is still evolving (Anuj Gupta). I'll revisit it with the
+  ext4 dma-buf series.
+- Rebase onto io_uring-7.4.
+v1: https://lore.kernel.org/all/20261129183214.3303492-1-arsenova@a7snv.com=
+/
+
+On tool use: Gemini (gemini-4-neon-high) found the IOSQE_ASYNC path that
+my first version of patch 1 missed, which patch 2 fixes. The patches,
+the changelogs and this cover letter were written with AI assistance
+(Claude, claude-opus-5-5). Claude was also used to build the tests that
+do not depend on the ext4 series (NVMe fault injection, FUSE), to check
+that the problem is not caused by that series. I reviewed the patches
+and the test results.
+
+[1] https://lore.kernel.org/all/20261113070621.273953-1-mengmeng.zhao@linux=
+.dev/
+
+Yun Wang (2):
+  io_uring/rw: don't reissue requests that were issued blocking
+  io_uring: clear REQ_F_FORCE_ASYNC when reissuing a request
+
+ io_uring/io_uring.c | 2 +-
+ io_uring/rw.c       | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+
+base-commit: fc66b07da5f49aed1740b2007bf69e8774e17a1b
+--=20
+2.56.1
+
 
