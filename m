@@ -1,87 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747519;
-	b=zPTRYU47na4IKDdWvWhWeeowa88yZ7IvPHJLIHkkTEYdHlBUOKAKRAjkDYUIrprUKYDm
-	 n3pVy4qQzSkGn81MMStrWKSpjoF0dNppS1bfFZGrOfEIT9rLgEOABBFQsN3JHssRO0+No
-	 NnHUuT0emPic+JIHAxJlaIzomZz9NcR6e19GpBBlE9YlCB6F3DZj4QWkabvKpwLL8Z+C4
-	 cRuqEuYgsNKnOj4WbFH80V9mbrZBRu/ikPYHiX5UpXGnG1Q2UzOlsphEw1lxcKg7Uy2mC
-	 ahjZHbg7b9B7t5XmFUmc1Bc+Mu3BP0Kfsh1iL7GSpEcaKRviRGdOa/duASeBic8KhsA==
+	t=1796752584;
+	b=AG7vBvzzBFRhDmGHLCkP3YREJ3+0fhcJkl97rMQ3J8F5R9YdiD6A0f1CTXl7z4CT4MFz
+	 BDkvJoPYvAiW7KDlQGe7RvSFqAQQUKIrRwSX5GPkrLepBFOCKGNrkmZaRyGUdw3sHprtx
+	 q2YZQpiC70a/+Yu4KSHr+jFKgSt5VY4eQwsePDY7nIlMipDHXNclrcLnyOga6R4VZlUSL
+	 /rn764VJuHK9Bm6nmeNQaUaEIA4pwzcxxtb4zpvZVZwbSb8SbAKUiwKXU8h3KcW3WQgLv
+	 v3O+fu0/vQGq2875ADoyEfHkhdkFgfHY/yoC+oHXhoqftmu+uuu+OW86lbp8bx/Fw9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752584;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=8zu6cyS4zavocq9zzHTc4UteXNAZuwFRxyTToJaE1RY=;
-	b=i9xg3gM0jhwlNxmDMaAbBtEqrr+nLWU96ZTBiPHNuj+bAgeI9O2bXGt6lrtoHqvR0J0L
-	 zyLE4yuk2dFdinn1TWUVn/miEYLhgXkFp5TE28qKH5PypqqELjHib2x+VXcv37IUNAMYh
-	 ebtPvDyGY/ECv+2TYQ5T7IT4oddJskCMY9JdBsNQiA6rd71uhFPG6sBDIWrPVYigdfPUT
-	 Sj4cEXiqI7VOFab6rhJOzQ+okN6ZrLeioXSN9lo4NteLCc7MikuqvG5MKZM4ohPAHfZYB
-	 jmmwgD57tW2Sgf+hSWm6ezvHVbUynSu+jyXZwx4BAMaDEdpz3kgOGuol6cdJW9la/dg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=U+nQF5vAGDS5e29PQrAuOO9/rmf7mLZ/TbsiZ1/igwI=;
+	b=nSV8jup/NlmnDwGCUFbDZM52BYZ1Lyx7ENmuJ/mlkenVw30UyUzJmY2vCaEVl227Zthh
+	 6UrglJ1pRcRy0FBbl/y4JzJ7OzU8q/PctqsBeFXBCUuJvExemxCzHqM+x/+lFUyA3u8zl
+	 AZzk3eUN3QFSFXJcDSkHgg8yfh1JBQ9T21nIpjdSUxsbpvxDf3u+NyaKdbadTYbV2eimt
+	 GPU28RDl0w5OFeVwQDlh18dne49R8OQuetpEnqQXd9Asrkm/Osp7xS/G1eVxyBOYt2Mb8
+	 Wd4RKmh4O31zxMQH0X8mI9f0WJiwDGL4i0YgquYtLx05Nd9yytdw5putSHAGdaB8Ogw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="XGl2k/KZ";
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFwOvABA;
+	arc=none smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB60606A330
-	for <io-uring@vger.kernel.org>; Tue,  8 Dec 2026 16:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEB60606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E82606A33A
+	for <io-uring@vger.kernel.org>; Tue,  8 Dec 2026 17:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6E82606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=XGl2k/KZ
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so5667971c88.0
-        for <io-uring@vger.kernel.org>; Tue, 08 Dec 2026 08:31:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFwOvABA
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-86288992de5so57585a34.1
+        for <io-uring@vger.kernel.org>; Tue, 08 Dec 2026 09:56:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796747518; x=1797352318; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8zu6cyS4zavocq9zzHTc4UteXNAZuwFRxyTToJaE1RY=;
-        b=XGl2k/KZXh7XbfksmeSJNiMbwQk8fguqFtXrJ2ATC/fwPjz8d4ZgXICJCjEzvA2b4V
-         il+4WwR9Q2vK4tXSjb453Nd550aF0M7LeRhEIo5OyiuwtmInn3pgVqjIBw061b1Np5hL
-         /wOGp1Hm06ow2QlanY8coA9lzfJK2/i0w0dv1r0HfwBai7Ie4DhjRNi+kbH7Ze60WfFE
-         HaS4xoxMU1/GO5YoLPZlO7rdHE40VTumKiRhZmHuanAh5J+c3+YOzRNV0qncvSHM/wjo
-         FWjzkLyF7UyrPIm0QH8F9bIDlxbRpOUOPT5A/Wn/pCFJqBMaXROAyVojNHuXhG1Yr9Ow
-         CZwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747518; x=1797352318;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796752582; x=1797357382; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8zu6cyS4zavocq9zzHTc4UteXNAZuwFRxyTToJaE1RY=;
-        b=VB5nPUxjeCmR9ebS/HM+eL5F+VwT6e5lJZ5e2ILnPfQ09g7XCAnNxFSlSXqKS5aF40
-         LJrGXu+xAcVwS3+QU2cLljgNUBZdd347NN7aL5VwrYFZO6K8w/lPFAoZf7W+psO/57E+
-         YJtXtk+X287+kP1IJKR/S6gWi0HU2sGAD4U4ATuf94bmIG4msNnKASs/p9fmec4qENMM
-         kfmFsQe7OVqrP/Lkw/5rElTLxvFGQ0ZvBcTWN4gMfmkU6T6BEVa10jtmlj+z/7XJG6jB
-         FtRebcYM6e/kCsWi7GmEiB4yluXRkXji0hoecT7KPJYP/oGbauDdbPluHynjD/wlrzXZ
-         EtLQ==
-X-Gm-Message-State: AB4q+uHx3jW9Hu/FgmGLpCD08WYI4FRF5RKqQmLF8ct/EOH7YuHjNnMS
-	EFsJziOIGtIf54DNigE8WGxhj7NWWGIx1CnZjmJG2Q2AqOolEFpldbat30LmqoZRl5Y=
-X-Gm-Gg: AZFdTZfYhDUc7iQwq5Wr/wHVRLnvB8qrVC99yN0YMmNUP9py2qYGFK9gAQ84oOddvOD
-	ETHyvAaehiSueIQkZ+bejMPS5jG8hXtL0+ixCtRRkStohqjlENnzIEh0mjERdZZo/tZtQ+lA+7m
-	F7Depiy3OxJgeDBKwgcblaNIGNhbfikmJ4yPABe6OctrlBrTmvJnyDNFGmFySwx4cwN3BlKybQA
-	js+ZK6ZMjb5Q658nVx1w5er1z1L1IYjLihg4xcvwSqlYZvuEALwjE3Tdz0ySzaF2hSRXsNFfCqM
-	WQ5qkwfIlXTg1aQvekzbk0ByoVZiJW/wSEo+IsanB1zC3aaMO6uWdqldxCF4pQ2CcxiNtdYWmnQ
-	jDaB80onfoK9K6w75V+QZHV1grhBO+jA3ayXIxDYD5eVrd+3Y3tZdE/a2HvRHayVD2E+W69q0bs
-	kXrRR/Ny6oqUVjliPQb9owxAPCHZkQz+upIOY5r0SqoUZGsbv+pBF6uEWhqKtAGtb3T8HtSR5cu
-	s58Nk7lYWRr3McLLw0BMg4SmYasTtlVgRloB1gE4rKQ/vCKKJNm2TvoTeN5Tsus6QUXBYLZXeCn
-	eO2M9XIi6ops8OnZ38ovyKBAarm7C9TnK+rT38x8wDh7gfxXuS4XwTIv3eMTZr2qz1buqLJmH+I
-	Fzc+0VUQepKT2rQOnWb92lvcrJgVlDsvfuPyNjMwukUEusys=
-X-Received: by 2002:a05:7300:8817:b0:388:1c1c:1daa with SMTP id 5a478bee46e88-389bc39c578mr58452eec.35.1796747517634;
-        Tue, 08 Dec 2026 08:31:57 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm58702869eec.3.2026.12.08.08.31.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:31:57 -0800 (PST)
-Message-ID: <71a05c35-5542-4d03-a709-29f92607abe1@kernel.dk>
-Date: Tue, 8 Dec 2026 09:31:56 -0700
+        bh=U+nQF5vAGDS5e29PQrAuOO9/rmf7mLZ/TbsiZ1/igwI=;
+        b=aFwOvABAJiysGbWOFHfYL2DhuGqvNk+V2TQRb6fgJBeK8F9jO5AI8OXlk/lQ7oZ44Z
+         j/PKv6SPpV2M2T0FrMhonh8ZGr/7HSQp2JcPOPS7/fbIhaYpiTUqA+jyqhnYk/4HWlSb
+         Xabjl8R/E6hDHqzVa/cPzbxJ91dna527NxhfXTOuEBz2bdutzC3bBWnurjP3Sr5hLo/r
+         FnloBvG3DRrHtqHeW/6g3NnLf7C8lCia219TKBHUiUR5TuwNCujNGfE982rKUgQ3C7Nk
+         HL2UpgRA7pikIVhebP/UVehIWQmP1f2eiMclf86trEcYwX/WQf3rDSbjvJiiWJNzrFE6
+         O4EQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796752582; x=1797357382;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U+nQF5vAGDS5e29PQrAuOO9/rmf7mLZ/TbsiZ1/igwI=;
+        b=Z0O358gpbNbgbCvdJwfKUiCmJzg1HYppeyRQ6VXbcknjX60xec/7npUz1EbON1kzoU
+         lFVJIVSIVBi9/M2OVZeerHdF8DcemgczKwhslxpaYmmt/x5oKgBL7l/IZ43EJyevC9Az
+         EtjM2wdySWHFI0bn6FGBrhp626uv+Cx1ty6oxCLrHc7xxFobBVXRfnG4i6NCEUvLWXcW
+         xnPhgKjt2+bbYyhDQg8ziK84UiUU3Pths2kZQn62eAIkn0E3e/Up/AJkT2bcu5hVKfLO
+         hBz6FCLGSa5HtkonR0Vjai1klwCyES0bLPuvxezYELQGShyHeR6Oj+BbVXTaJkHawhVL
+         4YdA==
+X-Forwarded-Encrypted: i=1; AL+hErHpwa/sA+Kg502E6oDzDcM8fxH+zy1m+aNL4BIeXIy7c9zyED3F72WvdNMZphFGrky0ktuCPBguCw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8znJVqIuScH616x655HO+ctg6KC2FXkt0olsB5IJ2LrQ18q8kB
+	iVoCNmVzLK4pmXb5xHIxgcUUmPFGG2JpIW5BFaT4/7x4ijBpIYJgGQI+
+X-Gm-Gg: AZFdTZdr5/aVqQJPM4EMgaoG6CiHiyCozARuJx+XT08+Rc8AwbMO96yl1uhILaWdNRD
+	vNLshkbm517kEeGvWVr83ElMcz4qo3UfLc/kyfiJAO0vA4DMrAF1vrbiplwvO5+SwNFtD38oTcy
+	fEfRRuc4TxOdkCuugPluu5FgxnpJHb4t7OJt72ec9jhqS5Styvks6eDWJ0Iht7GdQqqRU4T3n9L
+	Sr5yBqa+3yve0kGpsv8HPv+rrT3Bx62hEin+prcLypeUIp+LV6LSTBPqHa7hlQwuBr6OHO8L4RY
+	dmAj2wp6pDguJ7X/R7L1pmmkzMk4Y/Yadj9ohfG5ashVlBkuqoo3/d4xWA6qfryd2NMoujsNQCf
+	bx0CUEaQSUyV/H+wv7FwfVce5n9401u773v+DD3+s8h3QwJYguO96kOdPbMb6j0WCSfL91ujDFR
+	0MmoL0xtofeyRmoapu/NA9J5j4zd9InK4Gy+maL3/ezfQl6tds8hBHjlmZWA2zY/Yb71wlSenrY
+	AqYcgjO8kPlCotMy4Qt6434NJa3xbHJzRfpeqiI/GBUIqdoYqrg5xjaqu5ywg0XS06jQJzURPZd
+	yZRvKwj3vAPjtrhhbs07kuM+3daFJj1E8d3ddPVbWacXy9geadFDE3BTIzBr4+FumGB1Yycz8M0
+	FDBkdWtV5D/eUjBuwXca98TO2J3T9m+5eas8mEbN/0ilP8OrMQIbwVc+G+scfUfP7oR3xUCxyDg
+	6/4znhIcYv6lR+qxWxpcDmP0B7OYUsm8jrbOYG+5pKeFalPkqW53QkLms=
+X-Received: by 2002:a05:6830:25d5:b0:862:c9e7:2d9e with SMTP id 46e09a7af769-8642a1f356emr2543216a34.2.1796752581896;
+        Tue, 08 Dec 2026 09:56:21 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f835374esm13974647a34.25.2026.12.08.09.56.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:56:21 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Tue, 08 Dec 2026 10:56:07 -0700
+Subject: [PATCH 1/7] uapi: serial: define framed transmit message ioctls
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -91,134 +93,209 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: io_uring/sqpoll: busy SQPOLL thread never reports an RCU Tasks
- QS, stalling RCU Tasks grace periods
-To: Sil What <silwhat96@gmail.com>
-Cc: io-uring@vger.kernel.org, rcu@vger.kernel.org, paulmck@kernel.org,
- frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
- josh@joshtriplett.org, boqun@kernel.org, urezki@gmail.com,
- rostedt@goodmis.org, linux-kernel@vger.kernel.org
-References: <20261208141559.4153-1-silwhat96@gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261208141559.4153-1-silwhat96@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-submit-serial-framed-tx-v1-v1-1-07c7754dbdee@gmail.com>
+References: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
+In-Reply-To: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
+To: Arnd Bergmann <arnd@arndb.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org, 
+ linux-arch@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-api@vger.kernel.org, io-uring@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-On 12/8/26 7:15 AM, Sil What wrote:
-> Hi,
-> 
-> A busy SQPOLL thread pinned to an otherwise idle CPU never voluntarily
-> context-switches, so it is permanently an RCU Tasks holdout. RCU Tasks
-> grace periods never complete while it runs, which blocks anything that
-> waits on them system-wide (BPF trampoline attach via
-> register_ftrace_direct(), ftrace dynamic ops, livepatch). Stopping the
-> io_uring process lets the grace period complete within seconds.
-> 
-> We hit this in production: an io_uring-based database (Monad's TrieDB)
-> uses SQPOLL under constant load, and our eBPF-based security agent hangs.
-> 
-> Reproduced on:
->   - 7.4.0-rc6 (kernel.ubuntu.com mainline build), preempt=full(lazy)
->   - Ubuntu 7.0.0-43-generic, preempt=full(lazy)
->   - Ubuntu 6.8.0-151-generic, preempt=voluntary
->   AMD Ryzen 9 7950X3D, 32 CPUs, HZ=1000, two hosts. No isolcpus,
->   nohz_full or rcu_nocbs on the command line. SQPOLL pinned to CPU 31,
->   fio on CPU 0. fio 3.36/3.41, bpftrace 0.20.2/0.25.0.
-> 
-> Reproducer (identical run without --sqthread_poll shows no stall on
-> all three kernels):
-> 
->   fio --name=sqp --ioengine=io_uring --filename=/dev/shm/test.dat --size=256M \
->       --rw=randread --bs=4k --iodepth=32 --registerfiles=1 \
->       --sqthread_poll=1 --sqthread_poll_cpu=31 --cpus_allowed=0 \
->       --time_based --runtime=600 &
->   bpftrace -e 'fentry:vmlinux:vfs_read { @c = count(); } interval:s:3 { exit(); }'
-> 
-> The SQPOLL thread runs at 100% on CPU 31 and its voluntary_ctxt_switches
-> stayed at 0 over a 30 s sample on all three kernels. It is involuntarily
-> preempted (nonvoluntary_ctxt_switches 16 -> 38 over the same 30 s on
-> 7.4-rc6), but that does not end the grace period.
-> 
-> On 6.8, bpftrace blocks in D state for as long as fio runs (~70 s here)
-> and completes 4 s after fio is stopped:
-> 
->   [<0>] __wait_rcu_gp+0x17e/0x190
->   [<0>] synchronize_rcu_tasks_generic+0x64/0xe0
->   [<0>] synchronize_rcu_tasks+0x15/0x20
->   [<0>] register_ftrace_direct+0x36c/0x410
->   [<0>] bpf_trampoline_update+0x43a/0x620
->   [<0>] __bpf_trampoline_link_prog+0x10d/0x330
->   [<0>] bpf_trampoline_link_prog+0x33/0x60
->   [<0>] bpf_tracing_prog_attach+0x3c5/0x5f0
->   [<0>] bpf_raw_tp_link_attach+0x206/0x2d0
->   [<0>] __sys_bpf+0x8a6/0xa10
-> 
-> On 7.0 and 7.4-rc6 bpftrace itself exits, but the grace period it
-> starts never completes. On 7.4-rc6:
-> 
->   rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 10095 jiffies old.
->   rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 40207 jiffies old.
->   INFO: rcu_tasks detected stalls on tasks:
->   000000009bb34416: .. nvcsw: 0/0 holdout: 1 idle_cpu: -1/31
->   task:iou-sqp-2487    state:R  running task     stack:0     pid:2488  tgid:2487  ppid:2452   task_flags:0x404050 flags:0x00080000
->   Call Trace:
->    <TASK>
->    ? clockevents_program_event+0xfb/0x1d0
->    ? tick_program_event+0x3e/0xa0
->    ? __hrtimer_rearm_deferred+0x97/0x180
->    ? irqentry_exit+0xc4/0x830
->    ? sysvec_apic_timer_interrupt+0x54/0xd0
->    ? asm_sysvec_apic_timer_interrupt+0x1b/0x20
->    ? tctx_task_work_run+0x118/0x270
->    ? io_sq_tw+0x3b/0x80
->    ? io_sq_thread+0x2d5/0x800
->    ? __pfx_autoremove_wake_function+0x10/0x10
->    ? __pfx_io_sq_thread+0x10/0x10
->    ? ret_from_fork+0x197/0x2a0
->    ? ret_from_fork_asm+0x1a/0x30
->    </TASK>
-> 
-> (srso_alias_return_thunk frames trimmed.) The 6.8 and 7.0 splats show
-> the same holdout with nvcsw: 0/0.
-> 
-> The thread keeps taking timer interrupts and being preempted, yet nvcsw
-> stays 0/0 under both voluntary and lazy preemption, so only a voluntary
-> switch or an explicit QS report would end the grace period. As far as
-> I can tell, the io_sq_thread() loop relies on cond_resched(), which
-> doesn't schedule when nothing else is runnable on the SQPOLL CPU. This
-> looks like the same bug class fixed for threaded NAPI busypoll in commit
-> 1a86a1f7d889 ("net: Fix rcu_tasks stall in threaded busypoll"), which
-> reports the QS explicitly from the poll loop. Something similar in
-> io_sq_thread() seems like the natural fix, but I haven't tested a patch.
-> 
-> Full results for all three kernels (environment, kernel config,
-> preemption mode, context-switch samples, stall splats, fio output and a
-> clean no-SQPOLL control run) and the reproducer script are available on
-> request.
+Some serial protocols treat an idle interval as an in-band frame
+delimiter. Ordinary writes cannot express an atomic sequence of frames
+with delays measured from physical transmitter completion.
 
-Can you try this:
+Define a versioned UAPI for submitting ordered opaque transmit frames.
+Each transfer has a post-TEMT guard and an optional minimum duration from
+frame start to its completed boundary. A capability ioctl reports the
+supported frame and message limits. SERIAL_MSG_CAP_RS485 indicates that
+the driver can preserve the framed contract with standard Linux RS-485
+mode enabled.
 
-diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
-index b82d3a285337..7106cb6067aa 100644
---- a/io_uring/sqpoll.c
-+++ b/io_uring/sqpoll.c
-@@ -343,6 +343,14 @@ static int io_sq_thread(void *data)
- 		bool cap_entries, sqt_spin = false;
- 		struct io_sq_time ist = { };
+Use aligned 64-bit fields so native and compat tasks share one layout.
+Reserve flag and padding fields for compatible extensions.
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+ arch/alpha/include/uapi/asm/ioctls.h   |  2 ++
+ arch/mips/include/uapi/asm/ioctls.h    |  2 ++
+ arch/parisc/include/uapi/asm/ioctls.h  |  2 ++
+ arch/powerpc/include/uapi/asm/ioctls.h |  2 ++
+ arch/sh/include/uapi/asm/ioctls.h      |  2 ++
+ arch/sparc/include/uapi/asm/ioctls.h   |  2 ++
+ arch/xtensa/include/uapi/asm/ioctls.h  |  2 ++
+ include/uapi/asm-generic/ioctls.h      |  2 ++
+ include/uapi/linux/serial.h            | 46 ++++++++++++++++++++++++++++++++++
+ 9 files changed, 62 insertions(+)
+
+diff --git a/arch/alpha/include/uapi/asm/ioctls.h b/arch/alpha/include/uapi/asm/ioctls.h
+index a09d04b49cc6..cb2a003ddff0 100644
+--- a/arch/alpha/include/uapi/asm/ioctls.h
++++ b/arch/alpha/include/uapi/asm/ioctls.h
+@@ -109,6 +109,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
  
-+		/*
-+		 * A busy thread never schedules voluntarily, and neither
-+		 * being preempted nor cond_resched() is a quiescent state
-+		 * for RCU Tasks. Report one here, or the thread holds up
-+		 * RCU Tasks grace periods for as long as it stays busy.
-+		 */
-+		rcu_tasks_qs(current, false);
+ #define TIOCSERCONFIG	0x5453
+ #define TIOCSERGWILD	0x5454
+diff --git a/arch/mips/include/uapi/asm/ioctls.h b/arch/mips/include/uapi/asm/ioctls.h
+index 16aa8a766aec..9afdc1872f86 100644
+--- a/arch/mips/include/uapi/asm/ioctls.h
++++ b/arch/mips/include/uapi/asm/ioctls.h
+@@ -95,6 +95,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ /* I hope the range from 0x5480 on is free ... */
+ #define TIOCSCTTY	0x5480		/* become controlling tty */
+diff --git a/arch/parisc/include/uapi/asm/ioctls.h b/arch/parisc/include/uapi/asm/ioctls.h
+index 74b4027a4e80..7e6ec9049266 100644
+--- a/arch/parisc/include/uapi/asm/ioctls.h
++++ b/arch/parisc/include/uapi/asm/ioctls.h
+@@ -64,6 +64,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ #define FIONCLEX	0x5450  /* these numbers need to be adjusted. */
+ #define FIOCLEX		0x5451
+diff --git a/arch/powerpc/include/uapi/asm/ioctls.h b/arch/powerpc/include/uapi/asm/ioctls.h
+index b5211e413829..063d65e17bf9 100644
+--- a/arch/powerpc/include/uapi/asm/ioctls.h
++++ b/arch/powerpc/include/uapi/asm/ioctls.h
+@@ -104,6 +104,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ #define TIOCSERCONFIG	0x5453
+ #define TIOCSERGWILD	0x5454
+diff --git a/arch/sh/include/uapi/asm/ioctls.h b/arch/sh/include/uapi/asm/ioctls.h
+index 11866d4f60e1..483d634d739a 100644
+--- a/arch/sh/include/uapi/asm/ioctls.h
++++ b/arch/sh/include/uapi/asm/ioctls.h
+@@ -97,6 +97,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ #define TIOCSERCONFIG	_IO('T', 83) /* 0x5453 */
+ #define TIOCSERGWILD	_IOR('T', 84,  int) /* 0x5454 */
+diff --git a/arch/sparc/include/uapi/asm/ioctls.h b/arch/sparc/include/uapi/asm/ioctls.h
+index a8bbdf9877a4..ff84d0091f23 100644
+--- a/arch/sparc/include/uapi/asm/ioctls.h
++++ b/arch/sparc/include/uapi/asm/ioctls.h
+@@ -29,6 +29,8 @@
+ #define TIOCSRS485	_IOWR('T', 0x42, struct serial_rs485)
+ #define TIOCGISO7816	_IOR('T', 0x43, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x44, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x45, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x46, struct serial_ioc_message)
+ 
+ /* Note that all the ioctls that are not available in Linux have a
+  * double underscore on the front to: a) avoid some programs to
+diff --git a/arch/xtensa/include/uapi/asm/ioctls.h b/arch/xtensa/include/uapi/asm/ioctls.h
+index 6d4a87296c95..f491ba1907eb 100644
+--- a/arch/xtensa/include/uapi/asm/ioctls.h
++++ b/arch/xtensa/include/uapi/asm/ioctls.h
+@@ -109,6 +109,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ #define TIOCSERCONFIG	_IO('T', 83)
+ #define TIOCSERGWILD	_IOR('T', 84,  int)
+diff --git a/include/uapi/asm-generic/ioctls.h b/include/uapi/asm-generic/ioctls.h
+index cdc9f4ca8c27..0e665b5f7ff8 100644
+--- a/include/uapi/asm-generic/ioctls.h
++++ b/include/uapi/asm-generic/ioctls.h
+@@ -81,6 +81,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ #define FIONCLEX	0x5450
+ #define FIOCLEX		0x5451
+diff --git a/include/uapi/linux/serial.h b/include/uapi/linux/serial.h
+index e6f61538fc28..d80260883d6e 100644
+--- a/include/uapi/linux/serial.h
++++ b/include/uapi/linux/serial.h
+@@ -187,4 +187,50 @@ struct serial_iso7816 {
+ 	__u32	reserved[5];
+ };
+ 
++/*
++ * Serial framed transmit message interface.
++ *
++ * A transfer describes one complete, opaque frame.  Drivers advertising this
++ * interface guarantee that the frame can be queued to hardware without an
++ * additional idle gap between its characters.  Timing values are in
++ * nanoseconds.
++ */
++#define SERIAL_MSG_ABI_VERSION	1
 +
- 		if (io_sqd_events_pending(sqd) || signal_pending(current)) {
- 			if (io_sqd_handle_event(sqd))
- 				break;
++/* serial_ioc_message_caps.flags */
++#define SERIAL_MSG_CAP_RS485	_BITUL(0)
++
++struct serial_ioc_transfer {
++	__aligned_u64	tx_buf;
++	__u32		len;
++	__u32		flags;
++	__aligned_u64	guard_ns;
++	__aligned_u64	min_interval_ns;
++	__aligned_u64	reserved[2];
++};
++
++struct serial_ioc_message {
++	__u32		version;
++	__u32		flags;
++	__aligned_u64	transfers;
++	__u32		transfer_count;
++	__u32		completed_transfers;
++	__aligned_u64	completed_bytes;
++	__aligned_u64	initial_guard_ns;
++	__aligned_u64	timeout_ns;
++	__aligned_u64	reserved[4];
++};
++
++struct serial_ioc_message_caps {
++	__u32		version;
++	__u32		flags;
++	__u32		max_transfers;
++	__u32		max_frame_bytes;
++	__aligned_u64	max_message_bytes;
++	__aligned_u64	max_guard_ns;
++	__aligned_u64	max_interval_ns;
++	__aligned_u64	max_timeout_ns;
++	__aligned_u64	reserved[3];
++};
++
+ #endif /* _UAPI_LINUX_SERIAL_H */
 
 -- 
-Jens Axboe
+2.53.0
+
