@@ -1,87 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734962;
-	b=oYxDHyAQvmDFH6bBy56yThOLxvzK9tcH/bicAr1ykJXZtQ0+7qDcMdYiGMU4xxEqaFze
-	 HwUtPdkVakp2vtJntbedyzJf2g71RGz0BJMDNTO6unLczFUbvArpWENWLym5AAoVFrmh/
-	 awkYQgWW4z4DsyCdeNIYqZ72pGHmugfbjrNi3CZgRo/cNWFrJmk9eXQEsv/JkYhME120k
-	 I+6xdYMH/3kcAOSXYK9HPpDQlCbVCW/9QgKfc64h4+YGohtiuXUH7up16+yCcKICgySRh
-	 OXR9VJlfvNwMD5p7jgtSLeUG0knBBHvH9EB1nmpWwN8fESL+3K7R9IiMKDa/d1ay/2A==
+	t=1796739374;
+	b=kIC0bcx68u2G9BYoRQj+sayYbXBSOzPV2UdTN51eH0DLuEnNg5/cQ26XYqEofpbTQgYJ
+	 9Ka88AMgSSA7cVse5QzaxnS6j77aYB5uiHhxAZeVDalAAr0cjk9avzJMcFQ0pu+baOO1n
+	 IvRCE4JUPWnLSZLe4M3U1TACaL1KKyrfSMldhntFQgF91+CU7p8fPw+X+YXqc/t0T3sUp
+	 cuQ0r6O8YOvFF2+qkDX6Mi0GkFnLOEui7HkWs9NzMgs9c2kES2dKjy8/dVYoHU+VjzSLW
+	 btGEhMepHQwSAAm5phA4PVDhvj5k7VqgXVUY7Cfws2WJYUfcfAnxtjxT7EMkWtdgemA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739374;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OHAH0XCdADyPGj6AQ77Axfi6sIniv32amsziOInj7Tk=;
-	b=NfiBoPEjx1GrJKU8kcGyFTaL1TqmBj1IbNjSQat1fJWtffUbfWv1oxp3hQ6acZUAT+iG
-	 QXtRedY6GMP8gXMeiTwCCgbogwEmKFpm71LBswlzVkzr1E1tuwCPgRAK3ou3xNvGQCNEU
-	 d9eD9CHnQCk8IYp6u0ugeVqjljNRZ/mPEYq/kFybPIbK2/w0Di2gW7rs+nvY71+JreYLM
-	 q6UPVzNiYBZYWIOTvcIxdaZiAwjZm5aTmv3P/6IGPe1rv7xnH3CP6rJIqwJjyGBQqceFq
-	 AU5VGRzbCMm7Xf8u7crgW4golMIBUHgGkbaZvjHrYZHJrHd5g/Xn6jOZGPEOgCHrhCA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=k8sCCaV7TMvt2UXMfwKGZBQZC3Tg/zvZ5x5LyIxH5JQ=;
+	b=xSolnhxuJ8r0HlimO52cHOEkHxd5dxCZa4ek9ThUNcN38QBzaKE/a7ZbUeTpf1JD5D2G
+	 INt1P9v3fdBNIGn+t9GwgzpFXEbs6FX1pF49ZCh6vTYimu1SQpYzsVgC9CIO8QdDzLJBB
+	 FoJpuloAroWLCdlWcPXfGn34yYhCVC6iZxrHctwfK9VTJoAAROuYTOlCxJ29OPpB1WryR
+	 e4kBSsXyGq+c7zhECIHD0/rzaRExR4SIs1kNLHI0+20R1140DDF7RJ+/5iu6XbnLFz8Vj
+	 tUAV9vjuT1d4XVbUBjAkWV4Ewb3STyIqsp9oatXeP60wKI1mTizLBPJ3NFDQqeqCVcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qEYc0A5X;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Lbak/9Zl";
+	arc=none smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE00606A32D
-	for <io-uring@vger.kernel.org>; Tue,  8 Dec 2026 13:02:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EE00606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 439C2606A6A8
+	for <io-uring@vger.kernel.org>; Tue,  8 Dec 2026 14:16:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 439C2606A6A8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qEYc0A5X
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so996856c88.0
-        for <io-uring@vger.kernel.org>; Tue, 08 Dec 2026 05:02:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lbak/9Zl
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so5081395e87.1
+        for <io-uring@vger.kernel.org>; Tue, 08 Dec 2026 06:16:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796734961; x=1797339761; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OHAH0XCdADyPGj6AQ77Axfi6sIniv32amsziOInj7Tk=;
-        b=qEYc0A5X34r4ENrlxolmgQidz4EvgP5lGYlJZXMbC7I/bVMcjWB1YrshMc9hQYK+r7
-         BfcH6iWKjNpoH+tpOL700ZTfZJDeFhe3KLO3DhLGLRb9lCKGLd+OH1FOWtAePCE3KWmQ
-         VbKKoC+31ojv8/yenBxzxD7T6BhIOLz8IG1zXbm6m2ZXzkIbmpYRRgRpi1CtZ65pNvMg
-         zdsIQNMwxuMKIDcwi0RABp9vGHyoPYiro8xVIGIhaQhKUaKyIe1KgRwU8bJLusPoB0AK
-         JXA6dvBZxY/AE74apafxfd32lqEhB29ocYKl3oj0Oz/Kcods5EfZ0OkTcmnbLiqos9fE
-         AEXg==
+        d=gmail.com; s=20260707; t=1796739372; x=1797344172; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k8sCCaV7TMvt2UXMfwKGZBQZC3Tg/zvZ5x5LyIxH5JQ=;
+        b=Lbak/9Zlnv3uvywUhvJ0VovAay6IwWHgjDqfn2FVLnqH41JdiCJ9QuQ4++syThWWHp
+         rAz9sURfWrxgi7Jz2YYDuYdMOPLJq8QH+xuEiMdCWl2cfB+Tt+3aPmDPfRzUfUB1NWDi
+         Cm78GczNIghVH5yLNuV+p0a6Flpen1RbfcwA71oUdAT4QHVwuPu4XMF29GC7aCl28Z/A
+         rkfFbEzCaxs7Wdj+lSY2AH3RArYI0vhf3MLLlgThlxM6Hww1OCuhZHuJ9Au6iCHY2R6j
+         OJyjaPhXjL87hYt+FSjKIbkWJdakE5fbsvqrakCzqB6mM4PA2t6ZUPP/0VXbc5Lh/Ytu
+         uiSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796734961; x=1797339761;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796739372; x=1797344172;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OHAH0XCdADyPGj6AQ77Axfi6sIniv32amsziOInj7Tk=;
-        b=p4vHfpo/2G0+p99GttyaazW3nLeKlQ19GLobg3qRH38bGzvtgZIAO+TxfaeAjtGw8c
-         VCSh+ZqveWLCaKvcYK3k8RcUxEAR1XHPiGNnUVyJgI+B77XXcB68VA56srK4TskxDIzs
-         nit7T2k4jp98P2qDAMf2Wf+9S83dzS1Dvdz8j0TitKVTMaiVSnPYwgvBVthe6b4Y3+rW
-         F4sJypqHUZOqb8f/JUDFL+Rg/PaE9P4M08Ij4GJhJlvbA/slUQrxRCVllGHXMRYXyJ6L
-         C6DObyk/x+ToiNZkPBpRd/FvnarJ1xml9VhivCouY+cgowo7S0tEsSSYWmASJhOImO2B
-         +hMg==
-X-Gm-Message-State: APuU4Z8CJjlhbDIdMo50osjjQrjF+txv8PQvrLF5xyGXKxvr5ODjgdq1
-	h1elxFpT00lIr5P36sJZDkHy2Nm6e1fJ6TnV4sOqnUfNo0ZhOJAVnvkKe3vYA7A1HiE=
-X-Gm-Gg: AZFdTZf6cudFslAPHm1rhJA/KxiJUmhB5ZEEJsibJ749WEkJzGQ9YIChlHkB2tdZvj2
-	hd7HYBZNKIwWjw7fq/V26dqcIM//3ZwM2iz97Id1PSLukz2UrCUDI4SZGSIemYKr6Jr6g78gpM+
-	J07bCkTZuRoRn39NVhw54H1b2cVT8zvYlitOpL8pb9pTd0h9zK200y2g+8i3T4kjXgJMGZ5Ff/Q
-	z5T5WUoUmY6e1r7x2JAmTuLpMbHY7zLFN1VsQBIdylSPUE8ByVxn+QrkiU05253VH2FRzR1+2za
-	6S1I06g1tbAY6vw5CJCX5Wae4puPErrbVlyNe3gjNSU6BA43vAuziYU7DYzqDE7wDrp/hjDgjIn
-	/mfUpMegJhJqVmocxaLMGgq1cL+0dis/pEfOGR1ArrnCgYKLQFrOjwNO4nSVz5bz38lU7SvQ3Lo
-	RjgEUyE6Yg9mB0dbfjcfIjusBo5PHgwaRRHVcqivcxwbDseZP8nNmrPO7tOVc4Cya3HrfSkIrKL
-	3RgKiO1FbFMIHEah941mMn6ECHNreiwvRn8Ozs/YZk+lWKgoinAIjiNsRaZhjHUvsR+4on1IeEF
-	Zm7CdijQxWt4W/vJMRy3OjNVsnZgDgBXeXoGwRvPMPeRMqZXGRIKkPNgnPzKA2Lw2f1ZV5Gvadk
-	jdjmJ14hAU5OIINQsa52oC8DgK+OQv1bx/Sng6t6Baclz+9U=
-X-Received: by 2002:a05:701b:4213:20b0:185:8c9f:de82 with SMTP id a92af1059eb24-1b5d72696ffmr12492338c88.33.1796734961054;
-        Tue, 08 Dec 2026 05:02:41 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d64706d3sm43948149c88.13.2026.12.08.05.02.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 05:02:40 -0800 (PST)
-Message-ID: <270fb5bb-a1cb-492c-b85e-4443fff4eead@kernel.dk>
-Date: Tue, 8 Dec 2026 06:02:40 -0700
+        bh=k8sCCaV7TMvt2UXMfwKGZBQZC3Tg/zvZ5x5LyIxH5JQ=;
+        b=lhzpV1ACpzraEIwStjENKWUygDi7EMrshQrK7U46hipD+jFvzwuKN/gZ2tQ62Zyk+3
+         AQa6Sbq8dXbYYxhmvft+lxWqpuAaRefGups0i1KmMiMbpo4qqTsE51a4oJvK6omj3O1v
+         qzNLHtYxHa0/hneM4dqM5tcDmw+LHAKnp6RTDoXem6LyhKKbOq2Jitu3O1j0jObcZD+h
+         yurzUbAq1GJdw/afJoMUeGk4FUL3eDAIGD/Q7Oi9kIlAZ7qUGnCImMLR4/GIoKFYlTlT
+         4k9fbR6MBfhM8L0axwt2F/O7SaEB7hNlcKcE3Y9HHqJ1knCR/HdOjRQOv5NbdjO6sTFz
+         B5iA==
+X-Gm-Message-State: AB4q+uFcs4HHwjnXSp9vAx9vT/znUOB1L5hJf1ZtYLl60f59oqKXPyfw
+	eLBT1DSEicHzXFo27o00oWIByOb+NuX5nXsDxzvqHbZ5DB4McQC4iBYZ
+X-Gm-Gg: AZFdTZfGNN6WE8x4YodmBWtnhRsG1uZxT+PNPI4XFMyinsky1mpvmvb/VeVRgj/s4Yz
+	+kCKX+9CbD3AHycgWkC+2nBFNrtlEDj1hfeoaBVZOWdXMg51dQ204Pl7B6+7ATDqIthAmQyqm2/
+	DYvPLLiTDJKIRhFeZn0+B01PwY7qe2HSfxlLpxTgrN+sQ7voqDIVvqbRFHNo3qiPEk5FulJZ/1n
+	VurzlBAz6TEaVCeLimBSPyq+eB9Olgub+ZVbZRgmqydLFOfOAkRgYkRfHQ/2VgFBmSvoyU2p2of
+	1SeipPQszR6imtJmlw6zeaXU4FeA43t8izmDREUaJKStyi1+pGwUBR3elUnGWq1duVCt7kC5lMK
+	qhC8O2pa6VbhDZ1XPMQkzD1gYh8XH8v1XdNtxjUo7CrxfuNVrpld4LLrI/yZA4eaCvFsjaZV/nA
+	fwUJZvgNxBNtxyA4Otk2d8ENr5euEf/xAhj4j1XOgGCkYP3O6aFxAVqnadUsJ2BY7WHuy1/GoU2
+	fY4x5P+V1qRXWij5/F40RwCrLKZWxwo3RQMwHkh/Og8HEbw1P/iP0qcM8sbhAN+wsYM8ipUzsW8
+	pXXRLCwtRaizZXd+6byDQRa2ojGr9hjj7XYr678=
+X-Received: by 2002:ac2:4c51:0:b0:5c3:a01a:edd with SMTP id 2adb3069b0e04-5c3a01a10d9mr1499667e87.47.1796739372147;
+        Tue, 08 Dec 2026 06:16:12 -0800 (PST)
+Received: from Ubuntu-resolute-latest-amd64-base.zst ([2a01:4f9:2a:8b1::2])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3913ab16asm2606850e87.28.2026.12.08.06.16.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 06:16:11 -0800 (PST)
+From: Sil What <silwhat96@gmail.com>
+To: axboe@kernel.dk
+Cc: io-uring@vger.kernel.org,
+	rcu@vger.kernel.org,
+	paulmck@kernel.org,
+	frederic@kernel.org,
+	neeraj.upadhyay@kernel.org,
+	joelagnelf@nvidia.com,
+	josh@joshtriplett.org,
+	boqun@kernel.org,
+	urezki@gmail.com,
+	rostedt@goodmis.org,
+	linux-kernel@vger.kernel.org
+Subject: io_uring/sqpoll: busy SQPOLL thread never reports an RCU Tasks QS, stalling RCU Tasks grace periods
+Date: Tue,  8 Dec 2026 15:15:59 +0100
+Message-ID: <20261208141559.4153-1-silwhat96@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -91,113 +101,98 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] io_uring: restore fixed files when pipe setup fails
-To: Shawn Shao <shawnq1@163.com>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208123003.2067942-1-shawnq1@163.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261208123003.2067942-1-shawnq1@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/8/26 5:30 AM, Shawn Shao wrote:
-> Hello,
-> 
+Hi,
 
-You've done this before - this is a commit message, not a normal
-email, don't put "Hello," to start your commit message. It ends
-up in the git log...
+A busy SQPOLL thread pinned to an otherwise idle CPU never voluntarily
+context-switches, so it is permanently an RCU Tasks holdout. RCU Tasks
+grace periods never complete while it runs, which blocks anything that
+waits on them system-wide (BPF trampoline attach via
+register_ftrace_direct(), ftrace dynamic ops, livepatch). Stopping the
+io_uring process lets the grace period complete within seconds.
 
-> When IORING_OP_PIPE targets two explicit fixed-file slots,
-> __io_fixed_fd_install() may replace the files already in those slots. If
-> copy_to_user() then fails, io_pipe_fixed() removes the new pipe endpoints
-> but does not restore the previous resource nodes. The request completes
-> with -EFAULT, and subsequent fixed-file operations on the replaced slots
-> fail with -EBADF.
-> 
-> This is reproducible by a single-threaded process. The lock is held across
-> the copy_to_user() call, so concurrent slot reuse is not needed. The
-> failure path also needs to restore the first slot if installation of the
-> second endpoint fails.
-> 
-> Keep references to the original resource nodes until the operation
-> commits. On failure, remove any installed pipe endpoints, restore replaced
-> nodes and the allocation hint, and drop references for nodes that were not
-> replaced. On success, drop the saved references so successful replacement
-> keeps its existing behavior.
-> 
-> Source version: Linux 7.4.0-rc5
-> The linked reproduction instructions pin the exact source commit.
-> compiler:       gcc 11.4.0, GNU ld 2.38
-> QEMU:           qemu-system-x86_64 6.2.0
-> 
-> The unpatched kernel returned -EFAULT from IORING_OP_PIPE and then
-> -EBADF for fixed reads from both replaced slots. The free-slot control and
-> successful-replacement control passed. With this patch, the fixed-kernel
-> control rearmed the original eventfd and read value 3 from slot 0 and value
-> 2 from slot 1 after the failed request. The free-slot control, successful
-> replacement control, and failed second-installation control also passed.
-> Both kernels were built from the same revision and configuration.
-> 
-> Console output (unpatched kernel):
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/unpatched-console-output.txt
-> Fixed-kernel control output:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/fixed-kernel-console-output.txt
-> Kernel config:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/kernel-config.txt
-> PoC:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/poc.c
-> Fixed-kernel control PoC:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/fixed-control-poc.c
-> Initramfs init:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/init
-> Initramfs builder:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/build-initramfs.sh
-> QEMU runner and full build instructions:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/README.txt
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/run-qemu.sh
-> Proposed patch:
-> https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/patch.patch
+We hit this in production: an io_uring-based database (Monad's TrieDB)
+uses SQPOLL under constant load, and our eBPF-based security agent hangs.
 
-The fix looks correct, but the commit message is utter garbage. I don't
-know what LLM you're using for this, but have it look at io_uring
-commits to see what a proper commit looks like. In short:
+Reproduced on:
+  - 7.4.0-rc6 (kernel.ubuntu.com mainline build), preempt=full(lazy)
+  - Ubuntu 7.0.0-43-generic, preempt=full(lazy)
+  - Ubuntu 6.8.0-151-generic, preempt=voluntary
+  AMD Ryzen 9 7950X3D, 32 CPUs, HZ=1000, two hosts. No isolcpus,
+  nohz_full or rcu_nocbs on the command line. SQPOLL pinned to CPU 31,
+  fio on CPU 0. fio 3.36/3.41, bpftrace 0.20.2/0.25.0.
 
-1) Drop the link garbage, should not go in the commit message
-2) Describe the issue, concisely. A good commit message explains
-   WHY a patch is made, not tons of irrelevant information
-3) Drop all the unrelated bs
+Reproducer (identical run without --sqthread_poll shows no stall on
+all three kernels):
 
-For this one, it's an application bug, obviously. It's either passing
-bad memory deliberately to trigger the copy_to_user() fault, or it's
-passing an invalid fd pair. In other words, it's a pure case of someone
-shooting themselves in the foot. Nothing in your commit message explains
-precisely what the bug is, why it matters (or not, as in this case), and
-why the change is made.
+  fio --name=sqp --ioengine=io_uring --filename=/dev/shm/test.dat --size=256M \
+      --rw=randread --bs=4k --iodepth=32 --registerfiles=1 \
+      --sqthread_poll=1 --sqthread_poll_cpu=31 --cpus_allowed=0 \
+      --time_based --runtime=600 &
+  bpftrace -e 'fentry:vmlinux:vfs_read { @c = count(); } interval:s:3 { exit(); }'
 
-> Fixes: 53db8a71ecb4 ("io_uring: add support for IORING_OP_PIPE")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
-> ---
->  io_uring/openclose.c | 37 +++++++++++++++++++++++++++++++++----
->  1 file changed, 33 insertions(+), 4 deletions(-)
-> 
-> diff --git a/io_uring/openclose.c b/io_uring/openclose.c
-> index 29fe31f16a2b2..30fcb1a0ec9a7 100644
-> --- a/io_uring/openclose.c
-> +++ b/io_uring/openclose.c
-> @@ -348,8 +348,13 @@ static int io_pipe_fixed(struct io_kiocb *req, struct file **files,
->  {
->  	struct io_pipe *p = io_kiocb_to_cmd(req, struct io_pipe);
->  	struct io_ring_ctx *ctx = req->ctx;
-> +	struct io_rsrc_data *data = &ctx->file_table.data;
+The SQPOLL thread runs at 100% on CPU 31 and its voluntary_ctxt_switches
+stayed at 0 over a 30 s sample on all three kernels. It is involuntarily
+preempted (nonvoluntary_ctxt_switches 16 -> 38 over the same 30 s on
+7.4-rc6), but that does not end the grace period.
 
-You add this, and then you don't use it consistently...
+On 6.8, bpftrace blocks in D state for as long as fio runs (~70 s here)
+and completes 4 s after fio is stopped:
 
-Send a v2 with all of this fixed, and I don't want to see anymore of
-these crazy commit messages. If they look like this again, I'm just
-going to start ignoring anything you send out.
+  [<0>] __wait_rcu_gp+0x17e/0x190
+  [<0>] synchronize_rcu_tasks_generic+0x64/0xe0
+  [<0>] synchronize_rcu_tasks+0x15/0x20
+  [<0>] register_ftrace_direct+0x36c/0x410
+  [<0>] bpf_trampoline_update+0x43a/0x620
+  [<0>] __bpf_trampoline_link_prog+0x10d/0x330
+  [<0>] bpf_trampoline_link_prog+0x33/0x60
+  [<0>] bpf_tracing_prog_attach+0x3c5/0x5f0
+  [<0>] bpf_raw_tp_link_attach+0x206/0x2d0
+  [<0>] __sys_bpf+0x8a6/0xa10
 
--- 
-Jens Axboe
+On 7.0 and 7.4-rc6 bpftrace itself exits, but the grace period it
+starts never completes. On 7.4-rc6:
+
+  rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 10095 jiffies old.
+  rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 40207 jiffies old.
+  INFO: rcu_tasks detected stalls on tasks:
+  000000009bb34416: .. nvcsw: 0/0 holdout: 1 idle_cpu: -1/31
+  task:iou-sqp-2487    state:R  running task     stack:0     pid:2488  tgid:2487  ppid:2452   task_flags:0x404050 flags:0x00080000
+  Call Trace:
+   <TASK>
+   ? clockevents_program_event+0xfb/0x1d0
+   ? tick_program_event+0x3e/0xa0
+   ? __hrtimer_rearm_deferred+0x97/0x180
+   ? irqentry_exit+0xc4/0x830
+   ? sysvec_apic_timer_interrupt+0x54/0xd0
+   ? asm_sysvec_apic_timer_interrupt+0x1b/0x20
+   ? tctx_task_work_run+0x118/0x270
+   ? io_sq_tw+0x3b/0x80
+   ? io_sq_thread+0x2d5/0x800
+   ? __pfx_autoremove_wake_function+0x10/0x10
+   ? __pfx_io_sq_thread+0x10/0x10
+   ? ret_from_fork+0x197/0x2a0
+   ? ret_from_fork_asm+0x1a/0x30
+   </TASK>
+
+(srso_alias_return_thunk frames trimmed.) The 6.8 and 7.0 splats show
+the same holdout with nvcsw: 0/0.
+
+The thread keeps taking timer interrupts and being preempted, yet nvcsw
+stays 0/0 under both voluntary and lazy preemption, so only a voluntary
+switch or an explicit QS report would end the grace period. As far as
+I can tell, the io_sq_thread() loop relies on cond_resched(), which
+doesn't schedule when nothing else is runnable on the SQPOLL CPU. This
+looks like the same bug class fixed for threaded NAPI busypoll in commit
+1a86a1f7d889 ("net: Fix rcu_tasks stall in threaded busypoll"), which
+reports the QS explicitly from the poll loop. Something similar in
+io_sq_thread() seems like the natural fix, but I haven't tested a patch.
+
+Full results for all three kernels (environment, kernel config,
+preemption mode, context-switch samples, stall splats, fio output and a
+clean no-SQPOLL control run) and the reproducer script are available on
+request.
+
+Thanks,
+Sil What
