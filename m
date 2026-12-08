@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796754297;
-	b=XTZHZOJjsDFwD+++BdnvDBBonls1ZXsPq2A7AkZ4NG2qYvLU7YVxVfyX/MhGCZIRuuzD
-	 MMqbG/uV7YHvXIKeVf0WmpZkaGoOqC3CfjPsDjMjnCHxqBEw9aWVttfDpMeMHuV4Vhx80
-	 7wUoL6dDU/tYNpZk9MB8CJTfP7APJq9ETOkl958G3Um9zAS0Yv3JbYx834u/zVN7IFE97
-	 vzLjERVuxoQN7DWHF/1kxvVy8/Lxc4VEk00yRq3Fp6LC1BnpjUTIVnO15KXLHGFEzFuoD
-	 Wrgm8lGUTKRDIqxU709JoNbv9Fln9TQpz9ws3v/4oJvPJ+iXTplhjNfcvlK0CH+wCbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754297;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ovVaXSeQ6qwN2D/suekOp5CmFljM9HGp0p8KxaKR6eM=;
-	b=QAaUBv5Q7vxpr3RmV371oR/TARj+eAr0dveiFJYhLeBHKBq/iYDTUd9AktEpMrTCVDUV
-	 OG3oAvmRtlDhfcBoUmxy9bKykLpN0clqjCKnmJX9DKPuzN/0z+RyqWGFd0QddlJGONQfd
-	 tONFfsXZ2bHRGHzrUSLAR4h/rA1OIXiRktdAJZzy6oO6pUbXEidAMDLzjdOBeoDiI9FyE
-	 1zTXFcWrZ4KNmgQns83S2GlpgOErVAFpS2m+0UE9ATzH9f3kB53AGguoEqrGXjE35myWl
-	 xaSegmrBvO9snv4lYR6EuvSZ4Xh3BxVQeXHHTzuO14e4dFfSJ7gOp6qDIKQyD125aPg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DsPM514Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796756922;
+	b=QviXy2F14rApZfNVhlRuqYk7Tm3IfAOtrij1A6D8KPbdGADOItTP1l+GMwU1I2Gz+xkO
+	 e9Bp2XpYZ+uR15Hb0Vk3rHXP2lrY3SAUPXg8zwB6m+by9+hrj1H8wsZ7MzNAhpWSM8CST
+	 sKwg2SjD7CzZ43mzK9eJDZpI6uc3XUMspieLn7oJLW2pNNYzNp6bGG7RAnHcr/2cR/W2U
+	 uHXI/DZlooQfk2uYvTILJ9HYmEWgQKbwRxJBm80sfCALfuOU/r23121c6LD+Baso9t0i3
+	 Jfm1wtCDfzm59tsHRe6l/Rg3C1UYGyVDQy5q2BEZGS/c/xGJt7WzJ9gzxQnq6SZh7Xw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756922;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=kvCpp7MDwxz/VL2f29gKd0ZrH3Iu8nSowkPp9ggruB4=;
+	b=pGSGiCUzbckbtaVk7TRgn4flEo9v8aQNpqi2wBd1dEFUBFqqjUn23lD1jI0sjTc57m6J
+	 NijHpZBdOTPhvi2jd/sERLYnuvr2q56DUYjM+U9rBHj/R00Hv5kdLkL19fOceV+edw8R0
+	 cVPGDdOAhdsZ4XpIAkqzNfCVqdK1KrSk59zKFXzVaBLy3OFEf/crwzKmt6fL5mYQIWBYJ
+	 4iPT56uK7J7RUQu3sx0gAxNUMgujt3w1YcJs2LzsCgGmJUjJUyOQw9ys2TyDReXOIQ9SH
+	 lfgnrzt/gZQhR3a0a3DNhHQyaDks/5bvoO2hXULdftEtPxEkqDT4QcMYXNf3EDv69Ow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=fECOY7l7;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qymQHL65;
+	arc=none smtp.remote-ip=202.12.124.145
+Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442F1606A338
-	for <io-uring@vger.kernel.org>; Tue,  8 Dec 2026 18:24:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 442F1606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A587B60A2614
+	for <io-uring@vger.kernel.org>; Tue,  8 Dec 2026 19:08:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A587B60A2614
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DsPM514Q
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6ba2a448540so589a12.0
-        for <io-uring@vger.kernel.org>; Tue, 08 Dec 2026 10:24:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796754296; cv=none;
-        d=google.com; s=arc-20260327;
-        b=M+7pHS293ZzjdPmy9Qc9H51nzx2gseYne53W0xW2+kyOUoclIKOe27mXT1eB8XRvpy
-         xmQdb1sBi4191uEQfeZV9EKHx23PrCwZUqFWrHj7B0Y4MF83TldtYrm1lZOfRkMnhMiM
-         YKAMQWT67rTCIyQ1LU3iBWxoRMmdA0hlpLDTlRGk6Sh+7mm4YjxAoiExhFgraGIzdEYH
-         b2aFg0DAjlrBgHJ+SujobnWWP6CXCliCpPeDZXb6sDgk46yr/y3RIlveJEMViEl+y5UI
-         ZyT9IoY7mpvuWjCbEyxYPj4UKMF8X9UYYHdJg+WIudm2GuE3HP9RBvr3WxQ8IAtyNILT
-         ggcQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ovVaXSeQ6qwN2D/suekOp5CmFljM9HGp0p8KxaKR6eM=;
-        fh=YlWsYpHyThVihlGrfcwlLrCEP/vtyQJIWfAoVWs+PEM=;
-        b=OIPsPoa4HhQFduLwra+cDeN+yB0lgukQria9xJGYc+WLeuMpFSpiCZ+EHv2sorp5K6
-         owoDzNKFBwlEwDnZHHh0/pKRY1HYzQP9MiVKO1ZmOsVw5+ws7KXjnJZLktDdBVItYipv
-         eK/5zJGBuvXMvGJt4PX50BkzDjUYnN7v10zdOynpIPrIXHtJenLl/0+KI9yafLsEv/tr
-         nIVd5DDtqYMWH9db4m6zUzg47hogIqy60dytr6ICsdJZX9699UwpesXDVei5fxwu9Mni
-         hb7CHlzRQWZIuyeHunzk42LEsJOP//l5/wD+OOhZdy5ECGMImWSGcFqNnFTtviXlfTDt
-         hw+w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796754296; x=1797359096; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ovVaXSeQ6qwN2D/suekOp5CmFljM9HGp0p8KxaKR6eM=;
-        b=DsPM514QdZhR+/ateWit3fY4YDj9IgN9H14jI/vQ5Mk/GD3EyTEIQHcrFtDpRrfLIE
-         kZjKqFGKySqsm5hS/QWQW3Z5pbqS7u61XW9Iy0ozP2MHuTtY5PUUKWewQTVBCLHjA4CI
-         dLCSY4TkCVbS2Bqjv7FhYKnJwTWC3z4uMBPg4M11AXFRD1qmaEsyM2Qb7q6fHEyNasLl
-         XTReI7T8fJz4cTxIlQL8eZQnWqgzTWoTqSQJ47T59+XtctaoO/4BYxfM+SEUikCLdTMU
-         BNKzz+lDApHKZRbA8eSEy4+22E4s8iBscSjr0hZXBYNofRz086uyUBSiUJn+kaEirKMo
-         SZhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796754296; x=1797359096;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ovVaXSeQ6qwN2D/suekOp5CmFljM9HGp0p8KxaKR6eM=;
-        b=e77YaqesC6UyNcmNIXqi/v6f60Ay2H2DhIknb+bSJVp2JCzL9e3cZJDMT+ajFjETbd
-         G5IJGQkLJR+lweaKwup6AhAzqrkpwg/FG+g2xzpEnEcKxIYPK6jdRBmSfyX1vQo9bU5w
-         J8sAW2jsSj9Sr953J7XXEWU0fKMKpBg/pXh1lnQqRcUYE7/DzX2Q2NYc2wXGshdJ/qIs
-         CMBX11BsIUulVNOWM8pnyYxVrNQWQR57lTEoKuh8RcSZgiRbjN2dwWkB++9Utt98eQj4
-         ckAY8Y9JZ9KwEfK7xCawDDKuUFbAgDn6psXAPWYL8bZUrnBlIvvpdHgl7wtiEmmxe7hg
-         CdFw==
-X-Forwarded-Encrypted: i=1; AL+hErFa1D04EhfHFa1wJcO/pBgiTpD+ucfxPrOQCpRMjogc1jNbZ4kVSrwlV5l2S9e0gkU/cwcz+tbl6w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6PinTLdpljD3uTSsSb43/4P9iyEQ2okkPoQFv94NfywvUUF9S
-	flXMiAnGVSbWTD6bc9IKtR8DL9okrxehwWfc9Eu6iUmHdlWXFAvN+iHH2R6JMTrHSoyMdieYDg2
-	/gC7OTBCDGcGRI+TalYBPqbvgEOH7bGgKk9YjarT+
-X-Gm-Gg: AZFdTZcLhoLCXqG70rg3yv5yujohgqt6ez25uj3W2bxqoeTPXOV2FAYlxDXrS24sfOW
-	QdDiV9REEdBL2zYTORgQ8rvaGuV4ZYvmq94496YCrlJ834n6LNFWoud6VxJS4Ac9ESHTaf++Ka7
-	ExCD+xkHY0m4aTosYJ5T5Rqf6LA3pvMUq6XDLDa6LDxC0JyoHi0PofDQtMqeETQ6SE6LTqSQrhi
-	Vu7C9VE6zLaj4JY+3Q1uEJRIg81MjKHQw3SeLEc6JQ+7cBUKp2VU9kVGs+pxlOExR3RnX/+fhLe
-	9iiA2f0Vo4VzeKrUOgrmt/yVMhLZurxIY79ZMU5aA0lsRXFk+9SkSg2+bY0ywpUDw5lPvUjRZJ1
-	MEOWwyhNMa8K3RhoEQoQcbK1pvUJ5JerNpwJhi2/p5UOb5LuXM3cEYbKzQGCe/sQygkufXho7Sq
-	DtvEJBe2eV+cNRr8EWuIQkuv6bNtII6OETizreWA==
-X-Received: by 2002:a05:6402:4f:b0:6bc:c262:57d7 with SMTP id
- 4fb4d7f45d1cf-6bd6e13a8ebmr57469a12.29.1796754295212; Tue, 08 Dec 2026
- 10:24:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=fECOY7l7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qymQHL65
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id A3C0C1D0023C
+	for <io-uring@vger.kernel.org>; Tue,  8 Dec 2026 14:08:40 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 14:08:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796756916;
+	 x=1796843316; bh=kvCpp7MDwxz/VL2f29gKd0ZrH3Iu8nSowkPp9ggruB4=; b=
+	fECOY7l7uMaWIj4iFn/y+2xMUGw6HJ31f63EI0nNeQnfOoOJ35GgMi9X5ajoBlIz
+	+BL9GN22PnHT4iLqeen47aoR8E9FaaYdIsaXG3/ZavZLCnjx50Lji1q2kAB59zFt
+	jO8JrCVUxW7XRT5++a5eqIkdmIhz6wnYXQaa7qsvC5llPzqYR0Nzg2kRKqtb1KpJ
+	YFEgFHUYu9lnLK6ZZZcCa5DvBEzEu3CoL0WR00IvOTnKNKpEYFhlku/vhpCfLijN
+	+OY/8+gsvBEnQa37lW5RUQy6VSLdr1PK/e10sq1p62tmP6e13v0V7En4m6LTn3DF
+	QIsRvYTJ7RwsKnDS0Xjv7w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796756916; x=
+	1796843316; bh=kvCpp7MDwxz/VL2f29gKd0ZrH3Iu8nSowkPp9ggruB4=; b=q
+	ymQHL658jS3bCTiXjbbyW69lU9mnRIgP2OEtY4wWuql/AFGDnZ2uxnzDwIkUGBVQ
+	vo/Yf+0pZP/hi1/oSvwhxxBQhPhp8z7Jv8H8tjmYB8DU6ftoy4P3MHmdo7aQK9Z6
+	vvQtFCJcLvbu3Rp2hya0AJQYYzb5hweVX9910r+HISVulggaMhNFrdPyRla34xmq
+	nFBQOVhbF9RhD+D9eJp+vuC+vFmz0C7CWdPHzof4UbD8azEjXw6ed+MP3s9A/8QU
+	7A65L2DUOiqVKDPsqtb24XTE03vnc12W7hhKWW7zbUMJfg31NzkFXGCTAMw51Tnq
+	sUSG788Edc7ZWJ9kCgRmQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796756916; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGlvLXVyaW5nQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:P6jUtCsZumfpGK7Um9gFy+wGNkr57Q01KwhiU6sPUQP+w3K
+	d4lEE0vlLNm4S1rrycE7D5asiyQ1LmejuJ4gotfsRaWiBAwVKyPOaljxsfDvBbbH
+	jHEfruZH5sLtU/cg/E/n9W6cP3L0jcb4B+k0PcD8MkZRTgV5FqZtbUXDhxLhxdHd
+	ZQaM4LyMYc31sQjqzu25cdINPdmMfYHkCLTw3eCKaRy1BnMTA5lWh8Oiuy1qG7Oc
+	KnYPNWxGwQtbfOMxBwtcgGW50aTUUTL/lqgn8JsGTs+G8praowLUGKsmnVXF3JZT
+	AagSYUXOlbtRnmEnyvNYTT1NU+Q/7GyAjgI3lxg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:59exMnocIvxv2s1fKFIH+CUxvbj2xDGj3680wYWFgGY=:HLSe2gzLvn3WyIZm3faVWfE24LDyveKAt2kU2A+NlwE=;
+X-ME-Sender: <xms:sFUYa4DUxKiAYjfFk0bstQJZ-LgU_aBn1wVB6_CFnDIOCmKqc8WzMw>
+    <xme:sFUYa1VOSHSmhdJ3jsnjl-8cKnQD0nPW_xG8MVpDWlGioq2IIk9ckcHyaEKhMNJky
+    RsYYY8izp7xzVKpruR3rpjdLnV7dPkQ69lqbZPWihgTNrUIqsu-Nu0O>
+X-ME-Proxy-Cause: dmFkZTFpGrqmgUkJoF70JbDys+FgI895qHbOKahB+q3XJaEMvSUzmn6M+4TuW2P1TnygJN
+    d1EDkGVcFl4OwTZFTAT8Iw967EJZPIEIJQtg5ZAhQkktSx7YKeDEFc1376pEMr0dWooEJx
+    c7blWdotV4hgI65kiBhx6rc9Q8LrNoQWsAgOLClD8TuJlyBO8uHHbv/2aNIAM5mR3ggaE5
+    gGXRT25HSYOWilzMoi29TYV91DDjYfKJ3+A4kvvzjioKGyFCQAucdvRs3nYItko2AirqSv
+    z8B+6fN451R4mXMEBGrAwhYBbokm2xfHbWrq/cI+STziYujE9mB1D9/Hfw4+8Pb4dIGrVU
+    qyuIi3wagtyn0K3EPuHohLbLmPknS+zE+fh5pM0qqUvhG44+mCYxb5U1R0Ao0C7/D/jyG+
+    uDVTiAYsZ3r+1S4PfT/Ax7ywj5m8Z0FYvQjCz5jinSn7YKACyXcWM6VGvCZskFV4yT6TRf
+    XaRGyQCgkRo6iyy0cqKKlFraMzruyx5IkQpEw2GLTnUHG/HVQwAAMt/pDdX9pCu3yTEBXa
+    aHIDzlDly2KpqnSvl6SiLcJxS/Rb2fMz/WMduWw71QMe1KgBp0r0pf77vU+deKiZQGdoew
+    Ypj4mBL/9GsY2Uvb3Wnvz7NLXUXSketNC8XZweeV+MUgMV2ehdYhTq+uD5Pw
+X-ME-Proxy: <xmx:slUYa1TJwc43vX0DzGFMn-BEPyelTSJotdDcJXPJMd1NBHv6scMXwQ>
+    <xmx:slUYa1TQQfov7E3UsP_m68s7mi9edv_nVy8W8SoUG9fkEwlk8dzZnw>
+    <xmx:slUYa402iy18xrkEgS344s94CLSv9wNcM7ea1_MMyqzBF_gXb9FiWw>
+    <xmx:slUYa_wz7xR25mTVHvbrjeAYEh9MsaoVEg1eDSiV7-yJGYpDH4X5AA>
+    <xmx:tFUYazYASxs80KHqZcjb54FgxuDKO4Kb5QsWOnz2cLiZR7eltjQ4lRqW>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 3AD8232A009E; Tue,  8 Dec 2026 14:08:32 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -105,84 +115,59 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204231030.3815575-6-almasrymina@google.com> <179651566429.3148.3695287259978976134@kernel.org>
-In-Reply-To: <179651566429.3148.3695287259978976134@kernel.org>
-From: Mina Almasry <almasrymina@google.com>
-Date: Tue, 8 Dec 2026 10:24:43 -0800
-X-Gm-Features: Aa3M54pQX50uC3lTlu3rjGn1NAfsr8uFQ77NMx1sRrD-yDOkhEhJTdyWXTGCmS4
-Message-ID: <CAHS8izNbRCtE4-maJPamEM7oKYxHy6QzOddaBtaU6+AMEJCNhg@mail.gmail.com>
-Subject: Re: [PATCH net-next v5 5/6] net: propagate busy status on memory
- provider uninstall
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	shuah@kernel.org, linux-kselftest@vger.kernel.org, sdf.kernel@gmail.com, 
-	bobbyeshleman@meta.com, razor@blackwall.org, daniel@iogearbox.net, 
-	dw@davidwei.uk, asml.silence@gmail.com, axboe@kernel.dk, bestswngs@gmail.com, 
-	io-uring@vger.kernel.org, hawk@kernel.org, ilias.apalodimas@linaro.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: An1zanAEgf6J
+Date: Tue, 08 Dec 2026 20:08:11 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "James Hilliard" <james.hilliard1@gmail.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
+Cc: "Jens Axboe" <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
+ Linux-Arch <linux-arch@vger.kernel.org>, linux-serial@vger.kernel.org,
+ linux-api@vger.kernel.org, io-uring@vger.kernel.org
+Message-Id: <8792ca35-9d61-4c03-844f-bd9647087ada@app.fastmail.com>
+In-Reply-To: 
+ <20261208-submit-serial-framed-tx-v1-v1-2-07c7754dbdee@gmail.com>
+References: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
+ <20261208-submit-serial-framed-tx-v1-v1-2-07c7754dbdee@gmail.com>
+Subject: Re: [PATCH 2/7] serial: core: add atomic framed transmit execution
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 5, 2026 at 4:07=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
-e:
-> > diff --git a/include/net/page_pool/memory_provider.h b/include/net/page=
-_pool/memory_provider.h
-> > index bceb5f7740e2f..82eac3feefc94 100644
-> > --- a/include/net/page_pool/memory_provider.h
-> > +++ b/include/net/page_pool/memory_provider.h
-> > @@ -26,7 +26,12 @@ struct memory_provider_ops {
-> >       void (*destroy)(struct page_pool *pool);
-> >       int (*nl_fill)(void *mp_priv, struct sk_buff *rsp,
-> >                      struct netdev_rx_queue *rxq);
-> > -     void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq);
-> > +     /* Called under netdev_lock(rxq->dev) on device unregister or que=
-ue
-> > +      * unlease. If @busy is true, closing @rxq failed and hardware ma=
-y
-> > +      * still be using the page pool.
-> > +      */
-> > +     void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq,
-> > +                       bool busy);
-> >  };
-> >
-> >  bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr);
-> > diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
-> > index 20597bfa146d6..ed44835a783b5 100644
-> > --- a/io_uring/zcrx.c
-> > +++ b/io_uring/zcrx.c
-> > @@ -1457,7 +1457,8 @@ static int io_pp_nl_fill(void *mp_priv, struct sk=
-_buff *rsp,
-> >       return 0;
-> >  }
-> >
-> > -static void io_pp_uninstall(void *mp_priv, struct netdev_rx_queue *rxq=
-)
-> > +static void io_pp_uninstall(void *mp_priv, struct netdev_rx_queue *rxq=
-,
-> > +                         bool busy)
-> >  {
-> >       struct io_zcrx_ifq *ifq =3D mp_priv;
-> >
->
-> [Severity: High]
-> The new comment above says that when busy is true, hardware may still be
-> using the page pool. io_pp_uninstall() never reads busy, though, and
-> still unmaps every time:
->
+On Tue, Dec 8, 2026, at 18:56, James Hilliard wrote:
 
-This is pre-existing in io_uring/zcrx, not introduced or changed by this
-series.
+> +static int uart_framed_copy_header(struct serial_ioc_message __user 
+> *user,
+> +				   struct serial_ioc_message *header)
+> +{
+> +	if (copy_from_user(header, user, sizeof(*header)))
+> +		return -EFAULT;
+> +
+> +	if (header->version != SERIAL_MSG_ABI_VERSION || header->flags ||
+> +	    memchr_inv(header->reserved, 0, sizeof(header->reserved)))
+> +		return -EINVAL;
 
-Before this series, netif_rxq_cleanup_unlease() already ignored the
-return value of __netif_mp_close_rxq() and unconditionally called
-__netif_mp_uninstall_rxq() -> io_pp_uninstall(), which always calls
-io_zcrx_unmap_areas() and io_zcrx_drop_netdev().
+Please do not add version fields to ioctl ABIs. Just define a new
+command if this needs to change in the future.
 
-Fixing this properly for both io_pp_uninstall() and io_close_queue()
-needs deferred-unmap / unregister tracking on the io_uring/zcrx side, so
-it should be handled in a separate net patch rather than bundled into
-this net-next devmem lease series.
+> +	for (i = 0; i < count; i++) {
+> +		const struct serial_ioc_transfer *transfer = &transfers[i];
+> +
+> +		if (!transfer->tx_buf || !transfer->len || transfer->flags ||
+> +		    transfer->guard_ns > UART_MSG_MAX_DELAY_NS ||
+> +		    transfer->min_interval_ns > UART_MSG_MAX_DELAY_NS ||
+> +		    memchr_inv(transfer->reserved, 0, sizeof(transfer->reserved)))
+> +			return -EINVAL;
+> +		if (transfer->len > UART_MSG_MAX_BYTES - total)
+> +			return -EMSGSIZE;
+> +		total += transfer->len;
+> +	}
+> +
+> +	buf = kvmalloc(total, GFP_KERNEL);
 
---=20
-Thanks,
-Mina
+Why do you need such larger transfers? Would it be possible to make
+UART_MSG_MAX_BYTES a lot smaller and use the cheaper kmalloc() here
+in place of kvmalloc()?
+
+       Arnd
