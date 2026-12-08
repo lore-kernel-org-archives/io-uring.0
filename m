@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796752584;
-	b=AG7vBvzzBFRhDmGHLCkP3YREJ3+0fhcJkl97rMQ3J8F5R9YdiD6A0f1CTXl7z4CT4MFz
-	 BDkvJoPYvAiW7KDlQGe7RvSFqAQQUKIrRwSX5GPkrLepBFOCKGNrkmZaRyGUdw3sHprtx
-	 q2YZQpiC70a/+Yu4KSHr+jFKgSt5VY4eQwsePDY7nIlMipDHXNclrcLnyOga6R4VZlUSL
-	 /rn764VJuHK9Bm6nmeNQaUaEIA4pwzcxxtb4zpvZVZwbSb8SbAKUiwKXU8h3KcW3WQgLv
-	 v3O+fu0/vQGq2875ADoyEfHkhdkFgfHY/yoC+oHXhoqftmu+uuu+OW86lbp8bx/Fw9A==
+	b=SgiAiAgnfWtv+D8FdfzY4wGckSN3nWEm6iCm7LInp+8OxhYbSwNDmfLk4zv9LHBYr0Lt
+	 mIDXZJ6oUPxJw4WfWOQ8AGypvnDSqbrkl4zY+/bK2vQiyHju+Bi8Ttkh2R1Kqp2Y1OUeC
+	 W9fCVW4+27aHsw4rITwBclfaVB3IB42YAYGxVWL47HH0Tv2Zks3jTT4okO5SD5T29ORpK
+	 Jt8jkBesAgPl48w8+N1wiIBsLLlQSG/Y1lGIcL6uasDsdl51bE9YYHJ2GXJnhTY7bVMQ4
+	 GlVeMZchkAxxFQdF4bhPpQOcu3/kJN/uZwXOeoZzW8MgOfXnKBMrxuNvcH9I03vc7DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796752584;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=U+nQF5vAGDS5e29PQrAuOO9/rmf7mLZ/TbsiZ1/igwI=;
-	b=nSV8jup/NlmnDwGCUFbDZM52BYZ1Lyx7ENmuJ/mlkenVw30UyUzJmY2vCaEVl227Zthh
-	 6UrglJ1pRcRy0FBbl/y4JzJ7OzU8q/PctqsBeFXBCUuJvExemxCzHqM+x/+lFUyA3u8zl
-	 AZzk3eUN3QFSFXJcDSkHgg8yfh1JBQ9T21nIpjdSUxsbpvxDf3u+NyaKdbadTYbV2eimt
-	 GPU28RDl0w5OFeVwQDlh18dne49R8OQuetpEnqQXd9Asrkm/Osp7xS/G1eVxyBOYt2Mb8
-	 Wd4RKmh4O31zxMQH0X8mI9f0WJiwDGL4i0YgquYtLx05Nd9yytdw5putSHAGdaB8Ogw==
+	bh=/5mSdkjkrH9DKT1X9cCw7Uc3BMSgwcflMbbZKFCZQj4=;
+	b=QrWtvhGetVbOG1pjc4aZIzlCGGkhDuXP22uFZxA1BONRtfCdlBc2abxmt2vylOWAgkj7
+	 hMMkYbxdBG2gKJBGF5tXT3ZI/bbUiWKZAyZ2LuOrXgqqTh6PXqVGO9r8KfHhxs25oAjVY
+	 Vid4Hsq8ziWvk0siQedAmUtVZYcj02mvsezG+e6rktQyF672ZSNFC3auprRpiMnarRIrr
+	 +ZLF/usRbANWNVMCrl2cUDRJe7WYbP6jZ/0VixdVoSQLC91lEiq8trcM3qYTk38fRyuys
+	 KBUaB3W8ByQ/L8/pzPDeICsE5lKGspZ+oGbWomq9EYPAbz5OQpAnue+RnNjtT/lTJPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFwOvABA;
-	arc=none smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZq1YV9V;
+	arc=none smtp.remote-ip=209.85.210.41
+Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E82606A33A
-	for <io-uring@vger.kernel.org>; Tue,  8 Dec 2026 17:56:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6E82606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFAD5606A68D
+	for <io-uring@vger.kernel.org>; Tue,  8 Dec 2026 17:56:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFAD5606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFwOvABA
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-86288992de5so57585a34.1
-        for <io-uring@vger.kernel.org>; Tue, 08 Dec 2026 09:56:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZq1YV9V
+Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-862bb0a189aso54230a34.1
+        for <io-uring@vger.kernel.org>; Tue, 08 Dec 2026 09:56:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796752582; x=1797357382; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796752583; x=1797357383; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=U+nQF5vAGDS5e29PQrAuOO9/rmf7mLZ/TbsiZ1/igwI=;
-        b=aFwOvABAJiysGbWOFHfYL2DhuGqvNk+V2TQRb6fgJBeK8F9jO5AI8OXlk/lQ7oZ44Z
-         j/PKv6SPpV2M2T0FrMhonh8ZGr/7HSQp2JcPOPS7/fbIhaYpiTUqA+jyqhnYk/4HWlSb
-         Xabjl8R/E6hDHqzVa/cPzbxJ91dna527NxhfXTOuEBz2bdutzC3bBWnurjP3Sr5hLo/r
-         FnloBvG3DRrHtqHeW/6g3NnLf7C8lCia219TKBHUiUR5TuwNCujNGfE982rKUgQ3C7Nk
-         HL2UpgRA7pikIVhebP/UVehIWQmP1f2eiMclf86trEcYwX/WQf3rDSbjvJiiWJNzrFE6
-         O4EQ==
+        bh=/5mSdkjkrH9DKT1X9cCw7Uc3BMSgwcflMbbZKFCZQj4=;
+        b=qZq1YV9VxGanoFiHO2WQue1zYMvJ7/Ouxk74xC+7/A5bZgEjVR4ivm0/mj8nurJczv
+         SmtQ0SzgHwNtPRy4qpkOKBVIIkL5QoBx5Li1PuN+Br/wC++EPPXZ8d+VFrw3TTNY6GwH
+         kUmcAXA+6ahAPwKvTYTPubPbQd4Tu5TzVgKewes/vUf5l4pWOYkq9cCn74Mkv012HYJ8
+         juV5RGHcIPpaXV/TSJYbTtDU4g0R2hiA+Cbb6iSyGWx15/DfHuKfoEQ9sRjVD563FaDJ
+         vr6mpdLAomD8mwTt4eoYTJGfKgP9iJBGjCIJyIY3vs0cZzMCVreVpJkpEfputlYu1T0Y
+         1Yig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796752582; x=1797357382;
+        d=1e100.net; s=20260707; t=1796752583; x=1797357383;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=U+nQF5vAGDS5e29PQrAuOO9/rmf7mLZ/TbsiZ1/igwI=;
-        b=Z0O358gpbNbgbCvdJwfKUiCmJzg1HYppeyRQ6VXbcknjX60xec/7npUz1EbON1kzoU
-         lFVJIVSIVBi9/M2OVZeerHdF8DcemgczKwhslxpaYmmt/x5oKgBL7l/IZ43EJyevC9Az
-         EtjM2wdySWHFI0bn6FGBrhp626uv+Cx1ty6oxCLrHc7xxFobBVXRfnG4i6NCEUvLWXcW
-         xnPhgKjt2+bbYyhDQg8ziK84UiUU3Pths2kZQn62eAIkn0E3e/Up/AJkT2bcu5hVKfLO
-         hBz6FCLGSa5HtkonR0Vjai1klwCyES0bLPuvxezYELQGShyHeR6Oj+BbVXTaJkHawhVL
-         4YdA==
-X-Forwarded-Encrypted: i=1; AL+hErHpwa/sA+Kg502E6oDzDcM8fxH+zy1m+aNL4BIeXIy7c9zyED3F72WvdNMZphFGrky0ktuCPBguCw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8znJVqIuScH616x655HO+ctg6KC2FXkt0olsB5IJ2LrQ18q8kB
-	iVoCNmVzLK4pmXb5xHIxgcUUmPFGG2JpIW5BFaT4/7x4ijBpIYJgGQI+
-X-Gm-Gg: AZFdTZdr5/aVqQJPM4EMgaoG6CiHiyCozARuJx+XT08+Rc8AwbMO96yl1uhILaWdNRD
-	vNLshkbm517kEeGvWVr83ElMcz4qo3UfLc/kyfiJAO0vA4DMrAF1vrbiplwvO5+SwNFtD38oTcy
-	fEfRRuc4TxOdkCuugPluu5FgxnpJHb4t7OJt72ec9jhqS5Styvks6eDWJ0Iht7GdQqqRU4T3n9L
-	Sr5yBqa+3yve0kGpsv8HPv+rrT3Bx62hEin+prcLypeUIp+LV6LSTBPqHa7hlQwuBr6OHO8L4RY
-	dmAj2wp6pDguJ7X/R7L1pmmkzMk4Y/Yadj9ohfG5ashVlBkuqoo3/d4xWA6qfryd2NMoujsNQCf
-	bx0CUEaQSUyV/H+wv7FwfVce5n9401u773v+DD3+s8h3QwJYguO96kOdPbMb6j0WCSfL91ujDFR
-	0MmoL0xtofeyRmoapu/NA9J5j4zd9InK4Gy+maL3/ezfQl6tds8hBHjlmZWA2zY/Yb71wlSenrY
-	AqYcgjO8kPlCotMy4Qt6434NJa3xbHJzRfpeqiI/GBUIqdoYqrg5xjaqu5ywg0XS06jQJzURPZd
-	yZRvKwj3vAPjtrhhbs07kuM+3daFJj1E8d3ddPVbWacXy9geadFDE3BTIzBr4+FumGB1Yycz8M0
-	FDBkdWtV5D/eUjBuwXca98TO2J3T9m+5eas8mEbN/0ilP8OrMQIbwVc+G+scfUfP7oR3xUCxyDg
-	6/4znhIcYv6lR+qxWxpcDmP0B7OYUsm8jrbOYG+5pKeFalPkqW53QkLms=
-X-Received: by 2002:a05:6830:25d5:b0:862:c9e7:2d9e with SMTP id 46e09a7af769-8642a1f356emr2543216a34.2.1796752581896;
-        Tue, 08 Dec 2026 09:56:21 -0800 (PST)
+        bh=/5mSdkjkrH9DKT1X9cCw7Uc3BMSgwcflMbbZKFCZQj4=;
+        b=Ppzchpj4kAMbPM2LE4lhPYRJwGbRCa6EvbU65PBDy+QXHC9F8DBOaNpQCySBZOmmLQ
+         vqFfUXPeLTwHZQEPaY6ZRZoeT51Ho4sfuEK1XOAvGuuMCCkXuZlefHvTMuo2AN6EZDXd
+         CRiT4aea8vqO8S6yDN6kdfOJzuwQghJAc9qKh1WvMGciYBRdGUUw98Pj8P2HSIpUNkSe
+         JUGbTKLTVUH0f74+R2Vg8zhiU7OQHvH3x2Kt2achMmyDt1PvL1N7YcI1aDtvQYWAMlnu
+         iNxmsMcHTZMKrX+h8Cq99Ye1EGEUBAZvCdjzElQ2qVU0osmDev5upkmO5md2cnvkQgI1
+         9OlQ==
+X-Forwarded-Encrypted: i=1; AL+hErEPpTL5Ms3zFxWTnIol/3CblxgENyiQ5T7GmG5hgXDBFMatMM6h4ZJmojuy+hK19azx+xjO4gO43A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/jbvHjMn6012W+EZu34erPwYxY8bWqFJwV/axVZafatWu97P5p
+	DJcBujRy6p8+lWPMFOrV4El75vD9N98hu95G0uIZj/SZsivLOcmoJ2fz
+X-Gm-Gg: AZFdTZe4Q6vPrNsPT+x0iPzMuym44qwWYYxW1rdeFWvKD3lqz2DTVNlIiuFLQamSetX
+	G5nEnxTJWTgz/vAmm5oMorRo5kfIuRnSrOPLF/X1o2Shj/BQpOoi7I+3DRK08TFlRbnw7kdp7Dy
+	nY8H7G0jTQiJEDkeqbH8TRb+Z/fhLP+RWrv9SMyqgfLmZsF/LvWO1iIxQsFYT1UL8Oy4seEOdbq
+	Jp8eku3tL66fi52CaA6lUAfKeqseVlUSC9LavSBEcwvh4bRhdodg9KrPlgDOTIT4r1brHyhb8eo
+	/3eyW+7xUqgcAuhBJM9EIxP9kF08p6BWyn61TEODLXx7UgZE++wpbyjDdJ+2Toj8ZKpkfAHF7dw
+	gZyHLnuL6SVWsHyHyM0T3Topx02zUPooJtzcZ2ILx8iSv4SEB5bZ+jx448zCOqp0IR0gD0GLTNl
+	BewtfbIDNGggDApPaZVLj+h510vyDraJVPQlLFBENBbifcE9WAD+h97nW3BDkdOaHks6leXwjRq
+	O5OuGjM5cebNLMndDSM+CJaGOOpBRK1WOlVoB+ryGaCNcKY8au9qGGZFFNPxVBErO5RYVpngDva
+	/yMBgY2H+OoqL+bjMYrCUTX9HWcWGnXSWvmbFoCIvpD5HJMVukxRsvcyI/b3w8yl9NrcEGZXeZn
+	Tt81so5Ru0EBS3j4W6p0wvsloa+kWihL3sZ1zRvA4fWsW7Y6a2mV/JRfo7VH148xXP91ZfWEjiA
+	0gbOhqFMJXNIjU2i0AcZaVqoFFPWKyA6POPYVQnpAB+z3P3Cea/dBnhMY=
+X-Received: by 2002:a05:6830:3110:b0:862:9993:2d27 with SMTP id 46e09a7af769-8643c34d93emr77434a34.20.1796752582729;
+        Tue, 08 Dec 2026 09:56:22 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f835374esm13974647a34.25.2026.12.08.09.56.21
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f835374esm13974647a34.25.2026.12.08.09.56.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:56:21 -0800 (PST)
+        Tue, 08 Dec 2026 09:56:22 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 08 Dec 2026 10:56:07 -0700
-Subject: [PATCH 1/7] uapi: serial: define framed transmit message ioctls
+Date: Tue, 08 Dec 2026 10:56:08 -0700
+Subject: [PATCH 2/7] serial: core: add atomic framed transmit execution
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-submit-serial-framed-tx-v1-v1-1-07c7754dbdee@gmail.com>
+Message-Id: <20261208-submit-serial-framed-tx-v1-v1-2-07c7754dbdee@gmail.com>
 References: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
 In-Reply-To: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, 
@@ -109,192 +109,844 @@ Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-Some serial protocols treat an idle interval as an in-band frame
-delimiter. Ordinary writes cannot express an atomic sequence of frames
-with delays measured from physical transmitter completion.
+Ordinary TTY writes do not reserve a UART through physical transmitter
+completion, so they cannot express an atomic array of frames separated by
+wire-idle intervals.
 
-Define a versioned UAPI for submitting ordered opaque transmit frames.
-Each transfer has a post-TEMT guard and an optional minimum duration from
-frame start to its completed boundary. A capability ioctl reports the
-supported frame and message limits. SERIAL_MSG_CAP_RS485 indicates that
-the driver can preserve the framed contract with standard Linux RS-485
-mode enabled.
+Implement the framed transmit ioctls in serial core. Serialize a request
+with ordinary writers and termios changes, and copy and validate its
+descriptors and payload once it owns the TTY writer queue, before it
+changes UART state. Writers waiting for the queue therefore hold only the
+fixed message header. Drain pre-existing output to TEMT, and enforce each
+post-TEMT guard and start-to-boundary interval with absolute
+high-resolution waits.
 
-Use aligned 64-bit fields so native and compat tasks share one layout.
-Reserve flag and padding fields for compatible extensions.
+Defer normal output and priority characters while a request owns the port.
+Report progress only at safe frame boundaries. If hardware fails to reach
+one, keep output blocked until the port is closed and reopened.
+
+Add a write_frame() callback for drivers which can commit a complete frame
+without a scheduler-dependent refill. Optional prepare_frame() and
+finish_frame() callbacks bracket standard RS-485 direction control. Honor
+the configured pre- and post-send delays, include them in timeout
+calculation, and reject RS-485 address-bit mode.
+
+Export the existing TTY write serialization helpers so modular serial core
+can share ordinary write ordering.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- arch/alpha/include/uapi/asm/ioctls.h   |  2 ++
- arch/mips/include/uapi/asm/ioctls.h    |  2 ++
- arch/parisc/include/uapi/asm/ioctls.h  |  2 ++
- arch/powerpc/include/uapi/asm/ioctls.h |  2 ++
- arch/sh/include/uapi/asm/ioctls.h      |  2 ++
- arch/sparc/include/uapi/asm/ioctls.h   |  2 ++
- arch/xtensa/include/uapi/asm/ioctls.h  |  2 ++
- include/uapi/asm-generic/ioctls.h      |  2 ++
- include/uapi/linux/serial.h            | 46 ++++++++++++++++++++++++++++++++++
- 9 files changed, 62 insertions(+)
+ drivers/tty/serial/serial_core.c | 591 ++++++++++++++++++++++++++++++++++++++-
+ drivers/tty/tty.h                |   3 -
+ drivers/tty/tty_io.c             |   4 +
+ include/linux/serial_core.h      |  46 +++
+ include/linux/tty.h              |   3 +
+ 5 files changed, 636 insertions(+), 11 deletions(-)
 
-diff --git a/arch/alpha/include/uapi/asm/ioctls.h b/arch/alpha/include/uapi/asm/ioctls.h
-index a09d04b49cc6..cb2a003ddff0 100644
---- a/arch/alpha/include/uapi/asm/ioctls.h
-+++ b/arch/alpha/include/uapi/asm/ioctls.h
-@@ -109,6 +109,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
+index 98c78e2c7e87..3098a70855e7 100644
+--- a/drivers/tty/serial/serial_core.c
++++ b/drivers/tty/serial/serial_core.c
+@@ -16,6 +16,7 @@
+ #include <linux/console.h>
+ #include <linux/ctype.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/hrtimer.h>
+ #include <linux/kernel.h>
+ #include <linux/of.h>
+ #include <linux/pm_runtime.h>
+@@ -53,6 +54,15 @@ static struct lock_class_key port_lock_key;
+  */
+ #define RS485_MAX_RTS_DELAY	100 /* msecs */
  
- #define TIOCSERCONFIG	0x5453
- #define TIOCSERGWILD	0x5454
-diff --git a/arch/mips/include/uapi/asm/ioctls.h b/arch/mips/include/uapi/asm/ioctls.h
-index 16aa8a766aec..9afdc1872f86 100644
---- a/arch/mips/include/uapi/asm/ioctls.h
-+++ b/arch/mips/include/uapi/asm/ioctls.h
-@@ -95,6 +95,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
++#define UART_MSG_MAX_TRANSFERS		1024U
++#define UART_MSG_MAX_BYTES		SZ_1M
++#define UART_MSG_MAX_DELAY_NS		NSEC_PER_SEC
++#define UART_MSG_MAX_TIMEOUT_NS		(60ULL * NSEC_PER_SEC)
++#define UART_MSG_SLACK_NS		NSEC_PER_SEC
++#define UART_MSG_BUSY_WAIT_NS		(10ULL * NSEC_PER_USEC)
++#define UART_MSG_FAST_POLL_NS		(50ULL * NSEC_PER_USEC)
++#define UART_MSG_MAX_POLL_NS		NSEC_PER_MSEC
++
+ static void uart_change_pm(struct uart_state *state,
+ 			   enum uart_pm_state pm_state);
  
- /* I hope the range from 0x5480 on is free ... */
- #define TIOCSCTTY	0x5480		/* become controlling tty */
-diff --git a/arch/parisc/include/uapi/asm/ioctls.h b/arch/parisc/include/uapi/asm/ioctls.h
-index 74b4027a4e80..7e6ec9049266 100644
---- a/arch/parisc/include/uapi/asm/ioctls.h
-+++ b/arch/parisc/include/uapi/asm/ioctls.h
-@@ -64,6 +64,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+@@ -130,7 +140,7 @@ static void uart_stop(struct tty_struct *tty)
+ 	unsigned long flags;
  
- #define FIONCLEX	0x5450  /* these numbers need to be adjusted. */
- #define FIOCLEX		0x5451
-diff --git a/arch/powerpc/include/uapi/asm/ioctls.h b/arch/powerpc/include/uapi/asm/ioctls.h
-index b5211e413829..063d65e17bf9 100644
---- a/arch/powerpc/include/uapi/asm/ioctls.h
-+++ b/arch/powerpc/include/uapi/asm/ioctls.h
-@@ -104,6 +104,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 	port = uart_port_ref_lock(state, &flags);
+-	if (port)
++	if (port && !port->framed_tx_active)
+ 		port->ops->stop_tx(port);
+ 	uart_port_unlock_deref(port, flags);
+ }
+@@ -323,6 +333,12 @@ static int uart_port_startup(struct tty_struct *tty, struct uart_state *state,
+ 	if (retval)
+ 		return retval;
  
- #define TIOCSERCONFIG	0x5453
- #define TIOCSERGWILD	0x5454
-diff --git a/arch/sh/include/uapi/asm/ioctls.h b/arch/sh/include/uapi/asm/ioctls.h
-index 11866d4f60e1..483d634d739a 100644
---- a/arch/sh/include/uapi/asm/ioctls.h
-+++ b/arch/sh/include/uapi/asm/ioctls.h
-@@ -97,6 +97,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
++	/* Release a port kept by a framed message that failed to finish. */
++	scoped_guard(uart_port_lock_irqsave, uport) {
++		uport->framed_tx_active = false;
++		uport->framed_tx_x_char = 0;
++	}
++
+ 	retval = uport->ops->startup(uport);
+ 	if (retval == 0) {
+ 		if (uart_console(uport) && uport->cons->cflag) {
+@@ -684,7 +700,8 @@ static void uart_flush_buffer(struct tty_struct *tty)
+ 	if (!port)
+ 		return;
+ 	kfifo_reset(&state->port.xmit_fifo);
+-	if (port->ops->flush_buffer)
++	/* A flush must not truncate a frame already committed to hardware. */
++	if (port->ops->flush_buffer && !port->framed_tx_active)
+ 		port->ops->flush_buffer(port);
+ 	uart_port_unlock_deref(port, flags);
+ 	tty_port_tty_wakeup(&state->port);
+@@ -717,14 +734,18 @@ static void uart_send_xchar(struct tty_struct *tty, u8 ch)
+ 	if (!port)
+ 		return;
  
- #define TIOCSERCONFIG	_IO('T', 83) /* 0x5453 */
- #define TIOCSERGWILD	_IOR('T', 84,  int) /* 0x5454 */
-diff --git a/arch/sparc/include/uapi/asm/ioctls.h b/arch/sparc/include/uapi/asm/ioctls.h
-index a8bbdf9877a4..ff84d0091f23 100644
---- a/arch/sparc/include/uapi/asm/ioctls.h
-+++ b/arch/sparc/include/uapi/asm/ioctls.h
-@@ -29,6 +29,8 @@
- #define TIOCSRS485	_IOWR('T', 0x42, struct serial_rs485)
- #define TIOCGISO7816	_IOR('T', 0x43, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x44, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x45, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x46, struct serial_ioc_message)
+-	if (port->ops->send_xchar)
++	if (port->ops->send_xchar) {
+ 		port->ops->send_xchar(port, ch);
+-	else {
++	} else {
+ 		guard(uart_port_lock_irqsave)(port);
+-		port->x_char = ch;
+-		/* It goes out even if the transmission is stopped */
+-		if (ch && !(port->flags & UPF_DEAD))
+-			uart_port_start_tx(port);
++		if (port->framed_tx_active) {
++			port->framed_tx_x_char = ch;
++		} else {
++			port->x_char = ch;
++			/* It goes out even if the transmission is stopped */
++			if (ch && !(port->flags & UPF_DEAD))
++				uart_port_start_tx(port);
++		}
+ 	}
+ 	uart_port_deref(port);
+ }
+@@ -1057,6 +1078,556 @@ static int uart_set_info_user(struct tty_struct *tty, struct serial_struct *ss)
+ 	return uart_set_info(tty, port, state, ss);
+ }
  
- /* Note that all the ioctls that are not available in Linux have a
-  * double underscore on the front to: a) avoid some programs to
-diff --git a/arch/xtensa/include/uapi/asm/ioctls.h b/arch/xtensa/include/uapi/asm/ioctls.h
-index 6d4a87296c95..f491ba1907eb 100644
---- a/arch/xtensa/include/uapi/asm/ioctls.h
-+++ b/arch/xtensa/include/uapi/asm/ioctls.h
-@@ -109,6 +109,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
++struct uart_framed_message {
++	struct serial_ioc_message header;
++	struct serial_ioc_transfer *transfers;
++	u8 *tx_buf;
++	size_t total_bytes;
++};
++
++static void uart_framed_message_free(struct uart_framed_message *message)
++{
++	kvfree(message->tx_buf);
++	kfree(message->transfers);
++}
++
++static int uart_framed_copy_header(struct serial_ioc_message __user *user,
++				   struct serial_ioc_message *header)
++{
++	if (copy_from_user(header, user, sizeof(*header)))
++		return -EFAULT;
++
++	if (header->version != SERIAL_MSG_ABI_VERSION || header->flags ||
++	    memchr_inv(header->reserved, 0, sizeof(header->reserved)))
++		return -EINVAL;
++	if (!header->transfers || !header->transfer_count)
++		return -EINVAL;
++	if (header->transfer_count > UART_MSG_MAX_TRANSFERS)
++		return -EMSGSIZE;
++	if (header->initial_guard_ns > UART_MSG_MAX_DELAY_NS ||
++	    header->timeout_ns > UART_MSG_MAX_TIMEOUT_NS)
++		return -EINVAL;
++
++	header->completed_transfers = 0;
++	header->completed_bytes = 0;
++
++	return 0;
++}
++
++static int uart_framed_copy_transfers(struct uart_framed_message *message)
++{
++	unsigned int count = message->header.transfer_count;
++	struct serial_ioc_transfer *transfers;
++	size_t total = 0;
++	unsigned int i;
++	u8 *buf;
++
++	transfers = memdup_array_user(u64_to_user_ptr(message->header.transfers),
++				      count, sizeof(*transfers));
++	if (IS_ERR(transfers))
++		return PTR_ERR(transfers);
++	message->transfers = transfers;
++
++	for (i = 0; i < count; i++) {
++		const struct serial_ioc_transfer *transfer = &transfers[i];
++
++		if (!transfer->tx_buf || !transfer->len || transfer->flags ||
++		    transfer->guard_ns > UART_MSG_MAX_DELAY_NS ||
++		    transfer->min_interval_ns > UART_MSG_MAX_DELAY_NS ||
++		    memchr_inv(transfer->reserved, 0, sizeof(transfer->reserved)))
++			return -EINVAL;
++		if (transfer->len > UART_MSG_MAX_BYTES - total)
++			return -EMSGSIZE;
++		total += transfer->len;
++	}
++
++	buf = kvmalloc(total, GFP_KERNEL);
++	if (!buf)
++		return -ENOMEM;
++	message->tx_buf = buf;
++	message->total_bytes = total;
++
++	for (i = 0; i < count; i++) {
++		if (copy_from_user(buf, u64_to_user_ptr(transfers[i].tx_buf),
++				   transfers[i].len))
++			return -EFAULT;
++		buf += transfers[i].len;
++	}
++
++	return 0;
++}
++
++static int uart_framed_sleep_until(ktime_t expires, bool interruptible)
++{
++	for (;;) {
++		s64 remaining_ns = ktime_to_ns(ktime_sub(expires, ktime_get()));
++
++		if (remaining_ns <= 0)
++			return 0;
++		if (interruptible && signal_pending(current))
++			return -ERESTARTSYS;
++
++		if (remaining_ns <= UART_MSG_BUSY_WAIT_NS) {
++			ndelay(remaining_ns);
++			continue;
++		}
++
++		/* A pending signal makes an interruptible sleep return at once. */
++		set_current_state(interruptible ? TASK_INTERRUPTIBLE :
++						  TASK_UNINTERRUPTIBLE);
++		schedule_hrtimeout(&expires, HRTIMER_MODE_ABS);
++	}
++}
++
++static int uart_framed_software_empty(struct uart_port *uport)
++{
++	guard(uart_port_lock_irqsave)(uport);
++
++	if (uart_tx_stopped(uport))
++		return -EBUSY;
++	if (!uport->x_char && kfifo_is_empty(&uport->state->port.xmit_fifo))
++		return 1;
++
++	uport->ops->start_tx(uport);
++	return 0;
++}
++
++static int uart_framed_wait_empty(struct uart_port *uport, ktime_t deadline,
++				  bool include_software, bool interruptible)
++{
++	ktime_t fast_poll_end = ktime_add_ns(ktime_get(),
++					    UART_MSG_FAST_POLL_NS);
++
++	for (;;) {
++		int software_empty = 1;
++		s64 remaining_ns;
++		u64 min_poll_ns;
++		u64 poll_ns;
++		ktime_t now;
++
++		if (include_software)
++			software_empty = uart_framed_software_empty(uport);
++		if (software_empty < 0)
++			return software_empty;
++		if (software_empty &&
++		    (uport->ops->tx_empty(uport) & TIOCSER_TEMT))
++			return 0;
++
++		now = ktime_get();
++		remaining_ns = ktime_to_ns(ktime_sub(deadline, now));
++		if (remaining_ns <= 0)
++			return -ETIMEDOUT;
++
++		min_poll_ns = !include_software &&
++			      ktime_before(now, fast_poll_end) ? 1 :
++			      UART_MSG_FAST_POLL_NS;
++		poll_ns = clamp_t(u64, uport->frame_time,
++				  min_poll_ns, UART_MSG_MAX_POLL_NS);
++		if (uart_framed_sleep_until(ktime_add_ns(now,
++							 min_t(u64, poll_ns,
++							       remaining_ns)),
++					    interruptible))
++			return -ERESTARTSYS;
++	}
++}
++
++static void uart_framed_rs485_delays(const struct uart_port *uport,
++				     u64 *before_ns, u64 *after_ns)
++{
++	*before_ns = 0;
++	*after_ns = 0;
++	if (!(uport->rs485.flags & SER_RS485_ENABLED))
++		return;
++
++	*before_ns = (u64)uport->rs485.delay_rts_before_send * NSEC_PER_MSEC;
++	*after_ns = (u64)uport->rs485.delay_rts_after_send * NSEC_PER_MSEC;
++}
++
++static u64 uart_framed_default_timeout(struct uart_port *uport,
++				       const struct uart_framed_message *message)
++{
++	u64 timeout_ns = message->header.initial_guard_ns + UART_MSG_SLACK_NS;
++	u64 before_ns;
++	u64 after_ns;
++	unsigned int i;
++
++	uart_framed_rs485_delays(uport, &before_ns, &after_ns);
++
++	/* The validated limits keep this sum far below U64_MAX. */
++	for (i = 0; i < message->header.transfer_count; i++) {
++		const struct serial_ioc_transfer *transfer =
++			&message->transfers[i];
++
++		timeout_ns += before_ns +
++			      (u64)uport->frame_time * transfer->len +
++			      max3(transfer->guard_ns, after_ns,
++				   transfer->min_interval_ns);
++	}
++
++	return min(timeout_ns, UART_MSG_MAX_TIMEOUT_NS);
++}
++
++static bool uart_framed_supported(const struct uart_port *uport)
++{
++	return uport->ops->write_frame && uport->ops->tx_empty &&
++	       !uport->ops->send_xchar && uport->framed_tx_max;
++}
++
++static bool uart_framed_rs485_supported(const struct uart_port *uport)
++{
++	return uport->ops->prepare_frame && uport->ops->finish_frame;
++}
++
++static int uart_framed_preflight(struct tty_struct *tty,
++				 struct uart_port *uport,
++				 const struct uart_framed_message *message)
++{
++	unsigned int i;
++	bool stopped;
++
++	if (!tty_port_initialized(&uport->state->port) || !uport->port_dev ||
++	    uport->suspended || uport->flags & UPF_DEAD)
++		return -EIO;
++	if (!uart_framed_supported(uport))
++		return -EOPNOTSUPP;
++	if (uart_console_registered(uport) ||
++	    uport->iso7816.flags & SER_ISO7816_ENABLED)
++		return -EOPNOTSUPP;
++	if (uport->rs485.flags & SER_RS485_ENABLED) {
++		if (!uart_framed_rs485_supported(uport) ||
++		    uport->rs485.flags & SER_RS485_ADDRB)
++			return -EOPNOTSUPP;
++	}
++	if ((tty->termios.c_iflag & (IXON | IXOFF)) ||
++	    (tty->termios.c_cflag & CRTSCTS) || !uport->frame_time)
++		return -EOPNOTSUPP;
++
++	scoped_guard(spinlock_irqsave, &tty->flow.lock)
++		stopped = tty->flow.stopped;
++	if (stopped)
++		return -EBUSY;
++
++	scoped_guard(uart_port_lock_irqsave, uport) {
++		if (uport->hw_stopped || uport->framed_tx_active)
++			return -EBUSY;
++	}
++
++	for (i = 0; i < message->header.transfer_count; i++)
++		if (message->transfers[i].len > uport->framed_tx_max)
++			return -EMSGSIZE;
++
++	return 0;
++}
++
++static int uart_framed_begin(struct uart_port *uport)
++{
++	guard(uart_port_lock_irqsave)(uport);
++
++	if (uart_tx_stopped(uport))
++		return -EBUSY;
++	if (uport->x_char ||
++	    !kfifo_is_empty(&uport->state->port.xmit_fifo))
++		return -EAGAIN;
++
++	uport->framed_tx_active = true;
++	uport->ops->stop_tx(uport);
++
++	return 0;
++}
++
++static int uart_framed_prepare_frame(struct uart_port *uport,
++				     ktime_t deadline)
++{
++	if (!(uport->rs485.flags & SER_RS485_ENABLED))
++		return 0;
++
++	for (;;) {
++		ktime_t retry;
++		int ret;
++
++		ret = uport->ops->prepare_frame(uport);
++		if (ret != -EAGAIN)
++			return ret;
++		if (signal_pending(current))
++			return -ERESTARTSYS;
++		if (!ktime_before(ktime_get(), deadline))
++			return -ETIMEDOUT;
++
++		retry = ktime_add_ns(ktime_get(),
++				     clamp_t(u64, uport->frame_time,
++					     UART_MSG_FAST_POLL_NS,
++					     UART_MSG_MAX_POLL_NS));
++		ret = uart_framed_sleep_until(min(retry, deadline), true);
++		if (ret)
++			return ret;
++	}
++}
++
++static int uart_framed_finish_frame(struct uart_port *uport)
++{
++	if (!(uport->rs485.flags & SER_RS485_ENABLED))
++		return 0;
++
++	return uport->ops->finish_frame(uport);
++}
++
++static void uart_framed_end(struct uart_port *uport, bool safe_boundary)
++{
++	guard(uart_port_lock_irqsave)(uport);
++
++	/*
++	 * Keep the port exclusively owned if the transmitter failed to reach a
++	 * physical boundary. Closing and reopening the port performs recovery;
++	 * allowing normal output here could append it to an incomplete frame.
++	 */
++	if (!safe_boundary)
++		return;
++
++	uport->framed_tx_active = false;
++	if (uport->framed_tx_x_char) {
++		uport->x_char = uport->framed_tx_x_char;
++		uport->framed_tx_x_char = 0;
++	}
++
++	if (uport->x_char)
++		uport->ops->start_tx(uport);
++	else if (uart_tx_stopped(uport))
++		uport->ops->stop_tx(uport);
++	else if (!kfifo_is_empty(&uport->state->port.xmit_fifo))
++		uport->ops->start_tx(uport);
++}
++
++static int uart_framed_send(struct uart_port *uport,
++			    struct uart_framed_message *message,
++			    ktime_t deadline, bool *safe_boundary)
++{
++	ktime_t boundary;
++	u64 before_ns;
++	u64 after_ns;
++	unsigned int i;
++	int ret;
++
++	/* Close the race between observing TEMT and claiming the port. */
++	ret = uart_framed_wait_empty(uport, deadline, false, true);
++	if (ret)
++		return ret;
++
++	boundary = ktime_add_ns(ktime_get(), message->header.initial_guard_ns);
++	if (ktime_after(boundary, deadline))
++		return -ETIMEDOUT;
++	ret = uart_framed_sleep_until(boundary, true);
++	if (ret)
++		return ret;
++
++	uart_framed_rs485_delays(uport, &before_ns, &after_ns);
++
++	for (i = 0; i < message->header.transfer_count; i++) {
++		const struct serial_ioc_transfer *transfer =
++			&message->transfers[i];
++		const u8 *buf = message->tx_buf +
++				message->header.completed_bytes;
++		u64 wire_ns = (u64)uport->frame_time * transfer->len;
++		u64 frame_ns = wire_ns + max3(transfer->guard_ns, after_ns,
++					      transfer->min_interval_ns);
++		ktime_t estimate;
++		ktime_t start = 0;
++		ktime_t temt;
++
++		if (signal_pending(current)) {
++			ret = -ERESTARTSYS;
++			break;
++		}
++
++		ret = uart_framed_prepare_frame(uport, deadline);
++		if (ret)
++			break;
++
++		ret = uart_framed_sleep_until(ktime_add_ns(ktime_get(),
++							   before_ns), true);
++		if (!ret && ktime_after(ktime_add_ns(ktime_get(), frame_ns),
++					deadline))
++			ret = -ETIMEDOUT;
++		if (!ret) {
++			guard(uart_port_lock_irqsave)(uport);
++			ret = uport->ops->write_frame(uport, buf, transfer->len,
++						      &start);
++		}
++		if (ret) {
++			if (uart_framed_finish_frame(uport))
++				*safe_boundary = false;
++			break;
++		}
++
++		/* A started frame always reaches its safe boundary before return. */
++		estimate = ktime_add_ns(start ?: ktime_get(), wire_ns);
++		uart_framed_sleep_until(estimate, false);
++		ret = uart_framed_wait_empty(uport,
++					     ktime_add_ns(estimate,
++							  UART_MSG_SLACK_NS),
++					     false, false);
++		if (ret) {
++			*safe_boundary = false;
++			break;
++		}
++
++		temt = ktime_get();
++		if (!start)
++			start = temt;
++		uart_framed_sleep_until(ktime_add_ns(temt, after_ns), false);
++		ret = uart_framed_finish_frame(uport);
++		if (ret) {
++			*safe_boundary = false;
++			break;
++		}
++
++		boundary = ktime_add_ns(temt, max(transfer->guard_ns, after_ns));
++		boundary = max_t(ktime_t, boundary,
++				 ktime_add_ns(start, transfer->min_interval_ns));
++		if (uport->rs485.flags & SER_RS485_ENABLED)
++			boundary = max(boundary, ktime_get());
++		uart_framed_sleep_until(boundary, false);
++
++		message->header.completed_transfers++;
++		message->header.completed_bytes += transfer->len;
++		if (ktime_after(boundary, deadline))
++			return -ETIMEDOUT;
++	}
++
++	if (i == message->header.transfer_count)
++		return message->total_bytes;
++	if (ret == -ERESTARTSYS && message->header.completed_transfers)
++		return -EINTR;
++	return ret;
++}
++
++static int uart_framed_execute(struct uart_port *uport,
++			       struct uart_framed_message *message)
++{
++	u64 timeout_ns = message->header.timeout_ns ?:
++			 uart_framed_default_timeout(uport, message);
++	ktime_t deadline = ktime_add_ns(ktime_get(), timeout_ns);
++	bool safe_boundary = true;
++	int ret;
++
++	/* Drain earlier output, then claim the port once none is queued. */
++	do {
++		ret = uart_framed_wait_empty(uport, deadline, true, true);
++		if (ret)
++			return ret;
++		ret = uart_framed_begin(uport);
++	} while (ret == -EAGAIN);
++	if (ret)
++		return ret;
++
++	ret = uart_framed_send(uport, message, deadline, &safe_boundary);
++	uart_framed_end(uport, safe_boundary);
++
++	return ret;
++}
++
++static int uart_get_framed_caps(struct uart_state *state, void __user *user)
++{
++	struct serial_ioc_message_caps caps = {
++		.version = SERIAL_MSG_ABI_VERSION,
++		.max_transfers = UART_MSG_MAX_TRANSFERS,
++		.max_message_bytes = UART_MSG_MAX_BYTES,
++		.max_guard_ns = UART_MSG_MAX_DELAY_NS,
++		.max_interval_ns = UART_MSG_MAX_DELAY_NS,
++		.max_timeout_ns = UART_MSG_MAX_TIMEOUT_NS,
++	};
++	struct uart_port *uport;
++
++	scoped_guard(mutex, &state->port.mutex) {
++		uport = uart_port_check(state);
++		if (!uport || !uart_framed_supported(uport))
++			return -EOPNOTSUPP;
++		caps.max_frame_bytes = min_t(unsigned int,
++					     uport->framed_tx_max,
++					     UART_MSG_MAX_BYTES);
++		if (uart_framed_rs485_supported(uport) &&
++		    uport->rs485_supported.flags & SER_RS485_ENABLED)
++			caps.flags |= SERIAL_MSG_CAP_RS485;
++	}
++
++	return copy_to_user(user, &caps, sizeof(caps)) ? -EFAULT : 0;
++}
++
++static int uart_framed_run(struct tty_struct *tty,
++			   struct uart_framed_message *message)
++{
++	struct uart_state *state = tty->driver_data;
++	struct uart_port *uport;
++	int ret;
++
++	ACQUIRE(rwsem_read_intr, termios)(&tty->termios_rwsem);
++	if (ACQUIRE_ERR(rwsem_read_intr, &termios))
++		return -ERESTARTSYS;
++	ACQUIRE(mutex_intr, port_lock)(&state->port.mutex);
++	if (ACQUIRE_ERR(mutex_intr, &port_lock))
++		return -ERESTARTSYS;
++
++	uport = uart_port_check(state);
++	if (!uport || tty_io_error(tty))
++		return -EIO;
++	ret = uart_framed_preflight(tty, uport, message);
++	if (ret)
++		return ret;
++
++	PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND(&uport->port_dev->dev, pm);
++	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
++	if (ret)
++		return ret;
++
++	return uart_framed_execute(uport, message);
++}
++
++static int uart_framed_write(struct tty_struct *tty,
++			     struct uart_framed_message *message)
++{
++	struct tty_ldisc *ld;
++	int ret;
++
++	ld = tty_ldisc_ref_wait(tty);
++	if (!ld)
++		return -EIO;
++	if (ld->ops->num != N_TTY) {
++		tty_ldisc_deref(ld);
++		return -EOPNOTSUPP;
++	}
++
++	ret = tty_write_lock(tty, false);
++	if (!ret) {
++		/* Copy the payload only once this request owns the writer queue. */
++		ret = uart_framed_copy_transfers(message);
++		if (!ret)
++			ret = uart_framed_run(tty, message);
++		tty_write_unlock(tty);
++	}
++	tty_ldisc_deref(ld);
++
++	return ret;
++}
++
++static int uart_write_framed_message(struct tty_struct *tty,
++				     struct serial_ioc_message __user *user)
++{
++	struct uart_framed_message message = {};
++	int ret;
++
++	ret = uart_framed_copy_header(user, &message.header);
++	if (ret)
++		return ret;
++
++	ret = L_TOSTOP(tty) ? tty_check_change(tty) : 0;
++	if (!ret)
++		ret = uart_framed_write(tty, &message);
++	if (copy_to_user(user, &message.header, sizeof(message.header)))
++		ret = -EFAULT;
++	uart_framed_message_free(&message);
++
++	return ret;
++}
++
+ /**
+  * uart_get_lsr_info - get line status register info
+  * @tty: tty associated with the UART
+@@ -1598,6 +2169,10 @@ uart_ioctl(struct tty_struct *tty, unsigned int cmd, unsigned long arg)
  
- #define TIOCSERCONFIG	_IO('T', 83)
- #define TIOCSERGWILD	_IOR('T', 84,  int)
-diff --git a/include/uapi/asm-generic/ioctls.h b/include/uapi/asm-generic/ioctls.h
-index cdc9f4ca8c27..0e665b5f7ff8 100644
---- a/include/uapi/asm-generic/ioctls.h
-+++ b/include/uapi/asm-generic/ioctls.h
-@@ -81,6 +81,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 	if (tty_io_error(tty))
+ 		return -EIO;
++	if (cmd == TIOCGSERMSGCAPS)
++		return uart_get_framed_caps(state, uarg);
++	if (cmd == TIOCSERWRITEMSG)
++		return uart_write_framed_message(tty, uarg);
  
- #define FIONCLEX	0x5450
- #define FIOCLEX		0x5451
-diff --git a/include/uapi/linux/serial.h b/include/uapi/linux/serial.h
-index e6f61538fc28..d80260883d6e 100644
---- a/include/uapi/linux/serial.h
-+++ b/include/uapi/linux/serial.h
-@@ -187,4 +187,50 @@ struct serial_iso7816 {
- 	__u32	reserved[5];
+ 	/* This should only be used when the hardware is present. */
+ 	if (cmd == TIOCMIWAIT)
+diff --git a/drivers/tty/tty.h b/drivers/tty/tty.h
+index 93cf5ef1e857..12fce6e93f3f 100644
+--- a/drivers/tty/tty.h
++++ b/drivers/tty/tty.h
+@@ -64,11 +64,8 @@ int tty_ldisc_lock(struct tty_struct *tty, unsigned long timeout);
+ void tty_ldisc_unlock(struct tty_struct *tty);
+ 
+ int __tty_check_change(struct tty_struct *tty, int sig);
+-int tty_check_change(struct tty_struct *tty);
+ void __stop_tty(struct tty_struct *tty);
+ void __start_tty(struct tty_struct *tty);
+-void tty_write_unlock(struct tty_struct *tty);
+-int tty_write_lock(struct tty_struct *tty, bool ndelay);
+ void tty_vhangup_session(struct tty_struct *tty);
+ void tty_open_proc_set_tty(struct file *filp, struct tty_struct *tty);
+ int tty_signal_session_leader(struct tty_struct *tty, int exit_session);
+diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
+index 150052f6d9db..43a0cd5734d4 100644
+--- a/drivers/tty/tty_io.c
++++ b/drivers/tty/tty_io.c
+@@ -935,6 +935,7 @@ void tty_write_unlock(struct tty_struct *tty)
+ 	mutex_unlock(&tty->atomic_write_lock);
+ 	wake_up_interruptible_poll(&tty->write_wait, EPOLLOUT);
+ }
++EXPORT_SYMBOL_GPL(tty_write_unlock);
+ 
+ int tty_write_lock(struct tty_struct *tty, bool ndelay)
+ {
+@@ -946,6 +947,7 @@ int tty_write_lock(struct tty_struct *tty, bool ndelay)
+ 	}
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(tty_write_lock);
+ 
+ /*
+  * Split writes up in sane blocksizes to avoid
+@@ -2926,6 +2928,8 @@ static long tty_compat_ioctl(struct file *file, unsigned int cmd,
+ #endif
+ 	case TIOCGSOFTCAR:
+ 	case TIOCSSOFTCAR:
++	case TIOCGSERMSGCAPS:
++	case TIOCSERWRITEMSG:
+ 
+ 	case PPPIOCGCHAN:
+ 	case PPPIOCGUNIT:
+diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
+index ca8d009e5c36..371bf1814bae 100644
+--- a/include/linux/serial_core.h
++++ b/include/linux/serial_core.h
+@@ -11,6 +11,7 @@
+ #include <linux/compiler.h>
+ #include <linux/console.h>
+ #include <linux/interrupt.h>
++#include <linux/ktime.h>
+ #include <linux/lockdep.h>
+ #include <linux/printk.h>
+ #include <linux/spinlock.h>
+@@ -50,6 +51,41 @@ struct gpio_desc;
+  *	Interrupts: caller dependent.
+  *	This call must not sleep
+  *
++ * @write_frame: ``int ()(struct uart_port *port, const u8 *buf, size_t len,
++ *			     ktime_t *start)``
++ *
++ *	Queue the complete frame @buf to the empty transmitter so that it goes
++ *	out without idle gaps between characters, or return an error without
++ *	writing any byte. Serial core has stopped ordinary transmission. Set
++ *	@start to a time no earlier than submission of the first byte, or leave
++ *	it zero to make serial core use the observed transmitter-empty time.
++ *
++ *	Locking: @port->lock taken.
++ *	Interrupts: locally disabled.
++ *	This call must not sleep
++ *
++ * @prepare_frame: ``int ()(struct uart_port *port)``
++ *
++ *	Assert RS-485 direction control for the next @write_frame; serial core
++ *	then waits @port->rs485.delay_rts_before_send. Return -EAGAIN while an
++ *	earlier transmission is still releasing the line. Errors must leave
++ *	the hardware unchanged. Required for framed transmit with RS-485.
++ *
++ *	Locking: @port->state->port.mutex taken, @port->lock not taken.
++ *	Interrupts: enabled.
++ *	This call may sleep
++ *
++ * @finish_frame: ``int ()(struct uart_port *port)``
++ *
++ *	Release the direction control asserted by @prepare_frame. For a sent
++ *	frame, serial core first observes transmitter-empty and waits
++ *	@port->rs485.delay_rts_after_send; it does not call this operation if
++ *	transmitter-empty is never observed. Required with @prepare_frame.
++ *
++ *	Locking: @port->state->port.mutex taken, @port->lock not taken.
++ *	Interrupts: enabled.
++ *	This call may sleep
++ *
+  * @set_mctrl: ``void ()(struct uart_port *port, unsigned int mctrl)``
+  *
+  *	This function sets the modem control lines for @port to the state
+@@ -374,6 +410,10 @@ struct gpio_desc;
+  */
+ struct uart_ops {
+ 	unsigned int	(*tx_empty)(struct uart_port *);
++	int		(*write_frame)(struct uart_port *port, const u8 *buf,
++				       size_t len, ktime_t *start);
++	int		(*prepare_frame)(struct uart_port *port);
++	int		(*finish_frame)(struct uart_port *port);
+ 	void		(*set_mctrl)(struct uart_port *, unsigned int mctrl);
+ 	unsigned int	(*get_mctrl)(struct uart_port *);
+ 	void		(*stop_tx)(struct uart_port *);
+@@ -574,6 +614,7 @@ struct uart_port {
+ 	bool			cons_flow;		/* user specified console flow control */
+ 	unsigned int		mctrl;			/* current modem ctrl settings */
+ 	unsigned int		frame_time;		/* frame timing in ns */
++	unsigned int		framed_tx_max;		/* maximum atomic TX frame */
+ 	unsigned int		type;			/* port type */
+ 	const struct uart_ops	*ops;
+ 	unsigned int		custom_divisor;
+@@ -599,6 +640,8 @@ struct uart_port {
+ 	struct gpio_desc	*rs485_term_gpio;	/* enable RS485 bus termination */
+ 	struct gpio_desc	*rs485_rx_during_tx_gpio; /* Output GPIO that sets the state of RS485 RX during TX */
+ 	struct serial_iso7816   iso7816;
++	bool			framed_tx_active;	/* protected by port lock */
++	unsigned char		framed_tx_x_char;	/* deferred priority char */
+ 	void			*private_data;		/* generic platform data pointer */
  };
  
-+/*
-+ * Serial framed transmit message interface.
-+ *
-+ * A transfer describes one complete, opaque frame.  Drivers advertising this
-+ * interface guarantee that the frame can be queued to hardware without an
-+ * additional idle gap between its characters.  Timing values are in
-+ * nanoseconds.
-+ */
-+#define SERIAL_MSG_ABI_VERSION	1
+@@ -1148,6 +1191,9 @@ int uart_resume_port(struct uart_driver *reg, struct uart_port *port);
+ static inline int uart_tx_stopped(struct uart_port *port)
+ {
+ 	struct tty_struct *tty = port->state->port.tty;
 +
-+/* serial_ioc_message_caps.flags */
-+#define SERIAL_MSG_CAP_RS485	_BITUL(0)
-+
-+struct serial_ioc_transfer {
-+	__aligned_u64	tx_buf;
-+	__u32		len;
-+	__u32		flags;
-+	__aligned_u64	guard_ns;
-+	__aligned_u64	min_interval_ns;
-+	__aligned_u64	reserved[2];
-+};
-+
-+struct serial_ioc_message {
-+	__u32		version;
-+	__u32		flags;
-+	__aligned_u64	transfers;
-+	__u32		transfer_count;
-+	__u32		completed_transfers;
-+	__aligned_u64	completed_bytes;
-+	__aligned_u64	initial_guard_ns;
-+	__aligned_u64	timeout_ns;
-+	__aligned_u64	reserved[4];
-+};
-+
-+struct serial_ioc_message_caps {
-+	__u32		version;
-+	__u32		flags;
-+	__u32		max_transfers;
-+	__u32		max_frame_bytes;
-+	__aligned_u64	max_message_bytes;
-+	__aligned_u64	max_guard_ns;
-+	__aligned_u64	max_interval_ns;
-+	__aligned_u64	max_timeout_ns;
-+	__aligned_u64	reserved[3];
-+};
-+
- #endif /* _UAPI_LINUX_SERIAL_H */
++	if (READ_ONCE(port->framed_tx_active))
++		return 1;
+ 	if ((tty && tty->flow.stopped) || port->hw_stopped)
+ 		return 1;
+ 	return 0;
+diff --git a/include/linux/tty.h b/include/linux/tty.h
+index 833bb7b97ceb..d4521798deae 100644
+--- a/include/linux/tty.h
++++ b/include/linux/tty.h
+@@ -403,6 +403,9 @@ static inline struct tty_struct *tty_kref_get(struct tty_struct *tty)
+ 
+ const char *tty_driver_name(const struct tty_struct *tty);
+ void tty_wait_until_sent(struct tty_struct *tty, long timeout);
++int tty_check_change(struct tty_struct *tty);
++int tty_write_lock(struct tty_struct *tty, bool ndelay);
++void tty_write_unlock(struct tty_struct *tty);
+ void stop_tty(struct tty_struct *tty);
+ void start_tty(struct tty_struct *tty);
+ void tty_write_message(struct tty_struct *tty, char *msg);
 
 -- 
 2.53.0
