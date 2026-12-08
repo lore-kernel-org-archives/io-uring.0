@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752586;
-	b=tR+xYsS4axMEQCYj9Fl6w+C33+Bp4QIcjSIbVUmwHoAtF3LmsQL0pXCldbfx/xPG2DKe
-	 Cvu+wDBdkLIG5qBwjIJWIFyBingVztGAw/E77yzOFsK6RQwzAGcgzwTn9Xj0eiO1tf8BX
-	 QLyaWolh4gC49nvX+pT2sQgdkQHxIxU5MOPiH7ebiDkdXFZRPhnpwnXQiRVXYKyem2VYZ
-	 4GmgGwrdwoUCw3/wVQK0Nws7MA1MMx0A45NsWp6f+a7k4IM1RrAOw0AYXahS8rBbcRGtp
-	 HnLed09enmA3qbAp/U/EOTTFdfO1N42KsPIWaRmBltPEnOBQY67HJ8LbBzmZm6TqEzQ==
+	t=1796752582;
+	b=KuYSwSGLgMj++hEJSYBC1E4WBzNncASnD7EqrUR4qaCnU6STQ0NT/6vnho3P1GZBBoKU
+	 fhHpT12z1wJCR8QoTGBn13reUHUC8NwSfUlF1BRA3Av6yTWmb+2JZaZiKPHC6amE6YbFK
+	 XvcKFlfsOEksby6oKoIlYGjMXemH6gfrcMQdSc8RcQzYdGFbmpoT55EcZnq17wkN2HuwG
+	 BObA+UuB0YHD9WRLFH1g639gGjuF7+/wmoM747hlbfBq/ablcNzqqI9FFM7gYxlAgdlAZ
+	 axey6F9o3p9h2TgL1iObjEive74ZqPYPaD8jNvSw5dRZTv6YMnN4joCame44lnmldag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752582;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=jEut2o9GOGMFEW4rYwrCh+1yZ78ixOLn5Lsvcjm9Fbw=;
-	b=LoHxG4F9U1JvT8d3cX0l8g2lxyfcbk0sy/ounnHD/QH6QprZ1BCYfxE40CkNJ+f35vZa
-	 FTDQtvk1l0rTeaZozTETIFtYzM+iSg6ZM+625yi/x6jVCPM3buDIrDWK5Lw6EC13/kajO
-	 Lrh3hkC4tx14jiBUiCL2Mwv+wS0gVg6TlGr+DjWWyVKtDBsm5XnvotuO4cYmEOBj37cam
-	 TJQH4Va+3hnzWBE/jBXYCRq4N2f5yHi/LcM5rs5olritHlpFl/pCU9R9FFujXPYvR9lSj
-	 efZQlNiIC4rFnwm9s6oUXkaUOpSA0l+rN3McO/U0ZaiXvtC12YdWCbktQjWauMBoSKg==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=op41ULwUdfZyAN6AaOnObv269Vn22WO2cR6ZQLUuujs=;
+	b=C5V6JMpoZJm0cFsyIx3tvIcKDbLt3NC1tanrNDq+ACgVMNnTS4gmagXCp0whTx/ecSx7
+	 4/Xq8O9EUH2lpw7PpWhxjDqjKbCP70UDxLsW/bHEM6r0r9Gvw9HCV23mHFzhKyBn9rEr8
+	 D9uhyNfXNP/OmSUPQZzU8roqQpg71MDvFILv+W8Ct6FWrTIOC7CrAAREtyO6ysCskIzUW
+	 IghE9B5dmia8AE2DD/6gwBGbf7ItScfPyPr4Fd5pwL+1g0AEnGiIuH0yQ9edrSzuC6g3n
+	 sBjw1Ru1wL//Jh4249/ReOIqUywrVD0cozbHipRWpr0E3w8YCIfIsvOMWCnYOABHXNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HJN1yV9o;
-	arc=none smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eQ5A9qyq;
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78DC760A2604
-	for <io-uring@vger.kernel.org>; Tue,  8 Dec 2026 17:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78DC760A2604
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 229F8606A32D
+	for <io-uring@vger.kernel.org>; Tue,  8 Dec 2026 17:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 229F8606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HJN1yV9o
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-71aea92f666so2769226eaf.2
-        for <io-uring@vger.kernel.org>; Tue, 08 Dec 2026 09:56:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eQ5A9qyq
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-8629fc8ad64so65324a34.1
+        for <io-uring@vger.kernel.org>; Tue, 08 Dec 2026 09:56:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796752585; x=1797357385; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jEut2o9GOGMFEW4rYwrCh+1yZ78ixOLn5Lsvcjm9Fbw=;
-        b=HJN1yV9og/VYKVbrP7e1AZEnzeMg4WrQeRWDoWUIv36+Ig025lKi25Kmv31u4Vnos7
-         +hXFrEwSY6z9+FQ573jLpPyTIKnrhOW9z9ygjYCoreHsx8rcToxuctaz4GWLmSVHtsm9
-         /sKR/tYnR8Qyqz6iE4b79ILxGb8DMycI0H1XC+mm8cuJgKd+d9iVzvrrPeCip9+vauy/
-         /oScEKOVLpWc3fgnl1Q7hiR0gpm47Ztr4QDkCxmsgSShErs1JhUBmXdpaL7cARpBsi+K
-         A3nwpbrUBcJyN+193PBZwc0LCCKtNqTLP107V5z3aGtHqPXZdNrYP+2m5kdu10ier5nI
-         aCkg==
+        d=gmail.com; s=20260707; t=1796752581; x=1797357381; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=op41ULwUdfZyAN6AaOnObv269Vn22WO2cR6ZQLUuujs=;
+        b=eQ5A9qyqCVXQONg1UtcWKh8dretOgs26Xt+27zmikEQQeTJFq1hTMeUeBrhlSitYeU
+         yAWNWOJKMqDAxFlSh85ZsCUqk3gdFw8/N5Qupi+SBsFCbzckNuOOLyMrn2d/40N0dn/S
+         FxiVNI5qC1UDGz9+dihZBkLAnSPuM5NTBLeuhdntM+KuDj1gh/K/c43gK0mL/jD4wQd2
+         S4xU0IYporjCKdXr1rRB0XCLoLETkBcNUomQaE1379fiJAppMb3oW41og8a4DLCoOwC5
+         Wl8nc6HVJBLScp7VXg9tHuE25rn9PjpZl1irsdnD8fBISGHBFaKhuo33ZRoOtOZRqqFP
+         9D+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796752585; x=1797357385;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jEut2o9GOGMFEW4rYwrCh+1yZ78ixOLn5Lsvcjm9Fbw=;
-        b=CEB5oumyRN/mtXeFdOt/YsrrhcSjrCLmBYSlszOt0yUzi/RFFUw+dGr345REWQGUyv
-         7gegRd6hGnFwZaAP67fs4QuMyxzkxOAMMOLOGfKZeXvulK5Q3ev70q5R3sx7GLpzeYVN
-         FjmODGYogeq1l1JHmmYLNjAjjvkOaccYZfJDjjaxkrv4OFFyat0vklOS+IoeryDVZ9tu
-         /r0FFHJE6WSmQAln5toRgvBO272vgtBSborll/P9NyLgiC2V+Th/yjhwXbV4r/9ZSMGJ
-         /OFCvNEuiozKETPbycx0pPzYXDhhJuTL5S1Xi2pVSpRtUNRO6VNyTxezVw5SEvjDmR58
-         mqAg==
-X-Forwarded-Encrypted: i=1; AL+hErGhbiLnwKXjmfS2LLSBcY9pZFHZtQNXJtziYGLZZYGSAKr5NxuU6S58uripRx87/Eio2rRUA/QZ8Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z96OpA62WFTCXIeDZkrPxm62rgyfhfE6lzgWjCGVpn3G3Br29+C
-	0k0Leq3RCcKrQ4LDjaJVZi/h2ElA31VMUZTvH+bF8ANUX51r9LdJU3zv
-X-Gm-Gg: AZFdTZfyTNSQQ+9MKZSewBOiklWRB3Th2Ayiyni3DNRDBVjAbuCAfjoLxmhgWgJh1In
-	vZjmiWnjnAxvXvmtVBIzRJeP2Vob+h69GMx9LsIGIgSPSHecLCitdHZSWA7IkccGN/2v4BxqO8m
-	UTYbYGG3aw6gI6TdHWzKvxExw1WO9MjAJvmA+9EfzQtYxGQdhA1eioRGlZTFkUCz+/vzKt82+OY
-	zXNmiC9CA/9P0neFP1Hm/r56zuaYVjfuqvDhuIKb3xKBAHXx6E34cs/8zRBFkIGzg7vnV0CMcu2
-	I/uw0y1VffTV2JXzKROWbtg20DQ1Voz/B6qJQ6UCKQHE+B5VaSVa9UkdoczuvRXaC9a6/jC4vsr
-	EBjYF+i6ez7FDMvRFTkICKcT+FRB69dJIn6OECgpvTYRbcWNjmThw/k9o39Ic0IutCqHvmvBf1+
-	mMPnM6n4zKpwkNlfwZW0UpDxPmtzl+82Z5BE3HpSPWEmSinHOR5IH5yNXb49Qe72OTD3wAQFuhX
-	t/HWXsdJGw8b61aI54dEYbFxoFd/KimZ/CEn1xRFIePePG/vL8bzqCPSrFiNAEvc1AAaXNS9ywV
-	FYp/UJ2+dQMPHNJg8uxLgTkQPx3Afi3Bkdaji/1rJfjInl12TKetm0yGx/CI98LaJwaG9c3pJPN
-	i71d1PcydE17hbdaA52QGoTUaq7zdRXWGLhgf9OBSQeREJ/WtfTx0LB9QX7EGzu2DTnw2d/W1bV
-	yQX/uXWNQ5gAmVJsws2Rv8k0Pws9C9vJpCDoWh6mxzBe5o+QuYchtxDJw=
-X-Received: by 2002:a05:6820:83d1:20b0:71b:7fd0:cb39 with SMTP id 006d021491bc7-71c29b89bb8mr201562eaf.17.1796752585365;
-        Tue, 08 Dec 2026 09:56:25 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796752581; x=1797357381;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=op41ULwUdfZyAN6AaOnObv269Vn22WO2cR6ZQLUuujs=;
+        b=YzAFKvwMcvxmBZNDrzrfWTc9ubdZDiNmTrwNdrRd8cvuwFM+bSTIyZme2R0SwURwXZ
+         kgqQzNiVLxdUcAjSzhFOGSG5n8nCrbu8K6KBOa1zY3lGP5QClsNDxYLjiI9lRQGSaZL/
+         bl8qxxbcsjKSc2WWeaLsOrT7qR0PV8h/D/Ld7AgnTw2ur+gZ1RgZRwQ4Uo9caicaaUg0
+         0lOcT0xTwysnfmEK2Uky5y90qiPVOMnHFWrCIWMfhOPf5LL5ofYNCpe6hPnXuRGaUlCl
+         cbYy07mjPa+FBP62fIiMzVdKpRHyLKujH8xwuDvrV35g+bh620o60lzcZxq+IpuSzCzJ
+         2WGw==
+X-Forwarded-Encrypted: i=1; AL+hErHofbNM6ovrpP3yihP0mEUKF4hqZsw86QTamMTekERHH6aPtqKkorRF7oDcWGO+GlOR6X2EYUKl/g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+SVMELFUHOI09St6mJF/PJ2gX2VHdLFZvG1ZU35WMxq+l/6uou
+	XboOJo5xSIgR+JzyUM6Il3vRdb7XoQZo8GbTJNsD4un+S1+Y+/NJgp54
+X-Gm-Gg: AZFdTZdDb6GybztbeRxSRQFRqVseFKn654/EHoPts2aWQPNqVY3f0lqY2tx7EryXxIc
+	Dm0HZjRVzK+dKAgEbrVodQ+qlFzQbJupTQ3r4IkNnxuvK3CMnSgXsuNF/so2MuSaiAMTaN6TWUr
+	zjQOHRnyUbtSO92gcfn98P2a5w3UYyq6hQijwx5X92SebK8foc5fYw9ob1MAb6RJprV/zuLK+fR
+	BNOJ2/Ekv/GWjv1Y/W+6T516vZzYpYd9r+LcNQfB+Pj05J4cIREJRiMIus8yXxPYgd5GsJvbfUn
+	W3PSKXDjYVWvPYQyURg8Bm1o03i8dfbu28KD4N/Gj7H4Xvwwv7Dw+RZfVygFWsZ7I4K66dqOL3m
+	ALMmjPVmvG9koglGsEgKjGVq1OLwCbTso/GDROQAa1Ifu6LxAO+nNST4k68MHwFa/Hk0WqVHdj/
+	zQ2gBOO7JQPjsobZkioSlbqSBeypjHjhWMLPBZsn3hxLfyTz4lJZP6zI8M59PlWwt51GqkpBi00
+	95zFfYR+DYBsgt3JHfQ/s31RoAU1ne1/BHZu1ZacstNFLbeKW8Dl7atdczbyo6bQMicW7ZztTp9
+	G8vNKeSqNpmgvEw0OMivwv3pSkdNQk02Iz7KkoTw/4IEw+V2iQqLKVRt5iCkKLM0jIgJSfTaidr
+	kuqa5pxour9Gv2CWFMbOgOiKfLuf0MeeezriIsmYIELFXmBOBfnlZqqLbZRgHlDhTVfHs3FZHhs
+	tnqn1MWCoYNU2Zx9rBFKvb8r2MynaVpjPcmT2PVQz2jLdorLULJ3CZPi0sOnct7A4wULdKLeKcO
+	al8
+X-Received: by 2002:a05:6830:4ac3:b0:829:9992:20f0 with SMTP id 46e09a7af769-8643c4abffcmr49474a34.28.1796752581079;
+        Tue, 08 Dec 2026 09:56:21 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f835374esm13974647a34.25.2026.12.08.09.56.24
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f835374esm13974647a34.25.2026.12.08.09.56.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:56:25 -0800 (PST)
+        Tue, 08 Dec 2026 09:56:20 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 08 Dec 2026 10:56:11 -0700
-Subject: [PATCH 5/7] serial: 8250: transmit complete frames with DMA
+Subject: [PATCH 0/7] serial: add atomic framed transmit with 8250 DMA and
+ io_uring
+Date: Tue, 08 Dec 2026 10:56:06 -0700
+Message-Id: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -95,9 +97,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-submit-serial-framed-tx-v1-v1-5-07c7754dbdee@gmail.com>
-References: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
-In-Reply-To: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqFMAxA0a1Ixi9gI2hxK/IGtUaN+KOtIoh7t
+ +rwDO49wbMT9lAmJzjexcsyR6hfArY3c8coTTRQSnmqSaHf6kkCPpkZsXVm4gbDgbtCzTqriQp
+ SNoc4WB23crzz6v851gPb8Bzhum63qugufgAAAA==
+X-Change-ID: 20260821-submit-serial-framed-tx-v1-8e83b22721c6
 To: Arnd Bergmann <arnd@arndb.de>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jiri Slaby <jirislaby@kernel.org>, 
@@ -109,251 +112,96 @@ Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-FIFO prefill limits framed transmission to the FIFO depth. DMA-capable
-ports can preserve the same no-refill guarantee for larger frames when one
-DMA transaction covers the complete transfer.
+Some UART protocols use idle time as an in-band frame delimiter. They need
+each frame to remain contiguous on the wire, with each guard interval
+beginning only after the transmitter becomes physically empty.
 
-Allocate a dedicated coherent frame buffer when a front end opts in to
-framed transmission and generic 8250 DMA starts successfully. Do not use
-the ordinary TTY transmit ring because writers may fill it while a framed
-message owns the hardware.
+Existing interfaces cannot express that operation. write() boundaries are
+lost below the TTY layer, tcdrain() does not reserve the port through the
+following delay, and N_HDLC packets may still be split into partial driver
+writes and scheduler-dependent FIFO refills. A 2008 discussion considered
+a global inter-character delay instead [0].
 
-Submit each frame with one dmaengine_prep_slave_single() descriptor. Its
-completion callback only retires the DMA state; it cannot advance or
-restart ordinary output. Do not report TEMT while that transfer remains
-active.
+This series adds a transmit-only interface for an ordered array of opaque
+frames. TIOCGSERMSGCAPS reports port limits, and TIOCSERWRITEMSG submits a
+message either as an ioctl or as the cmd_op of an IORING_OP_URING_CMD.
+Each frame has a post-TEMT guard and an optional minimum start-to-boundary
+interval.
 
-DMAengine does not expose when the first byte reaches the UART after
-issue_pending(). Leave the frame-start reference unset on this path, so
-serial core conservatively measures minimum intervals from observed TEMT
-instead of allowing DMA setup latency to shorten them.
+Serial core copies and validates the fixed header before queueing. Once
+the request reaches the head of the TTY writer queue, it copies and
+validates every descriptor and payload before taking ownership of the
+UART. It serializes against ordinary writers and termios changes, drains
+existing output to TEMT, and defers normal output and priority
+characters. Progress is reported only at safe frame boundaries. If
+physical completion cannot be established, output remains blocked until
+the port is closed and reopened.
 
-Raise the runtime frame limit to the smaller of UART_XMIT_SIZE and the DMA
-segment limit, and restore the FIFO/PIO limit when DMA is released. Frames
-which the DMA buffer cannot take, including every frame when the optional
-allocation fails, still use the FIFO-sized PIO path.
+The io_uring command applies TOSTOP job control on its nonblocking issue,
+then runs the ioctl path from an io-wq worker. Cancellation and ring
+teardown interrupt the worker as a signal would: the message stops before
+its next frame and reports its progress, and a frame which has started
+always reaches its boundary first.
+
+Drivers opt in with a write_frame() operation that commits one complete
+frame without a scheduler-dependent refill. Optional callbacks bracket
+standard Linux RS-485 direction handling.
+
+The 8250 implementation provides a FIFO-sized PIO path and a DMA path. DMA
+uses a dedicated coherent buffer and one descriptor for the complete frame;
+its completion callback cannot consume or restart ordinary TTY output. The
+runtime frame limit grows to the smaller of UART_XMIT_SIZE and the DMA
+segment limit. Ordinary TX DMA drains before framed ownership and resumes
+afterward, while RX DMA remains active. Standard DesignWare ports opt in
+when their FIFO and THRE/TEMT behavior are known.
+
+The initial interface requires N_TTY and rejects console use, ISO 7816,
+software flow control, RTS/CTS flow control, and RS-485 address-bit mode.
+Standard Linux RS-485 is available only when the driver advertises
+support. For Modbus RTU, userspace supplies one complete ADU, including
+its CRC, as a frame and requests at least t3.5 as the guard; receive
+framing, response timeouts, and retries remain in userspace.
+
+[0] https://lore.kernel.org/linux-serial/200802181336.26328.rgetz@blackfin.uclinux.org/
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/serial/8250/8250.h      | 13 +++++
- drivers/tty/serial/8250/8250_dma.c  | 95 ++++++++++++++++++++++++++++++++++++-
- drivers/tty/serial/8250/8250_port.c | 10 +++-
- 3 files changed, 115 insertions(+), 3 deletions(-)
+James Hilliard (7):
+      uapi: serial: define framed transmit message ioctls
+      serial: core: add atomic framed transmit execution
+      serial: 8250: implement contiguous framed transmit
+      serial: 8250_dw: enable framed transmit on standard ports
+      serial: 8250: transmit complete frames with DMA
+      tty: forward io_uring commands to drivers
+      serial: core: submit framed messages with io_uring
 
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index 6225027ed7b4..91098e891c7f 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -39,14 +39,18 @@ struct uart_8250_dma {
- 	/* DMA address of the buffer in memory */
- 	dma_addr_t		rx_addr;
- 	dma_addr_t		tx_addr;
-+	dma_addr_t		framed_tx_addr;
- 
- 	dma_cookie_t		rx_cookie;
- 	dma_cookie_t		tx_cookie;
- 
- 	void			*rx_buf;
-+	void			*framed_tx_buf;
- 
- 	size_t			rx_size;
- 	size_t			tx_size;
-+	size_t			framed_tx_size;
-+	unsigned int		framed_tx_pio_max;
- 
- 	unsigned char		tx_running;
- 	unsigned char		tx_err;
-@@ -366,6 +370,8 @@ static inline int is_omap1510_8250(struct uart_8250_port *pt)
- 
- #ifdef CONFIG_SERIAL_8250_DMA
- extern int serial8250_tx_dma(struct uart_8250_port *);
-+int serial8250_tx_dma_frame(struct uart_8250_port *p, const u8 *buf,
-+			    size_t len, ktime_t *start);
- extern void serial8250_tx_dma_flush(struct uart_8250_port *);
- extern int serial8250_rx_dma(struct uart_8250_port *);
- extern void serial8250_rx_dma_flush(struct uart_8250_port *);
-@@ -419,6 +425,13 @@ static inline int serial8250_tx_dma(struct uart_8250_port *p)
- {
- 	return -1;
- }
-+
-+static inline int serial8250_tx_dma_frame(struct uart_8250_port *p,
-+					  const u8 *buf, size_t len,
-+					  ktime_t *start)
-+{
-+	return -EOPNOTSUPP;
-+}
- static inline void serial8250_tx_dma_flush(struct uart_8250_port *p) { }
- static inline int serial8250_rx_dma(struct uart_8250_port *p)
- {
-diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index 1da605cc8601..9b652a63943d 100644
---- a/drivers/tty/serial/8250/8250_dma.c
-+++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -4,13 +4,26 @@
-  *
-  * Copyright (C) 2013 Intel Corporation
-  */
-+#include <linux/dma-mapping.h>
-+#include <linux/serial_reg.h>
-+#include <linux/string.h>
- #include <linux/tty.h>
- #include <linux/tty_flip.h>
--#include <linux/serial_reg.h>
--#include <linux/dma-mapping.h>
- 
- #include "8250.h"
- 
-+static void __dma_tx_frame_complete(void *param)
-+{
-+	struct uart_8250_port *p = param;
-+	struct uart_8250_dma *dma = p->dma;
-+	unsigned long flags;
-+
-+	uart_port_lock_irqsave(&p->port, &flags);
-+	dma->tx_size = 0;
-+	dma->tx_running = 0;
-+	uart_port_unlock_irqrestore(&p->port, flags);
-+}
-+
- static void __dma_tx_complete(void *param)
- {
- 	struct uart_8250_port	*p = param;
-@@ -149,6 +162,54 @@ int serial8250_tx_dma(struct uart_8250_port *p)
- 	return ret;
- }
- 
-+int serial8250_tx_dma_frame(struct uart_8250_port *p, const u8 *buf,
-+			    size_t len, ktime_t *start)
-+{
-+	struct uart_8250_dma *dma = p->dma;
-+	struct dma_async_tx_descriptor *desc;
-+	dma_cookie_t cookie;
-+
-+	lockdep_assert_held_once(&p->port.lock);
-+
-+	if (!dma || !dma->txchan || !dma->framed_tx_buf ||
-+	    len > dma->framed_tx_size)
-+		return -EOPNOTSUPP;
-+	if (dma->tx_running)
-+		return -EBUSY;
-+
-+	memcpy(dma->framed_tx_buf, buf, len);
-+	dma->tx_size = len;
-+	serial8250_do_prepare_tx_dma(p);
-+
-+	/* One descriptor owns the complete frame; no callback refills it. */
-+	desc = dmaengine_prep_slave_single(dma->txchan, dma->framed_tx_addr,
-+					   len, DMA_MEM_TO_DEV,
-+					   DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
-+	if (!desc)
-+		goto err;
-+
-+	desc->callback = __dma_tx_frame_complete;
-+	desc->callback_param = p;
-+	cookie = dmaengine_submit(desc);
-+	if (dma_submit_error(cookie))
-+		goto err;
-+
-+	dma->tx_cookie = cookie;
-+	dma->tx_running = 1;
-+	dma->tx_err = 0;
-+	p->port.icount.tx += len;
-+	dma_async_issue_pending(dma->txchan);
-+	/* DMAengine does not report when the first byte reaches the UART. */
-+	*start = 0;
-+
-+	return 0;
-+
-+err:
-+	dma->tx_size = 0;
-+	dma->tx_err = 1;
-+	return -EBUSY;
-+}
-+
- void serial8250_tx_dma_flush(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma *dma = p->dma;
-@@ -308,6 +369,27 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 		goto err;
- 	}
- 
-+	/*
-+	 * Ordinary writers may fill xmit_fifo while a framed message owns the
-+	 * transmitter, so a framed DMA transfer cannot borrow the xmit buffer.
-+	 * Allocate independent storage only for front ends which opted in to
-+	 * framed transmission. Failure leaves their FIFO-sized PIO path intact.
-+	 */
-+	if (p->port.framed_tx_max) {
-+		size_t size = min_t(size_t, UART_XMIT_SIZE,
-+				    dma_get_max_seg_size(tx_dev));
-+
-+		dma->framed_tx_buf = dma_alloc_coherent(tx_dev, size,
-+							&dma->framed_tx_addr,
-+							GFP_KERNEL);
-+		if (dma->framed_tx_buf) {
-+			dma->framed_tx_size = size;
-+			dma->framed_tx_pio_max = p->port.framed_tx_max;
-+			p->port.framed_tx_max =
-+				max_t(unsigned int, p->port.framed_tx_max, size);
-+		}
-+	}
-+
- 	dev_dbg_ratelimited(p->port.dev, "got both dma channels\n");
- 
- 	return 0;
-@@ -336,6 +418,15 @@ void serial8250_release_dma(struct uart_8250_port *p)
- 
- 	/* Release TX resources */
- 	dmaengine_terminate_sync(dma->txchan);
-+	if (dma->framed_tx_buf) {
-+		p->port.framed_tx_max = dma->framed_tx_pio_max;
-+		dma_free_coherent(dmaengine_get_dma_device(dma->txchan),
-+				  dma->framed_tx_size, dma->framed_tx_buf,
-+				  dma->framed_tx_addr);
-+		dma->framed_tx_buf = NULL;
-+		dma->framed_tx_size = 0;
-+		dma->framed_tx_pio_max = 0;
-+	}
- 	dma_unmap_single(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
- 			 UART_XMIT_SIZE, DMA_TO_DEVICE);
- 	dma_release_channel(dma->txchan);
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 0f7b0637d4b9..058042893d53 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -1914,6 +1914,7 @@ static int serial8250_write_frame(struct uart_port *port, const u8 *buf,
- 	struct uart_8250_port *up = up_to_u8250p(port);
- 	u16 lsr;
- 	size_t i;
-+	int ret;
- 
- 	lockdep_assert_held_once(&port->lock);
- 
-@@ -1924,7 +1925,7 @@ static int serial8250_write_frame(struct uart_port *port, const u8 *buf,
- 	    (up->bugs & UART_BUG_TXRACE) ||
- 	    (up->lcr & UART_LCR_SBC))
- 		return -EOPNOTSUPP;
--	if (!len || len > port->framed_tx_max || len > up->tx_loadsz)
-+	if (!len || len > port->framed_tx_max)
- 		return -EMSGSIZE;
- 	/* A configured TX DMA channel is safe only after its transfer drains. */
- 	if (serial8250_tx_dma_running(up) || port->x_char)
-@@ -1938,6 +1939,13 @@ static int serial8250_write_frame(struct uart_port *port, const u8 *buf,
- 	if (!uart_lsr_tx_empty(lsr))
- 		return -EBUSY;
- 
-+	/* Prefer DMA; frames that it cannot take are written to the FIFO. */
-+	ret = serial8250_tx_dma_frame(up, buf, len, start);
-+	if (ret != -EOPNOTSUPP)
-+		return ret;
-+	if (len > up->tx_loadsz)
-+		return -EMSGSIZE;
-+
- 	serial_out(up, UART_TX, buf[0]);
- 	*start = ktime_get();
- 	for (i = 1; i < len; i++)
+ arch/alpha/include/uapi/asm/ioctls.h   |   2 +
+ arch/mips/include/uapi/asm/ioctls.h    |   2 +
+ arch/parisc/include/uapi/asm/ioctls.h  |   2 +
+ arch/powerpc/include/uapi/asm/ioctls.h |   2 +
+ arch/sh/include/uapi/asm/ioctls.h      |   2 +
+ arch/sparc/include/uapi/asm/ioctls.h   |   2 +
+ arch/xtensa/include/uapi/asm/ioctls.h  |   2 +
+ drivers/tty/serial/8250/8250.h         |  13 +
+ drivers/tty/serial/8250/8250_core.c    |   1 +
+ drivers/tty/serial/8250/8250_dma.c     |  95 ++++-
+ drivers/tty/serial/8250/8250_dw.c      |  11 +
+ drivers/tty/serial/8250/8250_port.c    |  98 +++++
+ drivers/tty/serial/serial_core.c       | 630 ++++++++++++++++++++++++++++++++-
+ drivers/tty/tty.h                      |   3 -
+ drivers/tty/tty_io.c                   |  36 ++
+ include/linux/serial_core.h            |  46 +++
+ include/linux/tty.h                    |   3 +
+ include/linux/tty_driver.h             |  13 +
+ include/uapi/asm-generic/ioctls.h      |   2 +
+ include/uapi/linux/serial.h            |  49 +++
+ 20 files changed, 1001 insertions(+), 13 deletions(-)
+---
+base-commit: db526cdf196e184b39089ac5e7418d2bcf2e7868
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20260821-submit-serial-framed-tx-v1-8e83b22721c6
 
--- 
-2.53.0
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
