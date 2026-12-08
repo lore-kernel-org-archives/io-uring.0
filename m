@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.59
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733018;
-	b=F+IKLk7ENlgKY09Bsys7ayggj0YkE3wt5IQMJm8PWmwKrvtLSdkRbgotkOIgYPcvy1od
-	 FrzmddB9DTSKt9sjn1NIXmtQzK8jEsOYn0okhiquFlcLFEiWte6L3KhV8muOLr/o8zlW6
-	 G/KDEiaahsPNFA+6SZ+KliBJdxud+LfYtE3A3xz3+JYbTKvzeugachmGUVUQmn5ujPE+f
-	 P3QDDw/FfA6rZIelm31oHgHmSZzPQWF9HfITsSAYgfpnuQ9h3bkY8Vm/nk2mC08wqjSK/
-	 To/uDD93V/laXfvfmOnAbZ2L0u+DKoti6gpxloguiTv/v5YY8DB2VrqHt1WGZj+1+JQ==
+	t=1796733469;
+	b=wtIXPaQr0aG92NywqxtDp8wIyrOxZjK0dG4iBKiMO5FMhaP6jY41myGNL8OJUghaIxfD
+	 wJw+u3NohyUe9nw0HpuDKLNx2099zK3goEAtonaBrDUEI5/ODBSrGjiFwHfeAVr9/aNla
+	 2427JfB89vQ7TkeEPYQlVpFqC76e1wzfFbY+/Bv+on7qQaVxTnFBP9rgkmNrRk57jU3Y6
+	 SdfQ9GX9pKoi2g+herTAZTTeNVHnsU1CbrGCW6RDVxskRODiTbTEwBB4lBdBEoGpeZZu8
+	 Z1OHESo+83dSO3WUgu0Aj2nbUFnDrpbAwvKLdlu1xNCBc5fA2W5T8nHRjSVf0EKapNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733018;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=W4qqBCSbPyiu2uA4aX2LW7xKM4k2LqUtR45VDGD/gyw=;
-	b=WZ2JDoWcncS+4s+jnx/zxC0MDwS3hYYHc8YLSzR4bl8jK6RioPP9Ledj4Ru+aTxUu41S
-	 bsP390pZ0Cwz/6lKGNoZN8EZVM939n+OubpX7ppuN9Ods5jUV+SPiBokSCrlgdukT3y74
-	 j/rWxWVRvtJ7VN+9vBLSkbqk7AyQSY2BRCJOGtgMXxRStXGxAqZEkLHo0y0hNjhVST2Hw
-	 S3AG0p/DevtiHjvZ8oVaIhawVOsAluKy9oTmQqGmRWCLOAKXBFJLsp8L2rmayahrEUXDU
-	 IlMwWUo0ymmBYV56HP9LX/92Ku8JEpsJcSOAeMkw068ED4B5RmxWXlArpARNa42daew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733469;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BdFGPQ7mxctwVOyBXOAU/1dJdqtZGj/oeO2Q83Ed5ik=;
+	b=z/L+hjoKLQw8didzmnsOoZok7C5SwRq3xARfyqjkQ6wFv9uRKHJ/wo4gVcqsmidE5MGO
+	 3PS2Gg2C7qTFChCmWDYHsubL1/dlVTzucHWXULcn6B5q6KMxpLFnypDmQFW7fIQWNWeHa
+	 mkp2AqE8784nvs4+FeI5f7zEcTYabCRabgnFeWasYQWKPDt109d3P5AjBf/r4njq8YzDp
+	 qKQT2v2ozgGsVfJqljwlTXqDsiLI2laYR7VvdAT9/K6R+NjW7cra1Q0/V19ZFwQALlJRz
+	 SPig63kG9rmA2VoDPUTDsXZ0qIei3BPkDXT4zIQpCuI6BbKd+o4k9yMC3zpasqfKkpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QpaahNav;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jgojL5HY;
+	arc=none smtp.remote-ip=91.218.175.59
+Received: from mta0.migadu.com (out-59.mta0.migadu.com [91.218.175.59])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD143606A680;
-	Tue,  8 Dec 2026 12:30:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD143606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09CFE606A31D
+	for <io-uring@vger.kernel.org>; Tue,  8 Dec 2026 12:37:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09CFE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QpaahNav
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=W4
-	qqBCSbPyiu2uA4aX2LW7xKM4k2LqUtR45VDGD/gyw=; b=QpaahNav1KxmR78Cn7
-	2FGNxtbF0ozYXMmVc68WAPABcY1J0MK1Pkf5Jtdqvwkz6b7T3heJI4Ifb/GdKx+r
-	LKZ7hNWiPKqIZs7RQeoiW+nS/wt1Kfd4dcQSyjlGnfZP/3PC0BeFZbplV28fgOyX
-	+mrv81b0tTaQrGXso5mgmC6MY=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3n9NL+BdrSIkPNA--.9056S2;
-	Tue, 08 Dec 2026 20:30:04 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: axboe@kernel.dk
-Cc: io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] io_uring: restore fixed files when pipe setup fails
-Date: Tue,  8 Dec 2026 12:30:03 +0000
-Message-Id: <20261208123003.2067942-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jgojL5HY
+X-Envelope-To: io-uring@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=EuXR5vt+C0zfkGpnxWtI9X2smFc44ryn9qmSzdHdzNo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796733465; v=1; x=1797338265;
+ b=jgojL5HYA0TMcdfxYEraitKOeOqYu6Bz0Cn+ScMZHPPxGqmedlHDOElXzshb+LveTpBGCejL
+ A4Rr0Y4BcJOJoBk9Ub2WbruucbOZ2skvFfVw+Uf3rRcA/b6u+VkHofeiN3FCmrGdgYBKp5nCDPX
+ 7kUDROTIzuqXne56M76j84Oc=
+X-Envelope-To: io-uring@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 725fa6cce1589db0;
+	Tue, 08 Dec 2026 12:37:45 +0000
+X-Mizu-Trace-ID: 725fa6cce1589db0
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <893670e0-b2aa-4c1c-8478-5dc2d491e155@linux.dev>
+Date: Tue, 8 Dec 2026 20:37:41 +0800
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -59,143 +58,52 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, io-uring@vger.kernel.org,
+ Chris Mason <mason@kernel.org>, Caleb Sander Mateos
+ <csander@purestorage.com>, Josef Bacik <josef@toxicpanda.com>,
+ Hang Zhengyang <hang.zhengyang1010@gmail.com>, cuitao@kylinos.cn
+Subject: Re: [PATCH v2 2/2] io_uring: account the remaining per-object
+ allocations to memcg
+To: Jens Axboe <axboe@kernel.dk>
+References: <20261207083100.467469-1-cui.tao@linux.dev>
+ <20261207083100.467469-3-cui.tao@linux.dev>
+ <06f2f1a8-aa6a-4a5c-9529-05b0069b8331@kernel.dk>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <06f2f1a8-aa6a-4a5c-9529-05b0069b8331@kernel.dk>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3n9NL+BdrSIkPNA--.9056S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Ar17Kr48WFWUGryrGr1UGFg_yoW7tw17pr
-	4Yk345ta45KF47KFnxtayDXFyS93yfCrW5XFnrXr43Za13Xwn7KF4I9r1ruF1qqr4kC3ya
-	ywnYg34rWw15Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UZjjkUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0AzxAGsX+Ezq3wAA3Q
 
-Hello,
+Hello, Jens,
 
-When IORING_OP_PIPE targets two explicit fixed-file slots,
-__io_fixed_fd_install() may replace the files already in those slots. If
-copy_to_user() then fails, io_pipe_fixed() removes the new pipe endpoints
-but does not restore the previous resource nodes. The request completes
-with -EFAULT, and subsequent fixed-file operations on the replaced slots
-fail with -EBADF.
+在 2026/12/8 01:51, Jens Axboe 写道:
+> On 12/7/26 1:31 AM, Tao Cui wrote:
+>> diff --git a/io_uring/rsrc.c b/io_uring/rsrc.c
+>> index b51cdf8178fc..9b812549d3fd 100644
+>> --- a/io_uring/rsrc.c
+>> +++ b/io_uring/rsrc.c
+>> @@ -839,7 +839,8 @@ static bool io_coalesce_buffer(struct page ***pages, int *nr_pages,
+>>  	unsigned i, j;
+>>  
+>>  	/* Store head pages only*/
+>> -	new_array = kvmalloc_objs(struct page *, nr_folios);
+>> +	new_array = kvmalloc_objs(struct page *, nr_folios,
+>> +				  GFP_KERNEL_ACCOUNT);
+>>  	if (!new_array)
+>>  		return false;
+>>  
+> 
+> I think this one is a case of not even looking at the scope of the
+> function, this array literally lives for a single loop iteration, it's
+> not persistent. When you use an LLM to generate a patch or patches, at
+> least look over the output before sending it.
+> 
 
-This is reproducible by a single-threaded process. The lock is held across
-the copy_to_user() call, so concurrent slot reuse is not needed. The
-failure path also needs to restore the first slot if installation of the
-second endpoint fails.
+You're right.  I missed the unconditional kvfree(pages) at the done
+label of io_sqe_buffer_register(), so the coalesced array only lives
+during the registration setup， the registered buffer keeps the page
+references through the bvecs, not this temporary array.
 
-Keep references to the original resource nodes until the operation
-commits. On failure, remove any installed pipe endpoints, restore replaced
-nodes and the allocation hint, and drop references for nodes that were not
-replaced. On success, drop the saved references so successful replacement
-keeps its existing behavior.
-
-Source version: Linux 7.4.0-rc5
-The linked reproduction instructions pin the exact source commit.
-compiler:       gcc 11.4.0, GNU ld 2.38
-QEMU:           qemu-system-x86_64 6.2.0
-
-The unpatched kernel returned -EFAULT from IORING_OP_PIPE and then
--EBADF for fixed reads from both replaced slots. The free-slot control and
-successful-replacement control passed. With this patch, the fixed-kernel
-control rearmed the original eventfd and read value 3 from slot 0 and value
-2 from slot 1 after the failed request. The free-slot control, successful
-replacement control, and failed second-installation control also passed.
-Both kernels were built from the same revision and configuration.
-
-Console output (unpatched kernel):
-https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/unpatched-console-output.txt
-Fixed-kernel control output:
-https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/fixed-kernel-console-output.txt
-Kernel config:
-https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/kernel-config.txt
-PoC:
-https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/poc.c
-Fixed-kernel control PoC:
-https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/fixed-control-poc.c
-Initramfs init:
-https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/init
-Initramfs builder:
-https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/build-initramfs.sh
-QEMU runner and full build instructions:
-https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/README.txt
-https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/run-qemu.sh
-Proposed patch:
-https://gist.githubusercontent.com/shaos26/47e3f5c5ebd265f7ef7ef577abb762a1/raw/a1328ccaaa8734064440621283dcad4bec923498/patch.patch
-
-Fixes: 53db8a71ecb4 ("io_uring: add support for IORING_OP_PIPE")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
- io_uring/openclose.c | 37 +++++++++++++++++++++++++++++++++----
- 1 file changed, 33 insertions(+), 4 deletions(-)
-
-diff --git a/io_uring/openclose.c b/io_uring/openclose.c
-index 29fe31f16a2b2..30fcb1a0ec9a7 100644
---- a/io_uring/openclose.c
-+++ b/io_uring/openclose.c
-@@ -348,8 +348,13 @@ static int io_pipe_fixed(struct io_kiocb *req, struct file **files,
- {
- 	struct io_pipe *p = io_kiocb_to_cmd(req, struct io_pipe);
- 	struct io_ring_ctx *ctx = req->ctx;
-+	struct io_rsrc_data *data = &ctx->file_table.data;
-+	struct io_rsrc_node *old_nodes[2] = {};
-+	unsigned int old_slots[2] = {};
-+	unsigned long alloc_hint;
- 	bool alloc_slot;
- 	int ret, fds[2] = { -1, -1 };
-+	unsigned int i;
- 	int slot = p->file_slot;
- 
- 	if (p->flags & O_CLOEXEC)
-@@ -358,6 +363,17 @@ static int io_pipe_fixed(struct io_kiocb *req, struct file **files,
- 	alloc_slot = slot == IORING_FILE_INDEX_ALLOC;
- 
- 	io_ring_submit_lock(ctx, issue_flags);
-+	alloc_hint = ctx->file_table.alloc_hint;
-+
-+	if (!alloc_slot && slot > 0) {
-+		old_slots[0] = slot - 1;
-+		old_slots[1] = slot;
-+		for (i = 0; i < ARRAY_SIZE(old_nodes); i++) {
-+			old_nodes[i] = io_rsrc_node_lookup(data, old_slots[i]);
-+			if (old_nodes[i])
-+				old_nodes[i]->refs++;
-+		}
-+	}
- 
- 	ret = __io_fixed_fd_install(ctx, files[0], slot);
- 	if (ret < 0)
-@@ -383,16 +399,29 @@ static int io_pipe_fixed(struct io_kiocb *req, struct file **files,
- 	 * they must still hold what was put there.
- 	 */
- 	if (!copy_to_user(p->fds, fds, sizeof(fds))) {
-+		for (i = 0; i < ARRAY_SIZE(old_nodes); i++) {
-+			if (old_nodes[i])
-+				io_put_rsrc_node(ctx, old_nodes[i]);
-+		}
- 		io_ring_submit_unlock(ctx, issue_flags);
- 		return 0;
- 	}
- 
- 	ret = -EFAULT;
- err:
--	if (fds[0] != -1)
--		io_fixed_fd_remove(ctx, fds[0]);
--	if (fds[1] != -1)
--		io_fixed_fd_remove(ctx, fds[1]);
-+	for (i = 0; i < ARRAY_SIZE(fds); i++) {
-+		if (fds[i] != -1) {
-+			io_fixed_fd_remove(ctx, fds[i]);
-+			if (old_nodes[i]) {
-+				ctx->file_table.data.nodes[old_slots[i]] = old_nodes[i];
-+				io_file_bitmap_set(&ctx->file_table, old_slots[i]);
-+				old_nodes[i] = NULL;
-+			}
-+		}
-+		if (old_nodes[i])
-+			io_put_rsrc_node(ctx, old_nodes[i]);
-+	}
-+	ctx->file_table.alloc_hint = alloc_hint;
- 	io_ring_submit_unlock(ctx, issue_flags);
- 	return ret;
- }
 Thanks,
-shaos
+Tao
 
