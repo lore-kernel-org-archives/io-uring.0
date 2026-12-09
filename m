@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796851654;
-	b=odLk6ExsuROVyrv/uRwVR7p85w5WCCPL7BY5bQe4hPYKkuWlkcNqE1zvsEz1QHhTkT6M
-	 yCtsGwphidFPbmU7PGGrd2K2/R6BcQRGBIrrpUk5+n4Oi8QVIryOdnG5/f5kPL9kGj5lD
-	 rIBcF0ZNYzvx2DfHq6K9yOtD3wIkMtGoJXdusFtJXjd8f6Sk+rMqC7QdprDDC54OEiekV
-	 ldnZGroC04cfgzLldk2ZO1DpRAzljtVT3fpQNxuIZyzelPdGg1KQCixLwZIl8QdS9mhHG
-	 UEsrZF9GfCsIkkSF54sPkQdrk38ivARgC7W7TiusSaaM6TQ9KvHuc8MS6EwvJ0gPGbw==
+	t=1796859175;
+	b=27LfG6XMSziGdCMdHmeq55q8zELg0cwPt83NDopvRSGCnGXmNmWJwrr0XjLmPwfuQdKO
+	 vX6hpyWzU2lciVcxCNUZ0aa895wu+sjGFKaoRbrh5GTydDUxxDEpVjJtSwZ8F32x1xS6l
+	 VioMD5oYeMp9H/VX1USz9U3kc4TqnFn7o6CkXftJXvPoCn3dAdhuCu4YQ/jgq7P8SSc55
+	 3vI8qVggQbQviKX1GPxQ/tIoxguQ8sPTwBW27/9m/aCik3dxn37DyMQX1+v4qVQS7pVaR
+	 EGajJtXd3VVmf2q2Y6SJ98inPBVWATKyqpZM08cvwNzRMxYFzxs8kkvYgL2+Rp3DNXQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859175;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8GKgI5geKtXQGpVUkIK5q/SwRc/UpkXdQc5UreKRbU0=;
-	b=ms9i6kIZrjshTVvlhKGbZpyvsi359/vqY9VMZfItxqldCMrOWmvnT1y+OQfMkcSLMTCS
-	 xO9XDSTc+wXMH4lH5u6Vefcoe7TCieaA/Thg8sd2Nalsza2L9TjjR5MAqA6R81fbhEt0V
-	 cIb1h47ftAEx8z4iLtkxRok98f7bOeXHMf6lyPzC2TMGOqxosrRUYFkMGGMsUx01+hkb6
-	 MozYsZ8SBILJfixt0jfA1i1K5bF5KcLIQy8f2wL38myw7ZFSoKU0qvL5SanW0CnMrNo5u
-	 /zsOHgmD10noYa/UDlaotrxcBZyF+EYySv2CdTll1iM8oiUz+kkbQvShvCTdt9JvP0Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8NI7KAizlSea+/BMKMjhtCGKysQqeuK+N7UHnldXHg0=;
+	b=lNJzw6LelkAvF+fCBeWAGfUiT2KCV+kYMM52IgEAGXjEke7d7fVtK8U48sw7aw14cpm4
+	 Lezs7nTWoBo9rrQeMU5HyQatP68tw7tKUj1ByJfJcU8ScKrCZZeyXJv1CUO6VJYG/bCXV
+	 4MQ2Afagwwwnv1oV1u8GuboU0q2pMplhKIGoWJ6RjE+yJgXIkk3mHnzMzmHQoKkkOOuf9
+	 6oiMhGwyiYuaMMbHCN0/2vqPptXo0xGTC5L/yssNGX614BHf1IsG/6KjTSi8t1Kf1j84D
+	 D8QRE/9OURYFnS1mhcqMOievRJ9ZjZgLAZtMvSRaLAir5nML6y5LWUOhGBKv9iDcoBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=awo68d23;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RJa3hsjH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B64C606A329
-	for <io-uring@vger.kernel.org>; Wed,  9 Dec 2026 21:27:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B64C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30FC0606A31D
+	for <io-uring@vger.kernel.org>; Wed,  9 Dec 2026 23:32:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30FC0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=awo68d23
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5545be0390so207177066b.2
-        for <io-uring@vger.kernel.org>; Wed, 09 Dec 2026 13:27:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796851652; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RJa3hsjH
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce13249fff8so162459a12.0
+        for <io-uring@vger.kernel.org>; Wed, 09 Dec 2026 15:32:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796859174; cv=none;
         d=google.com; s=arc-20260327;
-        b=Za72mMSdA52+SMTY5ftpjTqREvm2rDsDusqO6SM9oDsyOenR57T+eaJfYub76RRvFV
-         R9dCt8NbWDqgpGYVNTS8N+aC41j7yi4BPN/KJnF7CTKypZTq4s1XMLYUsrhB+RUhZD7g
-         N6FDXmTGSuVmtlN+tpA4g9cwiqJcoU2mn8Oc4/sdcFXchWMxZPct5nmA5sWq9QfPdM4J
-         IqRyExYICPeJz4nqqIE8UTGCThqOhQ3ZIctBwls5qpk7sWAt/WIGlxy0D73/adO6U8Qm
-         Ynl1dol/laHOX41N9PKCXTdvmD3Hy71Xq2qZm6xpc6Donc7w5PtC4siiZbUuh8JLRR6K
-         ozsA==
+        b=W15BM5eWDF1h5naC+Lk0uz6gDN/Lz/YSR1BgmtvMaV8NpfeRAv26iSdCFl4qBkq2kA
+         70lPtHnvxqHVWD1Ii1FvhN49lL86h84dBpiNn49wHUfs7kQNdKtzomxjuHzO5LkjVj54
+         F+1a3S1I6peRhnOrZ21fBHfHh20pDAA4ViUsbfT/cxtkXfsNlGXnXFZqCQBcmOJOAft8
+         l17khomCzQhmstuME+IpXO8ALY2eIP0n2EN6dtRu67GfQM4zc+gu0RojmRk2LMryKCAV
+         tCJ6vPR/C56K9ROSZzwCeD2KKxfLEKmS1VEimSPAUAHUMxGDPixerKo0fXwVXwobkZB+
+         TDOQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=8GKgI5geKtXQGpVUkIK5q/SwRc/UpkXdQc5UreKRbU0=;
-        fh=Jtyr9rOTwkYctbdtPZ/XlZkdShaUiZS6lnK7qtXLXAM=;
-        b=NYQdoBMWKfykl9lwvJKVIJAcDhnyPfEpcXg02kYb8L2SMMOw5HQ8xi4kQX5FawahIZ
-         P1REki8q/l/rlDyBNxiyK5aP10HecH1nxOxzE91lRYNKqFDjHWyr1mADqZQtMCQhLE9k
-         oKdERKkVCw4aMTCW7SrvSjNncY3Kt622iLoiZNNtxeEMviiCW/fxSa12ivpn+Wrx1bg+
-         tQOxrU+qQPh5fZr0723r4mL7dFG1RMFTZQiTJL9NRgg12SjyJxdeHvux+1hqJSIqAHLr
-         V3Y+yag9c7cxsm/v6aoQNxBXKE103X2ji99a2kaAov0kUePx/r7SXcAW3pDRAJXTurZm
-         mRNg==;
+        bh=8NI7KAizlSea+/BMKMjhtCGKysQqeuK+N7UHnldXHg0=;
+        fh=PDLoTBSuvIXCRIVnWbr4kbPWbn4V4i2LFB8E8PNyggI=;
+        b=d0frI9yRwuu7WO6ZWrpnnLXR+vBB0ArcVZxxnJ7h5xbzHrJic5v71UC1orER1iWCsL
+         F+/QixTGeA4d0aO13gXPG4CEpZPRMxyjip4e5fb3BxePRKne6rq9/8dekytqM9l5PCr/
+         ueYSXws1/iKhi3BsKHSsvcuLB/f3fVaF462MufCNVoaTDYbLypUU7NgkXi+qEin+qRx9
+         mit8JA/AvcUMRZuJG8KV1c9lNfOOd03TYhzW0RsUWsO6YPZbn2aMH8IYWMw8/mKCldLF
+         X/7w9H/oB1DcZzPXgX7KjGwwEXgRJkwftOK9g3KdUk+KiC2F11dAn+Ds0MvAeFQGtW7d
+         a/IQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796851652; x=1797456452; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796859174; x=1797463974; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=8GKgI5geKtXQGpVUkIK5q/SwRc/UpkXdQc5UreKRbU0=;
-        b=awo68d23DioApyIzeQQKANPAroLQbXfinc0z9Ws5mpQw6aZCYHcaurRu/x37LNRdIz
-         0/+ydaRR0amLzgs3c0fe8AT3sp10+1nXTqotbh3Z1GBmVJpcqHCnQkkRHN1uxNflbkUy
-         HJGejxYH6C5PB/KuNcRygFXLGCxWF7U2LopQM8VirGOua4yW3H0YPdRsDc9kX920pe7T
-         +/VyjCT0JBFJlc0Lh26MS89kYaeljlCJZP0nRERtfb3ddd/gdgETrDRfVLFPyyYOpxdv
-         lmaYWYyhLN7Lsr6pEQyKWG8zhvQxY7qFw40hdZJItXYZ+YEX3rtNjo1cqHjjkbUJW85t
-         VD2w==
+        bh=8NI7KAizlSea+/BMKMjhtCGKysQqeuK+N7UHnldXHg0=;
+        b=RJa3hsjHPwfrAyL9Sf2ZmvmLQa8oabXdSLbIE86p2ADDm1hP7mFtb9Ldt4uwNeanvj
+         7ZLgrYzBFW/YAPg7GwCzIQ9lynvt9YaeyYY5g73rPy85oGADvd8LGfyJi7xPQk70B0N1
+         hDrJy9N7f6S7KWHwN0VFth8RJKwifnEP1L8QGafQOtOI8GtKjmajQQ5zbNlZNGmBdP0L
+         mK3PJUsquhyMrf/Sh3Cu7TCQjR1y+UXVOLPS+Kp0vdeBos/2xXbI1Xq4eB6+1pwDRtXI
+         VJN2P7KrDv1YaN8bSuAgpjNjY6fQ+jzEOjMYV9Z74DPCWmV+Ncr861v6brj5p4Tdd2b4
+         /qhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796851652; x=1797456452;
+        d=1e100.net; s=20260707; t=1796859174; x=1797463974;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8GKgI5geKtXQGpVUkIK5q/SwRc/UpkXdQc5UreKRbU0=;
-        b=XHOLXz9JZWBTdZzzJcOAKxWGZs39Ka1HtyclGB2a5GE6I5eWLr42bhWK2Ux4QT2uw1
-         TilVUhOXmpDk3kneme1kShzTfVOMniKiXwjEiNYdLwbVRe8vjQAdBRMGsN7lJfHDsgQ6
-         EMup1iEYWpx9KSihTd0YAlxJwhd3R8IJz7KOAvhcpjkUVy+k6lxZCyil1O4a6Wero3Oc
-         2miNyDeRZDVORrDjJpHIEtAshdSG0peXvU6MbYXaub10wavR1WFUg2390y3wN3Iuvvpx
-         S0SP1PBcbc11f94ii701OLaJrFHDUQ6//p44qlRbvJXYnb5RWMIWzq+T3YlYftPjqjHu
-         TGjw==
-X-Forwarded-Encrypted: i=1; AL+hErHynlAf2ee1aqgQ8QAmh+w6tft08pXX7NiMbt+DRnR6Z4M6u791uIQMv+32GyMSuDbOTElu2RfiNw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z90/+SwIDNQCa/xesmCfU0buGvXpTw9uo0g6bypjE1zAVFuDvdZ
-	5+3X1GDJm1p2jktguRg7aAddYg50+ayqT6I37pK1a2QEzuKEC/Z8csb9/mI9lVjZY0wgV/QaS2K
-	d8O7fVkV10gStBIzvGdKT1PY0I9QfCzePaQNvrFRE
-X-Gm-Gg: AZFdTZeeVuwrlDo3Fr20+pkSl8bQtOWQHxxGr/UI2H1THlTwG4kiWxgCUivjSm2XYm6
-	s9Ri+1RNBdhOs+VCqTuj53WrVldXdvTHnILHb/jFBFDrXVBQxFfUdb5Fl2l9XXzCB0qhgT60apQ
-	LC59ebPCdfJiL7sT3cegek+ro0EFjUi8N8HT56kH10NLO8Ha3WUHxpNkNzUddbGNXJ9MFYoyfK+
-	2BilFCK3//Y1OFVyn+9uNCy6W9+HsIYkmz7XY695ob/ABu8V9Lzg4Z9nJkYTT3tw1SWtlzQxUb6
-	vB9eDixtm9BwSAFr/yug+L4b2f37S6y8H8Q6kQgk7zgl+WzgXOMQL+W8v2xKoUskLNhINVnBFRm
-	Hovop0eCoX//7CGbK1iZSeLT+OlF2+i4Yagf4xkxy0OsKZaINyV9dgO3HDVgFUQ5uQY7II0vO95
-	lj2K/QPSb3y1DmKYfohrpWIdTgKrzlCWV3/HHx868mx7F7s5kZYWrNXx6WRiPdklw3VRNJ3qbgG
-	cNFTm8c43vpbjrIlbsUgHZbRPNB3nAnxgKPepgD34Y3WKPJtDly
-X-Received: by 2002:a17:906:ee8a:b0:c50:95a4:d2d9 with SMTP id
- a640c23a62f3a-c5596706b9bmr321341666b.49.1796851651546; Wed, 09 Dec 2026
- 13:27:31 -0800 (PST)
+        bh=8NI7KAizlSea+/BMKMjhtCGKysQqeuK+N7UHnldXHg0=;
+        b=X6Fj0F1fDq4biqshUydzefdIrrk3yH+yN4hlk/Qb1+0YNfL9o79IKQ9BX52xfW1YCi
+         sSCl7KZqy9C3RtVWWh2G+MISnseuwFhLAze5lBPUBGweVXcpO2cZDDb2SIbsT72h2Nr9
+         ztwzoq4SQxjvm6tWixyZ0+aBl5KgD52yoawtp71e9FJASG4YGIwv5rzkHttH8ysAThwa
+         LG9BhJS+hj9Meo5ylV1kzU8XBtCQEFJNLOCggh4mooUeV5zhykPNDKLHd4Mq7+w+80gO
+         wx5uGpV0r6bCqxjWKabYs3xfSgEMG3G1HkPuq/DkdmHZIKBJvnU1VESaH6uSJ7+QYEhf
+         xj6w==
+X-Gm-Message-State: APuU4Z+9qq0t9ga5dUgJ+735crqyTwUulX4qmE8IKA+F1JiYfxLypQNb
+	lusNf71zGrk8px6HnV6OKk/alsqx7w7KHIi7LxIPALgHa23ytqtu9RhowPbR9yTIKxIQzYeRlQ3
+	/GxSitNuZr01kLIyCyIBf9g6TmB6jishumIA6fMw=
+X-Gm-Gg: AZFdTZcUOoTazRg/KYaliL/offLHAutzAqj35lfzAaxp5yFz1JxCd+7uXTEoymImteD
+	rBz6pb3yaqYNuG1x77a+rxOvheYsB1j+g4LfflJi6tvJhtxkFBxWcghG53BnV4q2mN8M209ZCuF
+	FP12EoT9Viw/YwCP3xXpPXwxxEsLVvb/MlXWhVtkX4v/h/3DVJcaV7oV6xT8itzMVtBY84DfIGf
+	N1T645I54rOu865pIcBBLmK8Dne/r8QMozi6ORs9WB672CGURF63yZ9rrykvdAeEL2M3kXy5C2a
+	a4q0wqcHkxJX7nF+3dgfVhkvRfrLS1k4xDwkN8YQCFTHVswNjRkM7JuXm4Tm5/z5IOaN9ToMuxr
+	JOlLxQzc6GI5qeR8yvawTTAUGr4tFs9+XTqzlAWTpHTwRvUJzUgOfOX3TxhlB4JCsM5XvXBSvm7
+	iXavUncNQLhTCBI1gwBfU+fC8JnqZaAT89RWC5xi5m30DhWylwkQM=
+X-Received: by 2002:a05:6a21:6487:b0:3e0:df21:9df2 with SMTP id
+ adf61e73a8af0-41dae1a3c3bmr801177637.10.1796859174189; Wed, 09 Dec 2026
+ 15:32:54 -0800 (PST)
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -106,47 +104,705 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209163830.476066-4-jthoughton@google.com>
- <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org>
- <CADrL8HXptMk8uP4CBD2fjOuMXxNxQBx0+9vQ_WuUC1X=UkaAuw@mail.gmail.com> <DNGI0HTHQOYH.126408EK6MJP9@gmail.com>
-In-Reply-To: <DNGI0HTHQOYH.126408EK6MJP9@gmail.com>
-From: James Houghton <jthoughton@google.com>
-Date: Wed, 9 Dec 2026 16:26:54 -0500
-X-Gm-Features: Aa3M54qiLkTTC_9kb1WwB_oOUDxHOLXcV6ADhg42TOZY_4Qzc67bGggvyeKPowo
-Message-ID: <CADrL8HXs11TPmjPMoACAgwJ4x=3fFQF6fxJ7ZZJH5+Hke2jLXg@mail.gmail.com>
-Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when
- current->mm is NULL
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bot+bpf-ci@kernel.org, akpm@linux-foundation.org, viro@zeniv.linux.org.uk, 
-	arnd@arndb.de, seanjc@google.com, pbonzini@redhat.com, jmattson@google.com, 
-	axboe@kernel.dk, chleroy@kernel.org, david.laight.linux@gmail.com, 
-	david@kernel.org, chris@zankel.net, jcmvbkbc@gmail.com, dinguyen@kernel.org, 
-	schuster.simon@siemens-energy.com, dsterba@suse.com, daniel@iogearbox.net, 
-	andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, kpsingh@kernel.org, 
-	matt@bobrowski.net, peterz@infradead.org, mingo@redhat.com, acme@kernel.org, 
-	namhyung@kernel.org, rostedt@goodmis.org, mhiramat@kernel.org, 
-	linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org, 
-	stable@vger.kernel.org, martin.lau@kernel.org, yonghong.song@linux.dev, 
-	mason@kernel.org, ihor.solodrai@linux.dev
+References: <CAD_UzBPaRF_BDH9QPP_FoXjyXr-48Rm8cY93GHsccCAqiKN7Xw@mail.gmail.com>
+ <1f87249c-dae8-4536-bbfd-8030adbeb52e@kernel.dk>
+In-Reply-To: <1f87249c-dae8-4536-bbfd-8030adbeb52e@kernel.dk>
+From: Phong For Work <phongforwork06@gmail.com>
+Date: Thu, 10 Dec 2026 06:32:41 +0700
+X-Gm-Features: Aa3M54pmjIYHjdFFIBKF4h9kPS0tOpNygBFDAQYzHjIwyrbxzodzBE26Z4GJFL0
+Message-ID: <CAD_UzBOJ6oGRdmbMkspP7vTNaa53Tf1rxkO+9OXFyeKOPpteuA@mail.gmail.com>
+Subject: Re: [BUG] io_uring/bpf-ops: closing a stale BPF_F_LINK link
+ unregisters a newer ring's struct_ops
+To: Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org, bpf@vger.kernel.org, asml.silence@gmail.com, 
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 9, 2026 at 3:52=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> On Wed, Dec 09, 2026 at 11:02 AM James Houghton <jthoughton@google.com> w=
-rote:
-> > Thanks, yeah this is a good catch. I'm not sure if changing the return
-> > value in this edge case is a genuine problem, but I'll add `size =3D=3D=
- 0`
-> > checks (two of them) in v4 anyway, unless someone tells me not to.
->
-> Pls stop acting over every bot comment :(
-> -EFAULT is fine.
+Hi Jens,
 
-Okay, I'll keep it as it was, thanks Alexei. I figured this Sashiko
-feedback was pretty unimportant, heh... I'll try not to be overly
-accepting of its suggestions.
+Thanks - tested your diff.  Applied it verbatim on top of v7.3.8 (the hunks
+applied with offsets because 7.3.8 predates the .validate change), built a
+kernel with CONFIG_IO_URING_BPF_OPS=3Dy / CONFIG_DEBUG_INFO_BTF=3Dy, and ra=
+n the
+reproducer (plain-text C source inline below, no binary attachment).
+
+Before the patch (pristine 7.3.8):
+
+  [+] L1 installed map1 on ring A (fd 200)
+  [*] link M2 while ring A busy: -1 (Device or resource busy)
+  [+] L2 installed map1 on ring B (fd 200 reused)
+  [*] link M2 while ring B busy: -1 (Device or resource busy)
+  [*] closed old link L1
+  [+] link M2 after closing L1: success (fd=3D8)
+
+  =3D=3D=3D=3D=3D RESULT =3D=3D=3D=3D=3D
+  VULNERABLE: closing stale link L1 ejected ring B (map1 registration
+made by L2);
+  ring B was free for map2 afterwards.
+
+After your patch:
+
+  [*] BTF: io_uring_bpf_ops=3D111141, value_type=3D83925 (size=3D128)
+  [*] layout: data_off=3D64 loop_step=3D0 ring_fd=3D8
+  [*] reusable ring_fd =3D 200
+  [+] L1 installed map1 on ring A (fd 200)
+  [*] link M2 while ring A busy: -1 (Device or resource busy)
+  [+] L2 installed map1 on ring B (fd 200 reused)
+  [*] link M2 while ring B busy: -1 (Device or resource busy)
+  [*] closed old link L1
+  [-] link M2 after closing L1: Device or resource busy
+
+  =3D=3D=3D=3D=3D RESULT =3D=3D=3D=3D=3D
+  NOT VULNERABLE: closing stale link L1 did not eject ring B;
+  link_create(M2) correctly stayed -EBUSY.
+
+The added ops->link field does not change the struct_ops map value layout
+here (common at 0, data at 64, size 128, loop_step@0, ring_fd@8), so
+userspace BTF-based setup is unaffected.
+
+Please feel free to add, for the final commit:
+
+Tested-by: Tuan Phong <phongforwork06@gmail.com>
+
+Exact applied diff and the reproducer source follow inline.
+
+Thanks,
+Tuan Phong
+
+-------- applied diff (Jens' proposal, on v7.3.8) --------
+--- a/io_uring/bpf-ops.h 2026-12-05 19:19:17.000000000 -0500
++++ b/io_uring/bpf-ops.h 2026-12-09 17:55:43.721782222 -0500
+@@ -10,11 +10,15 @@
+  IOU_REGION_SQ,
+ };
+
++struct bpf_link;
++
+ struct io_uring_bpf_ops {
+  int (*loop_step)(struct iou_ctx *, struct iou_loop_params *lp);
+
+  __u32 ring_fd;
+  void *priv;
++ /* link that made the registration in ->priv, NULL if not link based */
++ struct bpf_link *link;
+ };
+
+ #ifdef CONFIG_IO_URING_BPF_OPS
+--- a/io_uring/bpf-ops.c 2026-12-05 19:19:17.000000000 -0500
++++ b/io_uring/bpf-ops.c 2026-12-09 17:55:43.721972618 -0500
+@@ -173,7 +173,8 @@
+  return 0;
+ }
+
+-static int io_install_bpf(struct io_ring_ctx *ctx, struct
+io_uring_bpf_ops *ops)
++static int io_install_bpf(struct io_ring_ctx *ctx, struct
+io_uring_bpf_ops *ops,
++  struct bpf_link *link)
+ {
+  if (ctx->flags & (IORING_SETUP_SQPOLL | IORING_SETUP_IOPOLL))
+  return -EOPNOTSUPP;
+@@ -188,6 +189,7 @@
+  return -EINVAL;
+
+  ops->priv =3D ctx;
++ ops->link =3D link;
+  ctx->bpf_ops =3D ops;
+  ctx->loop_step =3D ops->loop_step;
+  return 0;
+@@ -207,7 +209,7 @@
+
+  scoped_guard(mutex, &io_bpf_ctrl_mutex) {
+  guard(mutex)(&ctx->uring_lock);
+- ret =3D io_install_bpf(ctx, ops);
++ ret =3D io_install_bpf(ctx, ops, link);
+  }
+
+  fput(file);
+@@ -224,6 +226,7 @@
+  return;
+
+  ops->priv =3D NULL;
++ ops->link =3D NULL;
+  ctx->bpf_ops =3D NULL;
+  ctx->loop_step =3D NULL;
+ }
+@@ -234,6 +237,8 @@
+  struct io_ring_ctx *ctx;
+
+  guard(mutex)(&io_bpf_ctrl_mutex);
++ if (ops->link !=3D link)
++ return;
+  ctx =3D ops->priv;
+  if (ctx) {
+  guard(mutex)(&ctx->uring_lock);
+
+-------- reproducer: f10_bpf_link_owner.c (plain text) --------
+// f10_bpf_link_owner.c =C3=A2=E2=82=AC=E2=80=9D reproducer for io_uring st=
+ruct_ops
+link-ownership bug
+//
+// Bug (unfixed in mainline as of 2026-12-09):
+//   io_uring/bpf-ops.c: bpf_io_unreg(void *kdata, struct bpf_link
+*link) ignores
+//   its @link argument and ejects whatever ops->priv currently points at.
+//
+// A struct_ops map stores a numeric ring_fd, resolved with fget() at every
+// .reg.  If ring A dies and the same fd number is reused for ring B, a sec=
+ond
+// BPF_LINK_CREATE on the same map installs ring B.  Closing the *old* link=
+ L1
+// then runs .unreg(L1) and ejects ring B, even though L1 never owned B.
+//
+// Reproducer steps:
+//   1. parse vmlinux BTF: IDs/sizes of "io_uring_bpf_ops" and
+//      "bpf_struct_ops_io_uring_bpf_ops"
+//   2. load a trivial BPF_PROG_TYPE_STRUCT_OPS program (mov r0,0; exit),
+//      attach_btf_id =3D io_uring_bpf_ops, expected_attach_type =3D 0 (loo=
+p_step)
+//   3. create a BPF_F_LINK struct_ops map, update it with
+//      { loop_step =3D prog_fd, ring_fd =3D N }, create link L1 -> install=
+s ring A
+//   4. create map M2 (separate prog), link_create(M2) must fail -EBUSY
+//   5. close ring A, create ring B, dup2 it to the same fd number N
+//   6. link_create(M) =3D L2 -> installs ring B
+//   7. link_create(M2) still fails -EBUSY (ring B busy)
+//   8. close(L1) -> .unreg(L1) ejects ring B  [BUG]
+//   9. link_create(M2) now succeeds -> proof that L1 closed somebody else'=
+s
+//      registration
+//
+// Build: gcc -O2 -static -Wall -o f10_bpf_link_owner f10_bpf_link_owner.c
+// Run as root (needs CAP_BPF/CAP_PERFMON) in a kernel with
+// CONFIG_IO_URING_BPF_OPS=3Dy and CONFIG_DEBUG_INFO_BTF=3Dy.
+
+#define _GNU_SOURCE
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <unistd.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <sys/syscall.h>
+#include <sys/stat.h>
+#include <linux/bpf.h>
+#include <linux/btf.h>
+#include <linux/io_uring.h>
+
+#ifndef BTF_KIND_DECL_TAG
+#define BTF_KIND_DECL_TAG 17
+#endif
+#ifndef BTF_KIND_ENUM64
+#define BTF_KIND_ENUM64 19
+#endif
+
+static int sys_bpf(int cmd, union bpf_attr *attr) {
+    return syscall(__NR_bpf, cmd, attr, sizeof(*attr));
+}
+
+/* ---------------- minimal BTF parser ---------------- */
+
+struct btf_blob {
+    const char *base;
+    size_t len;
+    const char *types;
+    uint32_t type_len;
+    const char *strs;
+};
+
+static void *read_file(const char *path, size_t *out_len) {
+    int fd =3D open(path, O_RDONLY);
+    if (fd < 0) return NULL;
+    struct stat st;
+    if (fstat(fd, &st) < 0 || st.st_size <=3D 0) { close(fd); return NULL; =
+}
+    void *buf =3D malloc(st.st_size);
+    if (!buf) { close(fd); return NULL; }
+    size_t off =3D 0;
+    while (off < (size_t)st.st_size) {
+        ssize_t r =3D read(fd, (char *)buf + off, st.st_size - off);
+        if (r <=3D 0) { free(buf); close(fd); return NULL; }
+        off +=3D r;
+    }
+    close(fd);
+    *out_len =3D st.st_size;
+    return buf;
+}
+
+static uint32_t tk(const struct btf_type *t) { return (t->info >> 24) & 0x1=
+f; }
+static uint32_t tv(const struct btf_type *t) { return t->info & 0xffff; }
+
+static size_t btf_type_bytes(const struct btf_type *t) {
+    uint32_t kind =3D tk(t), vlen =3D tv(t);
+    switch (kind) {
+    case BTF_KIND_INT:        return sizeof(*t) + 4;
+    case BTF_KIND_ARRAY:      return sizeof(*t) + sizeof(struct btf_array);
+    case BTF_KIND_STRUCT:
+    case BTF_KIND_UNION:      return sizeof(*t) + vlen * sizeof(struct
+btf_member);
+    case BTF_KIND_ENUM:       return sizeof(*t) + vlen * sizeof(struct
+btf_enum);
+    case BTF_KIND_FUNC_PROTO: return sizeof(*t) + vlen * sizeof(struct
+btf_param);
+    case BTF_KIND_VAR:        return sizeof(*t) + sizeof(struct btf_var);
+    case BTF_KIND_DATASEC:    return sizeof(*t) + vlen * sizeof(struct
+btf_var_secinfo);
+    case BTF_KIND_DECL_TAG:   return sizeof(*t) + sizeof(struct btf_decl_ta=
+g);
+    case BTF_KIND_ENUM64:     return sizeof(*t) + vlen * 12;
+    default:                  return sizeof(*t);
+    }
+}
+
+static int btf_init(struct btf_blob *b, const char *path) {
+    memset(b, 0, sizeof(*b));
+    b->base =3D read_file(path, &b->len);
+    if (!b->base) return -1;
+    const struct btf_header *h =3D (const struct btf_header *)b->base;
+    if (h->magic !=3D 0xeb9f || h->hdr_len + h->type_len > b->len) return -=
+1;
+    b->types =3D b->base + h->hdr_len + h->type_off;
+    b->type_len =3D h->type_len;
+    b->strs =3D b->base + h->hdr_len + h->str_off;
+    return 0;
+}
+
+static const struct btf_type *btf_find_struct(struct btf_blob *b,
+const char *name,
+                                              uint32_t *out_id) {
+    const char *p =3D b->types, *end =3D b->types + b->type_len;
+    uint32_t id =3D 1;
+    while (p + sizeof(struct btf_type) <=3D end) {
+        const struct btf_type *t =3D (const struct btf_type *)p;
+        if (tk(t) =3D=3D BTF_KIND_STRUCT &&
+            !strcmp(b->strs + t->name_off, name)) {
+            if (out_id) *out_id =3D id;
+            return t;
+        }
+        p +=3D btf_type_bytes(t);
+        id++;
+    }
+    return NULL;
+}
+
+static int btf_member_off(struct btf_blob *b, const struct btf_type *t,
+                          const char *name, uint32_t *type_id) {
+    const struct btf_member *m =3D (const struct btf_member *)(t + 1);
+    for (uint32_t i =3D 0; i < tv(t); i++) {
+        if (!strcmp(b->strs + m[i].name_off, name)) {
+            if (type_id) *type_id =3D m[i].type;
+            return m[i].offset / 8;
+        }
+    }
+    return -1;
+}
+
+/* ---------------- bpf helpers ---------------- */
+
+static int load_loop_prog(uint32_t attach_btf_id) {
+    struct bpf_insn insns[2];
+    memset(insns, 0, sizeof(insns));
+    insns[0].code =3D 0xb7;   /* BPF_ALU64 | BPF_MOV | BPF_K */
+    insns[0].dst_reg =3D 0;
+    insns[0].imm =3D 0;
+    insns[1].code =3D 0x95;   /* BPF_EXIT */
+    static char logbuf[1 << 16];
+    memset(logbuf, 0, sizeof(logbuf));
+
+    union bpf_attr a;
+    memset(&a, 0, sizeof(a));
+    a.prog_type =3D BPF_PROG_TYPE_STRUCT_OPS;
+    a.insn_cnt =3D 2;
+    a.insns =3D (uint64_t)(unsigned long)insns;
+    a.license =3D (uint64_t)(unsigned long)"GPL";
+    a.attach_btf_id =3D attach_btf_id;
+    a.expected_attach_type =3D 0;   /* member index of loop_step */
+    a.log_level =3D 1;
+    a.log_buf =3D (uint64_t)(unsigned long)logbuf;
+    a.log_size =3D sizeof(logbuf);
+    int fd =3D sys_bpf(BPF_PROG_LOAD, &a);
+    if (fd < 0)
+        fprintf(stderr, "BPF_PROG_LOAD failed: %s\n%s\n",
+strerror(errno), logbuf);
+    return fd;
+}
+
+/* The kernel requires a non-kernel BTF fd when btf_vmlinux_value_type_id i=
+s
+ * used (map_create_alloc -> btf_get_by_fd(attr->btf_fd)).  Any loaded BTF
+ * works; it is not used to resolve the struct_ops value type. */
+static int load_dummy_btf(void) {
+    struct {
+        struct btf_header hdr;
+        struct { uint32_t name_off, info, size, int_data; } int_type;
+        char strs[5];
+    } __attribute__((packed)) blob;
+    memset(&blob, 0, sizeof(blob));
+    blob.hdr.magic =3D 0xeb9f;
+    blob.hdr.version =3D 1;
+    blob.hdr.hdr_len =3D sizeof(struct btf_header);
+    blob.hdr.type_off =3D 0;
+    blob.hdr.type_len =3D sizeof(blob.int_type);
+    blob.hdr.str_off =3D sizeof(blob.int_type);
+    blob.hdr.str_len =3D sizeof(blob.strs);
+    blob.int_type.name_off =3D 1;                 /* "int" */
+    blob.int_type.info =3D (1u << 24);            /* BTF_KIND_INT, vlen 0 *=
+/
+    blob.int_type.size =3D 4;
+    blob.int_type.int_data =3D (1u << 24) | 32;   /* signed, 32 bits */
+    memcpy(blob.strs, "\0int", 4);
+    static char logbuf[4096];
+    union bpf_attr a;
+    memset(&a, 0, sizeof(a));
+    a.btf =3D (uint64_t)(unsigned long)&blob;
+    a.btf_size =3D sizeof(blob);
+    a.btf_log_buf =3D (uint64_t)(unsigned long)logbuf;
+    a.btf_log_size =3D sizeof(logbuf);
+    a.btf_log_level =3D 1;
+    int fd =3D sys_bpf(BPF_BTF_LOAD, &a);
+    if (fd < 0)
+        fprintf(stderr, "BPF_BTF_LOAD failed: %s\n%s\n",
+strerror(errno), logbuf);
+    return fd;
+}
+static int create_struct_ops_map(uint32_t value_type_id, uint32_t value_siz=
+e,
+                                 int btf_fd) {
+    union bpf_attr a;
+    memset(&a, 0, sizeof(a));
+    a.map_type =3D BPF_MAP_TYPE_STRUCT_OPS;
+    a.key_size =3D 4;
+    a.value_size =3D value_size;
+    a.max_entries =3D 1;
+    a.map_flags =3D BPF_F_LINK;
+    a.btf_fd =3D btf_fd;
+    a.btf_vmlinux_value_type_id =3D value_type_id;
+    int fd =3D sys_bpf(BPF_MAP_CREATE, &a);
+    if (fd < 0)
+        fprintf(stderr, "BPF_MAP_CREATE failed: %s\n", strerror(errno));
+    return fd;
+}
+
+static int update_struct_ops_map(int map_fd, int prog_fd, uint32_t ring_fd,
+                                 uint32_t value_size, int data_off,
+                                 int ring_fd_off) {
+    uint8_t *val =3D calloc(1, value_size);
+    if (!val) return -1;
+    *(uint64_t *)(val + data_off) =3D (uint64_t)(uint32_t)prog_fd;
+    *(uint32_t *)(val + data_off + ring_fd_off) =3D ring_fd;
+    uint32_t key =3D 0;
+    union bpf_attr a;
+    memset(&a, 0, sizeof(a));
+    a.map_fd =3D map_fd;
+    a.key =3D (uint64_t)(unsigned long)&key;
+    a.value =3D (uint64_t)(unsigned long)val;
+    a.flags =3D BPF_ANY;
+    int ret =3D sys_bpf(BPF_MAP_UPDATE_ELEM, &a);
+    if (ret < 0)
+        fprintf(stderr, "BPF_MAP_UPDATE_ELEM failed: %s\n", strerror(errno)=
+);
+    free(val);
+    return ret;
+}
+
+static int create_struct_ops_link(int map_fd) {
+    union bpf_attr a;
+    memset(&a, 0, sizeof(a));
+    a.link_create.map_fd =3D map_fd;
+    a.link_create.attach_type =3D BPF_STRUCT_OPS;
+    return sys_bpf(BPF_LINK_CREATE, &a);
+}
+
+static int make_ring(void) {
+    struct io_uring_params p;
+    memset(&p, 0, sizeof(p));
+    p.flags =3D IORING_SETUP_DEFER_TASKRUN | IORING_SETUP_SINGLE_ISSUER;
+    return syscall(__NR_io_uring_setup, 8, &p);
+}
+
+static int retry_link(int map_fd, int ms) {
+    for (int i =3D 0; i < ms; i++) {
+        int fd =3D create_struct_ops_link(map_fd);
+        if (fd >=3D 0) return fd;
+        if (errno !=3D EBUSY && errno !=3D EBADF) return fd;
+        usleep(1000);
+    }
+    return create_struct_ops_link(map_fd);
+}
+
+int main(void) {
+    struct btf_blob btf;
+    uint32_t id_ops =3D 0, id_value =3D 0;
+    const struct btf_type *t_ops, *t_value;
+
+    if (btf_init(&btf, "/sys/kernel/btf/vmlinux")) {
+        fprintf(stderr, "cannot read /sys/kernel/btf/vmlinux\n");
+        return 1;
+    }
+    t_ops =3D btf_find_struct(&btf, "io_uring_bpf_ops", &id_ops);
+    t_value =3D btf_find_struct(&btf, "bpf_struct_ops_io_uring_bpf_ops",
+&id_value);
+    if (!t_ops || !t_value) {
+        fprintf(stderr, "BTF types not found (id_ops=3D%u id_value=3D%u)\n"=
+,
+                id_ops, id_value);
+        return 1;
+    }
+    uint32_t value_size =3D t_value->size;
+    uint32_t data_type =3D 0;
+    int data_off =3D btf_member_off(&btf, t_value, "data", &data_type);
+    int loop_off =3D btf_member_off(&btf, t_ops, "loop_step", NULL);
+    int ring_off =3D btf_member_off(&btf, t_ops, "ring_fd", NULL);
+    if (data_off < 0 || loop_off < 0 || ring_off < 0 || data_type !=3D id_o=
+ps) {
+        fprintf(stderr, "bad BTF layout: data_off=3D%d loop=3D%d ring=3D%d
+data_type=3D%u\n",
+                data_off, loop_off, ring_off, data_type);
+        return 1;
+    }
+    printf("[*] BTF: io_uring_bpf_ops=3D%u, value_type=3D%u (size=3D%u)\n",
+           id_ops, id_value, value_size);
+    printf("[*] layout: data_off=3D%d loop_step=3D%d ring_fd=3D%d\n",
+           data_off, loop_off, ring_off);
+
+    /* choose a free fd number that we will reuse across rings */
+    int nfd =3D 200;
+    while (fcntl(nfd, F_GETFD) !=3D -1) nfd++;
+    printf("[*] reusable ring_fd =3D %d\n", nfd);
+
+    int btf_fd =3D load_dummy_btf();
+    if (btf_fd < 0) return 1;
+
+    int prog1 =3D load_loop_prog(id_ops);
+    int prog2 =3D load_loop_prog(id_ops);
+    if (prog1 < 0 || prog2 < 0) return 1;
+
+    int map1 =3D create_struct_ops_map(id_value, value_size, btf_fd);
+    int map2 =3D create_struct_ops_map(id_value, value_size, btf_fd);
+    if (map1 < 0 || map2 < 0) return 1;
+
+    /* ring A at our chosen fd number */
+    int ra =3D make_ring();
+    if (ra < 0) { perror("io_uring_setup A"); return 1; }
+    if (dup2(ra, nfd) !=3D nfd) { perror("dup2 A"); return 1; }
+    close(ra);
+
+    if (update_struct_ops_map(map1, prog1, nfd, value_size, data_off,
+ring_off)) return 1;
+    if (update_struct_ops_map(map2, prog2, nfd, value_size, data_off,
+ring_off)) return 1;
+
+    int l1 =3D create_struct_ops_link(map1);
+    if (l1 < 0) { fprintf(stderr, "link L1 failed: %s\n",
+strerror(errno)); return 1; }
+    printf("[+] L1 installed map1 on ring A (fd %d)\n", nfd);
+
+    errno =3D 0;
+    int l2_pre =3D create_struct_ops_link(map2);
+    printf("[*] link M2 while ring A busy: %d (%s)\n", l2_pre, strerror(err=
+no));
+    if (l2_pre >=3D 0) close(l2_pre);
+
+    /* kill ring A; its ctx is freed asynchronously */
+    close(nfd);
+    usleep(50000);
+
+    /* ring B takes the same fd number */
+    int rb =3D make_ring();
+    if (rb < 0) { perror("io_uring_setup B"); return 1; }
+    if (dup2(rb, nfd) !=3D nfd) { perror("dup2 B"); return 1; }
+    close(rb);
+
+    /* retry until ring A's io_unregister_bpf_ops() has cleared ops->priv *=
+/
+    int l2 =3D retry_link(map1, 5000);
+    if (l2 < 0) {
+        fprintf(stderr, "link L2 on ring B failed: %s\n", strerror(errno));
+        return 1;
+    }
+    printf("[+] L2 installed map1 on ring B (fd %d reused)\n", nfd);
+
+    errno =3D 0;
+    int m2_busy =3D create_struct_ops_link(map2);
+    printf("[*] link M2 while ring B busy: %d (%s)\n", m2_busy,
+strerror(errno));
+    int busy_ok =3D (m2_busy < 0 && errno =3D=3D EBUSY);
+
+    /* the bug: L1 does not own ring B, but .unreg ignores its link argumen=
+t */
+    close(l1);
+    printf("[*] closed old link L1\n");
+
+    int m2_after =3D retry_link(map2, 3000);
+    if (m2_after >=3D 0) {
+        printf("[+] link M2 after closing L1: success (fd=3D%d)\n", m2_afte=
+r);
+    } else {
+        printf("[-] link M2 after closing L1: %s\n", strerror(errno));
+    }
+
+    printf("\n=3D=3D=3D=3D=3D RESULT =3D=3D=3D=3D=3D\n");
+    if (busy_ok && m2_after >=3D 0) {
+        printf("VULNERABLE: closing stale link L1 ejected ring B (map1
+registration "
+               "made by L2); ring B was free for map2 afterwards.\n");
+    } else if (busy_ok && m2_after < 0) {
+        printf("NOT VULNERABLE: closing stale link L1 did not eject ring B;=
+ "
+               "link_create(M2) correctly stayed -EBUSY.\n");
+    } else {
+        printf("INCONCLUSIVE (busy_ok=3D%d, m2_after=3D%d).\n", busy_ok, m2=
+_after);
+    }
+
+    if (m2_after >=3D 0) close(m2_after);
+    close(l2);
+    close(map1);
+    close(map2);
+    close(prog1);
+    close(prog2);
+    close(btf_fd);
+    close(nfd);
+    return 0;
+}
+
+On Thu, Dec 10, 2026 at 2:20=E2=80=AFAM Jens Axboe <axboe@kernel.dk> wrote:
+>
+> On 12/9/26 11:47 AM, Phong For Work wrote:
+> > Hi,
+> >
+> > bpf_io_unreg() ignores its @link argument and ejects whatever ops->priv
+> > points at.  For a BPF_F_LINK struct_ops map the map value stores a nume=
+ric
+> > ring_fd, resolved with fget() on every .reg.  A caller can therefore:
+> >
+> >   1. create ring A, put its fd number N into the map value, create link=
+ L1
+> >      -> ring A installed;
+> >   2. close ring A and let io_unregister_bpf_ops() clear ops->priv;
+> >   3. reuse fd number N for ring B and create link L2 -> ring B installe=
+d
+> >      (the same map is still READY);
+> >   4. close L1.  bpf_io_unreg() runs with link =3D=3D L1 but reads
+> >      ops->priv =3D=3D ring B and ejects ring B's registration.
+> >
+> > The old link must not tear down a registration it never made.  I have a
+> > standalone reproducer (raw bpf()/io_uring syscalls, no libbpf) that
+> > demonstrates this on 7.3.8 (run in a KASAN lab).  The affected code is =
+identical
+> > on current master (b83b037f934e), which only adds the later .validate h=
+unk.
+> >
+> > Observed output on 7.3.8:
+> >
+> >   [+] L1 installed map1 on ring A (fd 200)
+> >   [*] link M2 while ring A busy: -EBUSY
+> >   [+] L2 installed map1 on ring B (fd 200 reused)
+> >   [*] link M2 while ring B busy: -EBUSY
+> >   [*] closed old link L1
+> >   [+] link M2 after closing L1: success
+> >
+> > A possible fix is to remember the installing link in io_ring_ctx and ma=
+ke
+> > bpf_io_unreg() return early when it does not match; non-link registrati=
+ons
+> > (.reg(kdata, NULL)) keep working because both sides are NULL, and ring
+> > teardown still ejects unconditionally via io_unregister_bpf_ops().  Pat=
+ch
+> > and reproducer are attached; the patch is RFC/untested-build, the
+> > reproducer is tested.
+> >
+> > Requires CAP_BPF + CAP_PERFMON (struct_ops prog load and struct_ops map
+> > creation).  Not a memory-safety issue; impact is a silently disabled BP=
+F
+> > loop registration on the newer ring.
+> >
+> > Fixes: 98f37634b12b ("io_uring/bpf-ops: implement bpf ops registration"=
+)
+>
+> Looks like a bug, can you try the below? Caveat - I did not open your
+> binary attachment, always send plain text attachments.
+>
+>
+> diff --git i/io_uring/bpf-ops.c w/io_uring/bpf-ops.c
+> index dfa93144b090..419a515a3a0d 100644
+> --- i/io_uring/bpf-ops.c
+> +++ w/io_uring/bpf-ops.c
+> @@ -180,7 +180,8 @@ static int bpf_io_init_member(const struct btf_type *=
+t,
+>         return 0;
+>  }
+>
+> -static int io_install_bpf(struct io_ring_ctx *ctx, struct io_uring_bpf_o=
+ps *ops)
+> +static int io_install_bpf(struct io_ring_ctx *ctx, struct io_uring_bpf_o=
+ps *ops,
+> +                         struct bpf_link *link)
+>  {
+>         if (ctx->flags & (IORING_SETUP_SQPOLL | IORING_SETUP_IOPOLL))
+>                 return -EOPNOTSUPP;
+> @@ -195,6 +196,7 @@ static int io_install_bpf(struct io_ring_ctx *ctx, st=
+ruct io_uring_bpf_ops *ops)
+>                 return -EINVAL;
+>
+>         ops->priv =3D ctx;
+> +       ops->link =3D link;
+>         ctx->bpf_ops =3D ops;
+>         ctx->loop_step =3D ops->loop_step;
+>         return 0;
+> @@ -214,7 +216,7 @@ static int bpf_io_reg(void *kdata, struct bpf_link *l=
+ink)
+>
+>         scoped_guard(mutex, &io_bpf_ctrl_mutex) {
+>                 guard(mutex)(&ctx->uring_lock);
+> -               ret =3D io_install_bpf(ctx, ops);
+> +               ret =3D io_install_bpf(ctx, ops, link);
+>         }
+>
+>         fput(file);
+> @@ -231,6 +233,7 @@ static void io_eject_bpf(struct io_ring_ctx *ctx)
+>                 return;
+>
+>         ops->priv =3D NULL;
+> +       ops->link =3D NULL;
+>         ctx->bpf_ops =3D NULL;
+>         ctx->loop_step =3D NULL;
+>  }
+> @@ -241,6 +244,8 @@ static void bpf_io_unreg(void *kdata, struct bpf_link=
+ *link)
+>         struct io_ring_ctx *ctx;
+>
+>         guard(mutex)(&io_bpf_ctrl_mutex);
+> +       if (ops->link !=3D link)
+> +               return;
+>         ctx =3D ops->priv;
+>         if (ctx) {
+>                 guard(mutex)(&ctx->uring_lock);
+> diff --git i/io_uring/bpf-ops.h w/io_uring/bpf-ops.h
+> index 0b6d7894915e..0e27927ac860 100644
+> --- i/io_uring/bpf-ops.h
+> +++ w/io_uring/bpf-ops.h
+> @@ -10,11 +10,15 @@ enum {
+>         IOU_REGION_SQ,
+>  };
+>
+> +struct bpf_link;
+> +
+>  struct io_uring_bpf_ops {
+>         int (*loop_step)(struct iou_ctx *, struct iou_loop_params *lp);
+>
+>         __u32 ring_fd;
+>         void *priv;
+> +       /* link that made the registration in ->priv, NULL if not link ba=
+sed */
+> +       struct bpf_link *link;
+>  };
+>
+>  #ifdef CONFIG_IO_URING_BPF_OPS
+>
+> --
+> Jens Axboe
