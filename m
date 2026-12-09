@@ -1,88 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786099;
-	b=IknCm6nwgZwvZqmEu69mHXftL7sbgDgSJeX3at/Kbs+Hw8erCmdaHyCIG8Y4fPLh/P5C
-	 HTulTvUEGDdnSTeP7ZZtlGUFxsrLEdsODJEjQde8Vn3gG/E3KDuIFWJFcPV95/hk00LMc
-	 whleIVbaJ/VxxT8GKTSM2REEqAbpHPAkvcw7R+HVwDsLBq3JT23eSFekhajQ19R+yH+ZD
-	 3jSI8JOOEoBAclfRcrwcTsG8TCO1xdI/60Ut0gufOCRVY8RPjM3Yw27Execs1NFyAJm7b
-	 GopPiCU4Xayw6XngJb9P0OPPSeGHSes0WdwUGxCrqzaJePhwWsxleg+PS/Wk564i1Iw==
+	t=1796786528;
+	b=JUwGTxKVLMyTBJN7s636gOyL7luZIXkqRHlJKLhNMk+YZiIPG/DMp99acInQg2YBvnbs
+	 /QHkdI0FEiNeootG/a0DkzmHpiGzCbFfHZ0sqSqkyOQVphDQXv17dWi8C4MxuOyJK9AKm
+	 +96e/iFot54lzg54xbQdQSIY5213DpPCpmeAIsHwU7aGbAFkaTy0dMk1G5s79SAkxNCtF
+	 g5irfi5f2xdxtCJDRQoP8UI1aGquei1ewcj3+l/swXh4ABnqDFrK0Rsd/HGq5kfIvRM43
+	 OruCPc28muEGMlFXRQY7v2cdeIrBIVQ2F4RezlkT9NVy37IEjrRdI7hnNB3GlXrLVtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796786528;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rKExbE0kAwKE9y4D18S5ZHWBUF51rJ+lAo5KGqeJQT8=;
-	b=nmu2N1gX/XPsf31cipBXobzcCU3bpR+FAykzmok1erNzb/8kiJLfLbn4AGy2qyz133cS
-	 MCVk5++g3au/hfmDFcyeKj/nNSPNLI4AmvOTdlrn7wo2ImNl3sHURJooi29O4ErudiT2m
-	 G4TohnkNUf2YY8uwqnl4cNAk+FkD/3/e4Y7riFI8tXXY98ERDDiUCCk6lXbChfpJTglmH
-	 6WvhBjvNrJ2uaYPg2yvneEoElO6T+V1j4oXaevMpxnbCuaqfpT9Dru5m9aTyqA1EVBEIs
-	 LkEkzFaBHFaE+cMBH/aufOvLraeFMpOi3S+5rGiy8SF4P1Cj/loDgMwFdHhxLcXJQKA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=wcrPmDpg3wKYMtMeeXxGCx57St/Kfk8W0KZUXZEzIPI=;
+	b=YaYKFcaSpqe495uN6x3YtWaJOtfJPAWxQ0zForMfK8vLMBZ8K9ozoQdH7oMLn0X0l7+j
+	 +mR3XZRUWp8hUbSBjNoNVKwgBcTc8SPT3UH5INywhnm5Qfg8J3q6HGiGxihjMymdJinBO
+	 NFw378HsSU8Eo0RPZ1HAtxHvdBG/4UUJZwufk2leKMBMHDvw+5hH23cnZuifMKDIcxXDD
+	 XTBBF2BjoOpsUmMwfzpKhr5GINx7wW3rFXp8XZPGMzF0TMH+nP/Et7FyhkAVYaUsOGf7B
+	 e9mfb/8bkoM4SR4kc8Qyed7paU75rG8Lm78wjITxp4fZX9yzJSgfSmH8UZsmmQtHcVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lOq0BWj1;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=q6er04hq;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC8C606A31D
-	for <io-uring@vger.kernel.org>; Wed,  9 Dec 2026 03:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECC8C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74141606A333
+	for <io-uring@vger.kernel.org>; Wed,  9 Dec 2026 03:22:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74141606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lOq0BWj1
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-170135e43c7so703837c88.0
-        for <io-uring@vger.kernel.org>; Tue, 08 Dec 2026 19:14:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=q6er04hq
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38692f62b22so975932eec.0
+        for <io-uring@vger.kernel.org>; Tue, 08 Dec 2026 19:22:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796786098; x=1797390898; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rKExbE0kAwKE9y4D18S5ZHWBUF51rJ+lAo5KGqeJQT8=;
-        b=lOq0BWj1tioU7mO1gpKBbzQuDtcz+POmCUJaUpYt6w0bHM6JLkqapqPmiq4e5FYN28
-         yTtE86HYBrS6546hewQD+0AQNNr701Vj5OKxnfcbtamAUk+8nHEJFX8twOtOw1ziP/Q7
-         XYEvOnzwLqa3ondcK2Yu0g9RmKFzjXefGHjvQXMjKofO1s9jImvTdpkbZDOALVOJ9TW5
-         qmjWVUKZwPOk0+RNF5PfaYpTN4J4JILIw7NBkra/hPk6eI/p5cfkAdOc+vrimKEuO6aH
-         Z1hJNmFkXbkR4XL5WEHMeXYxXoX0/7/HtucIzz6NyWxRJoinOxOndDN9WvBPlvWJpkbo
-         Nq4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796786098; x=1797390898;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=kernel.dk; s=google; t=1796786527; x=1797391327; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rKExbE0kAwKE9y4D18S5ZHWBUF51rJ+lAo5KGqeJQT8=;
-        b=LaRvcD1wPLUOkXq2xqJ/AyST5wd5GLld6LsG5frHVuLq2SzOIPuVcOpkHP5IZ9KeZu
-         56x3RjxGObLg3Lh0d//4rlCL3NLfoEXV2YGgGvOxfnCrrF1CS8QimJNrbSEFHdMfUmoZ
-         k2t1O7xp2qbwEMIBn7kj6uvIM2FqOk10aGFw8jiRxwn8+nudGjYYG+Igq0knfpYucYQs
-         6nsjyhUJO9RysUNQhcT03LvNWSnsnKqotHd0fMg4lG60xd9hYycYXBLaOt0IiX736mxW
-         Vu+hEJApWf63GuP7TJ8Pk8MGeeqzUkcRjZylh+yWEINNwLGwcvLHITYDGKRDpArdUvpf
-         eyLQ==
-X-Gm-Message-State: AB4q+uF8R2cvUrHeZm7fvarZ9Ad71etkecHRXQbQJhRppLr1NeY69R6e
-	8C64UvxMonT9KNiEu+PZz0VWN2UhCmbNpmA5rIrySXv4t0Lxt+Vchxp5shl9Ma6DR1/bdaS34SB
-	GxYh39dQ=
-X-Gm-Gg: AZFdTZdGg+OFeq/h1nyXgKIr+Cw/XxVHvBQqOHYYK5ka9ek8JmhjBwwYosrLepspnJz
-	8z4xQeTjWCl/BMI+LvB8uOb72B+aI9n5wB92mbSg7rcR+iiYiNUwXuWP9Y7xaxLxeBdCVMH7EzT
-	3/IzW6ey51N6zH+w3Ejz4j8Wg0MqccPf15PIAaeIAI18g8mIn3HWpj0cSLWaN3QiX4+qyXnEmVN
-	Objd8Pg5obhjZChCVJ20RdRO7mupbYTZXFUIc9UVDyNjEeMLgH89zFHee83NhYEYfF7oLjB8DlM
-	COsjzagepJQgqae+kx+vU4K05unfBSnCZPpLKdsgTP4pNSdkZImhsPdBRH3PKm2iV+FbUY3Zt+Z
-	snrAPlhqGgJab92MhtYgFWDDqFpual9XbJdMPCaALIld+DJ/oxpvtdBwM4aVZLFGFkq2LqNteck
-	wwp1tpPTozxurcJrdhNnwFdEuxCG9IIRi0K5hlTEpuxLLtpLl4wVXjXYplZmpKTyqy/iBF1EvXZ
-	2ttqBlot5NrHn/oy84ISp9OXSg4jTDbydqk9NeXbmRDIt92TSA4HRh6JgnxN+s3N8HPphSipt5d
-	FBRT1dmY3Ix9gv69xXW/pG39ysgWXw8UrsLq9tvECj1Ly/c0gbk9hkmDX7qd745iJgGRlYcRMnZ
-	Vb3ZamMXxB0Da7e6r2RDGuax26GPo9OAUhs+IKCIA8mNDua4=
-X-Received: by 2002:a05:7300:ff44:b0:386:abe8:32b0 with SMTP id 5a478bee46e88-389bc548492mr1296862eec.8.1796786097912;
-        Tue, 08 Dec 2026 19:14:57 -0800 (PST)
+        bh=wcrPmDpg3wKYMtMeeXxGCx57St/Kfk8W0KZUXZEzIPI=;
+        b=q6er04hqJXxIvM6t3fl/1CYyb68UBkBGeVXoJcajDVHx9g/F7WGMFrD4WjMPtV82pt
+         Sh2umQHZUD4GrHdwxO5d2LCCAtEOkbxGf9ux/uJa5XnEIz9iGjV9/QsD2V2Yuxs7Db2P
+         T2Q+LdpjaAV75xWqrHyAXaIStbsCe1pi7BcVI7U8FZaxXdwUdWYWNJF3t2Z0CruU3zRM
+         62EsDz+2e7yap3/WgnVO0mTsd3an4KUkhncEcpxrTXPvCjgJN9wRcee22f/vgK0YzNMa
+         3BQ4vpjOWaIIJsIBnlMoOHYbYM+bnfwQFvHl98pJP5yQTNZZxDsSKm3/Bz35FImG57cn
+         uUNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796786527; x=1797391327;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wcrPmDpg3wKYMtMeeXxGCx57St/Kfk8W0KZUXZEzIPI=;
+        b=z+JAjMPKo3OetNIAtva0rK00NfCxQPZHIurGDPHauJY9Di9t5CxC8cGOcdY/1LZUDI
+         tRlShIkJENS42Ixm+tA46Hhdz14HaflHiFgS0p907Uuya9F0FF+Wy52ntsyjSPbXqu4R
+         pFIEL8y8N8YxAV2LsxFuoT7qerol2fknydqA1nn2pv4pCdmgEZ2r/bFk2UI6SZfB4uHm
+         ZhxYZcIWuOegS4n43hZ5QG8EvBHyBS/PUH+HV7LDb7iQqtDoBBDJlyWV0KKrh2SYj9ZG
+         gx7kqVidI3qbCnEgmR1IidfZRN9NLwJVd7cu2ucXD7n6Ti1V1YrTE0HUv7Z/CSNzZ2px
+         CCbg==
+X-Forwarded-Encrypted: i=1; AL+hErHtuyq5T1x8iHSRTH6paEOENlTgsWnrzOoGf6pVvEAjvQVY1Hx0vGGU0tkpDh1YgRUCexu2KWF4sw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGM/6VgD/NCvVk1t9x1mO1pcvPmVlstQr8ToL3VdFezIU9rcnR0
+	aTmShVsFTVy5JyuiAO75QyjtxQcCBhAQczyVKxNh0pGyZIk3Sj+wVJ56DtENgI0ycn2AjZNO8NW
+	6IaaAgVo=
+X-Gm-Gg: AZFdTZdIKeov4ZG8zgIajSYHv5t1xFiDcNZAmqehBfo5+Ummwcdp7MCLFIq43WphV9j
+	vb2Mo42dt1scFzYh7b5x5hqW31Q1u8wgC9d/bfJijJcz7Vb3Api53M44wvCK2zxJ1PFi1HqrIgf
+	P38hwi4kGd6gKZATMtNSTqoZLhIBIaMIa8h3PeLPEv11s5aP4GdErNqtO9f5t3l+ehkf0R5JzZa
+	NhIDfsFnWvwEFjok6pABTGc0wg3q/2qLesWhs+CGx5Y71+MBVKPMOWKGD5hmvO1m3z7Kc4ACqmV
+	4ev5SzFKlASrMd2LXq+RXvzzQv6gNvSlm1J41XlfUpoJ7trYwdqeqFtmew+8T9DSDqz8qXVvqre
+	xPpgYpLntzuW+1SZY3wxcPoyGSRYrDQaf+NwK10BxQQNlcgmYtJ+zbE9gfp2SSNgoxsS0JY9/lJ
+	edf5mc9KYEkK3YBRHrKkFILu4ALESq262A2DkRCzobz0ZX+QchhTSYwlyL28vBPJXgCjYkMPREY
+	J0MMVua9+4VqXyVHiFI8zZpJbZZjJeH2bzpQUIwAr6l7SybRtHU0KWMfLq7Els0yqi6UKPuI4PL
+	l3M+C8nfouR6YffwY1N3mNBx5mqCg8CeNlBRJTpyP6K9ry4PNLPov5OjknlDvDqpDpcLc5TFsDO
+	3szM5jz+f03ygFL3CDDugDdtVpk5YxEgPEZ5nPQWURP7Tx6DK
+X-Received: by 2002:a05:693c:20c3:10b0:362:fa87:2aa6 with SMTP id 5a478bee46e88-389bc2bbd68mr1284465eec.0.1796786527603;
+        Tue, 08 Dec 2026 19:22:07 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef23c2fsm2876364eec.7.2026.12.08.19.14.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 19:14:57 -0800 (PST)
-Message-ID: <61f8241d-d9f0-479c-be44-7cd96296b279@kernel.dk>
-Date: Tue, 8 Dec 2026 20:14:56 -0700
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm6626247eec.3.2026.12.08.19.22.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 19:22:06 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261207005157.2228682-1-hang.zhengyang1010@gmail.com>
+References: <20261207005157.2228682-1-hang.zhengyang1010@gmail.com>
+Subject: Re: [PATCH] io_uring/zcrx: check the DMA address alignment of
+ large rx buffers
+Message-Id: <179678652608.15559.2115083885193596464.b4-ty@b4>
+Date: Tue, 08 Dec 2026 20:22:06 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -92,58 +100,30 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] io_uring: apply worker limits to existing task contexts
-To: Shawn Shao <shawnq1@163.com>
-Cc: io-uring@vger.kernel.org
-References: <20261207144349.4092830-1-shawnq1@163.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261207144349.4092830-1-shawnq1@163.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On 12/7/26 7:43 AM, Shawn Shao wrote:
-> Hello,
-> 
-> __io_uring_add_tctx_node() applies a ring's registered io-wq limits only when
-> it allocates a new io_uring_task. If the task already has a context from
-> another ring, attaching it to a ring with registered limits skips the update
-> and leaves the shared io-wq at its previous worker limits.
-> 
-> Apply the destination ring's saved limits when attaching an existing task
-> context as well. Read the flag and limits under ctx->uring_lock, as the
-> registration path updates them under that lock.
-> 
-> The reproducer registers a {1, 1} limit on a victim ring and compares an
-> unprivileged task that attaches directly with one that first creates a decoy
-> ring. On two baseline boots the control creates one worker and the positive
-> case creates twelve. On two patched boots both create one worker. Both child
-> arms run as uid/gid 65534 with no effective capabilities. The patched
-> vulnerability-only harness exits nonzero because its positive assertion
-> requires more than one worker; the observed 1/1 counts are the expected result.
-> 
-> The Gist contains the reproducer, initramfs builder, kernel configuration, and
-> baseline/patched output.
-> 
-> HEAD commit:    28a23309c8e40d651faf4cc3cc9b71458a11b987
-> git tree:       e278a1c710c228a94d5da930ac0404597987c57e
-> source version: Linux 7.4.0-rc5
-> architecture:   x86-64
-> compiler:       gcc 11.4.0, GNU ld 2.38
-> QEMU:           QEMU emulator version 6.2.0
-> 
-> Gist: https://gist.github.com/shaos26/fb14c58124ce1b809165c1059350a103
-> PoC: https://gist.githubusercontent.com/shaos26/fb14c58124ce1b809165c1059350a103/raw/3a5279412c279d7258f35fdf4b652c888b6b0063/poc.c
-> Console output: https://gist.githubusercontent.com/shaos26/fb14c58124ce1b809165c1059350a103/raw/27d2b8c705ac6389a659b3171760dd58d95ad710/console-output.txt
-> Kernel config: https://gist.githubusercontent.com/shaos26/fb14c58124ce1b809165c1059350a103/raw/39b94c93dfe48facdbad39f513506d2df1040007/kernel-config.txt
-> 
-> Thanks,
-> Shawn Shao
 
-Same comment as on the other patch, drop the hello, links, all the unrelated
-info, including your 'thanks' sign-off. Then resend and I'll take a look.
+On Mon, 07 Dec 2026 00:51:57 +0000, Hang Zhengyang wrote:
+> With rx_buf_len set, io_area_max_shift() checks that every DMA segment
+> of the area is a multiple of the buffer size, but not that it starts
+> aligned to it. io_populate_area_dma() cuts niovs from the segment
+> start, so they all inherit the misalignment. For example, without an
+> IOMMU, a 1MB user area that starts 64K into a 2MB huge page is a single
+> segment. It is accepted with an rx_buf_len of 128K, and its niovs are
+> only 64K aligned. A dma-buf can have the same layout.
+> 
+> [...]
 
+Applied, thanks!
+
+[1/1] io_uring/zcrx: check the DMA address alignment of large rx buffers
+      commit: 75f65139881db1995dff3c25c5802b1d9b5e3cd6
+
+Best regards,
 -- 
 Jens Axboe
+
+
 
