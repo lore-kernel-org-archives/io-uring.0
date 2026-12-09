@@ -1,78 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796803192;
-	b=Wn2txcUu88uSVl+eFqgIR8JFxg4b3Ici09VhXyVunEiwYKEzCxFGrzYAVFvonyFxK6t7
-	 61qD5xDCq0813gl/m7dJ/VHCFkG+se+6iZ8bNMZDj2qI/zN/VwbQ4IdI76T1bvexxVCep
-	 dsYIdI2ujty0qrjsf4VEWLYzEBcLkwvvUAypM99wm3d1ORVx1FfTZvkNv6P+wEYsmHq/G
-	 xUoQjHXyb6UTXF4UQa+42dRwhAE6gSES3+mmcFBFayNUXaLnA1unFi0gyyDAy6DA5Jzj+
-	 zu+i8X1m9zhJxJyyqCqUislt0wAndqq5wvJqX1Di9GL2mJMqERTw5nx3x5zzYTo7gpw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803192;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=m0vRZmXtXzbkH0gl3DoXKTVKVOUAY6s3t0JGr7Fcklc=;
-	b=TbWsRftDFmvqUfgYrj2ZFhTgDcj2ZgLGaiRVRjwR6jc8JT5831MczhpgS9oyZy8oFQOR
-	 VDC5z5VyMOCX70Wa3JV8/G9xJL+QxD+ZQ9J+naWMqbqPIgSsu0H8eHOpea9BIV0QJ5v6W
-	 VkurjxyoElLNsJbWfSr5WgVBb3nx2prf6teQs3YyZNX18LMFaXJgRLP1d/sJoKvHsvlKo
-	 WiG+IrKzThOyCJgSeGr/l7K2DAGevBg/wJbt18NS3KgwI2zUmfwvZj3wQ4i/MzUuXKtVI
-	 nHjL2G676XOpYS7x3G5SnOpLUeKvh7s7IKbignkNZc9E0+X3z7gWHNaUKiwWd5Px5og==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Je1rsO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FC5606A330;
-	Wed,  9 Dec 2026 07:59:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Je1rsO
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796803192;
-	b=hJPhSQDRsCEtTa20IcC2Mo/l4RrZWEIXwuaZBXUMWCo/ajOZi/DNoDKEOpQBBjJSlUBo
-	 hU+hCfEv73NiLmTaD3skTYzs4zJGb2ZPqARKf1oyQDrWaXUAJTbqifpKM4puDoEtbTmHd
-	 cPPRNqrolU/CBEdsOM2Z6aSv1MlKuzuj0lED+9fIdDbJWRAq/76O3S8cnW8ZNQxVeMFJP
-	 V3PCN2cPdU6aDU/ZH1XLUmtbtPQ/EkbCdjk05k82Gsjhdh9rATUA0RRJBbRZ6QgR3W7gb
-	 E/MvG0JNNpWpyVFLiwfeBKDb1z3JHqFC+Q9hOSjoM3/yTbe9VKTiEjdciVlLpdG2dFw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796803192;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=m0vRZmXtXzbkH0gl3DoXKTVKVOUAY6s3t0JGr7Fcklc=;
-	b=R4A1fJhKoe5pm2DA+B7FgXc3XJDN/B1dMM0J+3TmjGusiIr7Bs6u8+gBt9vJAICG5Z/5
-	 N05JqWHo3ep0R4fJfD/ehWc98Y08KnsKLcQc1DMHEC6GSrdxrP0KR8mLrs0DW/eYCfwn/
-	 Ym5Jl8NyBg89zHyMG7gF/+hEpsRCo7Vubn/rB4xB+NbHYYkO0bLEyjjW80tqwrweR2zUm
-	 Q5hx38y9c/9OjGfsTC4W0X9ReGWFZc+S1GoMLhMdJhg9yowS5wKBqmGN+ZJWWRmLOmP0M
-	 0GPOKwaAWOeKMNu4kmDUS1WHlorktu7mkr9tHMnZzVPhdGcdQdoHu7XHIUabO9mW8ew==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796810430;
+	b=FuRg7nZrpIa90LVMo/05j8Yzh8QYFsaUxOynfIYvwY7MmpKo2rCmlFz4kyipQTAKpWcy
+	 TFaWic47q1tU224n8iyT03On+8pFBh7Se47PJ1Q3w0WdRFZCZ4ycXyFz5Dib/CN/WU3US
+	 dv+AP6mrud1t8Ogm7SJSnbXVIWG1Os4pDgdr1qO20SPo26Ezo/0T2yfSin2g6qVcAev1Z
+	 NBmIQF1gSK6yQKr8QkoqY8pH1Cg1SmClx8+CgEpMdHPvgFm0hV9yeqojxHE1VutD18Wmb
+	 k/s7aBsZ1fVJc8iWuNL6VkiqZXesaf6zeC7n2DP3+s32SWd4ZUrB/I1f79TQmQlrUHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810430;
+	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=ovheRZZrHZr7FWd2Diiu5t7ygN4aTHaj+76tFHJnIi0=;
+	b=CA9jcsFQCHNLekUxhyu6KxvpLx2zz0/azYsfdofL5jP8MxlCtz4blf4gp3Kzi1vbCUiM
+	 /AiXB+VcrhXXPZqiHeZ7aElGJG9UUPUgpN6V0M/OJQAhRmwcZwyFo/pxWIXMsOtsv+OEA
+	 rbFLuKzZPp5+OlXtpbEji9Blmzb6DaXi6dQ0oBRv9Dub7mu/8gnsqMCsu3IY4scXXrx+E
+	 YhrwfCt6vw2sewexR3JmFYB4wGgj1CpkpMEsh1DZ6Ri7F72rcXeHisW53xEMShy0NHoQ8
+	 020mh76D4aN4x0zvzO1zuRofn342xp7G5Q7sOlEBB0v5Gkj0bRItGJdfDnVqRNBqOvw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mslogicmx.net;
+	spf=pass smtp.mailfrom=amazonses.com;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=jtS7RCYJ;
+	arc=none smtp.remote-ip=54.240.8.200
+Received: from a8-200.smtp-out.amazonses.com (a8-200.smtp-out.amazonses.com [54.240.8.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 734BC1F0092B;
-	Wed,  9 Dec 2026 07:59:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796803192;
-	bh=m0vRZmXtXzbkH0gl3DoXKTVKVOUAY6s3t0JGr7Fcklc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=j+Je1rsO/0YIb3hk8KlZ6S+p/BEoCBX9TsihAoizqnw4MpD5DrE1gsnUsYwNRC2LA
-	 0xCUw1lloHR7tFlfLepRzxhsrDLBcZQELnpz3sVzB16MHKVzIOnK62GhbDZUZFXk/o
-	 3O+kNmPMU1vgilpBoKrjRarvtKSWR0DO92wEm+4tO6RSs9BuK3E/k9tQPlEyFAmQip
-	 YaUaXHC6Wm94etBCafZC7r/PoVXovJDfQYx5q+ec/FKGa4KfoiSneCq4ugNQEBPvz+
-	 dlpoql1FdyvI6ykanXzJPSOnaLoeTxk6/dh4plZTA6RvpAoCzwR+NhNX52svrS1ZXV
-	 zqdB7ar2rkLBA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D743B517AD;
-	Wed,  9 Dec 2026 07:59:50 +0000 (UTC)
-From: Henrik Ma Johansson via B4 Relay <devnull+dahankzter.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 08:59:49 +0100
-Subject: [PATCH v3] io_uring: add support for copy_file_range
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA33606A68D
+	for <io-uring@vger.kernel.org>; Wed,  9 Dec 2026 10:00:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA33606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=jtS7RCYJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796810429;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=ovheRZZrHZr7FWd2Diiu5t7ygN4aTHaj+76tFHJnIi0=;
+	b=jtS7RCYJfSQJs/wXDYOIRGHfEawwpbj/uD3cgxTyf6G86cXzD/KV4YpaRxwu6pdC
+	qO07KyNjgp5z7Xo2XDv4iZ5B80hAMYTnQOnWe+15g14D5kZerRreJtLak8QDfVHXw5c
+	qQ5aeo99HCW9JFo+CRgOJ5rF4zC7ndv1euWj+aWI=
+From: Customer Billing <support@mslogicmx.net>
+To: io-uring@vger.kernel.org
+Subject: =?UTF-8?Q?About_your_AWS_account_(?=
+ =?UTF-8?Q?suspension_12_December)=E2=80=8B=E2=80=8B?=
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -82,215 +53,22 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-cfr-rfc-v3-1-5384314fa09b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNwQrCMBAFf6XkbGSzaSvx5H+IhzTdtBFrJalBK
- f13kwpS8DjwZt7MAnlHgR2LmXmKLrjxnkDuCmZ6fe+IuzYxQ8AaFB64sZ57a7gkIWtttK1LYmn
- 98GTday2dL18Oz+ZKZsp6XvQuTKN/r1dR5N1/NQoOvGpU2zYEpQJ76gbtbnszDixXI/48gbDxM
- HkgNUJFysiStt6yLB9IhjjJ6AAAAA==
-X-Change-ID: 20260927-cfr-rfc-3e136acaf64e
-To: Jens Axboe <axboe@kernel.dk>, io-uring@vger.kernel.org
-Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Henrik Ma Johansson <dahankzter@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7063;
- i=dahankzter@gmail.com; h=from:subject:message-id;
- bh=L8h1uQg6UBhSEOqNY9zOEPnAKfBXV9BO7EisKgwm8Mc=;
- b=owGbwMvMwCXG83nVLZlv8sKMp9WSGLIlucqmZPHXHMv8+vV1zm4ZnkXyiw+/6PPSEpVUlE5YY
- MP1MOxzRykLgxgXg6yYIsulGteF5xhu5DqmfEiAmcPKBDKEgYtTACYys4Phnwnf5hmuNY9U1mv+
- cjlZfUAu5Zjowi2akfeE5NIs4553vWBkWP9sumMma+l3KQ2XqMLDSyxKJeU/b3aaekHud/Ne1bB
- 2BgA=
-X-Developer-Key: i=dahankzter@gmail.com; a=openpgp;
- fpr=D27C45A1CE00D86D4164F0600CF3AADA1CF61F13
-X-Endpoint-Received: by B4 Relay for dahankzter@gmail.com/default with
- auth_id=1067
-X-Original-From: Henrik Ma Johansson <dahankzter@gmail.com>
-Reply-To: dahankzter@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010001a25a3f539a-0c9498e7-9693-4b96-a43f-b56a13fc0f79-000000@email.amazonses.com>
+Date: Wed, 9 Dec 2026 10:00:29 +0000
+Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
+X-SES-Outgoing: 2026.12.09-54.240.8.200
 
-From: Henrik Ma Johansson <dahankzter@gmail.com>
+Hello,
 
-copy_file_range(2) lets the filesystem decide how to copy: XFS, Btrfs and
-OCFS2 share extents instead of copying data (reflink), and NFS, CIFS and
-Ceph can have the server copy without data crossing the network. Neither
-is reachable through io_uring today. IORING_OP_SPLICE requires one end to
-be a pipe, so the only io_uring alternative is two linked splices through
-a pipe, which always copies bytes.
+We need to let you know that your AWS account will be suspended on 12 Decem=
+ber 2026 because a recent payment did not go through.
 
-Add IORING_OP_COPY_FILE_RANGE, eliminating the need for applications to
-keep a thread pool or offload mechanism just to issue copy_file_range
-without blocking. The SQE is packed like splice: fd_out in fd, off_out in
-off, off_in in splice_off_in and fd_in in splice_fd_in, where
-SPLICE_F_FD_IN_FIXED selects a registered file. Both offsets must be
-explicit and non-negative; f_pos is never read or updated. No
-copy_file_range flags exist, so splice_flags accepts only
-SPLICE_F_FD_IN_FIXED.
+Please sign in to your AWS console to settle the balance:
 
-There is no nonblocking path for copy_file_range, so the request is
-always punted to io-wq, like splice, fallocate and ftruncate. Writes to
-the same output file are serialized through hash_reg_file, as for those
-ops. As with other data transfer opcodes, auditing is skipped; the
-copy_file_range syscall is in no audit class either.
+https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
+l.html?ref=3Dbilling&utm_medium=3Daccount-notice
 
-The length is clamped to MAX_RW_COUNT, as the CQE result is 32 bits and
-->copy_file_range() and ->remap_file_range() may otherwise return more
-than INT_MAX. A short copy is allowed by copy_file_range semantics;
-callers loop, as they do for the syscall. As for other transfer
-opcodes, a result that doesn't match the (clamped) requested length
-fails the request for the purpose of links. A zero length is passed
-through, as vfs_copy_file_range() does its checks before returning 0,
-so errors match the syscall.
-
-Signed-off-by: Henrik Ma Johansson <dahankzter@gmail.com>
----
-Testing: the liburing copy-file-range test passes on xfs, btrfs, ext4,
-tmpfs and loopback NFSv4.2 on both release and KASAN+lockdep kernels,
-with no new failures in the liburing suite. A liburing helper, man page
-and test are ready to follow once this lands. Base: for-7.5/io_uring at
-ed5396dbee6e.
-
-AI assistance (Documentation/process/generated-content.rst): v1 was
-drafted with Claude; the v2 rebase and v3 cleanups were assisted by
-Gemini. I reviewed all of it and take responsibility for it.
----
-Changes in v3:
-- Dropped f_pos handling; both offsets must be explicit and non-negative
-  (negative offsets are rejected with -EINVAL in prep).
-- Dropped RFC tag.
-- Link to v2: https://patch.msgid.link/20261207-cfr-rfc-v2-0-03a205e9c34e@gmail.com
-
-Changes in v2:
-- Rebased onto for-7.5/io_uring (ed5396dbee6e).
-- Switched req->flags assignment to io_req_set_flags() per commit
-  33e97a6c6080 ("io_uring: use io_req_{set,clear,switch}_flags()").
-- Dropped local -ERESTARTSYS -> -EINTR mapping (and RFC question #4)
-  now that io_issue_sqe() calls io_fixup_restart_res() on IOU_COMPLETE.
-- Also reject non-zero sqe->__pad2[0] in prep.
-- Dropped Assisted-by tag from the patch commit message per commit
-  1e035297ffda; tool disclosure stays in the cover letter.
-- Link to v1: https://patch.msgid.link/20260927-cfr-rfc-v1-0-5b9ddbe0490f@gmail.com
----
- include/uapi/linux/io_uring.h |  1 +
- io_uring/opdef.c              | 11 ++++++++++
- io_uring/splice.c             | 48 +++++++++++++++++++++++++++++++++++++++++++
- io_uring/splice.h             |  3 +++
- 4 files changed, 63 insertions(+)
-
-diff --git a/include/uapi/linux/io_uring.h b/include/uapi/linux/io_uring.h
-index cf1afd11bb87..b24c71993c7b 100644
---- a/include/uapi/linux/io_uring.h
-+++ b/include/uapi/linux/io_uring.h
-@@ -319,6 +319,7 @@ enum io_uring_op {
- 	IORING_OP_PIPE,
- 	IORING_OP_NOP128,
- 	IORING_OP_URING_CMD128,
-+	IORING_OP_COPY_FILE_RANGE,
- 
- 	/* this goes last, obviously */
- 	IORING_OP_LAST,
-diff --git a/io_uring/opdef.c b/io_uring/opdef.c
-index cf3aa2242cd7..2f4c869993b1 100644
---- a/io_uring/opdef.c
-+++ b/io_uring/opdef.c
-@@ -591,6 +591,13 @@ const struct io_issue_def io_issue_defs[] = {
- 		.prep			= io_uring_cmd_prep,
- 		.issue			= io_uring_cmd,
- 	},
-+	[IORING_OP_COPY_FILE_RANGE] = {
-+		.needs_file		= 1,
-+		.hash_reg_file		= 1,
-+		.audit_skip		= 1,
-+		.prep			= io_copy_file_range_prep,
-+		.issue			= io_copy_file_range,
-+	},
- };
- 
- const struct io_cold_def io_cold_defs[] = {
-@@ -849,6 +856,10 @@ const struct io_cold_def io_cold_defs[] = {
- 		.sqe_copy		= io_uring_cmd_sqe_copy,
- 		.cleanup		= io_uring_cmd_cleanup,
- 	},
-+	[IORING_OP_COPY_FILE_RANGE] = {
-+		.name			= "COPY_FILE_RANGE",
-+		.cleanup		= io_splice_cleanup,
-+	},
- };
- 
- const char *io_uring_get_opcode(u8 opcode)
-diff --git a/io_uring/splice.c b/io_uring/splice.c
-index efa341c4fc55..b86f71101a8e 100644
---- a/io_uring/splice.c
-+++ b/io_uring/splice.c
-@@ -147,3 +147,51 @@ int io_splice(struct io_kiocb *req, unsigned int issue_flags)
- 	io_req_set_res(req, ret, 0);
- 	return IOU_COMPLETE;
- }
-+
-+int io_copy_file_range_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
-+{
-+	struct io_splice *sp = io_kiocb_to_cmd(req, struct io_splice);
-+
-+	if (READ_ONCE(sqe->addr3) || READ_ONCE(sqe->__pad2[0]) ||
-+	    READ_ONCE(sqe->buf_index))
-+		return -EINVAL;
-+
-+	sp->off_in = READ_ONCE(sqe->splice_off_in);
-+	sp->off_out = READ_ONCE(sqe->off);
-+	if (sp->off_in < 0 || sp->off_out < 0)
-+		return -EINVAL;
-+	sp->len = min_t(u32, READ_ONCE(sqe->len), MAX_RW_COUNT);
-+	sp->flags = READ_ONCE(sqe->splice_flags);
-+	if (unlikely(sp->flags & ~SPLICE_F_FD_IN_FIXED))
-+		return -EINVAL;
-+	sp->splice_fd_in = READ_ONCE(sqe->splice_fd_in);
-+	sp->rsrc_node = NULL;
-+	io_req_set_flags(req, REQ_F_FORCE_ASYNC);
-+	return 0;
-+}
-+
-+int io_copy_file_range(struct io_kiocb *req, unsigned int issue_flags)
-+{
-+	struct io_splice *sp = io_kiocb_to_cmd(req, struct io_splice);
-+	struct file *out = sp->file_out;
-+	struct file *in;
-+	ssize_t ret;
-+
-+	WARN_ON_ONCE(issue_flags & IO_URING_F_NONBLOCK);
-+
-+	in = io_splice_get_file(req, issue_flags);
-+	if (!in) {
-+		ret = -EBADF;
-+		goto done;
-+	}
-+
-+	ret = vfs_copy_file_range(in, sp->off_in, out, sp->off_out, sp->len, 0);
-+
-+	if (!(sp->flags & SPLICE_F_FD_IN_FIXED))
-+		fput(in);
-+done:
-+	if (ret != sp->len)
-+		req_set_fail(req);
-+	io_req_set_res(req, ret, 0);
-+	return IOU_COMPLETE;
-+}
-diff --git a/io_uring/splice.h b/io_uring/splice.h
-index b9b2848327fb..83138fab8fe8 100644
---- a/io_uring/splice.h
-+++ b/io_uring/splice.h
-@@ -6,3 +6,6 @@ int io_tee(struct io_kiocb *req, unsigned int issue_flags);
- void io_splice_cleanup(struct io_kiocb *req);
- int io_splice_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
- int io_splice(struct io_kiocb *req, unsigned int issue_flags);
-+
-+int io_copy_file_range_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
-+int io_copy_file_range(struct io_kiocb *req, unsigned int issue_flags);
-
----
-base-commit: ed5396dbee6eee2c1f913d6bf747ba93a252706c
-change-id: 20260927-cfr-rfc-3e136acaf64e
-
-Best regards,
---  
-Henrik Ma Johansson <dahankzter@gmail.com>
-
-
+Kind regards,
+Customer Billing Team=E2=80=8D=E2=80=8D
