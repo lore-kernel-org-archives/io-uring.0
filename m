@@ -1,75 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834328;
-	b=ccETeMDBGxzUjS/B3nkDzssZxPHTEoqeJ2uRZ/4QtqJOQVmr4jSG88TGiIvDEhL1N7ya
-	 k4Ujb11msmXx2s8LypBAR6AB1tn34l/x1gV8b+HeC5nj7TnkVBoxOuPdZdKPONXJLLxGC
-	 TQyAqsCLUHrVcD7IXsyR0Up6gXnWW9PWFXgkFCmEcpJwXYYVa43AGtIpYJ2wiqVO1uI7R
-	 oe6kI3V1zFWq5w6BNrdf9FLaD3L8uiZ+binfTAdOZeI9an66eybI5I6rg95F2hRy7pTSJ
-	 eYt4YC8Sr1WhQlFHTzODsSlPgwBBdodv+Qd01W4XDbehbf5BioAScLXSj8TWrP3To/A==
+	t=1796836655;
+	b=OJ1aiz0KYrdhSrI6Fvg1HOJFjrs0PHBQcsIvnEZMV15aoxJOutBgUth/9p3zuDgr5i6r
+	 weGrNi4ptd2ddP1sTOotMjCi5rXLoo0Qi/oEdpKqHtDOHT3ztvOD18Yt8ucp4W64vHKNA
+	 8VnBHAimVVEqjjUDuLD16CB05NyGsThFbIeW+tW+pw+2QbLNzpeAuOLCUgs7okzOLmCw4
+	 SJI9W8WivH62dJV7o69riuEnjxstu1aoyVhVBH6QN6YTrdq9E3yQLhOrTv+ZgqUltzuVP
+	 RAhiurOvLzWy3JniTIj58REvRpq2EujHXgnLHVgTCubpTao+s1gK/EPSbxUd7lqvSFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=2ELZzUYMcAP731W2G6Aj3Jc+uNa6mWTc5hBSlnZxpaE=;
-	b=piIcaSrmarDhY4pzYIA4XofGT6RCtiTW8fQBOEyYo6347nnX/GxLBA3nettwytH/yDk1
-	 fLq8EORr/geRIZvu+YBCvPIqERo6mpSYC/5UWHmeyl2UYiCza1salKUNDdkc9syEdApkq
-	 I2et58w7uS5c1b2yyE02CSOZ6EbrEQMnRlU/bLTY7EWz6XFkufxhVOOPaFH5SgmlVKuHI
-	 uWnvoIpV5Pn2+CA+MJnjHjhUXv1wPHuzBwo+n+IUUNnA0TpDkU5wyPeJ0HXvorLx9YGEh
-	 kJXbyGmjNli5q9SS39qUuGhVuZNN31BNxJoPnBBa9cIGIpOwYTm5MtJkbz9w+Q5eplw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836655;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=6IHCdjTs7Rx8nFuqDnxt9BvDlmyETU0RW+MMLaAuaFQ=;
+	b=d3z9FytpdMeNoHEAZ4FT4T1FIA5h6XBSKz5LIc1+zxMjJXCcuSeXB3ndXFVuJhxBcAHz
+	 YG5EtI2rpAiZ6CvHZV+WQd5tEHQDlPMAxti4ygLKEBz2XDlO3uHooQXuDhQ0fEtpQg6Vs
+	 F3Mxrm9W6kbypnX6mnMOepuKQ3q/xslGJiX9AHaIrPGpJkRyEsCboMcYVB7cM5JbNDd+p
+	 wJ53/BMD6VHX1yCNF1RpKzAcTgZExDSutRKOjifY+JCD6GUwLVrmFfw1jdGXR/ute0Xwx
+	 HaUJaKdVvfToADvhnsf7S0iorXOjoFLHSGQfbvGR0AXmnoU4AvYvGVR4ksVtusSJZVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ow9AzVpH;
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQMm0KNc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8B8606FA50
-	for <io-uring@vger.kernel.org>; Wed,  9 Dec 2026 16:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD8B8606FA50
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B41606A31D;
+	Wed,  9 Dec 2026 17:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ow9AzVpH
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cddf142187aso674663a12.2
-        for <io-uring@vger.kernel.org>; Wed, 09 Dec 2026 08:38:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796834327; x=1797439127; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2ELZzUYMcAP731W2G6Aj3Jc+uNa6mWTc5hBSlnZxpaE=;
-        b=ow9AzVpHxF2MsY8PuBHQeFRMQMS+h6dwHBNFeF+lI5ElMqgewSdl364NYUM5SVnGhb
-         xVpCUzEU97RoBdcOBIOvZ+NU9sQdq2PjQCdHIV+MckcLdCxkgyTsRzugw5JU6R/GSzP3
-         CVsUnFlLE5aKUkoTBPxSkqSwrt0uRjZNanUllynQTioqX8X93lP6Htj0HNGANqezoe42
-         Xg/ZVUMgZQWJAA1LwMl1QxWboQfhMSiK6gF8EpuLu5DdKZrLAdbo3j7poPDqpWUrNWyw
-         gB4mh6nheoeo4v/OVbuEqZU3VBHCsqBzHXKmStlg32v23QmlRMhThx9UeKkpsMqEpg3i
-         rfhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834327; x=1797439127;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2ELZzUYMcAP731W2G6Aj3Jc+uNa6mWTc5hBSlnZxpaE=;
-        b=a4r/S5tuVu9tq7WrxU2WX3z6Mx2DZMiaqa1G70FBkEy6qopaDBypOTL+JOgu5yO+46
-         mvfK9LHbbDyh31x8E9lSVqYgVVoIVqBJg6vd/YGjlSgGaNNCEuk3r/IC8pcw7hbphY1k
-         Sa2V0Ro5gwCT9aT8FHxrRqkpGtlaDIYfLZS2nleZQzdJmxUlKVngJNpT4+vSwgHk8Yui
-         z+zuxJgDmuECaTbbDVkroS9ppfvKfDW+kyb+u5m2vvxGtDuDefSKMdxJNgZwImZ9kD8J
-         1uRv3A+9BcdvBikAr/ka2FIzte1mzn0Rm9g92ZCIpFYpX1ptCJtiOAcDhav7G267K/6L
-         EG8w==
-X-Forwarded-Encrypted: i=1; AL+hErEZIrmPufl88/hr1kEAdpTvT2CVIuz9FR++Wb6lLfmbwbLi6S8Y1qg5Lq2eeW+jCiaB/SKXxcnN3A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FDqX9HpKQU/0RCWr8O9PR2x4JVQLXwtXAcVYzG7PqtW7Ni1LY
-	hmi1miF0KxHpTbkgSuMJ4jGZo3g+sw4VFkRAfLhT5mK63Ky59eR8076U+e0zWFXsHP4nWxz53Of
-	sIccKelD8s1XuHWH9o23ERw==
-X-Received: from pghv12.prod.google.com ([2002:a63:f20c:0:b0:ce1:5aba:2380])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:1527:b0:41d:7e9f:6d7e with SMTP id adf61e73a8af0-41d7e9f6eafmr461166637.88.1796834327126;
- Wed, 09 Dec 2026 08:38:47 -0800 (PST)
-Date: Wed,  9 Dec 2026 16:38:28 +0000
-In-Reply-To: <20261209163830.476066-1-jthoughton@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQMm0KNc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8423B1F00A04;
+	Wed,  9 Dec 2026 17:17:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796836655;
+	bh=6IHCdjTs7Rx8nFuqDnxt9BvDlmyETU0RW+MMLaAuaFQ=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=YQMm0KNc+uvH5FvkqCCaE3bJeqznxph5+9PIlrzmWcOYhtKQqVta9XCji3jMi4dFD
+	 YcFgYwvvVg8XTIt5KYXUoH//Eepel2JmTLc5iWpoLmJnFxADX9YtWya7niXXzVap8Q
+	 bNQDGDkL1UX/9LMK85LdstXq1lucw8sedf20DO9LM9rwm0mOvWClBPxqsF7MKFZgny
+	 /D7zKlrHfzp0WAEXkFhPh+OqZWJDY31lv3LQEl2HiyH/kZC7bI5oOR+kzo3mPQJT3g
+	 aSIFjXC/gkWh4R68AxmRbl+Z4+zGtsiJvmhaKZvpZG/kqzZUCzR9JoCZ5VmL2Fp5Mq
+	 N+wZlbuQn9ZNg==
+Content-Type: multipart/mixed; boundary="===============0761648592483735517=="
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -78,131 +48,95 @@ List-Subscribe: <mailto:io-uring+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209163830.476066-1-jthoughton@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209163830.476066-9-jthoughton@google.com>
-Subject: [PATCH v3 8/9] uaccess: Refuse and warn on more user accesses without
- an mm
-From: James Houghton <jthoughton@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Laight <david.laight.linux@gmail.com>, 
-	David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
-	Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>, 
-	David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org, 
-	James Houghton <jthoughton@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Message-Id: <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org>
+In-Reply-To: <20261209163830.476066-4-jthoughton@google.com>
+References: <20261209163830.476066-4-jthoughton@google.com>
+Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when current->mm is NULL
+From: bot+bpf-ci@kernel.org
+To: jthoughton@google.com,akpm@linux-foundation.org,viro@zeniv.linux.org.uk,arnd@arndb.de
+Cc: seanjc@google.com,pbonzini@redhat.com,jmattson@google.com,axboe@kernel.dk,chleroy@kernel.org,david.laight.linux@gmail.com,david@kernel.org,chris@zankel.net,jcmvbkbc@gmail.com,dinguyen@kernel.org,schuster.simon@siemens-energy.com,dsterba@suse.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,kpsingh@kernel.org,matt@bobrowski.net,peterz@infradead.org,mingo@redhat.com,acme@kernel.org,namhyung@kernel.org,rostedt@goodmis.org,mhiramat@kernel.org,linux-mm@kvack.org,linux-fsdevel@vger.kernel.org,linux-block@vger.kernel.org,linux-btrfs@vger.kernel.org,bpf@vger.kernel.org,linux-trace-kernel@vger.kernel.org,linux-perf-users@vger.kernel.org,linux-kernel@vger.kernel.org,kvm@vger.kernel.org,io-uring@vger.kernel.org,jthoughton@google.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  9 Dec 2026 17:17:34 +0000 (UTC)
 
-Several generic user access paths don't go through the copy helpers
-that the previous patch made check for a NULL current->mm. Add the
-uaccess_without_mm() check to them as well, so that they warn and fail
-without attempting the access:
+--===============0761648592483735517==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
- - strnlen_user().
- - check_zeroed_user().
- - The iov_iter user copy routines that call into architecture-specific
-   helpers: copy_to_user_iter_mc() (copy_mc_to_user()),
-   copy_from_user_iter_nocache() (copy_from_user_inatomic_nontemporal()),
-   copy_from_user_iter_flushcache() (copy_from_user_flushcache()) and
-   zero_to_user_iter() (clear_user()).
+> bpf: Fail sleepable user copy helpers when current->mm is NULL
 
-Like the previous patch, these are all paths that do a whole copy or
-string operation, where the check's cost is negligible.
+TL;DR: Behaviour question: with current->mm NULL, bpf_copy_from_user() and the
+dynptr variant may now return -EFAULT for zero-length copies instead of 0,
+unlike the _str and task variants. Not memory unsafety, but the patch is Cc:
+stable.
 
-Only check for a NULL mm here rather than using uaccess_should_fail(),
-so as not to start injecting failures in these paths.
+> diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+> --- a/kernel/bpf/helpers.c
+> +++ b/kernel/bpf/helpers.c
 
-Paths implemented entirely by architectures, e.g. get_user(),
-put_user() and clear_user(), and direct users of user_access_begin() or
-masked user access, are still not covered.
+[ ... ]
 
-Signed-off-by: James Houghton <jthoughton@google.com>
+> @@ -664,7 +664,11 @@ const struct bpf_func_proto bpf_event_output_data_proto =  {
+>  BPF_CALL_3(bpf_copy_from_user, void *, dst, u32, size,
+>  	   const void __user *, user_ptr)
+>  {
+> -	int ret = copy_from_user(dst, user_ptr, size);
+> +	int ret = -EFAULT;
+> +
+> +	/* Sleepable programs may run without an mm, e.g. on kernel threads. */
+> +	if (likely(current->mm))
+> +		ret = copy_from_user(dst, user_ptr, size);
+>  
+>  	if (unlikely(ret)) {
+>  		memset(dst, 0, size);
+
+Does this change the result of a zero-length copy when current->mm is NULL?
+
+bpf_copy_from_user_proto declares the size argument as ARG_MEM_SIZE_OR_ZERO,
+so the verifier accepts size == 0.  Before this patch, a call such as
+bpf_copy_from_user(dst, 0, ptr) from a bpf_wq callback running in a kworker
+reached copy_from_user(dst, ptr, 0), which returns 0.  Now ret stays
+-EFAULT and the helper returns -EFAULT.
+
+The dynptr path behaves the same way:
+
+kernel/trace/bpf_trace.c:copy_user_data_sleepable() {
+    if (!tsk) { /* Read from the current task */
+        if (unlikely(!current->mm))
+            return -EFAULT;
+    ...
+}
+
+so bpf_copy_from_user_dynptr(dptr, off, 0, ptr) now returns -EFAULT without
+an mm, even though bpf_dynptr_slice_rdwr(dptr, off, NULL, 0) hands back a
+slice and the copy size is 0.
+
+The zero-length result now depends on which variant is called:
+
+- bpf_copy_from_user_str() checks "if (unlikely(!dst__sz)) return 0;"
+  before the new mm check.
+- copy_user_str_sleepable() checks "if (unlikely(size == 0)) return 0;"
+  before its new branch.
+- bpf_copy_from_user_task() returns 0 for !size before it looks at the mm.
+- The tsk branch of copy_user_data_sleepable() returns 0 for size 0
+  without an mm, because access_process_vm() returns 0, which equals
+  size.
+
+This is an edge-case change in the return value, not memory unsafety, but
+the patch is Cc: stable.  Would it make sense to do the size == 0 early
+return before the mm check in these two places?  That would keep the old
+result for them, and it would also avoid the warning that the later uaccess
+patch in this series would trigger if a zero-length copy reached
+copy_from_user() without an mm:
+
+ba06d4e01a1a ("uaccess: Refuse and warn on user copies when current->mm is NULL")
+
+No later commit in the range 322f85d41002..1efb8e5831e0 changes this.
+
+
 ---
- lib/iov_iter.c     | 8 ++++++++
- lib/strnlen_user.c | 3 +++
- lib/usercopy.c     | 3 +++
- 3 files changed, 14 insertions(+)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-index 61055cce3f42..1738abf9a613 100644
---- a/lib/iov_iter.c
-+++ b/lib/iov_iter.c
-@@ -204,6 +204,8 @@ static __always_inline
- size_t copy_to_user_iter_mc(void __user *iter_to, size_t progress,
- 			    size_t len, void *from, void *priv2)
- {
-+	if (uaccess_without_mm())
-+		return len;
- 	if (access_ok(iter_to, len)) {
- 		from += progress;
- 		instrument_copy_to_user(iter_to, from, len);
-@@ -277,6 +279,8 @@ static __always_inline
- size_t copy_from_user_iter_nocache(void __user *iter_from, size_t progress,
- 				   size_t len, void *to, void *priv2)
- {
-+	if (uaccess_without_mm())
-+		return len;
- 	return copy_from_user_inatomic_nontemporal(to + progress, iter_from, len);
- }
- 
-@@ -296,6 +300,8 @@ static __always_inline
- size_t copy_from_user_iter_flushcache(void __user *iter_from, size_t progress,
- 				      size_t len, void *to, void *priv2)
- {
-+	if (uaccess_without_mm())
-+		return len;
- 	return copy_from_user_flushcache(to + progress, iter_from, len);
- }
- 
-@@ -451,6 +457,8 @@ static __always_inline
- size_t zero_to_user_iter(void __user *iter_to, size_t progress,
- 			 size_t len, void *priv, void *priv2)
- {
-+	if (uaccess_without_mm())
-+		return len;
- 	return clear_user(iter_to, len);
- }
- 
-diff --git a/lib/strnlen_user.c b/lib/strnlen_user.c
-index 4a6574b67f82..45709798eb8f 100644
---- a/lib/strnlen_user.c
-+++ b/lib/strnlen_user.c
-@@ -96,6 +96,9 @@ long strnlen_user(const char __user *str, long count)
- 	if (unlikely(count <= 0))
- 		return 0;
- 
-+	if (uaccess_without_mm())
-+		return 0;
-+
- 	if (can_do_masked_user_access()) {
- 		long retval;
- 
-diff --git a/lib/usercopy.c b/lib/usercopy.c
-index e2f0bf104a59..9146c729c47a 100644
---- a/lib/usercopy.c
-+++ b/lib/usercopy.c
-@@ -48,6 +48,9 @@ int check_zeroed_user(const void __user *from, size_t size)
- 	if (unlikely(size == 0))
- 		return 1;
- 
-+	if (uaccess_without_mm())
-+		return -EFAULT;
-+
- 	from -= align;
- 	size += align;
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48354561412
+--===============0761648592483735517==--
