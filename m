@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930937;
-	b=2uU8M0rBgmETtWQTWQ+TO+9DU92QksOS2lhxkV8vGYs+CfFr0113rBJo5HubeW3DGOQD
-	 1O2Ei38iv/4ufOIhsybP5uJgVJQzGjkrIWny9JpI3R+HNqCGaaKHCQVZQHo8T/O+Wx8M2
-	 Qu23/GgVDd2LO8qmfHLIHZ1Mbg8c9hlt8YR1OxxHkHpU5POsDCJZKdqMKpe2uvoJaKsWs
-	 3aspX9BDr47meEwy2I1qWrQ/LPLs7Jr6sH4JT8DaGvEHebuCwlyPEc9e7fqQuHZ+GXSjR
-	 T0eyAWN0pw6Uys6x/059UYYVab5Qf/r0fp/rExWLWrnUzHgENtHCrcFN+0CsIHWSOVQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930937;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796937924;
+	b=AKNy5QOUwnEReL1bi3HZaS/bhYnUJnKgA3FgBNx3qU7ql+JRWgEGB47enKTZ8YcgMXcy
+	 Rd1TW+WN2KjVA0O+rHdlVdcS5BIrFwBhyr8jSXkFTK6Z2fQjJa+cAR1bAgqB5aPJnc1vJ
+	 ortHA+RAFSmZmBRPLQ1Yz+ieLAAKuE8mqqi8RfeW3JLfAKkHhhv0OZEFSncYVFc5GFVxf
+	 vtfBhNoNaaR4f+r2L4M+/XbFmh/h258tcH/IcmGebKbOKAzfEJJsWUj9ou551PwBACP0F
+	 v7UqTcCVazqhtuzTJaI2pzTUYt/d93gX6LEQbF2/07iAByq5jdA3N/ue6R+bzv7/gBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937924;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=bo1rW5yzE6ZqxRiUpiASNZ/RfgY5bg2tAe8PS9TH3v0=;
-	b=AsKFTuKiwbHCzWttrbxA8l1ZiNzm9dT+GWfxotkofVmGKHAHe2nMDZL4lnAvXQUa9Mlx
-	 eFkWXuMQLwfc5JAXv/w6JNirmDwCJDOFsn1wdwRI2YdTHi92CKL4sM0g8ztv0Zfj4JzA5
-	 WzprX5wAOZ6haJY66GYdiEl4s6XskKwAaP34PTGiFn/fzQ6Hv1s2BgktDYnSBAl6UxUI7
-	 lCU96CgiV1/ehrZB5XOa1cv7uYcJ93GF/TWNumQRfaSNeV2T5A1GoM+40Id9531cODZ1e
-	 29V1WBA6EdsIcEiPhJ+YWdiP3RJ6TbWhRc3H75D66jiyUcEZONu8SERCFmgyfPQBjFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RkDk3541;
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=LiuaqpC7mL5lMJ0/mzY2kooUGxY2OM8/a4FF759HEjM=;
+	b=u0LsFzOCZFKj1IspU3m+OLRe9IWXfpOBcBFB/LgMnbQMoFP/w3TEUf+sOgZJzoTxmQgr
+	 i8O8aFvItAir2p2b6pWvpeZwDfI+dOaB5bFhR5Q12BDDWqmoCfX9xjMUYUo7LhZoOTgPv
+	 hcTG+p+s4kJxNsSOicwoW95sDO+UPcNY8lUS8VdCO9sk84Avt3q50EiP8PsihLqrb2xNI
+	 09V6sPIoYcs0fAZmBSMycYBsdolyEjnjbtjqKyUO6sOAirv4vNqEbzxkQhgq6lmdhcm6X
+	 cOBOaUsplWTAWpGlhTQbE+EloXNX9T8syG/EMD4s43b4HPcL++aGu37d0WBdmmlEXKw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mQ2Z8dgE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4924660A383B
-	for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 19:28:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4924660A383B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66D9606A327
+	for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 21:25:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D66D9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RkDk3541
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71b7b706946so97211eaf.3
-        for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 11:28:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mQ2Z8dgE
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6ba2bd43dd8so1010a12.1
+        for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 13:25:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796937922; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Xrht/ApCEPndfzfls8K/brDo+YQ5hR6zqBcE0A9XNkQ+GBjMAS/K2gAsdtW6Tyr7r+
+         re0+p0P8DvQ2BT2elxU733kiHiKzKKpv4unsh9nzV583M+KHvO7tDZIXbbund+vIZJbp
+         7sX/ndzZz0y3WUyL7RFGYEI2gAwlgJDOvNUc3F/IbIAE4IG5Nx1w18VsBMyo3iTZGlSx
+         iAOjzRaIDnXAftKZQc5seU5EmOws31qH90vhh3BsULBvnOrT1G/jkrWT2rLNHS1/rekA
+         ndcenGJWWZfdTDdq1FUptvDppKIifTNBWYpCjfRd4fuizZtIpgoJuMiOPUV4Fi6rIy/H
+         CiGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=LiuaqpC7mL5lMJ0/mzY2kooUGxY2OM8/a4FF759HEjM=;
+        fh=cf1z4lS5MekKzQoxcFWyCMNnW1a9rPu5VCYIRXd+8ag=;
+        b=pOyPG/e+2R8IKv2CB5IhC5h2PLZsPWTUhzxn64KNIeaq2/4EzIXpqWbvF3x8wzo2iM
+         epfhpEdeAyFqqnxnCHmxqdjtBoEokRSjpPpZYWiHOBGVP+WUT7xxZz9sk65a+S8PUnbw
+         ddclNvepYBQt8rvTQvWsQJA0pOCk0WSPH/N1PXFVe+lDul+3dqHdNmuumUBzElkrFdDN
+         d3NW/dzQXSgxC7JSMTNeJOTducgtpQY4x/nm7XcJEEN7E9FXVZGkp+mQ1EMRrAkY+lxU
+         E7PfptqSAZkt4twldPD2P3bZ5TTyTt6iAl0EUVKNzHte0V6To7E4ZoXNJXo2+ozXp4dc
+         zURg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796930936; x=1797535736; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bo1rW5yzE6ZqxRiUpiASNZ/RfgY5bg2tAe8PS9TH3v0=;
-        b=RkDk3541k5IwovkUJ0tCnBtHVch+Qx9f5Ev+sZK7pgBb1exu7Yqqtc5KeRN14JxS03
-         vSQC46oFeXGN0V5zchnzSozNJCpH7FM4La5urn6FUSM3qT4t2C0kArQuvfDsWM+8wttV
-         u0nEyi+XDq+9jW/pq77fZ4qYwPsPAUffzUOb/4kF7f/PSWUXCZZBRDNjxSPbmfMRzqrq
-         z6Fovkv3csitGCPa7XWRy1RVU9kq4tAVw/uI+h9HXym7+zrIxXS3UWW19V+APPmb0Qbq
-         SQKekg4lIjMDR3TWiYYag8Sxkf5B2VymiZxWMNslGIbK49Ssrn01wc96rEkySSYp7kPh
-         pPQQ==
+        d=google.com; s=20260707; t=1796937922; x=1797542722; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LiuaqpC7mL5lMJ0/mzY2kooUGxY2OM8/a4FF759HEjM=;
+        b=mQ2Z8dgEGL6CZszEQMYpXDc32W+R8aFkAwU6wf5H27vkYRddCmiHaO0mKprXNwIK0z
+         noOXEP2bkpcQ0awFujvb4+NADZgPpEhQ2KZssQxX7cdMmdk1S15EqDHIhqFyA9IDT+jR
+         5ZVrzWIrAkznpDQyhWyvfWDiLPv6Gj4jgzPCStF20ceLswLLpC60X2GputHttbEvbMkq
+         RcnR7gxxDfMXvz0UP4h2Atfb0Aye+7a8YtjYCDQk+7Y6S6jnCzQ6b+BtPdSJf39U9fSt
+         1Cr1dv2TMYhnMnkK3dJySfrfhU7xt7CjsOmV2sBB5Bo5MFsps0uL79fG0uhbzJj+QQll
+         o2XA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930936; x=1797535736;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796937922; x=1797542722;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bo1rW5yzE6ZqxRiUpiASNZ/RfgY5bg2tAe8PS9TH3v0=;
-        b=A6k1ziOsxxwAU+tpJ35AW1+tWaAREnK42zbTQOBcmmIqB98/dPR/yt35O6kf5OZgmW
-         +94GJVP51O52Ty4OOeBQ459i7610p7yv2CMOGKwrgXSKwOKWdSpdZYCKmWBbGSCI2sZ4
-         6OO5M5+K017bIGRH6Mvk77EumlMB3TnmJYLvHIbNnfHPQAHzCzZadKc/jD05yAiOoQcB
-         em8o6o6EeIe742HHvHkmGSNiinuTyosnHXMCPgWM3SsIEU2EfdZZmFsnkkWTxiRtBh6f
-         ZeYNcxQxPnjtJZat+7xkbgEn+EFOYdvOiNYVhuxIb55g/Sd/U8jVsCLMRYfNvwA9xGwC
-         UjQA==
-X-Forwarded-Encrypted: i=1; AL+hErHFSWgjjjigF6ogdtTFcmMOBqRRQrrLjCsYJS+lzDvVLUcESgsl/7qVyY23yK7Zd/Bw+mHmYA3Jyw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z85lhKVCV3gPgwaugJ8eNi42WieNqRru5/wPofD65gDwdtpW6Aj
-	+3JH0sMIRHFJ17JrnY05PLfwdQirnHp7vFMVZjBe3/LUeUIKhZT/G/LJ
-X-Gm-Gg: AZFdTZcvTLBoP7DgnAFlzbxDZj/kNqvycB5kqIAEkSmlYcjSJp9SUU5AagHuzXbRBOW
-	q8s/lXGOvFLM9Xvs5feMXgFPzT9tn6t2bZagEoWtWTeitY+aRTiHlDWkyEkXylyIvz0wCxr/xeH
-	9kCfGqvklp/lJxQKc2DvsKcb9TZ8NcBBUthYNMM6/nMOuxSzZgvjsUVDWNk8VqHaFQwr0rBkoMF
-	EZjAwshB+EdOIo5iqVKgzXyWONcN2GEWJ4ZQK6UtKEhFg+pvJAY9E++E3han/NKFxmNNd7nr8E3
-	Oo1pC087ScYhGZmxJN4xfEctGabchN8OAYoGCBDQ/5gIUvxsULSYAIpq9VlUmohIUKOy3pk4/VS
-	eSdnpmlQIjKtErfjpKeujX0b9eqPeiQ7HIBHxDbMLTqJ9cxdSXAnmthKrYAY0ZtHxREnswvIL8z
-	jTC6SCkQ2E0oxHI0WSlPtZywGa1jNHI2VK5ImcbAFaP5/HmkceXRunnLbCa0f93eDP8qTXl+ZXg
-	o3iGFrLbUpJlioQ567v/v7FXxGT6d5pTgMDSF7zi/vuoit2cV3/EjmBOSTYV7Ti63uytvkENx19
-	y5kbf6YCY5j9emkP1JvkcMOT/EVyxHsq0O2INjKy7YL9qN+m6gm/7iBPZeMCyiHauSjeQgShIV5
-	HBzfaszCuTLKicD18DMG1nlJPaVzX7QZPJEUgnDoPHSDikA0NVRD7ncc4QbX7sS9AJSyxm8mxEV
-	dzTM5ffyl42AFyhwlUwKyr3o5QmpXQt8AKzk+VxrCZhVKw5pcyPRkfPdT0Emmf5s+XmbWh33vOv
-	x6A
-X-Received: by 2002:a05:6820:169e:b0:71b:79df:90c with SMTP id 006d021491bc7-71c29ba2341mr5896847eaf.79.1796930936142;
-        Thu, 10 Dec 2026 11:28:56 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm845fac.0.2026.12.10.11.28.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:28:55 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 12:28:38 -0700
-Subject: [PATCH v2 8/8] serial: core: submit framed messages with io_uring
+        bh=LiuaqpC7mL5lMJ0/mzY2kooUGxY2OM8/a4FF759HEjM=;
+        b=icc3MUrSvvVAagusCIa2JEJ+mMOiNkbVshF85cPnwECpno2pa8EZYqCfDnfRaPRsiz
+         j5hcrRyJBt13XO1SLIDHpms0KT8mfGwNFlHay1zgb5AOESxQFj44rPePUuhrBvBgQpgD
+         o1LllHW214K8Tf1x/0A0sz/foqqInr2zbYpJhgg/mxB2h0cLgrBFFmzHxw6zw3jS5Hx0
+         Fpz6gdCSay3SzYW9O3SBNSDXiG/0RaFBXDVOQSvtB0o39YXN/8r2CjZZ7IyAQOPF/+aX
+         J27PTS0DwhnIEb3426qgKPYgxqA8lVfKVySwURmyI1nJP6Ja0+TU5nWnJFjbllnQcSCM
+         oSqw==
+X-Forwarded-Encrypted: i=1; AL+hErEuVN9lMX+lTEtmNRvtfNsBjzQPxQVPyvmDOnGSqZGIOQPvrPPCnNSJJrJA/dM2p25IjhaE3o6H2w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCRAqHj1ti2GfbUiSKRX9rkM9cpsGixKENqjSJ4JtC5vzRJDQX
+	JfDLSD3xAhXArnuCine7E21J0lqDN2BBTIJKmU9vIzQ4i8tzjL+11mMvAEZ5lZZ3CGMwgJYVCpo
+	q+NyJrLtH5DMmqVf72OaRpKHtTdHL0a9Xt+S9ymlq
+X-Gm-Gg: AZFdTZf33duQIG+iQaGhlpaLqJVAmr8CPuvIfoPuDLNTL1aWLPY/RxvIeW3WyIJA2+c
+	afpFhjN/T11+LzuNzz1Nad9OrEfSH1EodZ4gb6dBIEK8wEu3kFYVm/mz+Oifp9lBGDKA5V/+fYy
+	wejaFJGhZ5SxUddV/Jzpc6qx3W0cnvJxvPjiOyAqCLEp0//dEkdxhDiWAupqnius1oSxRV1AvyS
+	DAk9E0jutwtsqu6RzyNyEmLrST5rFD0IqzayF1TK2/P/IQAsLw64YSR/N5w5Cf0p7F3/QbZV9R7
+	x5ytLxWjuz2cI2u0seHBvk5lWRphElJgpecJxKfaXo6Zt5KLEqF/V9QPHapJAMCvPBoBMHwfY6G
+	P4SfhxT0wavAJtQVcsdSgq9ojbywMLo+uUOQx3iGL5VlvR0kOaFU47eCeOli9RSy4maoQaaZQgC
+	Vk+jO7/KUiX7+GoMlP6eewjXn2pEhFl9076ibdLu8lZSTiIHKLpG9j/Blfk3LivnDSAXlTxg==
+X-Received: by 2002:a05:6402:c4d3:10b0:6bc:c22b:33b with SMTP id
+ 4fb4d7f45d1cf-6c1a327edeamr2281a12.20.1796937921680; Thu, 10 Dec 2026
+ 13:25:21 -0800 (PST)
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -94,206 +105,77 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-serial-framed-tx-v1-v2-8-60c1edb6974d@gmail.com>
-References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
-In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
-To: Arnd Bergmann <arnd@arndb.de>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Richard Henderson <richard.henderson@linaro.org>, 
- Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- Helge Deller <deller@gmx.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, 
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>, 
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
- "David S. Miller" <davem@davemloft.net>, 
- Andreas Larsson <andreas@gaisler.com>, Chris Zankel <chris@zankel.net>, 
- Max Filippov <jcmvbkbc@gmail.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org, 
- linux-arch@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-api@vger.kernel.org, io-uring@vger.kernel.org, 
- linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org, 
- linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- linux-sh@vger.kernel.org, sparclinux@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+References: <20261204231030.3815575-1-almasrymina@google.com>
+ <20261204231030.3815575-5-almasrymina@google.com> <a54906be-b073-440a-935e-6b2ff5897b3a@nvidia.com>
+In-Reply-To: <a54906be-b073-440a-935e-6b2ff5897b3a@nvidia.com>
+From: Mina Almasry <almasrymina@google.com>
+Date: Thu, 10 Dec 2026 13:25:10 -0800
+X-Gm-Features: Aa3M54oFeH5n3FLyjJFxGTM4EmUEUPG4mAOPI5DTfeZ9czDmNe_6vT_UWeBGmTk
+Message-ID: <CAHS8izMHw2KafqxGT3hXJfJFRQ9jWKhYFbyfkiOpL4DYvB21Rw@mail.gmail.com>
+Subject: Re: [PATCH net-next v5 4/6] net: devmem: synchronize and unmap all
+ device bindings on unregister
+To: Dragos Tatulea <dtatulea@nvidia.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	linux-kselftest@vger.kernel.org, Stanislav Fomichev <sdf.kernel@gmail.com>, 
+	Bobby Eshleman <bobbyeshleman@meta.com>, Nikolay Aleksandrov <razor@blackwall.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, David Wei <dw@davidwei.uk>, 
+	Pavel Begunkov <asml.silence@gmail.com>, Jens Axboe <axboe@kernel.dk>, 
+	Weiming Shi <bestswngs@gmail.com>, io-uring@vger.kernel.org, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Accept TIOCSERWRITEMSG as an io_uring command on writable serial TTYs.
-Use the same copying, preflight, transmitter ownership and progress
-reporting as the ioctl. Check the file access mode and TTY error state
-before deferring the command. Use unbound workers for TTY commands that
-wait for the transmitter or an idle interval.
+On Wed, Dec 9, 2026 at 4:11=E2=80=AFAM Dragos Tatulea <dtatulea@nvidia.com>=
+ wrote:
+>
+> On 05.12.26 00:10, Mina Almasry wrote:
+> > net_devmem_dev_unregister() currently has three issues when tearing dow=
+n
+> > devmem bindings:
+> >
+> > 1. For TX bindings, it clears NET_DEVMEM_BINDING_LIVE and immediately
+> >    calls net_devmem_dmabuf_binding_unmap() without waiting for an RCU
+> >    grace period, racing with in-flight net_devmem_get_binding() lookups
+> >    (both direct on dev and leased via binding->vdev).
+> > 2. For RX bindings, it skips bindings that still have
+> >    NET_DEVMEM_BINDING_LIVE set. If an RX queue fails to close while
+> >    userspace still holds the netlink socket open and defers unmapping,
+> >    net_devmem_dev_unregister() would skip it too, leaving the dmabuf
+> >    mapped past physical device unregistration.
+> > 3. It checks !netif_is_queue_leasee(dev), which is now obsolete since
+> >    binding->dev always points to the physical device for both RX and TX
+> >    bindings.
+> >
+> > Split net_devmem_dev_unregister() into two passes separated by a single
+> > synchronize_net():
+> >
+> > - First pass clears binding->vdev for any binding referencing dev (both
+> >   when unregistering a virtual device and when unregistering the
+> >   physical device) and clears NET_DEVMEM_BINDING_LIVE for all bindings
+> >   with binding->dev =3D=3D dev.
+> > - If any bindings match binding->dev =3D=3D dev, call synchronize_net()=
+ once
+> >   to wait for in-flight net_devmem_get_binding() RCU readers to finish.
+> > - Second pass unmaps every binding with binding->dev =3D=3D dev (both T=
+X and
+> >   any deferred-unmap RX bindings, regardless of whether LIVE was set)
+> >   and clears binding->dev to NULL.
+> >
+> It is hard to see the forrest for the trees. It would be useful
+> to rephrase this to be more focused on the main ideas than the code.
+>
+> The code is clear though.
+>
 
-A worker is not the submitting process for TTY job control. Reject async
-transmission when TOSTOP is set, under the termios lock and before
-accessing hardware. The synchronous ioctl remains available in that mode.
+I actually think this is pretty focused. I'll try to make it more
+concise in the next iteration.
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/serial_core.c | 54 +++++++++++++++++++++++++++++++++++-----
- drivers/tty/tty_io.c             |  2 ++
- include/uapi/linux/serial.h      |  7 ++++++
- 3 files changed, 57 insertions(+), 6 deletions(-)
+FWIW, some folks really like the extra details in the commit messages
+for better review and for future git history lookups. It's pretty
+subjective, so please give some leeway :-)
 
-diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index 30ba0f6c6b78..3b856d43a400 100644
---- a/drivers/tty/serial/serial_core.c
-+++ b/drivers/tty/serial/serial_core.c
-@@ -17,6 +17,9 @@
- #include <linux/ctype.h>
- #include <linux/gpio/consumer.h>
- #include <linux/hrtimer.h>
-+#ifdef CONFIG_IO_URING
-+#include <linux/io_uring/cmd.h>
-+#endif
- #include <linux/kernel.h>
- #include <linux/of.h>
- #include <linux/pm_runtime.h>
-@@ -1090,6 +1093,7 @@ struct uart_framed_message {
- 	struct serial_ioc_transfer *transfers;
- 	u8 *tx_buf;
- 	size_t total_bytes;
-+	bool async;
- };
- 
- static void uart_framed_message_free(struct uart_framed_message *message)
-@@ -1348,6 +1352,9 @@ static int uart_framed_preflight(struct tty_struct *tty,
- 	if (!tty_port_initialized(&uport->state->port) || !uport->port_dev ||
- 	    uport->suspended || uport->flags & UPF_DEAD)
- 		return -EIO;
-+	/* A worker cannot perform job control on behalf of the submitter. */
-+	if (message->async && L_TOSTOP(tty))
-+		return -EOPNOTSUPP;
- 	if (uart_console_registered(uport) ||
- 	    uport->iso7816.flags & SER_ISO7816_ENABLED)
- 		return -EOPNOTSUPP;
-@@ -1643,14 +1650,17 @@ static int uart_framed_write(struct tty_struct *tty,
- }
- 
- static int uart_write_framed_message(struct tty_struct *tty,
--				     struct serial_ioc_message __user *user)
-+				     struct serial_ioc_message __user *user,
-+				     bool async)
- {
--	struct uart_framed_message message = {};
-+	struct uart_framed_message message = { .async = async };
- 	int ret;
- 
--	ret = L_TOSTOP(tty) ? tty_check_change(tty) : 0;
--	if (ret)
--		return ret;
-+	if (!async && L_TOSTOP(tty)) {
-+		ret = tty_check_change(tty);
-+		if (ret)
-+			return ret;
-+	}
- 	ret = uart_framed_copy_header(user, &message.header);
- 	if (ret)
- 		return ret;
-@@ -1665,6 +1675,35 @@ static int uart_write_framed_message(struct tty_struct *tty,
- 	return ret;
- }
- 
-+#ifdef CONFIG_IO_URING
-+static int uart_uring_cmd(struct tty_struct *tty, struct io_uring_cmd *cmd,
-+			  unsigned int issue_flags)
-+{
-+	const struct io_uring_sqe *sqe = cmd->sqe;
-+	int ret;
-+
-+	if (cmd->cmd_op != TIOCSERWRITEMSG)
-+		return -EOPNOTSUPP;
-+	if (!(cmd->file->f_mode & FMODE_WRITE))
-+		return -EBADF;
-+	if (tty_io_error(tty))
-+		return -EIO;
-+	if (READ_ONCE(sqe->ioprio) || READ_ONCE(sqe->__pad1) ||
-+	    READ_ONCE(sqe->len) || READ_ONCE(sqe->uring_cmd_flags) ||
-+	    READ_ONCE(sqe->buf_index) || READ_ONCE(sqe->file_index) ||
-+	    READ_ONCE(sqe->addr3) || READ_ONCE(sqe->__pad2[0]))
-+		return -EINVAL;
-+
-+	if (issue_flags & IO_URING_F_NONBLOCK)
-+		return -EAGAIN;
-+
-+	ret = uart_write_framed_message(tty,
-+					u64_to_user_ptr(READ_ONCE(sqe->addr)),
-+					true);
-+	return ret == -ERESTARTSYS ? -EINTR : ret;
-+}
-+#endif
-+
- /**
-  * uart_get_lsr_info - get line status register info
-  * @tty: tty associated with the UART
-@@ -2209,7 +2248,7 @@ uart_ioctl(struct tty_struct *tty, unsigned int cmd, unsigned long arg)
- 	if (cmd == TIOCGSERMSGCAPS)
- 		return uart_get_framed_caps(tty, uarg);
- 	if (cmd == TIOCSERWRITEMSG)
--		return uart_write_framed_message(tty, uarg);
-+		return uart_write_framed_message(tty, uarg, false);
- 
- 	/* This should only be used when the hardware is present. */
- 	if (cmd == TIOCMIWAIT)
-@@ -3363,6 +3402,9 @@ static const struct tty_operations uart_ops = {
- 	.chars_in_buffer= uart_chars_in_buffer,
- 	.flush_buffer	= uart_flush_buffer,
- 	.ioctl		= uart_ioctl,
-+#ifdef CONFIG_IO_URING
-+	.uring_cmd	= uart_uring_cmd,
-+#endif
- 	.throttle	= uart_throttle,
- 	.unthrottle	= uart_unthrottle,
- 	.send_xchar	= uart_send_xchar,
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index cdd7e7134bbc..11cc06da8139 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -491,6 +491,7 @@ static const struct file_operations tty_fops = {
- 	.unlocked_ioctl	= tty_ioctl,
- 	.compat_ioctl	= tty_compat_ioctl,
- #ifdef CONFIG_IO_URING
-+	.fop_flags	= FOP_URING_CMD_UNBOUND,
- 	.uring_cmd	= tty_uring_cmd,
- #endif
- 	.open		= tty_open,
-@@ -508,6 +509,7 @@ static const struct file_operations console_fops = {
- 	.unlocked_ioctl	= tty_ioctl,
- 	.compat_ioctl	= tty_compat_ioctl,
- #ifdef CONFIG_IO_URING
-+	.fop_flags	= FOP_URING_CMD_UNBOUND,
- 	.uring_cmd	= tty_uring_cmd,
- #endif
- 	.open		= tty_open,
-diff --git a/include/uapi/linux/serial.h b/include/uapi/linux/serial.h
-index 309a91ea73c7..44865dd25d9a 100644
---- a/include/uapi/linux/serial.h
-+++ b/include/uapi/linux/serial.h
-@@ -194,6 +194,13 @@ struct serial_iso7816 {
-  * interface guarantee that the frame can be queued to hardware without an
-  * additional idle gap between its characters.  Timing values are in
-  * nanoseconds.
-+ *
-+ * A message can also be submitted as an IORING_OP_URING_CMD with cmd_op
-+ * TIOCSERWRITEMSG and addr pointing to its struct serial_ioc_message.
-+ * Use the ioctl when TOSTOP is set; async submission returns EOPNOTSUPP.
-+ * Keep the header, transfers and payloads valid until completion. Set
-+ * completed_transfers and completed_bytes to zero before each submission;
-+ * an error before the kernel accepts the header leaves them unchanged.
-  */
- /* serial_ioc_message_caps.flags */
- #define SERIAL_MSG_CAP_RS485	_BITUL(0)
-
--- 
-2.53.0
-
+--=20
+Thanks,
+Mina
