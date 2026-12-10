@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912489;
-	b=o5UZ4lBbsz7FGK+w4nJalOxY70rNP8ZoYyNMRzgJCP4FvmoOvNA/EDGhW1ubKt09nsu3
-	 n2BC9WWvw87GCHsxh7YiZCNvYvJOw0VYHyjOqY6pMJRG+jAwV6WjEaaS8WnwFy+yaesSg
-	 3/QpSxFaNAA236gGV+zHsKzQffanGTn8lZMUYS/iEM2miNnHoD15XT5vk4Qw6cxjaoee1
-	 t3p4JnmakdYAml0SL1wSmj3jboYGj5k3/r/Z1ZRTCQGT5q8bbyMbm+JROlMWfaQDupLGi
-	 ie5Ppttsorp67Qlz0UZKY/FnPMdXwjvMqADqbbpWSgBLhEiMAK/rwQOrloP35vbOwsg==
+	t=1796912504;
+	b=JVu+DPv0SVgE1yE7OAtI93DVhIMhkYoz2/CyRz9oksnrAKD2ukiTfYWJZEb+LiubvEj+
+	 6nt/mTLegfsLVwX+astM0ChrGSALSeZZvnZTB38ML2PkCKC6hd06DxplQR3PTd5c2ZtRD
+	 i8HhL5RkCXofvIYTAhup9ut0y2PhdBjOZ0sXryIqZ98D4rZfTiKu0DoK962A4w0wAMzMz
+	 4fSucOMpji6irfAQfbvAMgRpPdsW7miM2lvRCtuuA42nW0Ye6puPeY6ug/+UyrICMMs50
+	 kI2gVkaID/5pa9OvqGPGIbrxYPCnX5bT10cfSMMGU/F41pojdgkD3TuIFXDnRifJgnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912504;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Content-Language:To:From:Subject:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tEE+RQaJUQuVVSoUemi7al7GUbzR3blFqt5FCqslLlY=;
-	b=eEd36pJyu7LZ76dT9V9jWSoSPfj4tzhcap4LcPDMWk+xv4zbW/DY70tCJwf2PzrlNdbc
-	 ac+arkZPfv/ij7NoIHeWP1x8WrapTspGYwiroqiSC54wNrZgQKVs2dposrxJi4EuHov81
-	 85ZZwkzBOTctEnrdR/173rlYo0E6PYEJLt+038l8koLEEvdFYs0Ea6jAz46UytTyBmBI/
-	 j3+iPJCDmAEJlLqDBnHG7L0Fzr2aKXtwQd07c5eeOKbySHs4QAV2IUih6ZwFAl09oQBX1
-	 rgH38AD0EIGC6E2hRv4U9XbhI4kWk1nYPLDuoKRMmiuXR1gBrKaghwIVIFXji7SYGAA==
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=KGZWf1bEI5pboJkM7Q5icGLvLG3s0d7E8Jw/pMHRTmM=;
+	b=k5lvCr8cnasxMSD+fTCU+ggLUOVYYAZ+xX3+7dwyvYHWIVls0OFA6zYQ4TW3SFZVb0lb
+	 7PuuvlS7QIGsUWAub2fviFQ5WoBNivfXZ5jzATwcfUnaexNYydf03RxvheRq3wsxSp4Wj
+	 7HVHzn8C6g6pfQRUoTJN/iWJMh16e0rXFqdKM+OovrDZqYpJfWn7vFSqm3HivAOyMuzcN
+	 XZ4Zlmb4Vwz9XP1hmGZOMGYLHYsqexcVJJkp7O9rLY+B8jk4fiY2jjobw5u6BsA4u/27r
+	 ykC5ij1xESEBGWQrw/48pkSqSA4T+IYVp8NzFpWDtxEfabNw2GIcNYHdBnnWlonanMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=irUKVGhb;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SDLyQB0A;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0BD606A68E
-	for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 14:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C0BD606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D10B606A335
+	for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 14:21:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D10B606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=irUKVGhb
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b589050416so937687c88.0
-        for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 06:21:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SDLyQB0A
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-170135e43c7so312515c88.0
+        for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 06:21:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796912487; x=1797517287; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:subject:from:to
-         :content-language:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tEE+RQaJUQuVVSoUemi7al7GUbzR3blFqt5FCqslLlY=;
-        b=irUKVGhbkAJqSRxgaluABIyjxKAPlezeZydr1ZPh0gZLKJT9FsMPMP5KOKq0y6bBAZ
-         4z5HQNnv4W1HWna2RdYOLFoZdzzKrTajX7lwAR8/wNFIkt//LpllkOVKZoJGrD2QJiIR
-         RN/b5ADtBTt24xTL5KfyEkxkPwyNI93vVfMsXi9r+RrMy2xNssJjdx29NoonUhy8FYzr
-         mDuzTq0mvXDkfqX9L/S3ni12t6t1SWK3xp8gWdxYS9DmgbsB9eazPMNSvJ/8t3JFJj21
-         6hQpe+2zJriiqQFjyuqfJPb5ws9TWYFOWVa2qyIdYkNIYPEO1p+g1Sb34qfPMu8HrYgY
-         IY0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912487; x=1797517287;
-        h=content-transfer-encoding:content-type:subject:from:to
-         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=kernel.dk; s=google; t=1796912503; x=1797517303; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tEE+RQaJUQuVVSoUemi7al7GUbzR3blFqt5FCqslLlY=;
-        b=YQiFBJZCbMYVX32wggj8FrOx7sXTYbELmTRdjGt8hMggSWbeGO4qe15OlEid6E5qW/
-         xxDzd1FTVwv6+nwMwQncK8R/6pf0aa0IOAXu/OeFCdZ1K1CIlWW0L+X9uJY/NUUHjCDq
-         +xoCrbW5MHzmeuexQgrl+Mgwp3GTETtaiyrzjqnmeD4zF9hRgn+Vy2+YI7mUFRoBLn1d
-         MayoHu4ZDVVK0+B5X46sRvcO7qrNDXu6cckr3RLX0u5+xdpm6uJ+fU5WsDHFLax9Vh27
-         39r/BZt+p42vF3srHZXQHIfcjSYQ8iVBK91CRYqZuicDklcXNX5uiQYQ9lHkc/y+prUJ
-         A6fQ==
-X-Gm-Message-State: AB4q+uFmQEJOMCAJW3lDc7t/Vkskc/q1EHJFc/RrhQrHkzBIcR9PkVGB
-	V/e3G0hwFynkUgWGO6absiCjgnXQqBdEK9JeoZYmJF1SZqACPt2z8DjVUmxNhDi3+3tbyOWOCmG
-	9HYDWwkk=
-X-Gm-Gg: AZFdTZduesoWHtUmXwxReuBR1mzkgVAIsgDFjUNeyPxrIA7pthrmQoIcv30Z0vzX3rW
-	y1BrNIQOrLhAwyIw4mgbssJvwvtNdLKZLzyo3OR+kaZDu8VcJl+x9bR48BxX1NykGgePWgDwW2q
-	qU325VsUGvQQryhntdSDRs1QT0d/PvR0pBWeC2VdGGvWd5nDdB2I5C9h/+F0rwHFcjd1dswIKeI
-	Gt3QvDAl1p2Rb1UbVIrVRcSWbgfOUzQbAsnfPSaXaAwgn326Bxe7SluwR+hn0dkT8Tm2g+3GEXZ
-	GytV2m7xvA2UTNHZWXRorUty0G9EHaB+7Qa6eWoghY6+gbRaGWWei+ijU2gImE4UUf3sCKm0Q8N
-	46zCgqtgA/jBtPWiEsoJmVXRPmjCFZN/1xYVZflyzOa0HN3QMK9O8jnYTfnzETUHKFDADj2ox7O
-	cr1SvrR46qXIDz1J2b4Rk8LAi0wWSCmhUMaIK0fUJoLVnWEAQOYVRwtklIEgLo3B4fhXLlrgelW
-	T1YslzgHeDYQxYLUqLEiieayJNrnHVX6SsFvJtyDptxlDd22/vuO/kz5CkSu9xdXU1ArPRfCRpx
-	7b8x4tun+z8PJtWs/PIPCHOwNdjWrLHjzMOuCBODHOEEtfbjcg/4A0UBXfO4iI9Ig2+eIqhXawn
-	H7PGK5rv4N1DDJWkiv5oklK76E0PuIHy03xABCoZORfZ3Ns8t
-X-Received: by 2002:a05:7300:8cac:b0:386:1920:ea0c with SMTP id 5a478bee46e88-389bc408bfbmr7752652eec.37.1796912486549;
-        Thu, 10 Dec 2026 06:21:26 -0800 (PST)
+        bh=KGZWf1bEI5pboJkM7Q5icGLvLG3s0d7E8Jw/pMHRTmM=;
+        b=SDLyQB0AZl8NhqEVydNWjgwhQ/74Grn52PLjwrw9F1Au+i+bIK0KEKSJ6Xf1aRMiFA
+         dJc6hah+7XWWZ+S6OQZSUVlIHbx1tTqgZJPfoTG/QJtGZHbEO5Z8rz+t6o2ZJ7PKnkR7
+         TFmb5u7DbSxztT1fGC/j28qj9qJ9BB9OnwjrUM/A7VdCbtzTxmo4fl1wQRm7p3q1ehXs
+         MoGGcmCX4QDfCYHzJkS6cqiVLVrRx1tswKvq1d+KG6AOgu7nycdtdVHNeHBaR28IrN2R
+         KIdANYr2bE55fRPJVFH6dONC5sMF33+3HcFprqt0froPCO0eTxLPAGcmuihCovzy5izP
+         y27Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796912503; x=1797517303;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KGZWf1bEI5pboJkM7Q5icGLvLG3s0d7E8Jw/pMHRTmM=;
+        b=HsSQicQmSWW506/BlWwCngrPDmnReE4CJTkDYApfoGAltfPKlxdct9A3XCwFx4lhhA
+         lVfQFBAYk8I4rwhCdQgLBADV0sGs5m9TlhSg0/WUZmqyzWsIPK+G+tu/mZNqGWXhzfzg
+         E4dhju9nzkLIOv7o/Gn7mMsIDEOYHj9BSgTC7hxxDi7cuIb6j5IGnozIbmVrdjGe9ZVy
+         k3TdE66SEyRPQgAIfRYp8Pmc7V8+yLSVjR/qE+YyhLxJQsxPnXC+BBm74dAu8B6rYPRd
+         0LTVPEIfi7jgGy19WmO+A5iBPsrLqTOnfQiCYArbdDOUICtkgpbLO5K4dmaLK1pwYHoE
+         KIzQ==
+X-Gm-Message-State: AB4q+uEI8unnPYIY+l+pjAnQxo+btw3tC5mPr6bkhD1U7ohshifoxD/e
+	6Ik1blwkh8snQFEwzIi15FFwuA5QWnTYQAxqEW1VaEedV02FB5/f1ZZdlkn0BUjmJAE=
+X-Gm-Gg: AZFdTZevPvC+vHccO647fjJyiQExX/TGEU5/p3EtByTv6F+OkWtvA4PhcaCGWQ03rzj
+	tW7yQgVmDjh38/LEkD5G+HcV33o6nyJz50Dz85hXTwI7s0VCjlCwqG75NuHgb0K078ZrD945CXG
+	i1s/XmX8/nYF4cBgXfWBhs8YfIxvKTNqdiqKfJdjwMt7Dvg9coSEUqg0hMhnLWXGYeeRf9pvXih
+	6KudIt3l9WzWwuwCld8vup7r7qMcqrIRbKSj4QpNvkNKz+91nC23RvCsTKUNHHt3tL6E2iRmKVr
+	v+eF9U94nqqrIKylZ0A0rTjU44vYm7pc8psWbtAj+vs004DDHs7u7i6cJvGgBoEch3HDa2ioo8q
+	PksZCSujl63yB3I5Uirl/EJ1Z16SwuLnlW0Kre161IixJufk1KYVQZb9Xs9fKNe6EEZB7kXopMD
+	3NDKhV1VHnPgI/5oCRfo66Zf/vFSkR9cJKgbM4mxa1gcmkYXyCKeETkwux+R0tcEhb6eLZ3SH5w
+	0jKeCJfsM9d6hM0jxYnEAQZy+60EqzCvGGNzoh93e/R67cYwI+My1hAT6VyEPq5YFBbR0qvV+qc
+	+CELZYQaMIviK5hdqH8Of0Dmrn8Lo0+BPwRXiLkH0uzy7vHhZDIcLo8g2fzl994fx576h7RnvwT
+	kjFWXINPvfgqQuK8p1uvnLGyP3qx8UVfSagH//6N6vMfhoSgm
+X-Received: by 2002:a05:693c:87d1:10b0:387:5117:e0 with SMTP id 5a478bee46e88-389bc549de6mr6013005eec.7.1796912503358;
+        Thu, 10 Dec 2026 06:21:43 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6af15sm20695702eec.11.2026.12.10.06.21.25
-        for <io-uring@vger.kernel.org>
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befbcd8esm20297806eec.21.2026.12.10.06.21.42
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 06:21:26 -0800 (PST)
-Message-ID: <263d9e8f-78bc-4c37-8620-017f29f8054f@kernel.dk>
-Date: Thu, 10 Dec 2026 07:21:25 -0700
+        Thu, 10 Dec 2026 06:21:42 -0800 (PST)
+Message-ID: <22252011-59a1-4270-a06c-05a3cc3dcdd5@kernel.dk>
+Date: Thu, 10 Dec 2026 07:21:42 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -93,67 +92,36 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
+Subject: Re: io_uring/sqpoll: busy SQPOLL thread never reports an RCU Tasks
+ QS, stalling RCU Tasks grace periods
+To: Silviu Daniel <silwhat96@gmail.com>
+Cc: io-uring@vger.kernel.org, rcu@vger.kernel.org, paulmck@kernel.org,
+ frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
+ josh@joshtriplett.org, boqun@kernel.org, urezki@gmail.com,
+ rostedt@goodmis.org, linux-kernel@vger.kernel.org
+References: <20261208141559.4153-1-silwhat96@gmail.com>
+ <71a05c35-5542-4d03-a709-29f92607abe1@kernel.dk>
+ <CAFq9xwXN8byd=sENKeuGwAqPQCjdPXED3V7EKbEO+NKNKA1LLQ@mail.gmail.com>
 Content-Language: en-US
-To: io-uring <io-uring@vger.kernel.org>
 From: Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH] io_uring/sqpoll: report an RCU Tasks quiescent state from the
- SQPOLL loop
+In-Reply-To: <CAFq9xwXN8byd=sENKeuGwAqPQCjdPXED3V7EKbEO+NKNKA1LLQ@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-RCU Tasks only takes a voluntary context switch, the idle loop, or
-running in userspace as a quiescent state. An SQPOLL thread that always
-finds work does none of them. It never sleeps and never returns to
-userspace, being preempted doesn't count, and neither does the
-cond_resched() it calls when need_resched() is set. As long as it stays
-busy it's an RCU Tasks holdout, and anything that waits for an RCU Tasks
-grace period, like attaching a BPF trampoline or unregistering dynamic
-ftrace ops, is stuck until the thread goes idle:
+On 12/10/26 6:20 AM, Silviu Daniel wrote:
+> Applied on top of v7.4-rc6, same box and reproducer as before.
+> 
+> Without the patch: rcu_tasks stall with iou-sqp as the only holdout, nvcsw 0/0.
+> 
+> With the patch: no rcu_tasks stall over 300 s, bpftrace attaches and
+> exits in ~4 s. The SQPOLL thread still runs at 100% on CPU 31 with 0
+> voluntary context switches, as expected. No throughput regression seen
+> in this (rough) fio test.
+> 
+> This seems to be the correct solution, as expected.
 
-rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 10095 jiffies old.
-INFO: rcu_tasks detected stalls on tasks:
-000000009bb34416: .. nvcsw: 0/0 holdout: 1 idle_cpu: -1/31
-task:iou-sqp-2487    state:R  running task     stack:0     pid:2488
-Call Trace:
- <TASK>
- ? tctx_task_work_run+0x118/0x270
- ? io_sq_tw+0x3b/0x80
- ? io_sq_thread+0x2d5/0x800
- ? ret_from_fork+0x197/0x2a0
- ? ret_from_fork_asm+0x1a/0x30
- </TASK>
+Thanks for testing, sent out and queued for 7.4
 
-Report a quiescent state at the top of each loop iteration. No request
-is being submitted or completed there, and all it costs is a check of
-->rcu_tasks_holdout in the task. This is the same issue that commit
-1a86a1f7d889 ("net: Fix rcu_tasks stall in threaded busypoll") fixed
-for threaded NAPI busy polling.
-
-Cc: stable@vger.kernel.org
-Fixes: 6c271ce2f1d5 ("io_uring: add submission polling")
-Reported-by: Sil What <silwhat96@gmail.com>
-Link: https://lore.kernel.org/io-uring/20261208141559.4153-1-silwhat96@gmail.com/
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-
----
-
-diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
-index d387488db2de..144688e08225 100644
---- a/io_uring/sqpoll.c
-+++ b/io_uring/sqpoll.c
-@@ -343,6 +343,12 @@ static int io_sq_thread(void *data)
- 		bool cap_entries, sqt_spin = false;
- 		struct io_sq_time ist = { };
- 
-+		/*
-+		 * Ensure that even a busy thread will schedule voluntarily
-+		 * when needed, so that RCU quiescent states are handled.
-+		 */
-+		rcu_tasks_qs(current, false);
-+
- 		if (io_sqd_events_pending(sqd) || signal_pending(current)) {
- 			if (io_sqd_handle_event(sqd))
- 				break;
 -- 
 Jens Axboe
 
