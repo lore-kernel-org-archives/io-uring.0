@@ -1,113 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897465;
-	b=E8sNtXaJ2gvavYFufz1ZOeIA61p4yOgx33cipR3zxSJph4jwwJhvOp2DAzle6btOzC4e
-	 LMrmWfKXuyFW8NEBEFECV2qouSJ2NLDhOx7HQ5kgD/W/Xn+aXV0kxBOlC061OBv59lDAs
-	 YqePQVUKkoetxh6PVcBAeyaYdEEjmeDpM7LzeTAjTPOkSTS2OBxxoIVXISECpJQ76vo55
-	 SaShKD4U02B1N7VdHHCpFvXBzujwc+7KZWM4K3ncwZaIubcRFWeMop5hWimL08vhRCU1J
-	 CWpIxN2mP5TeYBFvjv8Y46qUe3jQReJKbAt43MBLDNCqnbjx9UET+xQFHTV9vC9kXWg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897465;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ePZN1HA1q1LOTNiSAMMNSdDYdw+zDVePcKe/h1hjJ3w=;
-	b=Ivcsr3zzS8CnlL+vgSnXmOQ9vSt00ix3fpTpmEM2BE3fza5+h/8B+fcGx6TfV6gXUtHI
-	 Mx9Es3S8bpBh7TyrvTOBlMoH1F5a4LFA07EORo01tr7V0vM8yNww/yS03G8FxY/Y1qtHb
-	 CdMg0AqUJKiKC2Diu12eIGOaCP0/9njaARC4nnSWTuzStpzkEDMiVNAsswoQMVbDbUXii
-	 GtmEYAiG76aHzcYfwXgOJ0BK2larGLKRiAGVmHUBdmjLiPtZ0fY91EmvymTvEdE4BcoMe
-	 pEEKsd0SeqVNLZAZlv730r+L/uVd6J9sWS1myuGCzcTH2rXQHyIWtLCeMAlrv3Xnszw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DR+e9uAk;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796906627;
+	b=Ek81nZInl1P1HhidOJIQzUm7TCpexQLaau/64eodMQbm6O2C/phSK4NFbfLPVzgr8f3K
+	 N/y+JXCriMFcztG8eRhkijw4/vy2pv//IGxVVTdYDG4IUe+cXIe/B9t9jf7K/IKmMNI69
+	 e5s+PgUeWyfFOZwwr+YCzAbTzHKXsVocjJcuGFe5f6xUZ8E9q3eYvQAHrFGbfplzaI4ij
+	 T435c7tFPRUzQ3hoIP1M9F/mvn0/WeiwmMkDZM9rSuVNe0OS3QjMFI1oa4PQsnsCIpWvI
+	 7DsDdRabXYW1MwJANVX0U/8uZl6ofCBK4W1d6ZSO9y80+8T/j4YUKpg3rlyl5bV/hsQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906627;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=12xgggxDnDJbdYUdhtAGUbjQNKDX3b/zmDzTsiJYF5Y=;
+	b=I819tJL33Bsao3T34BcxMtVSEPUfF4I/G6kFl3u6yeWJpOD+ycMWr0zqXf66YfascRhC
+	 d6klt/gag4hE9MZUOJ6oVKlYyThNXRROsHO5boF+x3XatbtJOfjA20v1EUhj+13g3Pl1E
+	 eknK1WVRUJaiSfh2Mz5+/pDnLy3GEeSzarlT7072rFRS4hZggxhsmcSVu8s4x4oJz9XE7
+	 wRXqDU5XqfontgcH32HlvicG4HW8DyhAh24kZT7ENny6+lLBu1F3sZshEsNESdGfQ6Ypf
+	 Ir02kKwKIUXegMjDGM9dcGc9ItGc8AxDzk21BzH9iYYCMpa5me5zQxT4vUdCEyQEVNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtcC0Fge;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F63D606A32D
+	for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 12:43:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtcC0Fge
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796906627;
+	b=MU7UF122rNrjdIyA8FOtLgO6Zd5r6tqQwIwguRvR57wbWk+CXGIt8yhdvMDWqZU8LRW4
+	 mrcQ31ZSQ9+MpqEYT2EWy2uKHASMuUMlUSxgZJcM9fvqEXyjkImXPbqmf2lgL8km7RWy6
+	 ZZsuHi8duIW32IoE0KwGHKmv5ndBnAyzb5luEN7SbNKTyZRncnPqZzAtAv9eLpJqWWcBf
+	 u8kyqjA8d4clqRPsWc4pSNqwnKzl5Fz4yiG+SGVb8b5qVzFco3uEKgVBJ9f6UCipeA6+D
+	 5YVPiKd3wwF1NY3TX/9dYQlWpgtU7xKywPiltMmjVFWiA0bGZsYQxp5IlC8lhhp8Reg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796906627;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=12xgggxDnDJbdYUdhtAGUbjQNKDX3b/zmDzTsiJYF5Y=;
+	b=qcxwJ8eKdUC3TVhkE1pFmG97XKPf/Z0oXzG5tsXiS2PYnES5orZ389tv+N/BWiZNnUF+
+	 lh68po3QFq+bm7uZxS9MN3cwFKmI5KGrt702L5YDo4RLa993yt0ju5tV11ODk8MM8kwBn
+	 7wf0Q3emwdq0sSctEaGGjifg/+GeSmeI2l7BkSagyzF+UZcVVFv+EOEMi3kX1utasZVWU
+	 VjjKNwi1u2U1H+6ntUCDLVbgEGh11ZROHTuqL4WtMz9k8hK0cMDxJ/UWgmFimxXaOpFfg
+	 p1OQAL04VcQRPzHdFz66qKQzdBppQMdK24qH5s2tLGftywrA5gGfkYKZVoWMFxyg8qg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81791606A69A
-	for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 10:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81791606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DR+e9uAk
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so9780185e9.1
-        for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 02:11:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796897464; x=1797502264; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ePZN1HA1q1LOTNiSAMMNSdDYdw+zDVePcKe/h1hjJ3w=;
-        b=DR+e9uAkM3jV9AiS7s8lIfog+BkpD3s5RI718Yzibd2qgxLwUquNfmVm5y8NgszXkc
-         ejMb0ChNiwYXkXBkPe4EU4c+qGZguQT3W3T6ouGgS0Xs/ToC5Q0aalEfeVhDhabFGChh
-         AUexVzaqw4mraIm4bp5Ej+HC87tyQwIlYe1NPPT8K37cIoTS9JJp9OwV5cqZlNiSRWzU
-         TQyNEu9zoLlEAbeOfbvEEz/gTGVUpVnVJGmebUtg3R++zxXGbKOtYpz5HJIDHxxSXxiY
-         D+pgMkbeGZRZHbutyaVM+wtrEkHIaWby1e49OKyOkn2i1Xkzsh9eSFjLVK+VJRWpzl4f
-         iMsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796897464; x=1797502264;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ePZN1HA1q1LOTNiSAMMNSdDYdw+zDVePcKe/h1hjJ3w=;
-        b=ptwHFAzvCRZcB0TbehKQeYu40cjJjDA1oZNoHZNvp0fWPhGO8ITgrm07zXUqUpig77
-         mD/ZV66ODag4YYv+0FitHy+dqd+EoIV01HZjC6AA9HZGpQKhnj1hMulyFOl7yLdKbTyZ
-         56VjSaix6CWtRScDvzeDtYSuQXjbhGhXACsY886y97gocLGijYWS6M781mw7AFvbBOhq
-         h3TK8dmTjrp+R61XI9zbb4ZMGVvMmq8KwxAvGXyfjdA53IbBHbx5RvlemurrPnUSiG0K
-         WvHnj/ZcP1iZiIshrzFCzYbj1s9YmUzY8BmXQt8wR7KEScKpdnQD2j0lgfUg2dbuPlKg
-         1bSw==
-X-Forwarded-Encrypted: i=1; AL+hErEWU0BQkRbvm9WZmWRhX5DMXmNolLx+STzLdJ6rl8kyqyGRco4LZHwolREenMlLjQEzdh/rwT3ksw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z95OWw0h/+zXHlncWfUWOSQ7+VjDf47+vEpBVceo2InbQ175Ava
-	fweolaJp09aRk38ddm2KkJWYcZNsvoNW7f6HtldIor7+ADwQJYtfyRC0
-X-Gm-Gg: AZFdTZd2vwKWBhRgaM/V78ImftpItEafXbEQ9m6SHQ+W0ZtYq11NAYFmkeYcvrvis+e
-	RM5v4+xS2rhWQTCbM3J4D4K+7i8SVvl/8qYeEMXQUrliUN3tWAy/y4kX1kNntvvg33kyP0W15Qp
-	riKNm6sTbBrCEzIXM19+HP77s95LOLIIJOoDGwtKiHne1FvIbFGfbDO62EmH7p2S1B/fjdfAKzE
-	gkOHzkjOdtz9Kf68beGEO8jeoqtKQwfc0wLXqEkmlqhCJeu6zINjnje4B35FGx/sKGFNVbqWAs+
-	T/1HnIb45nwH64rlHRpuopeAipluZEiJk/Q0wYerYJ2jOq6ocID6xLCA8yDjWHiCJtrOHVyqKAb
-	CEEyYvugSmThww4WeBjif1DzJBpOxqGaofI2S49wRn+9+hPsbEPKGOhpdNU4R/waW/NSLiaKlKg
-	qdd7gL1xuFq2cd8Ltoy7QDClccuFkRfchjj4gxOIUvI2ZGUXJTgc8xaau5LkJ/evGVm6zCrK/xI
-	zB3gHB3s0Mr23Fc46zCv124aSFafxnzFvu53PQLGHcKwbzOrWROa2geh4ncjGWIhKdnzYVtm01y
-	/vJ5KTDUcHqWP6spdQ8zX4UH8wmmWjbZXNUw0XNleVTkL2K8RWXnjYpYzt852bzdGw==
-X-Received: by 2002:a05:600c:290b:b0:4bb:c507:3d74 with SMTP id 5b1f17b1804b1-4bc0ed37829mr73997745e9.30.1796897463373;
-        Thu, 10 Dec 2026 02:11:03 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc24306bf5sm2024535e9.11.2026.12.10.02.11.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:11:03 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:11:00 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: James Houghton <jthoughton@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
- <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
- Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Hildenbrand
- <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov
- <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster
- <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
- Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Arnaldo
- Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v3 9/9] uaccess: Move the NULL mm warning out of line
-Message-ID: <20261210101100.143fade6@pumpkin>
-In-Reply-To: <20261209163830.476066-10-jthoughton@google.com>
-References: <20261209163830.476066-1-jthoughton@google.com>
-	<20261209163830.476066-10-jthoughton@google.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	by smtp.kernel.org (Postfix) with ESMTPS id 97C991F0092B;
+	Thu, 10 Dec 2026 12:43:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796906627;
+	bh=12xgggxDnDJbdYUdhtAGUbjQNKDX3b/zmDzTsiJYF5Y=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QtcC0FgevLWabTVRvvOsfLirVq74wgq5nsYeS3Ef+rMgPsHhHfMRETALjSo/RRb6m
+	 KXCnCn18rdKYxG8/VFOVvtjXyl4JNqXXTkoj/lLr4ZZ2A6ovOzXwYOLiPlSxwcLXxk
+	 PJicSdB15AHx8CyPQo38TIkRIM+lDA7wuiH4PJvflkK339W4bufFl2p7u0sxUvuU78
+	 9tttD/rmC9TOYWcSuPRQor2toxshqodipQlbRB0SQm8EeDzorlk+TNQ8mx0hGK/6Dd
+	 50/gMfAVO2sBuqcKeVvMzOUgB1UKBTVwvWgOnfigTYF2nV4dgkMbFn6If1inL6WNmN
+	 XYmNDWiq4f2rg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 27EE352043;
+	Thu, 10 Dec 2026 12:43:46 +0000 (UTC)
+From: =?utf-8?q?Tom=C3=A1s_Senart_via_B4_Relay?= <devnull+ts.perfloop.ai@kernel.org>
+Date: Thu, 10 Dec 2026 13:43:46 +0100
+Subject: [PATCH] io_uring/net: recheck buffer exhaustion after bundled
+ receives
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -117,87 +83,266 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-hjct-bundle-exhaustion-v1-1-d2cb10e55d91@perfloop.ai>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMSwoCMRAFrzL02oZJUFGvIi7y6TYZJCPpRALD3
+ N1El/V4VRsI5UgCt2mDTJ8ocU0d1GECF0x6EkbfGfSsz0qrGcPiCtqa/IuQWjBVSlfwevROM5+
+ YLxq6/M7Esf3C98efpdqFXBm18bBGCG02yYUx8ZoxUSuw71/M+j5NlQAAAA==
+X-Change-ID: 20261210-hjct-bundle-exhaustion-94dc2ff5ff82
+To: Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org, 
+ =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796906625; l=8991;
+ i=ts@perfloop.ai; s=linux-zswap-send; h=from:subject:message-id;
+ bh=47//t1AGKUhuhpn9Bu6SypmDP+qTOH4iwRHpwYib2bE=;
+ b=mMp3qNzCt7Q5ogEUdW2SN7DQis6tl9TkmAYv4++cr57jva4163TIzIYdxk4sjYn0ITyCqmU/q
+ cb20VJRNPv7C0DShW9Eo6LXUM58irXHutu1VAMQjqjjyweRIte3tX+D
+X-Developer-Key: i=ts@perfloop.ai; a=ed25519;
+ pk=b+DBayzsW8pO9vRMlsrjlegfP4eogiqFEXM4mEKusH8=
+X-Endpoint-Received: by B4 Relay for ts@perfloop.ai/linux-zswap-send with
+ auth_id=1492
+X-Original-From: =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>
+Reply-To: ts@perfloop.ai
+Content-Transfer-Encoding: 8bit
 
-On Wed,  9 Dec 2026 16:38:29 +0000
-James Houghton <jthoughton@google.com> wrote:
+From: Tomás Senart <ts@perfloop.ai>
 
-> uaccess_without_mm() is inlined into every user copy, including every
-> copy_{to,from}_user() call site on architectures that inline user copies
-> (such as arm, arm64, s390 and loongarch). Each inlined WARN_ON_ONCE()
-> adds either a __bug_table entry or an inline slowpath call.
-> 
-> Keep the NULL current->mm check inline, but move the warning into a
-> single out-of-line, __cold function, uaccess_warn_without_mm().
-> 
-> The trade-off is that only the first offending access in the system
-> warns, rather than the first one from each call site. The stack trace
-> still identifies the caller, and the access is refused either way.
+A bundle preview can reach the published tail without consuming all of
+its buffers. A short receive into an incremental buffer can leave that
+same buffer available, yet REQ_F_BL_EMPTY ends the multishot request
+without IORING_CQE_F_MORE. A short receive can also leave unused ordinary
+ring entries from a multi-entry preview.
 
-This also adds a function call to a code which might otherwise not
-contain one - so reducing the number of registers available.
+Validate the empty hint against the committed head before ending a
+bundled receive. Keep the ring check in kbuf and leave buffer consumption
+and the other receive completion paths unchanged. An empty hint left by
+an -EAGAIN attempt also no longer ends the request after the application
+adds buffers.
 
-David
+This affects single-shot bundles too: with 8192 bytes queued and one
+64 KiB incremental buffer, a receive with len 4096 now returns 8192
+instead of stopping at 4096. With len 2048 and a 6144-byte multishot
+limit, the first two completions keep MORE and the third is terminal,
+instead of requiring a new SQE for each completion.
 
-> 
-> Compared to the base of this series (vmlinux total size):
-> 
->                       inline WARN_ON_ONCE()    out-of-line warning
->   x86_64 (def+KVM)       +894 B (+0.002%)         +919 B (+0.002%)
->   arm64  (defconfig)  +40,948 B (+0.095%)      +24,601 B (+0.057%)
->   riscv  (defconfig)     +888 B (+0.004%)         +881 B (+0.004%)
->   ppc64  (defconfig)   +2,836 B (+0.007%)       +2,413 B (+0.006%)
->   arm    (multi_v7)   +62,832 B (+0.195%)      +18,521 B (+0.057%)
->   s390   (defconfig)  +67,899 B (+0.222%)      +48,896 B (+0.160%)
->   loongarch (defcfg)  +58,496 B (+0.122%)      +51,381 B (+0.107%)
-> 
-> This saves 44 KB on arm, 19 KB on s390, 16 KB on arm64 and 7 KB on
-> loongarch, while costing essentially nothing on x86_64 (+25 B), riscv
-> (-7 B) and ppc64 (-423 B).
-> 
-> Signed-off-by: James Houghton <jthoughton@google.com>
-> ---
->  include/linux/uaccess.h | 8 +++++++-
->  lib/usercopy.c          | 6 ++++++
->  2 files changed, 13 insertions(+), 1 deletion(-)
-> 
-> diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-> index 067f919e4732..bb8f5a111b3f 100644
-> --- a/include/linux/uaccess.h
-> +++ b/include/linux/uaccess.h
-> @@ -25,9 +25,15 @@
->   * that keeps user addresses belonging to a specific mm must check
->   * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
->   */
-> +void __cold uaccess_warn_without_mm(void);
-> +
->  static __always_inline bool uaccess_without_mm(void)
->  {
-> -	return WARN_ON_ONCE(!current->mm);
-> +	if (likely(current->mm))
-> +		return false;
-> +	/* Warn out of line to keep inlined user copies small. */
-> +	uaccess_warn_without_mm();
-> +	return true;
->  }
->  
->  /*
-> diff --git a/lib/usercopy.c b/lib/usercopy.c
-> index 9146c729c47a..3d547ecb74df 100644
-> --- a/lib/usercopy.c
-> +++ b/lib/usercopy.c
-> @@ -26,6 +26,12 @@ unsigned long _copy_to_user(void __user *to, const void *from, unsigned long n)
->  EXPORT_SYMBOL(_copy_to_user);
->  #endif
->  
-> +void __cold uaccess_warn_without_mm(void)
-> +{
-> +	WARN_ON_ONCE(1);
-> +}
-> +EXPORT_SYMBOL(uaccess_warn_without_mm);
-> +
->  /**
->   * check_zeroed_user: check if a userspace buffer only contains zero bytes
->   * @from: Source address, in userspace.
+Commit 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties the
+buffer ring") also made these bounded receives end early, so this is in
+part a v7.4-rc1 regression. Real exhaustion and other terminal conditions
+still end the request. No CPU or latency improvement is claimed.
+
+Tested the bounded cases in QEMU with the liburing-based
+recv-bundle-exhaustion.c reproducer. Bundle/incremental testing was also
+performed in QEMU on master and for-next.
+
+This patch was written with Perfloop, an LLM coding agent, and reviewed
+by the sender before submission.
+
+Fixes: 2f9c9515bdfd ("io_uring/net: support bundles for recv")
+Fixes: ae98dbf43d75 ("io_uring/kbuf: add support for incremental buffer consumption")
+Fixes: 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties the buffer ring")
+Signed-off-by: Tomás Senart <ts@perfloop.ai>
+---
+Related work: Clément Léger's 2026-11-23 "[PATCH v2 3/3] io_uring/net: Add
+bundle support for multishot recvmsg" changes the same branch for
+IORING_OP_RECVMSG only; whichever lands second needs a 3-way apply
+(`git am -3`):
+https://lore.kernel.org/all/20261123213952.824008-4-cleger@meta.com/
+
+Strict checkpatch (`--no-signoff`) passes. The liburing-based
+`recv-bundle-exhaustion.c` cases pass in QEMU against their expected
+results on unpatched master, master with 8742f4b5a472 reverted, and master
+with this patch. Payloads, offsets, buffer IDs and BUF_MORE are checked as
+well as the result and MORE flag. The reproduction uses one 64 KiB
+incremental buffer; the stale-hint case publishes a second buffer after an
+empty-socket attempt. This is correctness testing, not a CPU or latency
+measurement.
+
+Save the following as `recv-bundle-exhaustion.c`. It uses liburing commit
+`c63f4aa6f930bed36589b4c738a9da5a6cd564bd` (2.16 development
+headers/library). With that liburing installed, build and run:
+
+```sh
+cc -O2 -Wall -Wextra -o recv-bundle-exhaustion recv-bundle-exhaustion.c -luring
+# On unpatched master:
+./recv-bundle-exhaustion master
+# On master with this patch:
+./recv-bundle-exhaustion fixed
+# On master with 8742f4b5a472 reverted:
+./recv-bundle-exhaustion revert
+```
+
+```c
+/* SPDX-License-Identifier: MIT */
+/* Build against liburing: cc -O2 -o recv-bundle-exhaustion recv-bundle-exhaustion.c -luring */
+#include <errno.h>
+#include <signal.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/socket.h>
+#include <unistd.h>
+#include <liburing.h>
+
+#define BGID 1
+#define CAPACITY (64 * 1024)
+
+static void require(bool ok, const char *what)
+{
+	if (!ok) {
+		fprintf(stderr, "FAIL: %s (errno=%d)\n", what, errno);
+		exit(1);
+	}
+}
+
+static void run(bool multishot, bool stale, bool master)
+{
+	struct io_uring_buf_reg reg = { };
+	struct io_uring_buf_ring *br;
+	struct io_uring_sqe *sqe;
+	struct io_uring_cqe *cqe;
+	struct io_uring ring;
+	char buf[CAPACITY] = { }, extra[CAPACITY] = { }, data[8192];
+	unsigned int i, offset = 0, submissions = 0;
+	unsigned int limit = multishot ? 6144 : 0;
+	unsigned int len = multishot ? 2048 : 4096;
+	unsigned int expected = master ? 4096 : 8192;
+	int sv[2], ret;
+	bool active = false;
+
+	require(!socketpair(AF_UNIX, stale ? SOCK_DGRAM : SOCK_STREAM, 0, sv), "socketpair");
+	require(!io_uring_queue_init(8, &ring, 0), "queue init");
+	br = mmap(NULL, getpagesize(), PROT_READ | PROT_WRITE,
+		  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	require(br != MAP_FAILED, "mmap");
+	reg.ring_addr = (unsigned long)br;
+	reg.ring_entries = stale ? 2 : 1;
+	reg.bgid = BGID;
+	reg.flags = IOU_PBUF_RING_INC;
+	require(!io_uring_register_buf_ring(&ring, &reg, 0), "register buffer ring");
+	io_uring_buf_ring_add(br, buf, sizeof(buf), 0, reg.ring_entries - 1, 0);
+	io_uring_buf_ring_advance(br, 1);
+	for (i = 0; i < sizeof(data); i++)
+		data[i] = (char)(i % 251);
+	if (!stale)
+		require(send(sv[1], data, sizeof(data), 0) == sizeof(data), "queue 8192 bytes");
+	else
+		len = 0;
+
+	printf("%s:", stale ? "EAGAIN then publish" : multishot ? "multishot" : "single-shot");
+	for (i = 0; i < (multishot && !stale ? 3U : 1U); i++) {
+		bool more = !master && multishot && (stale || i < 2);
+		unsigned int res = stale ? 8 : multishot ? 2048 : expected;
+
+		if (!active) {
+			sqe = io_uring_get_sqe(&ring);
+			require(sqe != NULL, "get SQE");
+			io_uring_prep_recv(sqe, sv[0], NULL, len, 0);
+			sqe->ioprio = IORING_RECVSEND_BUNDLE |
+				(multishot ? IORING_RECV_MULTISHOT : 0);
+			sqe->optlen = limit;
+			sqe->flags = IOSQE_BUFFER_SELECT;
+			sqe->buf_group = BGID;
+			sqe->user_data = 42;
+			require(io_uring_submit(&ring) == 1, "submit receive");
+			submissions++;
+		}
+		if (stale) {
+			/* Locked submit has tried the empty socket and armed poll. */
+			require(io_uring_peek_cqe(&ring, &cqe) == -EAGAIN, "no completion before data");
+			io_uring_buf_ring_add(br, extra, sizeof(extra), 1, 1, 0);
+			io_uring_buf_ring_advance(br, 1);
+			require(send(sv[1], data, 8, 0) == 8, "send after publishing buffer");
+		}
+		ret = io_uring_wait_cqe(&ring, &cqe);
+		require(!ret, "wait CQE");
+		printf(" result=%d flags=%#x", cqe->res, cqe->flags);
+		fflush(stdout);
+		require(cqe->user_data == 42 && cqe->res == (int)res, "completion result");
+		require(!!(cqe->flags & IORING_CQE_F_MORE) == more, "completion MORE");
+		require((cqe->flags & IORING_CQE_F_BUFFER) &&
+			(cqe->flags & IORING_CQE_F_BUF_MORE) &&
+			!(cqe->flags >> IORING_CQE_BUFFER_SHIFT), "buffer flags and ID");
+		require(!memcmp(buf + offset, data + offset, res), "payload and offset");
+		active = !!(cqe->flags & IORING_CQE_F_MORE);
+		io_uring_cqe_seen(&ring, cqe);
+		offset += res;
+		if (limit)
+			limit -= res;
+	}
+	printf(" receive_SQEs=%u PASS\n", submissions);
+	/* The ring owns any still-live receive until queue_exit completes. */
+	io_uring_queue_exit(&ring);
+	close(sv[0]);
+	close(sv[1]);
+	munmap(br, getpagesize());
+}
+
+int main(int argc, char **argv)
+{
+	bool master;
+
+	require(argc == 2 && (!strcmp(argv[1], "master") ||
+		!strcmp(argv[1], "fixed") || !strcmp(argv[1], "revert")), "expected arm argument");
+	master = !strcmp(argv[1], "master");
+	alarm(20);
+	run(false, false, master);
+	run(true, false, master);
+	run(true, true, master);
+	puts("bounded and stale-hint observations PASS");
+	return 0;
+}
+```
+---
+ io_uring/kbuf.h | 12 ++++++++++++
+ io_uring/net.c  |  2 +-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/io_uring/kbuf.h b/io_uring/kbuf.h
+index fecfece1f..3073b686f 100644
+--- a/io_uring/kbuf.h
++++ b/io_uring/kbuf.h
+@@ -94,6 +94,18 @@ bool io_kbuf_commit(struct io_kiocb *req,
+ struct io_mapped_region *io_pbuf_get_region(struct io_ring_ctx *ctx,
+ 					    unsigned int bgid);
+ 
++/* Validate a selection's empty hint after committing the consumed buffers. */
++static inline bool io_kbuf_is_empty(struct io_kiocb *req,
++				    struct io_buffer_list *bl)
++{
++	if (!(req->flags & REQ_F_BL_EMPTY))
++		return false;
++	if (!bl || !(bl->flags & IOBL_BUF_RING))
++		return true;
++	/* Paired with the producer's release-store of the tail. */
++	return bl->head == smp_load_acquire(&bl->buf_ring->tail);
++}
++
+ static inline bool io_kbuf_recycle_ring(struct io_kiocb *req,
+ 					struct io_buffer_list *bl)
+ {
+diff --git a/io_uring/net.c b/io_uring/net.c
+index bd4c7c903..2066a80df 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -951,7 +951,7 @@ static inline bool io_recv_finish(struct io_kiocb *req,
+ 		if (sr->mshot_len && sel->val >= sr->mshot_len)
+ 			sr->flags |= IORING_RECV_MSHOT_CAP;
+ 		/* bundle with no more immediate buffers, we're done */
+-		if (req->flags & REQ_F_BL_EMPTY)
++		if (io_kbuf_is_empty(req, sel->buf_list))
+ 			goto finish;
+ 		/*
+ 		 * If more is available AND it was a full transfer, retry and
+
+---
+base-commit: cf66aba29e9025f1fd6b0ac06a1bff282f473d64
+change-id: 20261210-hjct-bundle-exhaustion-94dc2ff5ff82
+
+Best regards,
+--  
+Tomás Senart <ts@perfloop.ai>
+
 
