@@ -1,102 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796922046;
-	b=sAsfVatb/btaVkm7C3k7TePtyX35f9M3nCjcjPL3+b2HiAhwyDwdniRwr+RUDD9PdvDb
-	 o6PYYksYidHE4HyWjZf88Cf/uqmpaanrX4eTFwkzUu9oAIbDfbGYQ8RFwbd8XwSdTm4Nj
-	 UGgwHSfbcmxBkupN92BuSP1ho77udRzF0W8H4pt9V5dH1TxnqIIuoK1pFUY4qd9yV0AT0
-	 pHh7B63JElEyLDP7+NGsikS1I2OAm84kHQvRMWuhYa9c7JvZjHkk4G7dueahgygFFUNkR
-	 Us5XX5UgW3oDcnh418VtIYePWOVNYI/neN9ulW+kpUlNpiFqNe4kcHdG9eSCXYXcL6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922046;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796930922;
+	b=ERzaVbR/T/0CH0AANzIlWz9tMO0bQCq39rQgmSbshkWjMrzWczN1vwCWMXapmnB2hdg6
+	 IJ2piXzMV7SdxfDyi95Xq3QcBGhhGIgUbfs5kt33gJBBB4ETV1skd9AOo1W06+VRUUUTY
+	 3nNqD+KtH+2kk5+iZrDduOUK1biRNDH5oRp7FeHQ/plsXkBJHSHwn2M7Aq0+ZXNnSfPAj
+	 MIGpWLpKLhmgFzOkGNiIgT7XgbkQKUPb80U+1XXPjRlSTY+V/MAzDpeSxZWw+cj3ntfyY
+	 dv1TFrHAm2y9E2r88+ijBbUp5snfQ0CW35nAjRXVMWYGldrt47FgjcJqjSd4O/qWfxg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930922;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
-	b=Q7FlXeQbSl1c4pkBALEVFFPWr/FJlt1tA4KA/C2vBcuxL2f86hDf0a5HEXhrnUYB2J8F
-	 DuQS6J1djk91UqVWEo6KTcs8/eHxhbZnA+Xb7JOsuFKO3zz4tY77pSoyFupfUmZWy1UL5
-	 O774kZsea4Ydssn0S598iaW0kou2VnjjW2NsNGs6zpqIZnywg3NYOdvykuQoX/LNZiOdK
-	 u9mI3ibGz4KFEW2dqipGfLlTH1Le5eNqeVTsiaDBDqHSl6Dh716uCzdYZ/fQ1u282iwbZ
-	 hGL0YbjsqZr5ONpJVlLG9lrTthvX3TjfNfTGMaaQ+DjBccy2IdvVzUSErPO3cEc5sHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mohEFPpa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=20MiRYg6iRCuTkiNHncQJ38RD1e3P9Wi4jaddTOXre0=;
+	b=mSV98RzLABOeXYF//m9HZfSEcl+UB8z0766R1GYbglMdBkBOizXusM5/6YblN3yUll+2
+	 ap8pbZhMN5Kud7eOXmSp/VTdG1+018huDiv7QkBaxqCB7jBJEezH4rsIJc6DXCCbLSriM
+	 QxbFE3XNXJ6OwRMLhfQ/wKxQLiCMURq/um6DYSkMae+V4yg4xwq9PoEKnxIZfCvTk9Q6r
+	 sYXKyVSFkjMRSBG/byXvC1ZWIDuEzrU9mTWHZCIvvUsNnvNtXZV++lhWTjH9ssKQuYS1K
+	 u3LNPbPrjJHQRgbiuPJlGFG3I8mhA1UiQBr/pb9/2Wb4Z1VnvXTY9TCZK1DvdmnOFog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VtZmAFdG;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F11606A681
-	for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 17:00:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19F11606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D16F6606A687
+	for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 19:28:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D16F6606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mohEFPpa
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4d28f75d62so7699366b.0
-        for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 09:00:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796922044; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LErzLRJR3IdbuALZdHSkPWzVWPR+OWnXqone+Vb+sue18rVzO/ef/f6dsFW5S9xB+2
-         DjFU1T1Ju5sqqncSPxV4WqYJ5ph5532Bss/+BPlGEwnycoB7YZLfIYsvGcAWkmWBS6cU
-         jid+EwdsSjCkOVnoLwfyM1H55cFUloN4/LVmVwsTTiZoi8mZNsOIYaUVuAoyDKCYqnTf
-         p5NyWZrn+4zLF7KqxafpV7etLRzzg6eXczAQexDiwL7QWe3KOvKT8fIIVKiSZ0KKSnml
-         Pa+Sv5ZpWzlNw1xUCA52Bjopi6U9qCymv40uU2XXIOK7qLrUcqZXqA0Sp9kPWqXvyrvt
-         p6BA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
-        fh=c+YrHTCe/5S6QXkoDbMQarDG2+WkFW7Y3EUp9W4NUO0=;
-        b=CFhusyhJwNgiHJ9RP0rGVrlKga07m8ND31rk2YpPqR3ojc7ZSejuq5NvxTVM2Ynqp8
-         8YigdOyfe+xbS2czUd/Qfcb5G5ZG4Fqp7sktahH+Qs+/eoC4a454S/5Q3fYi6d7JZ2hD
-         r7yg0rDe4owPwlMDuOlPzVgaju5RyZHrlIkey/hWx7qu1ASrVTCdkDuS/0vRZPwj409S
-         Yh3d25GvQzBhbGVUf7+7kzSvK1EfeS8BEFdImUuOp4lVCaaoC6nZpGeyK5orT9alUjTt
-         juAAp20wQfA+7S8QJc+jttL055D0b19pGkUql8+iK5r7wnnAduDe7dEv6C7ugy5RvFN0
-         +y5w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VtZmAFdG
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71ad099391dso91767eaf.3
+        for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 11:28:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796922044; x=1797526844; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
-        b=mohEFPpa6lTQ+c+IIU+uP3gHkeV4VlmkyLh6SbX8NWvN9IXLxHfxGdDWLxWahzHspQ
-         1O/j4MVPxLd3TK0V+xLTptsB4QlTgP9sUDFkzjkx7EkzGZI4CCR2ENNeUpfH+mQxPjn7
-         kIu/Oi7H68CIE1w6CB6z8ZfBxnxeKYeaKodqBuPcBBiz4wcXA6bugBNPwJZDAuILpNp9
-         fuLhCcxyS/NyK+TwFg0l7IqsRdah+g8b/Nv8ylmxwdXd0/YPFk75O2u/StyyYZDPFezo
-         uvGdDCX5h+OQk6pEUAWvDGQN+9d9z7TCfB8A46AJD00qonTHXqKGWeMBB41nYVm1dxbE
-         VERA==
+        d=gmail.com; s=20260707; t=1796930921; x=1797535721; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=20MiRYg6iRCuTkiNHncQJ38RD1e3P9Wi4jaddTOXre0=;
+        b=VtZmAFdGSSmZSa9zU0Wb5O37hUO4zNNt1SkDDZeRPEn32hZnYLWVtzJ+UJGrlg7im+
+         LtpyxFVZi+QLeQyPG+2XAPQZUxLALGaIdqHrMV/wL2+Iq14awib25ixoT1nYFSlN0DKK
+         w+auv1jen7aHN6WUFAeltqLGOteWoWZnywmKW83MuQ3cwrhMy/9RhUAYLqvZ5qkrvAgM
+         daQOn5uNnypqYBd7imuN4td8Jx7vEAUQngNrBs4nt9q0zUd2huMXFvfhabBhCrSGEghv
+         jzujv/AtbTvkOFrstpZvNy/dsmbxK9w/5aoHc4dD0IHxwjtN4Rq1CGqflCK/eV+3OS4Q
+         k99A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922044; x=1797526844;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WaGPIdrCqW+RQs+VxZLKaKL7d0cfYyGLcntwufSKYaA=;
-        b=nc9WDzCS6eZAYG1m1nBV7Cc61Q5gfnvjREthUvxYTrgWuIhnfrT03IVxQnlupl8ZaT
-         4WXcO4I0YNk9HrtYKBlFlI3Z9vzSD+9f2FqASyrPUJ+fuoYBYFyeQX2U5SyCD/Zq0Jb1
-         ks4ygejQnISSx2LORKSkqhF6jK08JhLXcPhekEN9/i0U2hCPODcoYRvFKhqRvKFKfz+3
-         C0zn5UkcMSHGK7LXhRQX67wHeHUThZNr5j5A1BsnAn8OUmdf0b3Qz3aTS9c+0xauJcHm
-         M2dCh51l3jFQ5d9r2xL5eQv7KI604HACL7sh6uWf4TGJqu/CZO17iTzdp9AcIhHYFkTN
-         uNDg==
-X-Forwarded-Encrypted: i=1; AL+hErFg5re6nUmU25WNAaYKxlFIYQjYVQlK7IGiXeLpVD00+hEw/qziyMxIb25+VSulCTbAEWsR8StOwg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/jhTc03xYfvHKLk5+hWK/UGHlMPhqU8acjjYmiVORVc5tNth3w
-	LnaEAKJg9p/SOklgrvF5iwhu8hi+T7g0Yxlpzconf5E1H/RIVgTBxBQlzchNS+1sUrk5KfaKlsh
-	VqMT9Uoyq285FbdPklG0qFGwNKAipuGVpgVLEBGrM
-X-Gm-Gg: AZFdTZf6TwHOr+pB+/09vjpjU8JLwcOMRJKH8EAXmedKFSGtwxY3RLkPJ6znqhpf30j
-	yOstd5bgHqxJCn66Eb1a2GRNkNqYwkjp+mUAMtUOUvK+HGWrEZh+g3ydKyiHaCBTZpnBQHi+SjT
-	uZ9xpw3Z85nDOT/n0+jxt8ajr9G4glY110dFV5Ik3Xsq2CrNDaSnp1utLmVdrKCv7nHvhXCUJVT
-	GkYzJbM7miVU9uUvYxvJ8+5mDLI3Zj+OCnwQsOic0JQycrVh9JWQy9HzO9XUI4qCowsxyxAUblL
-	1Tx5CHn8D7eZvWZmuelPYieZSTFzg1+uE6e9ohdYjlxEP0qvuXHp4kRxwngUktpeIB/fEk5bLLb
-	nshojWxdOsgRRbaGe53e18T+fBSLbXZVTp7mZmecgIAfIjXLSTFFZLDW8CUTJZn1dwtK3bR8S4P
-	1Kh4ur37PZ7YsSf8fD1ZBCxzNgcOolPqi/ruodrNKIIc7ML/xpvPcse7ox/LsouZ6z9iKsNgZh2
-	jc3+BL+eZrocSH9a88dwgrCHuuc5uO0DQ==
-X-Received: by 2002:a17:907:8511:b0:c55:71c1:4ce3 with SMTP id
- a640c23a62f3a-c55960f3f50mr480694666b.3.1796922043580; Thu, 10 Dec 2026
- 09:00:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796930921; x=1797535721;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=20MiRYg6iRCuTkiNHncQJ38RD1e3P9Wi4jaddTOXre0=;
+        b=wFbNS4q9Lty8l4nBx/+39KrZrwv0XHSARve1nPeu8FjUiWMO6u3serrtn52bf3r7SX
+         PIzdiTQuQ3m2O3AA3EIOGX/CQwJw55kQXjp/IHBhLxIag9Sx1HdlMQ+EZf2vKJnayBNl
+         API0KN7erWqN2I/tWpyEe2n9Eet8HKUScxK9FBFSG9TAkBK0IQEv9NWyPXzCq0a+2u87
+         OccLmM5+RNJ4+3dimIIjlp36W6fHD51RAd8Y7OOPqNPZqcL5/6L0XijMdwFnLZgGT/w+
+         kkR31v1n4/pUzwTSR1ZjMaCrfp4/bYSBjyh+wvssI03jrgMkSJT0tiS7ahjPF/aEc8Uz
+         oVFg==
+X-Forwarded-Encrypted: i=1; AL+hErEttQT8dQKngDHfHJgZHB7LE3r3q7UGKrsch0jiyFsJYnoMnHVmug7pZ2aRTtsFal0s7Dnh9GTA0A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8egxHFwZgwNj5wYigKnbf/Y0rSxKYhXoyZpljn+wCv0Pwot+C+
+	1XvHQEEyO4gePkWC6UaHoqH//DsCzjPOLFEgm8VVACWcXHA8jfOUaaGW
+X-Gm-Gg: AZFdTZcubi7XednX5wBimGRU2+youvHTshaqx8+VzXigywT6dWkm2XlAvNaU9Dn5Uwp
+	hLxTOkfVr2JJi99YIjfKCqu7r+zhsY3g2CsxmIxEPVd6RpQoHcgWBU+pDyc28ESDP4rF2Pdwxhu
+	yhmkWgk44qP/0lrg/OHulO72LRG5fgq8snOq8uK7SBUgD4m/W86g3dpa9x2oaF0ATY94y5c1se2
+	CsV45fVzqFJx2qxQTY5g/3nGam0GJtVjl3UpSxvRrosiLcDVSLPH7hJb+lpbbsiwnXu6ry5VMHk
+	z+3HvOvrRD4/+ihUGekzpaGk68ECBp5nSjElLMl62sqNsQtHKztoGM3n4D8w+ZfEpZ7yqCyxlcK
+	qKUn+n4n6o5nuHdJbjRPwElLUuZzZvfQ+ZmyB7L83DUatW5BvgwPOxGA6ruB3tS3az0gB4BKtzC
+	ZQJh+R0nAmedMlffuHCTDExFYvw+018GBS2GaWpw/wdX44rUgDy6/Qq6dT2JxchQY1yEWnH1c8H
+	Wa5qXDQBWE1eAACIt+4J+ejw6GoNqKBC02T9pfSK6bZJFAZS+cGIY/Ef1iAwjziMchR1IFhstzG
+	nEcfMecTgeHUCAyyYWnKUeOPwEK7MY+VKWLC2M5MYBPQHe19Bhcrqx/I9GYSvnV7SlIN3/CiAzN
+	MFKtqrW7oIsd8Mz7apyxGkKxzT1NdH+jq9++VNPyYqLP8bO9m1drxjdcGhdjBV2t3uLVqv4fKsb
+	rseqUHYnzgWmYR6cvw2tbGmzka+ko1mfEGaJpWF8tOlfLUDdjfqx6AEBtLP2HuEjK+Sy8/SAfG/
+	aVi
+X-Received: by 2002:a05:6820:c2ca:20b0:716:cf77:fa7d with SMTP id 006d021491bc7-71c29bf76ebmr3886325eaf.43.1796930920661;
+        Thu, 10 Dec 2026 11:28:40 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm845fac.0.2026.12.10.11.28.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 11:28:40 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v2 0/8] serial: add atomic framed transmit with 8250 DMA
+ and io_uring
+Date: Thu, 10 Dec 2026 12:28:30 -0700
+Message-Id: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -106,130 +95,129 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-8-jthoughton@google.com> <20261210100636.08ecfdc4@pumpkin>
-In-Reply-To: <20261210100636.08ecfdc4@pumpkin>
-From: James Houghton <jthoughton@google.com>
-Date: Thu, 10 Dec 2026 12:00:06 -0500
-X-Gm-Features: Aa3M54pRkx-UmyKZIT17Za5989crNGevXwPO9_kKesc2zfqOxd69a7ulNPWyiPk
-Message-ID: <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
- current->mm is NULL
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ7CIBREr9Kw9htALcSV9zBdUPi235TWADY1T
+ e8u1L3JbF4y82ZlEQNhZNdqZQFnijSNGeShYrY3Y4dALjOTXNZcSwHx3XpKUGZmgEcwHh2kBWY
+ BGvWplVJJYWuWBa+AD1p2+b35cV4/0aZiLI2eYprCZ3+fRentR0Jy/e8ohwNXVqnL2bUO8dZ5Q
+ 8PRTp4127Z9AWc8eyrWAAAA
+X-Change-ID: 20260821-submit-serial-framed-tx-v1-8e83b22721c6
+To: Arnd Bergmann <arnd@arndb.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Richard Henderson <richard.henderson@linaro.org>, 
+ Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ Helge Deller <deller@gmx.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, 
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>, 
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
+ "David S. Miller" <davem@davemloft.net>, 
+ Andreas Larsson <andreas@gaisler.com>, Chris Zankel <chris@zankel.net>, 
+ Max Filippov <jcmvbkbc@gmail.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org, 
+ linux-arch@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-api@vger.kernel.org, io-uring@vger.kernel.org, 
+ linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org, 
+ linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ linux-sh@vger.kernel.org, sparclinux@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-On Thu, Dec 10, 2026 at 5:06=E2=80=AFAM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Wed,  9 Dec 2026 16:38:27 +0000
-> James Houghton <jthoughton@google.com> wrote:
->
-> > Accessing user memory from a task that has no mm is always a bug. This
-> > can happen from a kernel thread that is not using kthread_use_mm(), or
-> > from a task that has already gone through exit_mm() (e.g. when the last
-> > reference to a file is dropped from task_work at exit). KVM has had
-> > bugs of exactly this kind, and other drivers may have them too.
-> >
-> > Such an access does not reliably fail. The user portion of the address
-> > space belongs to whatever mm happens to be lazily loaded, if any. If
-> > the access faults, the fault handler refuses to handle it and the copy
-> > fails, but if the page is already mapped, the copy silently reads or
-> > writes another task's memory.
-> >
-> > Add uaccess_without_mm(), which warns and returns true when current->mm
-> > is NULL, and uaccess_should_fail(), which combines it with the existing
-> > should_fail_usercopy() fault injection check. Use uaccess_should_fail()
-> > in place of every should_fail_usercopy() call in the user copy helpers.
-> > The copy is then refused as if it had failed, so no access to user
-> > memory takes place.
-> >
-> > This covers copy_{to,from}_user() on all architectures, including with
-> > masked user access, the user-backed iov_iter copies and
-> > strncpy_from_user(). It also covers the unchecked
-> > __copy_{to,from}_user() and __copy_to_user_inatomic(), which rely on an
-> > access_ok() done beforehand, possibly from a different context: e.g.
-> > KVM checks a guest's memory slots when they are set up, and then
-> > accesses them from whichever task happens to run the vCPU, or to tear
-> > down the VM.
->
-> These look like hot paths that really don't want all the extra memory
-> accesses and conditionals.
-> Remember should_fail_usercopy() is almost always compiled out so
-> can be ignored.
->
-> I'm sure you can do static analysis to locate all the places where
-> copies can be done that aren't always in the context of expected
-> user process.
+Some UART protocols use idle time on the wire to delimit frames. They
+need each frame to be contiguous, and the idle interval must start only
+after the last stop bit has left the transmitter. Ordinary TTY writes
+can be split across driver refills; tcdrain() does not reserve the port
+through the following delay.
 
-Let me respond to the static analysis point first, as that's the crux
-of this series.
+TIOCGSERMSGCAPS reports the port's limits. TIOCSERWRITEMSG submits an
+ordered array of opaque frames, either as an ioctl or as the cmd_op of
+IORING_OP_URING_CMD. Each frame requests a guard after physical TX empty
+and can also specify a minimum interval from its start to its boundary.
+Serial core copies all input before acquiring the writer lock, drains
+older output, and holds the port through the final boundary. Progress
+counts complete frames and their payload bytes.
 
-The KVM bug we hit in production (nested_flush_cached_shadow_vmcs12()
--> kvm_write_guest_cached() -> __copy_to_user()) was not trivial to
-reason about *at all*. Several of us were staring directly at that
-copy knowing it had to be the culprit, yet we still couldn't see how
-it was corrupting another process's memory. It has many direct and
-indirect callers, and tracing which paths can be reached from a file
-->release() / exit_task_work() (or from io_uring cancellation,
-workqueues, BPF callbacks, etc.) is hard for both humans and static
-analyzers[1].
+Standard DesignWare ports opt in. The 8250 implementation can prefill a
+FIFO or submit a whole frame in one DMA descriptor. Frame data sits
+after the TTY FIFO in the same TX allocation, so echo can queue without
+changing a frame in flight. Software RS-485 direction changes bracket
+each frame when supported. The io_uring path uses unbound workers for
+blocking TTY commands. Applications using TOSTOP must use the
+synchronous ioctl so job control runs in the calling process.
 
-And new bugs can always show up later. The consequences of getting
-this wrong are severe; user memory corruption is never acceptable. So
-leaving it up to static analysis to get it right is insufficient.
+For Modbus RTU, for example, userspace supplies the ADU including its
+CRC as one frame and requests t3.5 as its guard. A related earlier
+discussion considered a global inter-character delay [0].
 
-If we could make "runnable without an mm" compile-time enforceable,
-then I could get behind the static analysis argument. might_sleep() is
-a useful preexisting analogue. If might_sleep() could be made
-compile-time-enforceable, then we could make the current->mm check
-compile-time-enforceable too.
+[0] https://lore.kernel.org/linux-serial/200802181336.26328.rgetz@blackfin.uclinux.org/
 
-Now to address the performance concern:
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v2:
+- Drop the explicit UAPI version fields. Use reserved fields and flags
+  for compatible extensions. Limit a message to 64 transfers and 4 KiB
+  of payload, and cap its execution deadline at two seconds.
+- Require write access on both submission paths, copy input before
+  locking, and validate the active hardware limit before taking ownership.
+- Reserve time for each frame using its FIFO or DMA timing reference
+  and the RS-485 direction delays. Count only complete boundaries.
+- Synchronize flushed ordinary DMA before releasing RS-485 direction
+  and timing the first guard. Restore ordinary TX service if the handoff
+  is interrupted. Keep ordinary and framed DMA states separate.
+- Allow unbound workers for device commands, preserve the worker class
+  across links, and restrict async serial writes to TOSTOP-clear TTYs.
+- Link to v1: https://patch.msgid.link/20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com
 
-`current` is really hot (and is declared so, e.g.
-DECLARE_PER_CPU_CACHE_HOT() on x86). It's pretty much guaranteed to be
-in the L1 cache (or somewhere really fast to access, like arm64's
-SP_EL0 system register) if it's not in the register file already.
+---
+James Hilliard (8):
+      uapi: serial: define framed transmit message ioctls
+      serial: core: add atomic framed transmit execution
+      serial: 8250: implement contiguous framed transmit
+      serial: 8250_dw: enable framed transmit on standard ports
+      serial: 8250: transmit complete frames with DMA
+      tty: forward io_uring commands to drivers
+      io_uring: allow device commands to use unbound workers
+      serial: core: submit framed messages with io_uring
 
-`current->mm` is *usually* hot, but it could be evicted from L1, like
-if we run user code for a long time without taking faults, context
-switching, or calling syscalls that do uaccess. If current->mm has
-been evicted, we're going to be pulling in lots of other cold cache
-lines anyway when running a syscall that does uaccess.
+ arch/alpha/include/uapi/asm/ioctls.h   |   2 +
+ arch/mips/include/uapi/asm/ioctls.h    |   2 +
+ arch/parisc/include/uapi/asm/ioctls.h  |   2 +
+ arch/powerpc/include/uapi/asm/ioctls.h |   2 +
+ arch/sh/include/uapi/asm/ioctls.h      |   2 +
+ arch/sparc/include/uapi/asm/ioctls.h   |   2 +
+ arch/xtensa/include/uapi/asm/ioctls.h  |   2 +
+ drivers/tty/serial/8250/8250.h         |  20 +-
+ drivers/tty/serial/8250/8250_core.c    |  29 +-
+ drivers/tty/serial/8250/8250_dma.c     | 126 +++++-
+ drivers/tty/serial/8250/8250_dw.c      |   7 +-
+ drivers/tty/serial/8250/8250_port.c    | 178 ++++++++-
+ drivers/tty/serial/serial_core.c       | 708 +++++++++++++++++++++++++++++++--
+ drivers/tty/tty.h                      |   3 -
+ drivers/tty/tty_io.c                   |  45 +++
+ include/linux/fs.h                     |   2 +
+ include/linux/serial_core.h            |  75 ++++
+ include/linux/tty.h                    |   3 +
+ include/linux/tty_driver.h             |  15 +
+ include/uapi/asm-generic/ioctls.h      |   2 +
+ include/uapi/linux/serial.h            |  49 +++
+ io_uring/io-wq.c                       |  15 +-
+ io_uring/io_uring.c                    |  58 ++-
+ io_uring/io_uring.h                    |   3 +-
+ 24 files changed, 1287 insertions(+), 65 deletions(-)
+---
+base-commit: 0fc23d8d9db8e31249755a7954546703ae22b870
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20260821-submit-serial-framed-tx-v1-8e83b22721c6
 
-And the `if (current->mm)` conditional will be predicted correctly
-essentially 100% of the time. I'm really not concerned about that
-extra conditional branch.
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
-The microbenchmark results in the cover letter show no meaningful
-performance regression, and that was with v2, where the check was in
-access_ok()! I'm happy to try more microbenchmarks, but the results I
-have in the cover letter give me confidence that this new check,
-especially where it lives now, will not meaningfully regress
-performance.
-
-Thanks for the feedback, David. I'm curious if this argument has made
-you feel more comfortable with the series.
-
-James
-
-[1] I'm not really an expert in what static analyzers can do in 2026,
-but the call graphs can get very deep. KVM is full of indirect calls
-too.
