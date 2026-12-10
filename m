@@ -1,89 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796910647;
-	b=QbOoNMLE1sFPZOf27WuMVBZoowPpE27j4lF1FoC1ofUuMUE5Hn6XJYJ6v+nKer0JkgBu
-	 HQXutb6N9bVlXRFezo/LzRCAEUat3b+RCTDF4j2hhTKPMv/6jgBEsBOoR/kebvE/QptGL
-	 jfx1ppBqgORmjycgvf05jCLsN7qbiFHWSWJgraVlhGW0ks7dpaAAMedI0ewZqIl/Z8e+M
-	 1Vr4tN1q9TuyeVch5ntnTo0eCku0Bim00Jx2YMS9QXFg32SFQGeYH5DNiRXxmXISNJ1Ui
-	 TgGbpTpDJBcwyGjA+mVzfrS7yHKqzfSL1rtHZtOOL0r/TCGL4Ruy4I9zSy32l2YXxtg==
+	b=i9GUT5bhIs8fVbCjtM20NViUzkEctFOEkrsPk8xrhLitMczF1V5UIK/jQQDg2yZI8nJ4
+	 bdu8ZEV6GiTdsh+lxVicqyeAkpF+QVPz4dJXfdmEFLK9s2D6pG5HaBDTgdrl/l8XfyGMO
+	 0JlAdI4F5tIMFg8uVlwnoyWHhu/IDdxV+ilMZA+NcFpo30p/LmJstntAoal7Lo64g5MzL
+	 fTueoISm5U1Nb0VzCj1xA1D8DHJlBcWpvg/f0eYsC2m9d35eD2quPb0joIEeFCUUtp5fD
+	 8AKyyF52Q85d848BUUWiMbeuS1wc0IFk9RlM/JDwaRVupAEXUZWmKeo5EHi/rXWjerg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796910647;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=rN+rDgXOt3rInAYgKKxHSYyoqIfOIdpRPWAT4vDYbLE=;
-	b=XWOfSsVW3NqVuyS/WhA5sBuTiDY+Xo2IxjVrzQclzM8u/UzourFNmtlfBLz6oE/Kd3E7
-	 hYmT7D3zv9u7pso9T4/XCMc0rlcaTCo3xavzLU7v1Lsa9HXfXEF53AwqC4sdjF3Zp0lX9
-	 bnmBG7Kz3V73Xcabm5RU47nPOJticbxIftoNfZXOzR56JTx5RM/C2UHW+9khG/X8FHE9z
-	 kPPkSYDpXc3JbP3WwrR54vV2ghlmLCnx0cuJZXHmR8W4hY6I+ZAyWL4ciWphiD0WZ4lPZ
-	 n4MLs4g2N7udoRMiXGyJGFaIC1eHYTWo730nRaiQZMIY6/dScawYrCkCdKv2+1wG4ug==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WXDOSGWzNfcQNIQfdNuJG6S87fD56uLvn6kmXf8uiVA=;
+	b=FrEcSq8AABohpM3YGXTntFMJQszOQ+7KQxqrZwu4YvRJPkk9tau3z82ZpF+/RefEwt7r
+	 7DsCYaGO8UthQiy6lF1uuVXgX/BNeQHwYO0K6PWrkEOdOBgToWNfN6rtR2FByeN0fsMBS
+	 i64nGxpYNBcPNa1Gs5k8CY79J4KifOTAzKf2I2ki3hnrjwqv0li3fB/PYp7G0BZvo9pvw
+	 LhVS3S82gKB98T0o8pDGreSYoD7qPui2fQJ2k6OxGniDOBuEsIimO184eH4KAwaQonrHU
+	 bOLresH0k78/8qAD1qBrVxkCxU+Qf45Llsrm9ZkOH6xbgKeR1jKOIx/amD332+OX1wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BjiUhKYM;
-	arc=none smtp.remote-ip=209.85.160.52
-Received: from mail-oa1-f52.google.com (mail-oa1-f52.google.com [209.85.160.52])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=CBflsBb5;
+	arc=none smtp.remote-ip=209.85.160.43
+Received: from mail-oa1-f43.google.com (mail-oa1-f43.google.com [209.85.160.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18D6606A31A
-	for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 13:50:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C18D6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB819606A32E
+	for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 13:50:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB819606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BjiUhKYM
-Received: by mail-oa1-f52.google.com with SMTP id 586e51a60fabf-46556b9e02cso761227fac.1
-        for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 05:50:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=CBflsBb5
+Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-4b8587b395aso1373840fac.3
+        for <io-uring@vger.kernel.org>; Thu, 10 Dec 2026 05:50:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796910645; x=1797515445; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rN+rDgXOt3rInAYgKKxHSYyoqIfOIdpRPWAT4vDYbLE=;
-        b=BjiUhKYM/qUSAApDfn2ketgTD1j1R7urJieGdg7Z+j5qEWD8wa3XMgoSxmD+fNTQhj
-         sE9qKWeed/8CzBM7XGEbsQUk8rdR6SpUcjXqwKLSEI4oNFIwU1t0bLsLqxjpFMZsLGsn
-         xvLn+iByPCUTRV8/XCY4PtcicFFxwxqh8++t0UTsJ5tn+3TFbvKOobk7XXDfv8QN7eN8
-         vS3gfP/MwrVMWMJCIImchcRRd0OpZ9mka28+Q49JlRKhCUuoDtzQ8NZAzFQ5iyEgsLQv
-         XkMX2Lw39t/4yzWKfGQFg4FIool25tsu372ePumugPXB+Ec1063pMhvigYGgXcLyASFk
-         74QA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796910645; x=1797515445;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=kernel.dk; s=google; t=1796910646; x=1797515446; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rN+rDgXOt3rInAYgKKxHSYyoqIfOIdpRPWAT4vDYbLE=;
-        b=N+ivzq0jmrhGCo8YYgILZ/pgUE59vIx2jX7cmnC6gBJV7JuWxSUOq8Oe9Yz7XZJnGO
-         nLOh6AhzRypfWO+k7GAtOaYNX7qhPKA/ldsivBC9EgwAGxuACQAA6QptY7UpaPRRaM8V
-         kY/8x4p0bJ1kdAGkT5+K5AeMckoWbx4VvT5C1J3xE70hmFu3OQBqUqD5HmHOB8nCIaCH
-         OKP4QXpRlUHieJjzznEeaKVawLTzCwsNqhgNqf0CjBrBPPsVHmGeXsZ5241UAKvSNCz/
-         NB1DMoMv1AcefPL2crRjLwjc+blBeUaq5cHksN7ZQJz2UFEyI7xOvSICSjM4usQteAOm
-         Itsw==
-X-Gm-Message-State: APuU4Z8UJ/YNTjmnn353CFZt+AvIWAETo1U9u24TuBFO8N4/tOlep0d2
-	NfdYClu9wFa9+TgTKuI2rXizM0Sh+GMIQYjAZUHXRxt4HiNIIaETMO5efr+havymkTA=
-X-Gm-Gg: AZFdTZe3hFVnUVjavn2O8xB62vciiOEEcZ/Wg0Ah5X7Bfpy5rdTjZ4GfeHg3EJF3gm6
-	FxPFf++aKT/FF5yDa4Td66OTXSTv2lZTnQOTKP90NvNEfOz+0lqK0NnrAzc//4qh0ZgIcmY6Phf
-	WeHYO580EHI4XZJgjW9Zb0OXgCEdP9bKvMBFyMfmbDOOPpx2WXxur/WTRM3L3bE5FsBd0eW2MC5
-	PQmTWeELflWgND1IX0juUYlAydcy5gTl/hlC3f+lQMDaKAEQ9WN0fSSHSbrAMD8IJ+a/wzUeQQf
-	EhfA/DCXaNoCCoe66z6LAYChlqAR29xOxlwrRqEqCmnXzk/dzBn+sKFUOhLsAnjXMxc+6rIMAK6
-	dzROya4fesZOCT2z7XW68tgaN8Hima1uQTILVZQWe+gIegJfRX6ogDFVC4Tq4C76cA9YcuHyPwO
-	E4SJOc3H5np5O4dNJX5f2ULXGzRKxVsyWs85NJhX42Jh0BPEmigIBmXk7RlPEDWOkpZJ+ADkrOP
-	nxQOwmHVja2cMXOkTyCkRE6J/XHoiOOo5OayMdtv61eow3LztB3wFYTOoMrROv8FBkzpg7u0Yff
-	lkbnUYebfYmnu096fXwSA6JbBpI42RM7pbyB0jO5v+Zj5QkJLDYcX+CHzzy2GprSx4UgvD4DKYJ
-	kjk06J89PfZ+0nyj1xfplNbI/4lOBPWBrHoBp
-X-Received: by 2002:a05:6870:3191:b0:49e:241:600e with SMTP id 586e51a60fabf-4f7aedfc32amr1808240fac.36.1796910644653;
-        Thu, 10 Dec 2026 05:50:44 -0800 (PST)
+        bh=WXDOSGWzNfcQNIQfdNuJG6S87fD56uLvn6kmXf8uiVA=;
+        b=CBflsBb5LWbnVVXVWv/OcQsgMvuKS5bTD7V7d3knFwwPGutoJ8w1mMZgQyBxeLNOm5
+         0hm8s0bPwbU+4J+geyQPf24GrE3jRqG8eFLX6E5s7F7+yMuD3Xh3FxO9JDKjdNnYjqVU
+         JGfK80vXDC2HKzmCP4TmkhGhH/o48c41MbfDfTxRK7jTd0F/bpfZjDJ2e5SqJkLDH/f5
+         F91NQqpiLuC5LuMMa6CPM5NavZ+g9gH2CI/Wsy5wpCKzLM77tV5kwSRMxLufVGyomv78
+         +S1E30y9whcSnryldph+tc8Vuy0i/nCex5nLiB1JGPBWCJdHEaBjfDOTZFfSo2UqBOm+
+         AdSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796910646; x=1797515446;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WXDOSGWzNfcQNIQfdNuJG6S87fD56uLvn6kmXf8uiVA=;
+        b=PntrtV9a3tTUAPgo1/ESVID/iuXqgqa/Cq86tPIWzyGw0uz+5ODatRPsDW/9Z2BFIq
+         tNoNrEgvip7CADzqwKKRPy5MAEbeSlOHvx10I2gRDPZUtx4bDW81GQf1yXn3x88EQWbN
+         BJFPOgljbq0La+XY5XPRxPx2d0mACgH6n88zrwJ+BCfw8Qj6OLQzLuupLkCuvV1wjuVt
+         TpR43WA0r4QMICnxZmzeGgvfymKex5w97c472zN5aYro0A34TsQqoL+NvKhgU1la8ykS
+         w7inZ/YYVY9V9TRjSyxH/hUTarK1JJ+UjlX2vUB5UMFwQxA0eezw84/6XAyZ46SGXQSs
+         VgcQ==
+X-Gm-Message-State: AB4q+uEtykKFMOYEFPHDbuGcPKXlsR+hpavmdiOAHIABEdBJrXsHN+Jh
+	W2eZRvBsh6Lsx5o3Z7fFt4sO4PjoDJJZ1DuSYNtACP/zB153mO+aqCYHTzFvBBhbl9U=
+X-Gm-Gg: AZFdTZfnS3wplriLJk+hXqTywlDFw6T9KZtNicTPCVtvnUZvs295YwZMk9VDEGYD5S3
+	tkPLVgqbPqCpSpb+9Fl/30dg8HjzmF8TEGY42KerO4lwmAhrg7rLeNRONSfyTSX+24XQ8tGzena
+	mk/VEMJdWsk/dA+p5n9/Ao/6rEimk23yQ1w5jrDIw5iHhIlTH+gv9kbQrFqOCMcB65nkyB3PdXj
+	tqWrIgZdm0JEEh6Zt+ysR6WIUx6FaHLghRQyUxz2gKk58soQUX3SaINOAtJQ6yf6Bisu5qXr39e
+	6wu/3neu5j0PVQiLIB732m8mqNlRn6ecLGrqyu2rrb6YnklrPZ2L0GjEuQzAHejjRE/fffUcnNr
+	Tu5Npj38KW4F19LWc4VeCSnVMPlWhC/gIN/qX/vR8v+Z4VmOChzMv53/2dDl/70nWDcYLqLVHEn
+	vJpILY/Fofnrpxo8sSEKXWnanFR0v5G/7DXoZk5iw6hdYlZ0pT0wA9XEsxX0kGuwAZYM0WX0ODW
+	iTbzbzd60bfM2+/VcYD4c8QX+gn1OStsqd5VWJwwzQAW3PeXLv3QyRBcR2riNjNHwy/1BDnljhT
+	os33y0ru9lRI2yzpNkMILpFLdo29+fBts9uxsZgTuS0hHNLP215KxHtwm2WWnfzwGPGAf+0YqP3
+	NUi9Zl++D9KWYunKfRjI0UvrpJ1aM/CbtTuki
+X-Received: by 2002:a05:6870:21c7:b0:483:cb42:3979 with SMTP id 586e51a60fabf-4f512dcd5a7mr4908857fac.17.1796910645843;
+        Thu, 10 Dec 2026 05:50:45 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1030fedsm4241446fac.11.2026.12.10.05.50.43
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1030fedsm4241446fac.11.2026.12.10.05.50.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:50:43 -0800 (PST)
+        Thu, 10 Dec 2026 05:50:45 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.18.y 0/2] io_uring fixes for 6.18-stable
-Date: Thu, 10 Dec 2026 13:50:40 +0000
-Message-ID: <20261210135042.1301374-1-axboe@kernel.dk>
+Subject: [PATCH 6.18.y 1/2] io_uring/memmap: return bool from io_mem_alloc_compound()
+Date: Thu, 10 Dec 2026 13:50:41 +0000
+Message-ID: <20261210135042.1301374-2-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261210135042.1301374-1-axboe@kernel.dk>
+References: <20261210135042.1301374-1-axboe@kernel.dk>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -95,55 +99,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Greg,
+From: Caleb Sander Mateos <csander@purestorage.com>
 
-Here are 2 io_uring patches for 6.18-stable. Patch 2 is the fix. It
-went to Linus in for-7.4/io_uring-20261021, merge commit fa899d500a0e
-("Merge tag 'for-7.4/io_uring-20261021' of
-git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux"). It has a
-Fixes tag but no stable tag, so it was not picked up on its own. Patch 1
-is a cleanup the fix needs in order to apply. It went in
-for-6.19/io_uring-20251201, merge commit 0abcfd8983e3 ("Merge tag
-'for-6.19/io_uring-20251201' of
-git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux").
+Commit 4b25b75c30d90a2ad45eb6c79d4c71fdbb06bb4e upstream.
 
-The series applies on top of v6.18.67 plus queue-6.18 at stable-queue
-commit e962a576858c. It also applies to v6.18.67 alone.
+io_mem_alloc_compound() returns either ERR_PTR(-ENOMEM) or a virtual
+address for the allocated memory, but its caller just checks whether the
+result is an error. Return a bool success value instead.
 
-Neither patch needed changes, they are the upstream commits as they
-are.
+Signed-off-by: Caleb Sander Mateos <csander@purestorage.com>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+ io_uring/memmap.c | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Please take 1 and 2 together, 2 does not apply without 1.
-
-Testing: the liburing test suite (liburing-2.16-rc1-5-g5215dc71) was
-run in KVM guests with PROVE_LOCKING and MEMCG on two kernels: v6.18.67,
-and v6.18.67 plus the io_uring patches in queue-6.18 plus these two. The
-patched kernel fails exactly the tests that v6.18.67 fails (napi-test
-times out; buf-ring, read-mshot, read-mshot-fuse, recv-mshot-limit,
-ringbuf-read, send-zerocopy, timestamp, vec-regbuf and waitid fail), all
-from the test environment. No WARNING, BUG, lockdep or KASAN report in
-dmesg on either kernel. io_uring/ builds without warnings on v6.18.67
-plus queue-6.18 plus this series.
-
-CVE assessment, by the io_uring maintainer:
-
-Should not get a CVE:
-  1/2 io_uring/memmap: return bool from io_mem_alloc_compound()
-      prep for 2/2
-  2/2 io_uring/memmap: fix non-compound alloc fallback with memcg
-      accounting
-      Ring or region setup fails with -ENOMEM for the caller; the
-      short bulk allocation is freed, nothing leaks or crashes.
-
-Caleb Sander Mateos (1):
-  io_uring/memmap: return bool from io_mem_alloc_compound()
-
-David Wei (1):
-  io_uring/memmap: fix non-compound alloc fallback with memcg accounting
-
- io_uring/memmap.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
-
+diff --git a/io_uring/memmap.c b/io_uring/memmap.c
+index 3855452f48e2..013a5eef72d7 100644
+--- a/io_uring/memmap.c
++++ b/io_uring/memmap.c
+@@ -15,26 +15,26 @@
+ #include "rsrc.h"
+ #include "zcrx.h"
+ 
+-static void *io_mem_alloc_compound(struct page **pages, int nr_pages,
+-				   size_t size, gfp_t gfp)
++static bool io_mem_alloc_compound(struct page **pages, int nr_pages,
++				  size_t size, gfp_t gfp)
+ {
+ 	struct page *page;
+ 	int i, order;
+ 
+ 	order = get_order(size);
+ 	if (order > MAX_PAGE_ORDER)
+-		return ERR_PTR(-ENOMEM);
++		return false;
+ 	else if (order)
+ 		gfp |= __GFP_COMP;
+ 
+ 	page = alloc_pages(gfp, order);
+ 	if (!page)
+-		return ERR_PTR(-ENOMEM);
++		return false;
+ 
+ 	for (i = 0; i < nr_pages; i++)
+ 		pages[i] = page + i;
+ 
+-	return page_address(page);
++	return true;
+ }
+ 
+ struct page **io_pin_pages(unsigned long uaddr, unsigned long len, int *npages)
+@@ -157,14 +157,12 @@ static int io_region_allocate_pages(struct io_mapped_region *mr,
+ 	size_t size = (size_t) mr->nr_pages << PAGE_SHIFT;
+ 	unsigned long nr_allocated;
+ 	struct page **pages;
+-	void *p;
+ 
+ 	pages = kvmalloc_array(mr->nr_pages, sizeof(*pages), gfp);
+ 	if (!pages)
+ 		return -ENOMEM;
+ 
+-	p = io_mem_alloc_compound(pages, mr->nr_pages, size, gfp);
+-	if (!IS_ERR(p)) {
++	if (io_mem_alloc_compound(pages, mr->nr_pages, size, gfp)) {
+ 		mr->flags |= IO_REGION_F_SINGLE_REF;
+ 		goto done;
+ 	}
 -- 
 2.55.0
 
