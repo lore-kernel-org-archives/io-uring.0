@@ -1,94 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797023917;
-	b=CTP9uwWKa1P1BDnvTSDqllijmauGD0x55wAsS34hMrB8f+rcyBTRgdwaJGcyJ1dz+GIG
-	 OB79nMb0MMYll62mmrRUqldinYzeaGeUUiBFNeITW24676ebNCkOBGUn2e5lmkWsoM1kP
-	 OiQWBzlObDHh1sm32deqvIFex6v/HnByvtMOOOdRahZUA75+euRw9mRXhbJ7WYkICzEF3
-	 CRSfO477Gfjyu0muNjEnfj/OTuV5BVNq12H5OH+hr+LFGs5rjTfPusNJcuAGZY2SiWUzI
-	 GPcf5lNG/HQg+Qa3AIdcVM82cmIC84QXmrbPKEAWoEJ3ljCbn03DRR90l/XpiFqLT5Q==
+	t=1797024390;
+	b=QIIZwVqU8dEzxy7iAZMGrK1Fvbd3lYuTOWwH5RFDjVtUn4N/XZwxXuhTxmODkCSN2UZp
+	 ogeLRljYqWFFZj1Q8W/4ITPc+sP//dYn5LAT07J1W06gN8NXGD5NQx+zzS6BM+qBJ0N2x
+	 3pUMa5usk8YeWy+DJlqKSo3LL5rx1pYsgmCPJsTamMVe56WiIAsiuo60KxSLA5CTA2Ghk
+	 rLou7GtypEPoXgqCiYMoQ9njq1XvRbcodRj5Pc8mlD+jkG4Wei8kkGpdUs9tHZ2H2TMz7
+	 LwXcUF55drCJ80e3tQMS6ehENvfi5aoeXgU48mJJDoPPwG7IHD/73Hg6ryWss8o4LXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023917;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=clULb3vU0x+NvqAco/w1bmdYUDyptIBxCA1rAXD/42U=;
-	b=5P6nRDxxEefDtmSfsbE/y2Wxf7F2GBUWH3s3xYzfhbP/dBYrzSlHGMHt/pAtH10WabAa
-	 3Z+LMpNs1d0ctjAIep0j2HnpVZfelaw3g+7b1J+bBSHg3rTNNwQXtYaFV79+6MoQiLxan
-	 VpQLAH8pjEDZdnsf2s1qOjp++8Vms8HkSTKtcDwVauCXJkI/hHRrRT/T/rBM1z+DJS1zh
-	 GeuXlCl5mhs66oi1N1bgZ8kEkCeexzWtpGm4FgysZ6nc84izXQRNlXqSG2S7U6kmbOUQq
-	 +mLhcwv54KkFxmytNQ3ySG9gBMIiCF6WUP4kgA/eXp1n9V1DVt/jurs/B+1ZMx6sKrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024390;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=ZOwI3JEmURQ+rb7Mfy/kuj+ig7hB9yf40taIrFuJHXI=;
+	b=oF6d8fnXjd8+dlFZyjiUgIVa5En3Lvum6CpYepqvNkN0vJjOGpReq05FOOFJ5oqfN1qC
+	 Ya9ptq2nLgz/FNB+mYOcmxSyVvAwRMSo5mLXtKypXJ5FJMH16NF5OECbzv2/kyXl3vaT0
+	 chKdKIRl05iWISmqZoAL8vnqjhI3p4vIVDKYOAvx4eLEWKB4dlf43D+M7B2nX61NssgxO
+	 hOtoxak3HoU+AlAtRxGbSlm2ZZujLJKU9deFccBnLycOwLgWYxa32lK5h4bPPKpDqUAbw
+	 pPuRnR27uz/WylpTN5UOE4CV4YVKKbEKmYff/B5wrXteOydHYExQ5/1V1E6jDr0klMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qEZu0TUf;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MDKzwnsk;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3TNQ2nPM;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E2F606A325
-	for <io-uring@vger.kernel.org>; Fri, 11 Dec 2026 21:18:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3E2F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74437606A325
+	for <io-uring@vger.kernel.org>; Fri, 11 Dec 2026 21:26:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74437606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qEZu0TUf
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so1018120a91.3
-        for <io-uring@vger.kernel.org>; Fri, 11 Dec 2026 13:18:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797023916; x=1797628716; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=clULb3vU0x+NvqAco/w1bmdYUDyptIBxCA1rAXD/42U=;
-        b=qEZu0TUfzn3rURTok/TLPC5a+J7UPM5iygoW4WsMjIwkmErhSf6NJM+13mkg5+z/KV
-         s4EFzhW69rC1vPAypGN6zxLOfIy2C6cJG9ByXN40KtDd05EaAlJmySgzNRr8h3+mSV73
-         Z2tIpCMPHYfcOpDrojH8S2Kv2wwzlpob56KzoWbmPePohhkO2Xhjs7fvTBdrYUn0tVSg
-         xW76EzXhMjZfD3paAWNngSnvQOKb1jlu2u5VNoR3ok8DVwoonnWFXybwwpt398Zy6Og6
-         AORVhWPxj1ImGmOF/lvqE9gu548L4Quk6TS2kgSUNntpAryQ9xvnWeLAksQfIutF7/bT
-         1zRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797023916; x=1797628716;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=clULb3vU0x+NvqAco/w1bmdYUDyptIBxCA1rAXD/42U=;
-        b=iB0g1kddO2VElwkr30FDjvFKASTMGfKfnnCoMwlpmCLmM5X1iRmU96mCCSnQbxPXpM
-         Z8PVionZoIMG4cuhwa7wuvQ869+zVJVNuypJ+CJzciyB8J7pgEysVFrdrcKVBj9JABiJ
-         YuvKcJNc9a9Qrr8IURo5YC/hcQgKneOVfqKZp8nHMFRjZf2p004MTxyKUmogPV+0bH0w
-         Gmvs5Gc3WYl1jMJ4MCYjTgvDhk7H0AtudnHRUdBrWGTWcnll6MkfBzspARZV11tTyRq0
-         rV7EzXVRWhbbO02cE/jJhkyCIuw6eKGqeKCMgOWuOmb3gQm8qVXsIDWWbivYm74w1o1Y
-         z6UQ==
-X-Gm-Message-State: AB4q+uH+05YYl+DxJXcQH6Ek18CfImCG+rwwVhtxYQfqDQ01K3SqY32Y
-	3CJbGcBaSjybqkrWkIJ4kbGGjdc9sggK1xXY4AaA04eNvAi49r3nKFxlg31jQkVGs8QrGi/hz6m
-	Dz3KXg30=
-X-Gm-Gg: AZFdTZc1QQpMTvrxNLLFxx6HbCrbljzzDDJDmowGcjlIxA0mehcmf6lwAOSomBc+1by
-	r4Wrw5rMxVTj4rcYCJUQUc28CwqsPuZ6OeJv+AKFdT5IYZuIuJpRtLgoqWq+hh/czlE4wFvszzM
-	/5IxtnxTJUSyz7LDXfeKB6NZUITo349CsUz9aTZWqyBptrpJ/FG8JQsroP9xCtAnd4pP02U4VOS
-	FKHjvYmmixxyXvbpg6hAyTKzual6/mLvr7ovyRB3EdcCBjWZHpK0PUsA5m2FFE/8T9NrWyO6rml
-	vtAPCHNIWMt780SddOa/rXqCBnweg6wlHn8wvUlmK+hVIc7XJxfZrHwrCpZSGyFSo3A5QZuUgAo
-	WeDytvQp2tkuEIHK1U2yEyiQT3Ts5ATX3zL/ffmwDPPXCFVQRqU7K++FAjf8Qfspba5miuV4wlN
-	fr9rlmhdXT5iza8+TRHPSAl8d7ki7j89gES8AEn8+xnzPNfiAec7ODqvJJEDXI+384J24efk4Yk
-	QblLleU5YmGk2Rt2SqNdv/jfbRUrh8gvrYXMvd7JxJyh2AisNkwDmKm/GBrib4WUKhczwfJ7oWx
-	Jppz1/vV4rFqeRwYviSwTL4iJH/WHGdobuQaxQDRlswOdAhIbxGkb641Jm5EyyVHHZte5wEzI4G
-	DoUUm7+2G9/gDRLYQf2NYHBYZJGKEAWgaZYrIa5+xV0RIbqvO
-X-Received: by 2002:a17:90a:d88c:b0:3b4:aed:d423 with SMTP id 98e67ed59e1d1-3b8ba834872mr3462671a91.57.1797023916120;
-        Fri, 11 Dec 2026 13:18:36 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8d710a0f4sm1724737a91.11.2026.12.11.13.18.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 13:18:34 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Tuan Phong <phongforwork06@gmail.com>
-Cc: io-uring@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <20261210033010.11201-1-phongforwork06@gmail.com>
-References: <20261210033010.11201-1-phongforwork06@gmail.com>
-Subject: Re: [PATCH liburing] test: add io_uring struct_ops BPF_F_LINK link
- ownership test
-Message-Id: <179702391446.372865.8700474304839719868.b4-ty@b4>
-Date: Fri, 11 Dec 2026 14:18:34 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MDKzwnsk;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3TNQ2nPM
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 965DDEC03F8
+	for <io-uring@vger.kernel.org>; Fri, 11 Dec 2026 16:26:29 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 16:26:29 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797024376;
+	 x=1797110776; bh=ZOwI3JEmURQ+rb7Mfy/kuj+ig7hB9yf40taIrFuJHXI=; b=
+	MDKzwnsk9tUsXPzxYG66MMTn31IdjE0l4AZ6EXXom+bxD5uQTv3wQrbzscSMTbNH
+	M5as+hWSOiRnam7rN3zuTQWqajlFTMtJ9OIV49OGRtNzqiB24DN1WZF0JUUGitBa
+	TzJqFuvTgGTUFg6aAlzQ/ghAdzrXua336hOvqR4b5xifMkrFkn5cHM3iecyQhXKX
+	nyY/Bv0wEMUmwnXmA/sqY6ovpvXatsW2RwI2wbOr3R70Fkcydy29KPuhNjsGxaX0
+	BMrz0Rmw0qpZaVf5Pc/SYHCPR/r7FqO8py+3wfYmNxq3sVbVSnRCDpyl1xzmr3bs
+	KxErZhDflwUmSPCQsCfVGA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797024376; x=
+	1797110776; bh=ZOwI3JEmURQ+rb7Mfy/kuj+ig7hB9yf40taIrFuJHXI=; b=3
+	TNQ2nPMqFHxLgblPkbW1k/MHOs+SD85II4KQP29ePXWxYKU9UDKdRHw9bj3fyVc4
+	x3YVXrGJE4pPgvWjd4gbQEgY0kBC4Z3rim5LIuUf7wwidd7o41rH9T5hHU/JB6+J
+	aZmqzsHxRCJpdTtfFOhBeiu+OoKWxa5EXNh9IOuXgJF0+2Vn/n7LTa6QSpXmsBwM
+	pP8SCpuMevLrE+11WIcSh9W4ZSPG9uLsKnVp85F1iOm8VoVtrkHOhPLdfa0pCIZK
+	cBYQeyPE4lqXTg0mfadrHThDSGUt5CbgG+eOuypswdqFhfl5r3qQ1X1elIlh1L9I
+	gqpBpkQmmmo/2l0VjNDVg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797024376; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGlvLXVyaW5nQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:pT5kmRG9MGZ10WJsSN/bDrDFvx5GYsBHa3/sXc3TaK8tc+0
+	8bN0UMlOcBisYX/UuoW9Yocbmwxvksye7Bu+FPr+XC/EQRv7ku9yn4K5RRhRjMeJ
+	ZGcdoYEEd3agMIKHOcc4zY0vZRplQKbZKc398Mn2lrNWqO8X6yhvmBG85KyqPYMU
+	IbX6GPC6pLvju1tItfLxnE8uDic18eiy33YA6I8pK6FrKjBv8VgnuLD3KAJiCGzC
+	HumDA4Znm8Ufx3/B9vPr+yiK9poZQbJx4hSaB2rEOeaVpyBmAzQZ0kaUBoiGTm6M
+	vrBUZL2vWlWAMe644rNVj4TpPeyOn4AaNj/XREQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:geBU2ylk5b8iSatfb0xIoGzRkTh37yt2ypJljcGreSk=:TVmLoRyIP0U0wVPn9uPxpac8U8dvmg/YzRkW9/4oTYk=;
+X-ME-Sender: <xms:bGocawcnMvfMLYERd5oZphw17F2kwq5cZ2tmea1UceoDEs57zLMjvA>
+    <xme:bGoca9C7bTf9qYtwciZES-ZR4FfynnwZ_GdBelGZbDE3TT67Mt1_g-3SNunl_MMJZ
+    AG79K2ky08nGjl-lBXICkPIYu3_MdIoq99ezTj0Ekq7Tjr3YSNLoNL-sw>
+X-ME-Proxy-Cause: dmFkZTEQJ6LxGvFwe1PnDE+g2Q15OghgRprsJWcAvFT6xV8XfoZJnm5FDpiNRDK5Pp3N7M
+    Zfp+dF4Eybd/5EHgvYw49XZyuyU8CblrxmLa51YnQSUa6lY7FEemgAJVNE+gNbO7TQL8zX
+    RW3tMu5aAhrmMz/hao4bQ2dL1Ehh7XD+kKyK4IOHyJiJ8xmI0qgC5fHzmfY9Vbd5KaBwGN
+    mIFxHGBuvIGxVOjNGEZ2G9IoouTh7bSBxlcVddFPzHUKkRdfmUkrZy8uxdZwSD2uGVRsRW
+    AnEXiC4/0za1TcR0egngl8ndyYVviDDDldk5pIRST2asQbtCR9efnVZt5hlqQ1yrWz6KCv
+    1pG1mnN9/NYM9MGqg31RjNfNxUZKeLdJMrewP0PWwDVIyxXuZsKuElQ/b9g5LV3b6mRrb8
+    r/vxoGSex7Wvif5CFJmC3q+FFMC/1gbGZ0RRhbAweMXYrDxEZSurT5xVdBWFBRDlEL2JEH
+    qwxYI32UbkiG1YZit9fIA9oKTO2QHiFTFSAMXrFvxalkSQoMknNeT+mx9Pywby4f0T9aTX
+    dz9HGuGi7kNwtby4jvluIfQKqr7lcLjWwjQBycbikvvT7nRReS7aHHWxnTgRxlCVM5QP0C
+    0btPrEcKwkJsk3FR1tRexYdWUgw6dxKsCcHfqtxi0P6FNNATFk4XPbPrgEcQ
+X-ME-Proxy: <xmx:cWoca6-ws5takan60byUJBTxg0YKr8VHStf5jcXY-b4vJ_BNhmB3gw>
+    <xmx:cWoca912tzIMk-Tfzmsnmm09UjXcIQVmTxHXnjttZFGKKDMtoCbGYg>
+    <xmx:cWoca9e75Mp-Ny1OftHNTxmvUqgmNR4i6NYyMasJJdd662XEPogbwQ>
+    <xmx:cWoca3CjfY-kh1WXcG_2AUEgdB16c2TJzE9XiPhHDdfMspxSzjPAwA>
+    <xmx:eGoca7RnLaKsuHmMxAxQFj1M-DWgQPE4Lwto1DCCv2QBOzkdkG0hj2Ip>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 8FFEF32A009C; Fri, 11 Dec 2026 16:26:04 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -98,30 +115,92 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+X-ThreadId: A3GrfuC-YVK7
+Date: Fri, 11 Dec 2026 22:25:44 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "David Laight" <david.laight.linux@gmail.com>,
+ "James Houghton" <jthoughton@google.com>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Sean Christopherson" <seanjc@google.com>,
+ "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
+ "Jens Axboe" <axboe@kernel.dk>, "Christophe Leroy" <chleroy@kernel.org>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
+ "Dinh Nguyen" <dinguyen@kernel.org>,
+ "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
+ "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
+ "Peter Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>,
+ "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
+ "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Message-Id: <7fbb1a2c-6806-471c-8520-214fe20a1e82@app.fastmail.com>
+In-Reply-To: <20261211163818.108a6263@pumpkin>
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-8-jthoughton@google.com>
+ <20261210100636.08ecfdc4@pumpkin>
+ <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
+ <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
+ <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
+ <20261211163818.108a6263@pumpkin>
+Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when current->mm is
+ NULL
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+On Fri, Dec 11, 2026, at 17:38, David Laight wrote:
+> On Fri, 11 Dec 2026 10:32:26 -0500 James Houghton <jthoughton@google.c=
+om> wrote:
+>> On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de>=
+ wrote:
+>> >
+>> > On Thu, Dec 10, 2026, at 18:00, James Houghton wrote: =20
+>> > >
+>> > > If we could make "runnable without an mm" compile-time enforceabl=
+e,
+>> > > then I could get behind the static analysis argument. might_sleep=
+() is
+>> > > a useful preexisting analogue. If might_sleep() could be made
+>> > > compile-time-enforceable, then we could make the current->mm check
+>> > > compile-time-enforceable too. =20
+>> >
+>> > I think I'd also prefer a compile time option here, but perhaps
+>> > one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
+>> > turned off in distros and mostly used for debugging, while
+>> > CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
+>> > and by kernel/configs/hardening.config, though the default is off.
+>> >
+>> > I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
+>> > itself, as both the current->mm check and the object size check
+>> > deal with runtime detection of usercopy bugs that can lead
+>> > to data corruption. =20
+>>=20
+>> Putting the new check behind a Kconfig (that generally =3Dy) makes se=
+nse.
+>>=20
+>> CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
+>> on failure (and its checks are more expensive). I think many
+>> production kernels will leave CONFIG_HARDENED_USERCOPY off but would
+>> want the new check.
+>>=20
+>> So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
+>> EXPERT, default y, in security/Kconfig.hardening) is probably best.
+>
+> Hiding it behind EXPERT doesn't seem right.
+> Isn't that usually used for options that are likely to break things.
+> Can't you just make options like HARDENED_USERCOPY enable it.
 
-On Wed, 09 Dec 2026 22:30:10 -0500, Tuan Phong wrote:
-> A BPF_F_LINK io_uring struct_ops map stores a numeric ring_fd that the
-> kernel re-resolves with fget() on every registration. A ring installed
-> through one link can be destroyed, the same fd number reused for a second
-> ring installed through a second link on the same map, and then closing the
-> first, now stale, link tore down the second ring's registration, because
-> the kernel unregister path ejected whatever the map pointed at rather than
-> the registration the detached link had made.
-> 
-> [...]
+I think hiding it behind EXPERT is fine here, though not absolutely
+necessary. The "config ... if EXPERT" pattern is common when there
+is an option that is dangerous to be turned off for normal users.
 
-Applied, thanks!
-
-[1/1] test: add io_uring struct_ops BPF_F_LINK link ownership test
-      commit: 02b642b87f71313ca23b79fe0a55f3c2b52ae2f4
-
-Best regards,
--- 
-Jens Axboe
-
-
-
+    Arnd
