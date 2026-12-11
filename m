@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994985;
-	b=QRdY6H3mJMNE3b0wIcTif5x34CJrrFoOu9uxrRuAzKR5UP/SdkU9ICBNOtNPWpTGJ/bS
-	 HZaOk2mrsR8UjBJ2YRLVRNDWw+6m1EzvCwu85wU/PV6sSUCVvXzyF+CuCj70z9GdtvuGK
-	 7TxE6zAq7OlJjLdcK8SYCr4QyIxipremeMRWuDMRlwvsqPKU19lj0vLroEK0BQmIdn0RG
-	 2eGm5w2vuud3Qpy8udZyShZ11tAUaoOI+qQvxzk229zmgN3TBXpwbKoMWnDs62cDhubDZ
-	 791F5eieTurkZrP8AMsx++vyGXslwnvKrMTxTlxdqJYb9cZpBzPMkwrQUYrXO2T22Uw==
+	t=1797001135;
+	b=qNywa8p3McojwoDJ3+2dqCxf3Z3/PShFksK/mKP0XPSbfboooJgPGiwkCLpmTw09HwQ5
+	 tESlSsN4EKAGEjDflX9+0XP5LHYOMVMqL0iAtOGbdq9WC0pr+XkOTk8rqJd4Tf+DMN3VV
+	 sHOofrVCBvn7mEBMPcuxXBgoifcVggWsguED3rSvkMUxd3H3Y20ElW7HsIZGRy9pTV20Z
+	 U5xzQiOo5cZpKaO+IyHq0kbk1fFvVbQcBYgi8xICCrQ9/nbmVqi34gFP/0Ux5w2QFx8Jk
+	 dWbp32mP2iQiTGG5sMFLwvhIl9jIuAq6jYit720AOvF+6zv1aC+2/ws/0VmUn5hU2pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001135;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rCctpLZr7iIZaBbnzjYLhE13sTsJQHPux42RmKjbTIQ=;
-	b=GN3bYEYng//59fydDiBLbh+CE0qSnELBUOrizTZxxQJtiiyFTFRXI+dCD/utPOcjh5Qg
-	 xl0GPeh7iDl6wXCmP1ep0KVyabAWShaVlsl71ladYY3V8oT20jE6nC9X2p36kF2YghG4z
-	 Ur4uWXGcTVdlS21wHUhNUx07gTfb64sLPxfBnvnE4o0EobYp6p9jjhaKGUT5XGuWqlR4l
-	 p2eetnqzXyPcJPowf3HWsKWByrNO/OHD8oiRSrDojodiYKxJlmevXdplH6cvj693oI7F4
-	 ewBEOhvunKTwuJFQ+I5l9bv6g0e7G3/oAgJ1nIqJtahqrDzNoZf3oLC7tXs5lncbtDw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6zBiw+iSxIYn13yDXdrvHsKW0lV/wa6XcQo4fgituIc=;
+	b=hLsKjZP3t0i+iCuCLadO7/B/V3pR72tgJXxpBq9wogzGMI+HK666BGIJg8nhs8ulc8/G
+	 Ko/uHoWlBgUF85bXhLURlxNmVANpimkmhJaaScBPmqc+yoE7Fsi0I4Vo1w9nAk4//GvoD
+	 30G4rHOWKV743rv4rYKISTNjCS3AKUR98wBauT2EilE51q8oFObPpBZBN2nyYWlv0hpIt
+	 Eqs3ByQysqPioZo2qpIpEoMrmGwa0P77ObRjL1CW2P6e2zUARhbBKQzdrKlL7QACETBK3
+	 plZxjPh4Q5pPIleObWnCIdveKkHWXnEXgTuoV14gg9VFeszvyeqmErihUw9Iv/3UAsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHYcmtmT;
-	arc=none smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=nwe7FJ2H;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13256606A330
-	for <io-uring@vger.kernel.org>; Fri, 11 Dec 2026 13:16:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13256606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60531606A336
+	for <io-uring@vger.kernel.org>; Fri, 11 Dec 2026 14:58:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60531606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHYcmtmT
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso642546e87.1
-        for <io-uring@vger.kernel.org>; Fri, 11 Dec 2026 05:16:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=nwe7FJ2H
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so418934a91.1
+        for <io-uring@vger.kernel.org>; Fri, 11 Dec 2026 06:58:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796994983; x=1797599783; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1797001133; x=1797605933; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rCctpLZr7iIZaBbnzjYLhE13sTsJQHPux42RmKjbTIQ=;
-        b=HHYcmtmTgpEDukEIikdE+sUMpYzybsqMVwtClhrMYbVZ+f5LpPL1b7QHYaJb7prUUY
-         F48gqgyWuB41qIEXnaGpa+ePuhH9i9QfwuVRQ64nTwAEV6hRe2WmBnB1XrqrIpWo212x
-         +YwxAIGkVVT15gZPFVEsd5J0JxdOGcemZ8O+SF849jvtiavRMNJVk9ahk5QkK+UElQER
-         CWTGEaKo68HhKiUA0K4Xj7L9E/xrSTdlzy1fR9OYCPrHRjrwxccRscEeS5VcQwqby0tY
-         UNkNDeHXy8VHLm4cehn1OC6QoZlZ1iWY0rtpSz/Tw97hdSCeaAq/Jjr5Am6Mgr5NxTUO
-         j8LA==
+        bh=6zBiw+iSxIYn13yDXdrvHsKW0lV/wa6XcQo4fgituIc=;
+        b=nwe7FJ2HYu+LtAb8MntdLAUOkkN2gzgXy+2Ax8+umzUXkqSnwyphpqaIniym975b49
+         jFDTmLzi7C+1aZ3Resut6cmNrCdOGGXfv/0L9XunHXKV8kHUvDo51k4FTmOK1FNnP+7Z
+         S3ohsIdswBBkZHELqnBcfpNBaugw6lWKcaY9rMIR00gD+VU09PwnCgaY8EYOo639CYfL
+         CiJkm68+wbqSNFggCbrgRQ/yCYOlhSFccryKBfNxFqlsSf4HVR3HwFoOO1xvoxe/AEXM
+         R6o+eBR7yy5jCp4cYfObG++qGjvuX08wdVUpo9BIsiOX8hMqgU1M2HLFlYjln24H/GTF
+         hdpg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796994983; x=1797599783;
+        d=1e100.net; s=20260707; t=1797001133; x=1797605933;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rCctpLZr7iIZaBbnzjYLhE13sTsJQHPux42RmKjbTIQ=;
-        b=TmTOlGfRbDnC5vpO2ovX8FgkFRB7MT/tutIDJbQz0akzq9w0pDeUiIchJuxPvK7ErF
-         UEqu/dmygnuGvHfF4QJt478fqO3k5zCmsUYN6UaSK3rYN+MRBf/LD9ac/hS5KeadGDAQ
-         c8VJtEgZHNA8Frif2EESKgxlQRsPV0unV8ZMXAR+bF5VQ9yPQXcrvDN0iPAoPRZ7cY21
-         mccTRv9scFWxCnOgAX2AM3W7Lf1ELKZBSuz2D64lUXbAmwoZr5gIEp9Nb8dYR8x9g2XE
-         fJlnC0lqhyHNQGw1WRsq9edJi71HDxP3d+zDRvTYhwbx5hOOyfnTYm/R9Z4OS0jx1NvR
-         852w==
-X-Gm-Message-State: AB4q+uGuhRX9tOCZ13EJ9c+0FRIr4FhYmWey0KJWHXzvxxBFYSBLtbh+
-	74LhC5mo1nZcxUAjqrFRE0yTTjP2XBfnWg9QCvob+ULFu9dfJlDATqXR9rIe/g==
-X-Gm-Gg: AZFdTZeAub1iItQ2/XLS9KhrKM86To/jTWX0NjFL0QaPyuC44Iq9KR2ujy5R/lHfAPP
-	HDJzSKrvaAYnpZJALh56ijGrL2XsXTxGAUq20xHjlX/z5ooCy57dQ3mhbIvYJH469p6QS/hi7AN
-	G5Vrgrv8j0JYUN69hW0oilncVN1i/C3OFimns8xna8afj1qN4r0cYsYbjAdNNzWUWHwMtBTC9rR
-	POdOl7RObLocpj1u10UGNalT9sdgvJz95uchzYRe3vnw7tuqu/uBq5U2nqhPMbJFcARHQJ0O4BL
-	EOrSscRbGJ0c5ovMCdx9zJmX6cissDdJI9DzSlKZgrra2C+yjWcA1ebVAVsWoX2uJXaT/BxTbnv
-	5EtCuMlUnFu/3jXj1oltibdj0erzYPY3Ek1kgOtmVZ5spa8hg3I1XIX9zQbwCIcY79UjLHvTwct
-	tdHT0eyhyAKSrHgPvAZOkpAFnn0wUMjhvnbQJ4KAwBa4fijf3y7dC3/K5NoVwssfuRbA50uK0fg
-	xx0MA1jy+A1OqzHFZp4fgVPCmphwVsUsw4wE6clGZ4mMe/D6v5H8nKu7H2QvSfVYtGvUGPZsLOe
-	i4N52FU04cAK+JX6DA1hpwfjTBTNFRaXhRi3/a4FuTBiN+6fGCltQPFPrGoDzKiHXXSrcTGWFNb
-	scQWXmUGsKbwjKAEJi8VFCnvXjVT8h2udGP7pl1UYXZYNG4DApCLyYNpWACV6cibziQt93wFU3q
-	B5bLjjjSWIfyQKvXkTw1F/6LSU+t7KJwxWQTS7EByT+XGy+g==
-X-Received: by 2002:a05:6512:b9e:b0:5c3:94a3:883c with SMTP id 2adb3069b0e04-5c5054a1382mr699421e87.4.1796994983100;
-        Fri, 11 Dec 2026 05:16:23 -0800 (PST)
-Received: from ?IPV6:2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c? ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a20511sm543388e87.41.2026.12.11.05.16.21
+        bh=6zBiw+iSxIYn13yDXdrvHsKW0lV/wa6XcQo4fgituIc=;
+        b=M0NAQ22ZzBdPAxLXj0BdO8RGQ1U9XPWKuFyawEHr7yPAXJGIJwEDNSy7FOiBp4g5cz
+         m9T/lbeGbJUJkKwLra4KDSz/ty3MKmltriYB7H7hfajZZgE0SkKFnUdNh5L/qlH1aOsW
+         UbSopW4TJZr3h+zux1r1FTIvtSnuh92bKORmzPrE484o08WAxUK+dkdJhz5F//hQkMoi
+         tXluHH3s4h7uMpmcAbIvMjXzgTs5UWxoyOOwTBGcmTQ1yz5RQX/LoUpAmWC/wMptuKRd
+         Pcb1x6TPWjxfe5vBURMkTULapKzv8SazN8hU05hKXupsiblwZk1ul0HocCIsPPANrhyi
+         WlHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGLneJs18A0PGof2E0ppZa97/8KkL7NWBS8nPft57Z3flVU0JUzedkfG1A6MpjbqzJx/zPyuavjyQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5Ym5QzJeWVhO9Eic9MGWdu/fU52b1c4QDq51ThtTq6poHwzgi
+	vq7rMEaL7PwAGr1Ip24+BBWadxjJJ8eE0UyijF0tKD+CxAUQDftvFq23VVirgkVBHqE=
+X-Gm-Gg: AZFdTZedJanbZ9J378+Pn0o6XMth5V3pdk3gLO3aoADdGwTBG1CKvXX7MsKnwXOwJzd
+	Q3RKcrUsnANta5vwWT34yA/eUI61TipVbhuBx38XrACF+qYj3R451FfgQ1Dw53jNnBREPhgT+kL
+	sjIjkax8MSbRoEI9uZuNWzqSQ0yngWROygFMyE3XF07/+Yyk+NPFmruB3yGxwrLf6Yn/n4ckJwb
+	4Ov7SBv2DLhWYADI5+J73E1EKj1qR+PV4PO1prqi40rrxEsfIlbiZo7PR640g+KDoXeBQZlSrLU
+	XOXEw9x4egkWflfNwNIgaktMBb6ztXBWFFdeA0EsurG6lTpIvyCZk8moyl2Ab9pjVk4VVKCKIiC
+	F34JLV//IZmSEZqM9nF8tovIytS4/72lQ7Dz0tvPGqtt6RD3xXFRMVa7QG39XwzndgvvVk1L43H
+	VqrPSiUTr/paJG6EXT7BHLvSC+sFwhSzAs0uLNXKerAAVjgER9xQAHyZVCdpL/t325ZB1j7dUsH
+	S+XvCYjoT8XFLJbYFAGe9v1DDfRQEEg8/Tg02XQ/eyD9fFBM02p+aeMpFk7R/9nyII3I4pdOJlt
+	Gy1hwtc6x1L+K/TyPDouEXah8p0Fq6BATGQfKJuix2VCNSuowZ2Nd7K/TuR4eP5QtMz79AbwQKG
+	20n/MGRGz4blU35hHCthBW0SqsGxGe3eGBRXphlm64sh18H2s
+X-Received: by 2002:a17:90a:1116:b0:3b8:cfa8:7102 with SMTP id 98e67ed59e1d1-3b8cfa87897mr648859a91.42.1797001133294;
+        Fri, 11 Dec 2026 06:58:53 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf5542b7sm4132296a91.17.2026.12.11.06.58.52
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 05:16:22 -0800 (PST)
-Message-ID: <27362b48-fb8a-4be9-99e5-0f28cc6f5265@gmail.com>
-Date: Fri, 11 Dec 2026 13:16:20 +0000
+        Fri, 11 Dec 2026 06:58:52 -0800 (PST)
+Message-ID: <ef726508-ffcf-42ce-9a1e-fa08f879a588@kernel.dk>
+Date: Fri, 11 Dec 2026 07:58:52 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -93,41 +94,63 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] io_uring/zcrx: reclaim returned fallback buffers before
- ENOMEM
-To: Jens Axboe <axboe@kernel.dk>, Juanlu Herrero <juanlu@fastmail.com>
-Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org, Yedidya Feldblum <yfeldblum@meta.com>
-References: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
- <axbrxm3vDONVez0e@devvm8761.dkl0.facebook.com>
- <842aa028-26d2-4629-b48c-57764d43c790@kernel.dk>
+Subject: Re: [PATCH 1/1] io_uring/bpf-ops: don't allow program reuse
+To: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org
+Cc: phongforwork06@gmail.com
+References: <441205d0bc4fd8ea3951ad517315fd9405b07cb5.1796993292.git.asml.silence@gmail.com>
 Content-Language: en-US
-From: Pavel Begunkov <asml.silence@gmail.com>
-In-Reply-To: <842aa028-26d2-4629-b48c-57764d43c790@kernel.dk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <441205d0bc4fd8ea3951ad517315fd9405b07cb5.1796993292.git.asml.silence@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/7/26 17:29, Jens Axboe wrote:
-> On 12/7/26 10:25 AM, Juanlu Herrero wrote:
->> Hi Jens, Pavel,
->>
->> A gentle ping on this patch. Is there any additional testing or info I
->> can give to help with the review?
+On 12/11/26 5:51 AM, Pavel Begunkov wrote:
+> Attaching a struct ops to multiple rings is already explicitly rejected.
+> Tighten it up and don't allow reusing after unregistration until proper
+> sharing is implemented as it causes problems with links. I.e. closing a
+> link for an older ring unregisters the bpf-ops for a latter ring.
 > 
-> Queued up now! Fixes looked wrong to me, I changed it to:
+> Cc: stable@vger.kernel.org
+> Reported-by: Tuan Phong <phongforwork06@gmail.com>
+> Fixes: 98f37634b12b ("io_uring/bpf-ops: implement bpf ops registration")
+> Link: https://lore.kernel.org/io-uring/2c7c4e57-a4b2-4149-9b18-b35efe906d30@gmail.com/T/#m0b48e639bcba144594021a3720b96b57acce4d14
+> Signed-off-by: Pavel Begunkov <asml.silence@gmail.com>
+> ---
+>  io_uring/bpf-ops.c | 3 +++
+>  io_uring/bpf-ops.h | 1 +
+>  2 files changed, 4 insertions(+)
 > 
-> Fixes: 825f2764919f ("io_uring/zcrx: implement device-less mode for zcrx")
+> diff --git a/io_uring/bpf-ops.c b/io_uring/bpf-ops.c
+> index 5e1f948f9cad..4d12012f92fa 100644
+> --- a/io_uring/bpf-ops.c
+> +++ b/io_uring/bpf-ops.c
+> @@ -193,7 +193,10 @@ static int io_install_bpf(struct io_ring_ctx *ctx, struct io_uring_bpf_ops *ops)
+>  		return -EBUSY;
+>  	if (WARN_ON_ONCE(!ops->loop_step))
+>  		return -EINVAL;
+> +	if (ops->used)
+> +		return -EBUSY;
+>  
+> +	ops->used = true;
+>  	ops->priv = ctx;
+>  	ctx->bpf_ops = ops;
+>  	ctx->loop_step = ops->loop_step;
+> diff --git a/io_uring/bpf-ops.h b/io_uring/bpf-ops.h
+> index 0b6d7894915e..24fe534e2fc7 100644
+> --- a/io_uring/bpf-ops.h
+> +++ b/io_uring/bpf-ops.h
+> @@ -14,6 +14,7 @@ struct io_uring_bpf_ops {
+>  	int (*loop_step)(struct iou_ctx *, struct iou_loop_params *lp);
+>  
+>  	__u32 ring_fd;
+> +	bool used;
+>  	void *priv;
+>  };
+>  
 
-Let's not change user behaviour without properly assessing it first,
-please. It doesn't fix 825f2764919f, the very same commit explicitly
-says that it's a user's responsibility to kick the queue.
-
-Juanlu, is it an issue you've seen in the wild or is it purely a NODEV
-enhancement? I had plans to improve NODEV, but for now it's a testing
-feature, and it's better to avoid changing it in a way that might
-complicate optimisations for the zero-copy path. I'm not strictly
-against the change, but I wonder what's your use case or issue.
+This breaks installing a new map. Before you could do BPF_LINK_CREATE(),
+then later close the link or run BPF_LINK_DETATCH, then create a new
+one. That will now fail.
 
 -- 
-Pavel Begunkov
-
+Jens Axboe
