@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048141;
-	b=n5w+NuvgwORdZOhgaCgHRm2+ncvUtS1F2mmMtziXKuCZCxnfJDqbqPRlshrPqjq43da4
-	 rooGuRdxhPorsWN2ol4eQO1qs8pGv43o1KebDysHfwPdhp+rPtmpb7kjk2hfYC0x9ZE7R
-	 hEYVMXUYWPU76KxdPA0MB2FRR5R4w2+lfMocPnSMb4rEHJ1XZZek09OrreHJfPes9eH+W
-	 prePOn3Nt3+4GHUuKgEuCJk4XVyrtoQrQA637qq+AqEHtoDOQq6r2NF+43LbJmkiFlWpS
-	 4qPQat3tCAoQhDvD6vgtjGeSipxLiPj2xOSzqc0RjEn5w/A7qnxeDjLh81Tn0jKh13Q==
+	t=1797048142;
+	b=wSNlZpwODAufWT0FmzZYYn33e7yhHVOC+jKiOjYC/gxK2ZENkOf4Mrb3GNxCqS9NQJl7
+	 W1UjzUTQaxKNcw1YEf1gArnFvv1dAexuSjG3DSbrhlDHlffgmzBzSdnMLjspcKfPc4PH4
+	 Z4uHyQ/s3j3Z0SjJkhEyu/pJQD8vPWuP0SeDXHBoyaDYCrLA+9qArxyWUmSSU0RO3kHPa
+	 9e8Zr2gz/hqiuTQWKan0Nb3RBgL0AnqTZk21iEgixtreBJabNQSu5o4Wco86pg7hnaYL1
+	 RBIDAf8VdKiXY4xmNH9pPqQLDnJdOMfIvnP61lgvvUwI3kaQUD2fbWRyTFjAdKTgZ7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048142;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=g4NguYYvPAVr9hFYYcUmawh5lQfOrJm7KOi2ls9ezVo=;
-	b=auwvMGZGVyiaoWqUDGKaw75Nx/scjjJiYp81aiwrJb4XmDhwgj3d0qJ/xWYirO9ypwTh
-	 eOlk5QzHSwt7qBOCzKcP+P00cwC+/NmWXsIEw0txLsJfheh9eA9NvEweCX+1upgg4brNi
-	 7bpqeBymrl4kncmDfSA9bvM/Jgi+Jo1/nQmFlkjY+l7Lp0+jhzVyP20ipeFbdZ3iUWDuZ
-	 bg4tG/aE0SPGqUTeE2FHHYmeOsvdOyAbqr5AQdhwcY33DulusRgO2zVYc3Zi3TmnFGwKd
-	 GNf33Ls532rZFohECcAzCqbgTBhe0ukMbnS9LP2whADjeLmWict+2iMmWw2pIfiRRUA==
+	bh=s6TdtxN4aFM9whTYMeXKLJnBEMShxjWgqqDS5Fs+5hI=;
+	b=L4ZvIyxMymhpr8dV1MzrQrYN9MA89mnxksYh4FZjYG6pGqaxN/N0iswKIxk0XawI8L8o
+	 vXqLAE++hlE8sDiINp3zKjzbohWYzAcWK1Nu8kkkMz2ETSvIIutSyFwRxyNWRg2s/z4QQ
+	 hsYCzSLuKOoS+mWXWYvAMFH18BVm25y28TWWSaQ5KEjNcGV7fyBepMMs7r2uQG+fW9Yq5
+	 OM/cxsZCZCj4yT28E1eMTvVfmUielQXHtN3QoZfh5HDlw4QIgbBFYuFgRJms1Eh4j4PHp
+	 gxXtByntpK0tqgf29fW0SKEUgICvvfrOiw6QlK2foI1ki97MnM5eunxVdL3TCQtByYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iscas.ac.cn;
 	spf=pass smtp.mailfrom=iscas.ac.cn;
@@ -25,20 +25,20 @@ Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762F6606A31A
-	for <io-uring@vger.kernel.org>; Sat, 12 Dec 2026 04:02:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 762F6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C52606A329
+	for <io-uring@vger.kernel.org>; Sat, 12 Dec 2026 04:02:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C52606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
 Received: from summer05 (unknown [111.199.69.137])
-	by APP-01 (Coremail) with SMTP id qwCowACHrvg5xxxrIBvEAg--.2683S3;
-	Sat, 12 Dec 2026 12:02:09 +0800 (CST)
+	by APP-01 (Coremail) with SMTP id qwCowACHrvg5xxxrIBvEAg--.2683S4;
+	Sat, 12 Dec 2026 12:02:12 +0800 (CST)
 From: Weichen Zhang <zhangweichen2026@iscas.ac.cn>
 To: axboe@kernel.dk
 Cc: io-uring@vger.kernel.org
-Subject: [RFC PATCH 1/3] io_uring: issue speculative IO on kernel virtual threads
-Date: Sat, 12 Dec 2026 12:01:58 +0800
-Message-ID: <bd54305c66ae0bd7dc6730f371ecea05b9eab72a.1797005462.git.zhangweichen2026@iscas.ac.cn>
+Subject: [RFC PATCH 2/3] sched: run io_uring virtual threads on carrier scheduling entities
+Date: Sat, 12 Dec 2026 12:01:59 +0800
+Message-ID: <aba0a9e4e125f0d8f365aee401c365bb67cc6592.1797005462.git.zhangweichen2026@iscas.ac.cn>
 X-Mailer: git-send-email 2.56.0.windows.4
 In-Reply-To: <cover.1797005462.git.zhangweichen2026@iscas.ac.cn>
 References: <cover.1797005462.git.zhangweichen2026@iscas.ac.cn>
@@ -52,2515 +52,1758 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qwCowACHrvg5xxxrIBvEAg--.2683S3
-X-Coremail-Antispam: 1UD129KBjvAXoWDArWkWFW8tw1fKF13Ww1DAwb_yoW3WrW5Wo
-	WfXan8Xr1xGryUt3ykKrn7tF1j9395Kas7Jr1rurs8ZF1Ivw1kZ3sxKw43XF17XF1FgF43
-	ZryxWw40va18tFn3n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUYA7k0a2IF6w4kM7kC6x804xWl14x267AKxVWUJVW8JwAFc2x0
+X-CM-TRANSID:qwCowACHrvg5xxxrIBvEAg--.2683S4
+X-Coremail-Antispam: 1UD129KBjvAXoWDZrW5Wr47GF18Xw18Aw45Awb_yoW7urWkKo
+	WSgFsxtF1kJF1DJ393Jrn7tF1jvw4qkr9xAr4Ygrsxu3Wxuwn5Ww1jka13ZF10q3Wa9ay7
+	uFyxKa1kAa18trn7n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUYu7k0a2IF6w4kM7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0
 	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87
-	I2jVAFwI0_Jr4l82xGYIkIc2x26xkF7I0E14v26r18M28lY4IEw2IIxxk0rwA2F7IY1VAK
-	z4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7
-	CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF
-	7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2
-	xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2
-	jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20x
-	vY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I
-	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIx
-	AIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAI
-	cVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2js
-	IEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU5mg4DUUUUU==
+	I2jVAFwI0_Jryl82xGYIkIc2x26xkF7I0E14v26r1Y6r1xM28lY4IEw2IIxxk0rwA2F7IY
+	1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20x
+	vEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
+	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0E
+	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04
+	k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18
+	MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr4
+	1lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1l
+	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4
+	A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU5DwIPUUUUU==
 X-CM-SenderInfo: x2kd0wpzhluxdhqsij2w6l2u1dvotugofq/
 
-Run blockable requests on pooled kernel virtual threads. Each has a
-task_struct and kernel stack and borrows its caller's scheduling entity.
-The submitter enters a virtual thread directly and issues the batch until
-it completes or sleeps. On sleep, queue that continuation on io-wq and
-continue the remaining batch on another virtual thread. A worker resumes
-the saved execution when it dequeues the request.
+Keep the submitter or worker as the runnable scheduling entity while
+current and the kernel stack identify its bound virtual thread. Retain an
+early wake while the virtual thread is between carriers. A worker stays
+bound when its virtual thread sleeps and wakes when the wait completes.
 
-Keep the task, stack and lock ownership across a change of carrier. Batch
-synchronous completions through the submitter. Wrap complete blockable
-worker requests in a virtual thread through the same issue interface.
+Account CPU time, CPU timers and PSI to the carrier. Retain its fair entity
+and open runtime interval across direct switches. Ticks and ordinary
+scheduling account for the borrowed time and enforce rescheduling.
 
-This patch introduces the workflow and interfaces. The following patches
-provide carrier scheduling and lock-owner helping before enabling the
-Kconfig option.
-
-Reuse the blockable opcode classification and submission refactoring from
-Jens Axboe's thread identity handoff RFC.
-
-Link: https://lore.kernel.org/io-uring/20260911154148.644489-1-axboe@kernel.dk/
+The x86-64 switch path retains the carrier's user FPU and TLS state and
+saves it when ordinary scheduling changes the owner. Coordinate detached
+virtual threads with process exit, group stop and freezing.
 
 Signed-off-by: Weichen Zhang <zhangweichen2026@iscas.ac.cn>
 ---
- fs/coredump.c                  |   8 +
- fs/exec.c                      |   3 +
- include/linux/io_uring_types.h |   6 +-
- include/linux/io_vthread.h     | 204 ++++++++
- io_uring/Makefile              |   1 +
- io_uring/eventfd.c             |   4 +-
- io_uring/io-wq.c               | 112 ++++-
- io_uring/io-wq.h               |   4 +
- io_uring/io_uring.c            | 395 +++++++++++----
- io_uring/io_uring.h            |   2 +
- io_uring/opdef.c               |  29 ++
- io_uring/opdef.h               |   2 +
- io_uring/rw.c                  |  13 +-
- io_uring/rw.h                  |   2 +
- io_uring/tctx.c                |   2 +
- io_uring/vthread.c             | 880 +++++++++++++++++++++++++++++++++
- kernel/exit.c                  |   7 +
- 17 files changed, 1575 insertions(+), 99 deletions(-)
- create mode 100644 include/linux/io_vthread.h
- create mode 100644 io_uring/vthread.c
+ arch/x86/include/asm/io_vthread.h |  32 +++
+ arch/x86/kernel/fpu/core.c        |  15 +-
+ arch/x86/kernel/process_64.c      |  64 ++++-
+ include/linux/cgroup.h            |  11 +
+ include/linux/freezer.h           |   4 +-
+ include/linux/posix-timers.h      |   2 +-
+ include/linux/sched.h             |  19 ++
+ include/linux/sched/task.h        |   5 +-
+ kernel/cgroup/freezer.c           |  52 ++++-
+ kernel/cgroup/legacy_freezer.c    |   7 +
+ kernel/fork.c                     |  23 +-
+ kernel/freezer.c                  |  27 ++-
+ kernel/sched/core.c               | 373 ++++++++++++++++++++++++++++--
+ kernel/sched/cputime.c            |  26 ++-
+ kernel/sched/fair.c               |  66 +++++-
+ kernel/sched/psi.c                |  52 ++++-
+ kernel/sched/sched.h              |  10 +
+ kernel/sched/stats.h              |   7 +
+ kernel/signal.c                   | 130 ++++++++++-
+ kernel/time/posix-cpu-timers.c    |   4 +-
+ kernel/time/timer.c               |   7 +-
+ 21 files changed, 873 insertions(+), 63 deletions(-)
+ create mode 100644 arch/x86/include/asm/io_vthread.h
 
-diff --git a/fs/coredump.c b/fs/coredump.c
-index 6114839f5..ce5a6221e 100644
---- a/fs/coredump.c
-+++ b/fs/coredump.c
-@@ -17,6 +17,7 @@
- #include <linux/key.h>
- #include <linux/personality.h>
- #include <linux/binfmts.h>
-+#include <linux/io_vthread.h>
- #include <linux/coredump.h>
- #include <linux/sort.h>
- #include <linux/sched/coredump.h>
-@@ -494,6 +495,11 @@ static int zap_process(struct signal_struct *signal, int exit_code)
- 		if (t != current && !(t->flags & PF_POSTCOREDUMP)) {
- 			sigaddset(&t->pending.signal, SIGKILL);
- 			signal_wake_up(t, 1);
-+#ifdef CONFIG_IO_URING_VTHREAD
-+			/* The pool owner drains this kernel virtual thread. */
-+			if (READ_ONCE(t->io_vthread))
-+				continue;
-+#endif
- 			nr++;
- 		}
- 	}
-@@ -1188,6 +1194,8 @@ void vfs_coredump(const kernel_siginfo_t *siginfo)
- 	if (coredump_force_suid_safe(&cprm))
- 		cred->fsuid = GLOBAL_ROOT_UID;
- 
-+	io_vthread_prepare_exit();
-+
- 	if (coredump_wait(siginfo->si_signo, &core_state) < 0)
- 		return;
- 
-diff --git a/fs/exec.c b/fs/exec.c
-index 745f6eb52..2a333c4a2 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -64,6 +64,7 @@
- #include <linux/compat.h>
- #include <linux/vmalloc.h>
- #include <linux/io_uring.h>
-+#include <linux/io_vthread.h>
- #include <linux/syscall_user_dispatch.h>
- #include <linux/coredump.h>
- #include <linux/time_namespace.h>
-@@ -1148,6 +1149,8 @@ int begin_new_exec(struct linux_binprm * bprm)
- 	 */
- 	bprm->point_of_no_return = true;
- 
-+	io_vthread_prepare_exec();
-+
- 	/* Make this the only thread in the thread group */
- 	retval = de_thread(me);
- 	if (retval)
-diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 39629ee77..624019c12 100644
---- a/include/linux/io_uring_types.h
-+++ b/include/linux/io_uring_types.h
-@@ -296,7 +296,7 @@ struct io_submit_state {
- 	bool			need_plug;
- 	bool			cq_flush;
- 	unsigned short		submit_nr;
--	struct blk_plug		plug;
-+	struct blk_plug		*plug;
- };
- 
- struct io_alloc_cache {
-@@ -761,6 +761,10 @@ struct io_kiocb {
- 		struct file		*file;
- 		struct io_cmd_data	cmd;
- 	};
-+#ifdef CONFIG_IO_URING_VTHREAD
-+	struct list_head vthread_node;
-+	struct io_vthread *io_vthread;
-+#endif
- 
- 	u8				opcode;
- 	/* polled IO has completed */
-diff --git a/include/linux/io_vthread.h b/include/linux/io_vthread.h
+diff --git a/arch/x86/include/asm/io_vthread.h b/arch/x86/include/asm/io_vthread.h
 new file mode 100644
-index 000000000..48c28cf90
+index 000000000..b661ebdb9
 --- /dev/null
-+++ b/include/linux/io_vthread.h
-@@ -0,0 +1,204 @@
++++ b/arch/x86/include/asm/io_vthread.h
+@@ -0,0 +1,32 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _LINUX_IO_URING_VTHREAD_H
-+#define _LINUX_IO_URING_VTHREAD_H
-+#include <linux/types.h>
-+#include <linux/atomic.h>
-+#include <linux/list.h>
-+#include <linux/rcupdate.h>
-+#include <linux/sched.h>
++#ifndef _ASM_X86_IO_VTHREAD_H
++#define _ASM_X86_IO_VTHREAD_H
++#include <linux/percpu.h>
++#include <asm/current.h>
++#include <asm/pkru.h>
 +struct task_struct;
-+struct mutex;
-+struct rw_semaphore;
-+struct wake_q_head;
-+struct io_kiocb;
-+struct io_ring_ctx;
-+struct io_vthread_pool;
-+struct io_vthread_reader;
-+struct io_vthread;
 +#ifdef CONFIG_IO_URING_VTHREAD
-+struct io_vthread_reader {
-+	struct hlist_node hash_node;
-+	struct list_head v_node;
-+	struct rw_semaphore *sem;
-+	struct io_vthread *v;
-+	unsigned int depth;
-+	bool dynamic;
-+};
-+#endif
-+#ifdef CONFIG_IO_URING_VTHREAD
-+struct io_vthread {
-+	struct list_head node, idle_node;
-+	struct list_head pending, completed, cq_completed;
-+	struct rcu_head rcu;
-+	struct task_struct *task, *carrier;
-+	struct task_struct *account_task;
-+	bool carrier_memstall, carrier_iowait;
-+	struct io_kiocb *req;
-+	struct io_vthread_pool *pool;
-+	atomic_t wake_pending;
-+	unsigned long exec_flags;
-+	struct io_vthread *rescue_next, *rescue_parent;
-+	void *rescue_lock;
-+	void *waiting_lock;
-+	bool rescue_rwsem;
-+	struct list_head rescue_waiters, rescue_watch;
-+	struct task_struct *rescue_watched;
-+	void *rescue_watch_lock;
-+	bool rescue_released;
-+	bool busy, done, worker, stopping, sleeping;
-+	bool batch_cqe, defer_cqe;
-+	bool reissue_pending, worker_only, rescue_reader, control_parked;
-+	bool control_yield, freezer_idle;
-+	struct list_head readers, write_reserves;
-+	struct hlist_node reader_wait_node;
-+	struct rw_semaphore *waiting_read_sem;
-+	struct io_vthread_reader inline_readers[8];
-+};
-+struct io_vthread_reader *io_vthread_read_prepare(struct rw_semaphore *sem,
-+					       bool trylock, bool non_owner);
-+void io_vthread_read_acquired(struct io_vthread_reader *reader, bool success);
-+void io_vthread_read_release(struct rw_semaphore *sem);
-+void io_vthread_write_acquired(struct io_vthread_reader *reader, bool success);
-+void io_vthread_write_release(struct rw_semaphore *sem);
-+struct io_vthread_reader *io_vthread_read_downgrade(struct rw_semaphore *sem);
-+void io_vthread_control_park(struct task_struct *task);
-+bool io_vthread_control_resume(struct task_struct *task);
-+void io_vthread_control_wake(void);
-+bool io_vthread_freezer_defer(struct task_struct *task);
-+bool io_vthread_freezer_controlled(struct task_struct *task);
-+bool io_wq_worker_needs_drain(struct task_struct *task, bool controlled);
-+bool io_vthread_freezer_claim(struct task_struct *task);
-+void io_vthread_prepare_exec(void);
-+void io_vthread_prepare_exit(void);
-+bool io_vthread_current_is_worker(void);
-+bool io_vthread_cancel_work(struct io_kiocb *req);
-+bool io_vthread_defer_reissue(struct io_kiocb *req);
-+void sched_io_vthread_enter(void);
-+int io_vthread_wake(struct task_struct *task, unsigned int state);
-+bool io_vthread_defer_carrier_wake(struct task_struct *carrier);
-+void io_vthread_pool_exit(struct task_struct *owner);
-+void io_vthread_after_switch(struct task_struct *prev);
-+void io_vthread_worker_sleep(struct task_struct *task);
-+void io_vthread_worker_run(struct task_struct *task);
-+void io_vthread_mutex_wait(struct mutex *lock);
-+void io_vthread_rwsem_wait(struct rw_semaphore *sem);
-+void io_vthread_rwsem_released(struct rw_semaphore *sem);
-+void io_vthread_rwsem_downgraded(struct rw_semaphore *sem);
-+unsigned long io_vthread_rwsem_owner(struct rw_semaphore *sem);
-+void io_vthread_mutex_unwait(void);
-+void io_vthread_mutex_released(struct mutex *lock, bool contended);
-+void io_vthread_work_queued(struct io_kiocb *req, struct wake_q_head *wake_q);
-+void io_vthread_work_dequeued(struct io_kiocb *req);
-+bool io_vthread_stage(struct io_kiocb *req, unsigned int flags);
-+bool io_vthread_stage_retry(struct io_kiocb *req, unsigned int flags);
-+void io_vthread_batch(struct list_head *batch, struct list_head *completed,
-+		      bool batch_cqe);
-+void io_vthread_collect_cq(struct io_ring_ctx *ctx,
-+			   struct list_head *completed);
-+void io_vthread_post_cqe(struct io_kiocb *req);
-+bool io_vthread_worker(struct io_kiocb *req);
-+void io_vthread_run_req(struct io_kiocb *req);
-+#else
-+static inline struct io_vthread_reader *
-+io_vthread_read_prepare(struct rw_semaphore *sem, bool trylock, bool non_owner)
++/*
++ * Non-NULL only while this CPU executes a virtual kernel-only task.
++ * Its carrier cannot return/exit until the binding ends. The CPU borrow
++ * ends before another task is installed, including ordinary preemption.
++ */
++DECLARE_PER_CPU(struct task_struct *, io_vthread_user_task);
++static inline void io_vthread_init_user_access(struct task_struct *task)
 +{
-+	return NULL;
-+}
-+static inline void io_vthread_read_acquired(struct io_vthread_reader *r, bool ok) { }
-+static inline void io_vthread_read_release(struct rw_semaphore *sem) { }
-+static inline void io_vthread_write_acquired(struct io_vthread_reader *r, bool ok) { }
-+static inline void io_vthread_write_release(struct rw_semaphore *sem) { }
-+static inline struct io_vthread_reader *io_vthread_read_downgrade(struct rw_semaphore *sem)
-+{
-+	return NULL;
-+}
-+static inline void io_vthread_control_wake(void) { }
-+static inline bool io_vthread_freezer_defer(struct task_struct *task)
-+{
-+	return false;
-+}
-+static inline bool io_vthread_freezer_controlled(struct task_struct *task)
-+{
-+	return false;
-+}
-+static inline void io_vthread_prepare_exit(void)
-+{
-+}
-+static inline void io_vthread_prepare_exec(void)
-+{
-+}
-+static inline bool io_vthread_current_is_worker(void)
-+{
-+	return false;
-+}
-+static inline bool io_vthread_cancel_work(struct io_kiocb *req)
-+{
-+	return false;
-+}
-+static inline bool io_vthread_defer_reissue(struct io_kiocb *req)
-+{
-+	return false;
-+}
-+static inline void io_vthread_pool_exit(struct task_struct *t)
-+{
-+}
-+static inline void io_vthread_after_switch(struct task_struct *t)
-+{
-+}
-+static inline void io_vthread_worker_sleep(struct task_struct *t)
-+{
-+}
-+static inline void io_vthread_worker_run(struct task_struct *t)
-+{
-+}
-+static inline void io_vthread_work_queued(struct io_kiocb *r,
-+					  struct wake_q_head *w)
-+{
-+}
-+static inline void io_vthread_work_dequeued(struct io_kiocb *r)
-+{
-+}
-+static inline bool io_vthread_stage(struct io_kiocb *r, unsigned int f)
-+{
-+	return false;
-+}
-+static inline bool io_vthread_stage_retry(struct io_kiocb *r, unsigned int f)
-+{
-+	return false;
-+}
-+static inline bool io_vthread_worker(struct io_kiocb *r)
-+{
-+	return false;
-+}
-+#endif
-+/* A V issues blocking IO on either kind of carrier. IRQ completion is separate. */
-+static inline bool io_vthread_current_is_issuer(void)
-+{
-+#ifdef CONFIG_IO_URING_VTHREAD
-+	return in_task() && current->io_vthread;
-+#else
-+	return false;
-+#endif
++	task->thread.pkru = read_pkru();
 +}
 +
-+/* The caller pins the live task, or holds RCU while sampling rq->curr. */
-+static inline struct task_struct *io_vthread_account_task(struct task_struct *task)
++static __always_inline struct task_struct *io_vthread_user_owner(void)
 +{
-+#ifdef CONFIG_IO_URING_VTHREAD
-+	struct io_vthread *v = READ_ONCE(task->io_vthread);
-+	struct task_struct *owner = v ? READ_ONCE(v->account_task) : NULL;
++	struct task_struct *owner = this_cpu_read(io_vthread_user_task);
 +
-+	if (owner)
-+		return owner;
-+#endif
-+	return task;
++	return owner ?: current;
 +}
-+
-+#if defined(CONFIG_IO_URING_VTHREAD) && defined(CONFIG_PSI)
-+void io_vthread_psi_bind(struct task_struct *task);
-+void io_vthread_psi_unbind(struct task_struct *task);
 +#else
-+static inline void io_vthread_psi_bind(struct task_struct *task) { }
-+static inline void io_vthread_psi_unbind(struct task_struct *task) { }
++static __always_inline struct task_struct *io_vthread_user_owner(void)
++{
++	return current;
++}
 +#endif
 +#endif
-diff --git a/io_uring/Makefile b/io_uring/Makefile
-index c54e328d1..b7a1161ac 100644
---- a/io_uring/Makefile
-+++ b/io_uring/Makefile
-@@ -6,6 +6,7 @@ ifdef CONFIG_GCOV_PROFILE_URING
- GCOV_PROFILE := y
- endif
- 
-+obj-$(CONFIG_IO_URING_VTHREAD)	+= vthread.o
- obj-$(CONFIG_IO_URING)		+= io_uring.o opdef.o kbuf.o rsrc.o notif.o \
- 					tctx.o filetable.o rw.o poll.o \
- 					tw.o wait.o eventfd.o uring_cmd.o \
-diff --git a/io_uring/eventfd.c b/io_uring/eventfd.c
-index 63fe6e5d7..7d35e295c 100644
---- a/io_uring/eventfd.c
-+++ b/io_uring/eventfd.c
-@@ -6,6 +6,7 @@
- #include <linux/eventfd.h>
- #include <linux/eventpoll.h>
- #include <linux/io_uring.h>
-+#include <linux/io_vthread.h>
- #include <linux/io_uring_types.h>
- 
- #include "io-wq.h"
-@@ -70,7 +71,8 @@ static bool __io_eventfd_signal(struct io_ev_fd *ev_fd, bool defer)
+diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
+index d1aeecd57..68b20aaab 100644
+--- a/arch/x86/kernel/fpu/core.c
++++ b/arch/x86/kernel/fpu/core.c
+@@ -7,6 +7,7 @@
+  *	Gareth Hughes <gareth@valinux.com>, May 2000
   */
- static bool io_eventfd_trigger(struct io_ev_fd *ev_fd)
- {
--	return !ev_fd->eventfd_async || io_wq_current_is_worker();
-+	return !ev_fd->eventfd_async || io_wq_current_is_worker() ||
-+	       io_vthread_current_is_worker();
- }
+ #include <asm/fpu/api.h>
++#include <asm/io_vthread.h>
+ #include <asm/fpu/regset.h>
+ #include <asm/fpu/sched.h>
+ #include <asm/fpu/signal.h>
+@@ -471,6 +472,7 @@ EXPORT_SYMBOL_FOR_KVM(fpu_copy_uabi_to_guest_fpstate);
  
- void io_eventfd_signal(struct io_ring_ctx *ctx, bool cqe_event, bool defer)
-diff --git a/io_uring/io-wq.c b/io_uring/io-wq.c
-index 2ca223e47..99b8db3b8 100644
---- a/io_uring/io-wq.c
-+++ b/io_uring/io-wq.c
-@@ -20,6 +20,10 @@
- #include <linux/sched/sysctl.h>
- #include <uapi/linux/io_uring.h>
- #include <linux/kcov.h>
-+#include <linux/sched/wake_q.h>
+ void kernel_fpu_begin_mask(unsigned int kfpu_mask)
+ {
++	struct task_struct *owner;
+ 	if (!irqs_disabled())
+ 		fpregs_lock();
+ 
+@@ -480,10 +482,15 @@ void kernel_fpu_begin_mask(unsigned int kfpu_mask)
+ 	WARN_ON_FPU(!this_cpu_read(kernel_fpu_allowed));
+ 	this_cpu_write(kernel_fpu_allowed, false);
+ 
+-	if (!(current->flags & (PF_KTHREAD | PF_USER_WORKER)) &&
+-	    !test_thread_flag(TIF_NEED_FPU_LOAD)) {
+-		set_thread_flag(TIF_NEED_FPU_LOAD);
+-		save_fpregs_to_fpstate(x86_task_fpu(current));
++	/*
++	 * A virtual thread has no user FPU image. Preserve the carrier's
++	 * unsaved live state before kernel SIMD clobbers it.
++	 */
++	owner = io_vthread_user_owner();
++	if (!(owner->flags & (PF_KTHREAD | PF_USER_WORKER)) &&
++	    !test_tsk_thread_flag(owner, TIF_NEED_FPU_LOAD)) {
++		set_tsk_thread_flag(owner, TIF_NEED_FPU_LOAD);
++		save_fpregs_to_fpstate(x86_task_fpu(owner));
+ 	}
+ 	__cpu_invalidate_fpregs_state();
+ 
+diff --git a/arch/x86/kernel/process_64.c b/arch/x86/kernel/process_64.c
+index 2bce7b3f9..dbb2cde41 100644
+--- a/arch/x86/kernel/process_64.c
++++ b/arch/x86/kernel/process_64.c
+@@ -18,6 +18,12 @@
+ #include <linux/cpu.h>
+ #include <linux/errno.h>
+ #include <linux/sched.h>
 +#include <linux/io_vthread.h>
-+#include <linux/freezer.h>
-+#include <linux/cgroup.h>
- 
- #include "io-wq.h"
- #include "slist.h"
-@@ -56,6 +60,9 @@ struct io_worker {
- 	struct io_wq_acct *acct;
- 
- 	struct io_wq_work *cur_work;
-+#ifdef CONFIG_IO_URING_VTHREAD
-+	bool vthread_running;
-+#endif
- 	raw_spinlock_t lock;
- 
- 	struct completion ref_done;
-@@ -87,6 +94,7 @@ struct io_wq_acct {
- 	unsigned nr_workers;
- 	unsigned max_workers;
- 	atomic_t nr_running;
-+	atomic_t nr_vthread_pending;
- 
- 	/**
- 	 * The list of free workers.  Protected by #workers_lock
-@@ -115,6 +123,9 @@ enum {
-  * Per io_wq state
-   */
- struct io_wq {
-+#ifdef CONFIG_IO_URING_VTHREAD
-+	struct rcu_head rcu;
-+#endif
- 	unsigned long state;
- 
- 	struct io_wq_hash *hash;
-@@ -135,6 +146,25 @@ struct io_wq {
- 	cpumask_var_t cpu_mask;
- };
- 
-+#ifdef CONFIG_IO_URING_VTHREAD
-+bool io_wq_worker_needs_drain(struct task_struct *task, bool controlled)
-+{
-+	struct io_worker *worker;
++#include <asm/io_vthread.h>
 +
-+	if (!(task->flags & PF_IO_WORKER))
-+		return false;
-+	worker = READ_ONCE(task->worker_private);
-+	if (!worker || controlled || cgroup_task_frozen(task) ||
-+	    (READ_ONCE(task->__state) & (__TASK_STOPPED | __TASK_TRACED)))
-+		return false;
-+	/* A frozen publisher cannot introduce another active continuation. */
-+	if (freezing(worker->wq->task) && !frozen(worker->wq->task))
-+		return true;
-+	return READ_ONCE(worker->vthread_running) ||
-+		atomic_read(&worker->acct->nr_vthread_pending);
-+}
++#ifdef CONFIG_IO_URING_VTHREAD
++DEFINE_PER_CPU(struct task_struct *, io_vthread_user_task);
 +#endif
-+
- static enum cpuhp_state io_wq_online;
+ #include <linux/sched/task.h>
+ #include <linux/sched/task_stack.h>
+ #include <linux/fs.h>
+@@ -301,7 +307,7 @@ void current_save_fsgs(void)
  
- struct io_cb_cancel_data {
-@@ -143,6 +173,7 @@ struct io_cb_cancel_data {
- 	int nr_running;
- 	int nr_pending;
- 	bool cancel_all;
-+	bool vthread_force;
- };
+ 	/* Interrupts need to be off for FSGSBASE */
+ 	local_irq_save(flags);
+-	save_fsgs(current);
++	save_fsgs(io_vthread_user_owner());
+ 	local_irq_restore(flags);
+ }
+ EXPORT_SYMBOL_FOR_KVM(current_save_fsgs);
+@@ -612,24 +618,46 @@ __switch_to(struct task_struct *prev_p, struct task_struct *next_p)
+ 	struct thread_struct *prev = &prev_p->thread;
+ 	struct thread_struct *next = &next_p->thread;
+ 	int cpu = smp_processor_id();
++	struct task_struct *prev_user = prev_p, *next_user = next_p;
++	struct thread_struct *prev_tls, *next_tls;
++	bool keep_fp = false, keep_tls = false;
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (unlikely(prev_p->io_vthread)) {
++		prev_user = this_cpu_read(io_vthread_user_task);
++		BUG_ON(!prev_user);
++	}
++	if (unlikely(next_p->io_vthread)) {
++		next_user = READ_ONCE(next_p->io_vthread->carrier);
++		BUG_ON(!next_user);
++	}
++	if (unlikely(prev_user != prev_p || next_user != next_p)) {
++		keep_fp = prev_user == next_user;
++		keep_tls = keep_fp;
++	}
++#endif
++	prev_tls = &prev_user->thread;
++	next_tls = &next_user->thread;
  
- static bool create_io_worker(struct io_wq *wq, struct io_wq_acct *acct);
-@@ -261,7 +292,8 @@ static void io_worker_exit(struct io_worker *worker)
- 	 * inc/dec running calls that could happen as part of exit from
- 	 * touching 'worker'.
+ 	WARN_ON_ONCE(IS_ENABLED(CONFIG_DEBUG_ENTRY) &&
+ 		     this_cpu_read(hardirq_stack_inuse));
+ 
+-	switch_fpu(prev_p, cpu);
++	if (!keep_fp)
++		switch_fpu(prev_user, cpu);
+ 
+ 	/* We must save %fs and %gs before load_TLS() because
+ 	 * %fs and %gs may be cleared by load_TLS().
+ 	 *
+ 	 * (e.g. xen_load_tls())
  	 */
--	current->worker_private = NULL;
-+	WRITE_ONCE(current->worker_private, NULL);
-+	io_vthread_pool_exit(current);
- 
- 	kfree_rcu(worker, rcu);
- 	io_worker_ref_put(wq);
-@@ -586,6 +618,10 @@ static struct io_wq_work *io_get_next_work(struct io_wq_acct *acct,
- static void io_assign_current_work(struct io_worker *worker,
- 				   struct io_wq_work *work)
- {
-+#ifdef CONFIG_IO_URING_VTHREAD
-+	WRITE_ONCE(worker->vthread_running,
-+		   work && (atomic_read(&work->flags) & IO_WQ_WORK_VTHREAD));
-+#endif
- 	if (work) {
- 		io_run_task_work();
- 		cond_resched();
-@@ -617,6 +653,14 @@ static void io_worker_handle_work(struct io_wq_acct *acct,
- 		 */
- 		work = io_get_next_work(acct, wq);
- 		if (work) {
-+			if (atomic_read(&work->flags) & IO_WQ_WORK_VTHREAD) {
-+#ifdef CONFIG_IO_URING_VTHREAD
-+				WRITE_ONCE(worker->vthread_running, true);
-+#endif
-+				atomic_dec(&acct->nr_vthread_pending);
-+				io_vthread_work_dequeued(container_of(
-+					work, struct io_kiocb, work));
-+			}
- 			/*
- 			 * Make sure cancelation can find this, even before
- 			 * it becomes the active work. That avoids a window
-@@ -733,6 +777,15 @@ static int io_wq_worker(void *data)
- 		raw_spin_unlock(&acct->workers_lock);
- 		if (io_run_task_work())
- 			continue;
-+#ifdef CONFIG_IO_URING_VTHREAD
-+		/* A deferred freeze need not have left a fake signal pending. */
-+		try_to_freeze();
-+		if (freezing(current)) {
-+			/* Recheck publisher quiescence without the ordinary idle timeout. */
-+			schedule_timeout(1);
-+			continue;
-+		}
-+#endif
- 		ret = schedule_timeout(WORKER_IDLE_TIMEOUT);
- 		if (signal_pending(current)) {
- 			struct ksignal ksig;
-@@ -870,6 +923,7 @@ static void create_worker_cont(struct callback_head *cb)
- 			struct io_cb_cancel_data match = {
- 				.fn		= io_wq_work_match_all,
- 				.cancel_all	= true,
-+				.vthread_force = true,
- 			};
- 
- 			raw_spin_unlock(&acct->workers_lock);
-@@ -1040,6 +1094,7 @@ void io_wq_enqueue(struct io_wq *wq, struct io_wq_work *work)
- 		.cancel_all	= false,
- 	};
- 	bool do_create;
-+	DEFINE_WAKE_Q(rescue_wakes);
+-	save_fsgs(prev_p);
++	if (!keep_tls)
++		save_fsgs(prev_user);
  
  	/*
- 	 * If io-wq is exiting for this task, or if the request has explicitly
-@@ -1053,8 +1108,16 @@ void io_wq_enqueue(struct io_wq *wq, struct io_wq_work *work)
- 
- 	raw_spin_lock(&acct->lock);
- 	io_wq_insert_work(wq, acct, work, work_flags);
-+	if (work_flags & IO_WQ_WORK_VTHREAD) {
-+		atomic_inc(&acct->nr_vthread_pending);
-+		io_vthread_work_queued(container_of(work, struct io_kiocb,
-+						    work),
-+				       &rescue_wakes);
-+	}
- 	clear_bit(IO_ACCT_STALLED_BIT, &acct->flags);
- 	raw_spin_unlock(&acct->lock);
-+	if (!wake_q_empty(&rescue_wakes))
-+		wake_up_q(&rescue_wakes);
- 
- 	rcu_read_lock();
- 	do_create = !io_acct_activate_free_worker(acct);
-@@ -1075,7 +1138,8 @@ void io_wq_enqueue(struct io_wq *wq, struct io_wq_work *work)
- 		}
- 		raw_spin_unlock(&acct->workers_lock);
- 
--		/* fatal condition, failed to create the first worker */
-+		/* A half-executed request cannot be discarded as unstarted. */
-+		match.vthread_force = true;
- 		io_acct_cancel_pending_work(wq, acct, &match);
- 	}
- }
-@@ -1098,7 +1162,8 @@ static bool __io_wq_worker_cancel(struct io_worker *worker,
- {
- 	if (work && match->fn(work, match->data)) {
- 		atomic_or(IO_WQ_WORK_CANCEL, &work->flags);
--		__set_notify_signal(worker->task);
-+		if (!io_vthread_cancel_work(container_of(work, struct io_kiocb, work)))
-+			__set_notify_signal(worker->task);
- 		return true;
- 	}
- 
-@@ -1153,6 +1218,21 @@ static bool io_acct_cancel_pending_work(struct io_wq *wq,
- 		work = container_of(node, struct io_wq_work, list);
- 		if (!match->fn(work, match->data))
- 			continue;
-+		if (atomic_read(&work->flags) & IO_WQ_WORK_VTHREAD) {
-+			if (!match->vthread_force) {
-+				atomic_or(IO_WQ_WORK_CANCEL, &work->flags);
-+				io_vthread_cancel_work(container_of(work, struct io_kiocb, work));
-+				match->nr_running++;
-+				if (!match->cancel_all) {
-+					raw_spin_unlock(&acct->lock);
-+					return true;
-+				}
-+				continue;
-+			}
-+			atomic_dec(&acct->nr_vthread_pending);
-+			io_vthread_work_dequeued(
-+				container_of(work, struct io_kiocb, work));
-+		}
- 		io_wq_remove_pending(wq, acct, work, prev);
- 		raw_spin_unlock(&acct->lock);
- 		io_run_cancel(work, wq);
-@@ -1223,8 +1303,12 @@ enum io_wq_cancel io_wq_cancel_cb(struct io_wq *wq, work_cancel_fn *cancel,
- 	 * we'll find a work item regardless of state.
+ 	 * Load TLS before restoring any segments so that segment loads
+ 	 * reference the correct GDT entries.
  	 */
- 	io_wq_cancel_pending_work(wq, &match);
--	if (match.nr_pending && !match.cancel_all)
--		return IO_WQ_CANCEL_OK;
-+	if (!match.cancel_all) {
-+		if (match.nr_pending)
-+			return IO_WQ_CANCEL_OK;
-+		if (match.nr_running)
-+			return IO_WQ_CANCEL_RUNNING;
-+	}
- 
- 	io_wq_cancel_running_work(wq, &match);
- 	if (match.nr_running && !match.cancel_all)
-@@ -1382,22 +1466,40 @@ static void io_wq_exit_workers(struct io_wq *wq)
- 	list_del_init(&wq->wait.entry);
- 	spin_unlock_irq(&wq->hash->wait.lock);
- 
-+#ifndef CONFIG_IO_URING_VTHREAD
- 	put_task_struct(wq->task);
- 	wq->task = NULL;
-+#endif
- }
- 
-+#ifdef CONFIG_IO_URING_VTHREAD
-+static void io_wq_free_rcu(struct rcu_head *rcu)
-+{
-+	struct io_wq *wq = container_of(rcu, struct io_wq, rcu);
-+
-+	/* Freezer readers retain both the queue and its publisher through RCU. */
-+	put_task_struct(wq->task);
-+	kfree(wq);
-+}
-+#endif
-+
- static void io_wq_destroy(struct io_wq *wq)
- {
- 	struct io_cb_cancel_data match = {
- 		.fn		= io_wq_work_match_all,
- 		.cancel_all	= true,
-+		.vthread_force = true,
- 	};
- 
- 	cpuhp_state_remove_instance_nocalls(io_wq_online, &wq->cpuhp_node);
- 	io_wq_cancel_pending_work(wq, &match);
- 	free_cpumask_var(wq->cpu_mask);
- 	io_wq_put_hash(wq->hash);
-+#ifdef CONFIG_IO_URING_VTHREAD
-+	call_rcu(&wq->rcu, io_wq_free_rcu);
-+#else
- 	kfree(wq);
-+#endif
- }
- 
- void io_wq_put_and_exit(struct io_wq *wq)
-diff --git a/io_uring/io-wq.h b/io_uring/io-wq.h
-index 42f00a47a..6dafd3e59 100644
---- a/io_uring/io-wq.h
-+++ b/io_uring/io-wq.h
-@@ -7,6 +7,8 @@
- 
- struct io_wq;
- 
-+#define IO_WQ_WORK_VTHREAD (1U << 6)
-+
- enum {
- 	IO_WQ_WORK_CANCEL	= 1,
- 	IO_WQ_WORK_HASHED	= 2,
-@@ -16,6 +18,8 @@ enum {
- 	IO_WQ_HASH_SHIFT	= 24,	/* upper 8 bits are used for hash key */
- };
- 
-+#define IO_WQ_HASH_MASK (0xffU << IO_WQ_HASH_SHIFT)
-+
- enum io_wq_cancel {
- 	IO_WQ_CANCEL_OK,	/* cancelled before started */
- 	IO_WQ_CANCEL_RUNNING,	/* found, running, and attempted cancelled */
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 61053421d..11282ea12 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -98,6 +98,7 @@
- #include "wait.h"
- #include "bpf_filter.h"
- #include "loop.h"
-+#include <linux/io_vthread.h>
- 
- #define SQE_COMMON_FLAGS (IOSQE_FIXED_FILE | IOSQE_IO_LINK | \
- 			  IOSQE_IO_HARDLINK | IOSQE_ASYNC)
-@@ -119,7 +120,7 @@
- /* requests with any of those set should undergo io_disarm_next() */
- #define IO_DISARM_MASK (REQ_F_ARM_LTIMEOUT | REQ_F_LINK_TIMEOUT | REQ_F_FAIL)
- 
--static void io_queue_sqe(struct io_kiocb *req, unsigned int extra_flags);
-+static int io_queue_sqe(struct io_kiocb *req, unsigned int extra_flags);
- static void __io_req_caches_free(struct io_ring_ctx *ctx);
- 
- static __read_mostly DEFINE_STATIC_KEY_DEFERRED_FALSE(io_key_has_sqarray, HZ);
-@@ -420,6 +421,19 @@ void io_queue_iowq(struct io_kiocb *req)
- 
- 	/* init ->work of the whole link before punting */
- 	io_prep_async_link(req);
-+#ifdef CONFIG_IO_URING_VTHREAD
-+	if (req->io_vthread) {
-+		/*
-+		 * The issue path has already started without an io-wq hash claim.
-+		 * Do not acquire that serialization after taking request locks.
-+		 * Keep worker class, cancellation and other independent flags.
-+		 */
-+		atomic_andnot(IO_WQ_WORK_HASHED | IO_WQ_HASH_MASK,
-+			      &req->work.flags);
-+		atomic_or(IO_WQ_WORK_CONCURRENT | IO_WQ_WORK_VTHREAD,
-+			  &req->work.flags);
-+	}
-+#endif
+-	load_TLS(next, cpu);
++	if (!keep_tls)
++		load_TLS(next_tls, cpu);
  
  	/*
- 	 * Not expected to happen, but if we do have a bug where this _can_
-@@ -1093,8 +1107,10 @@ static void io_free_batch_list(struct io_ring_ctx *ctx,
- 		if (unlikely(req->flags & IO_REQ_CLEAN_SLOW_FLAGS)) {
- 			if (req->flags & REQ_F_REISSUE) {
- 				node = req->comp_list.next;
--				req->flags &= ~REQ_F_REISSUE;
--				io_queue_iowq(req);
-+				if (!io_vthread_defer_reissue(req)) {
-+					req->flags &= ~REQ_F_REISSUE;
-+					io_queue_iowq(req);
-+				}
- 				continue;
- 			}
- 			if (req->flags & REQ_F_REFCOUNT) {
-@@ -1406,9 +1422,24 @@ static int io_issue_sqe(struct io_kiocb *req, unsigned int issue_flags)
- 	if (unlikely(!io_assign_file(req, def, issue_flags)))
- 		return -EBADF;
+ 	 * Leave lazy mode, flushing any hypercalls made here.  This
+@@ -652,21 +680,35 @@ __switch_to(struct task_struct *prev_p, struct task_struct *next_p)
+ 	 * Note that we don't need to do anything for CS and SS, as
+ 	 * those are saved and restored as part of pt_regs.
+ 	 */
+-	savesegment(es, prev->es);
+-	if (unlikely(next->es | prev->es))
+-		loadsegment(es, next->es);
++	if (!keep_tls) {
++		savesegment(es, prev_tls->es);
++		if (unlikely(next_tls->es | prev_tls->es))
++			loadsegment(es, next_tls->es);
  
-+	if (io_vthread_stage(req, issue_flags))
-+		return 0;
-+
-+	if ((issue_flags & IO_URING_F_INLINE) &&
-+	    (req->flags & REQ_F_FORCE_ASYNC))
-+		return -EAGAIN;
- 	ret = __io_issue_sqe(req, issue_flags, def);
+-	savesegment(ds, prev->ds);
+-	if (unlikely(next->ds | prev->ds))
+-		loadsegment(ds, next->ds);
++		savesegment(ds, prev_tls->ds);
++		if (unlikely(next_tls->ds | prev_tls->ds))
++			loadsegment(ds, next_tls->ds);
  
- 	if (ret == IOU_COMPLETE) {
-+#ifdef CONFIG_IO_URING_VTHREAD
-+		struct io_vthread *f = req->io_vthread;
-+
-+		if (f && f == current->io_vthread && f->batch_cqe &&
-+		    !READ_ONCE(f->worker) && !(req->flags & REQ_F_REISSUE)) {
-+			f->defer_cqe = true;
-+			return 0;
-+		}
-+#endif
- 		if (issue_flags & IO_URING_F_COMPLETE_DEFER)
- 			io_req_complete_defer(req);
- 		else
-@@ -1426,6 +1457,35 @@ static int io_issue_sqe(struct io_kiocb *req, unsigned int issue_flags)
- 	return ret;
- }
- 
-+#ifdef CONFIG_IO_URING_VTHREAD
-+/* S owns the deferred list and holds the normal submit-state lock. */
-+void io_vthread_collect_cq(struct io_ring_ctx *ctx, struct list_head *completed)
-+{
-+	struct io_kiocb *req, *next;
-+
-+	lockdep_assert_held(&ctx->uring_lock);
-+	list_for_each_entry_safe(req, next, completed, vthread_node) {
-+		list_del_init(&req->vthread_node);
-+		/* The completion still owns its original reference. */
-+		req_ref_put(req);
-+		io_req_complete_defer(req);
+-	x86_fsgsbase_load(prev, next);
++		x86_fsgsbase_load(prev_tls, next_tls);
 +	}
-+}
-+
-+void io_vthread_post_cqe(struct io_kiocb *req)
-+{
-+	io_req_complete_post(req, IO_URING_F_UNLOCKED | IO_URING_F_IOWQ);
-+}
-+
-+void io_vthread_run_req(struct io_kiocb *req)
-+{
-+	int ret = io_issue_sqe(req, IO_URING_F_UNLOCKED | IO_URING_F_IOWQ);
-+
-+	if (ret)
-+		io_req_task_queue_fail(req, ret);
-+}
+ 
++	/*
++	 * PKRU controls kernel uaccess too. Keep the virtual thread's request snapshot
++	 * across worker binding and rescue, independently of lazy user FPU/TLS.
++	 */
+ 	x86_pkru_load(prev, next);
+ 
+ 	/*
+ 	 * Switch the PDA and FPU contexts.
+ 	 */
++#ifdef CONFIG_IO_URING_VTHREAD
++	/*
++	 * Current changes below, atomically with the CPU-local borrow record
++	 * with respect to maskable interrupts and ordinary scheduling.
++	 */
++	this_cpu_write(io_vthread_user_task,
++		       next_user != next_p ? next_user : NULL);
 +#endif
-+
- int io_poll_issue(struct io_kiocb *req, io_tw_token_t tw)
- {
- 	const unsigned int issue_flags = IO_URING_F_NONBLOCK |
-@@ -1463,20 +1523,15 @@ struct io_wq_work *io_wq_free_work(struct io_wq_work *work)
- 	return nxt ? &nxt->work : NULL;
- }
+ 	raw_cpu_write(current_task, next_p);
+ 	raw_cpu_write(cpu_current_top_of_stack, task_top_of_stack(next_p));
  
--void io_wq_submit_work(struct io_wq_work *work)
-+/* The unchanged native worker issue path, reusable on a stable V stack. */
-+void io_wq_issue_work(struct io_kiocb *req)
- {
--	struct io_kiocb *req = container_of(work, struct io_kiocb, work);
-+	struct io_wq_work *work = &req->work;
- 	const struct io_issue_def *def = &io_issue_defs[req->opcode];
- 	unsigned int issue_flags = IO_URING_F_UNLOCKED | IO_URING_F_IOWQ;
- 	bool needs_poll = false;
- 	int ret = 0, err = -ECANCELED;
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index 5dfa915a6..d7df0eed7 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -925,6 +925,10 @@ static inline void cgroup_sk_free(struct sock_cgroup_data *skcd) {}
  
--	/* one will be dropped by io_wq_free_work() after returning to io-wq */
--	if (!(req->flags & REQ_F_REFCOUNT))
--		__io_req_set_refcount(req, 2);
--	else
--		req_ref_get(req);
--
- 	/* either cancelled or io-wq is dying, so don't touch tctx->iowq */
- 	if (atomic_read(&work->flags) & IO_WQ_WORK_CANCEL) {
- fail:
-@@ -1559,6 +1614,22 @@ void io_wq_submit_work(struct io_wq_work *work)
- 		io_req_task_queue_fail(req, ret);
- }
+ #ifdef CONFIG_CGROUPS
  
-+void io_wq_submit_work(struct io_wq_work *work)
++#ifdef CONFIG_IO_URING_VTHREAD
++bool io_vthread_cgroup_freezing(struct task_struct *task);
++void io_vthread_cgroup_set_frozen(struct task_struct *task, bool frozen);
++#endif
+ void cgroup_enter_frozen(void);
+ void cgroup_leave_frozen(bool always_leave);
+ void cgroup_update_frozen(struct cgroup *cgrp);
+@@ -939,6 +943,13 @@ static inline bool cgroup_task_frozen(struct task_struct *task)
+ 
+ #else /* !CONFIG_CGROUPS */
+ 
++#ifdef CONFIG_IO_URING_VTHREAD
++static inline bool io_vthread_cgroup_freezing(struct task_struct *task)
 +{
-+	struct io_kiocb *req = container_of(work, struct io_kiocb, work);
++	return false;
++}
++static inline void io_vthread_cgroup_set_frozen(struct task_struct *task, bool f) { }
++#endif
+ static inline void cgroup_enter_frozen(void) { }
+ static inline void cgroup_leave_frozen(bool always_leave) { }
+ static inline bool cgroup_task_frozen(struct task_struct *task)
+diff --git a/include/linux/freezer.h b/include/linux/freezer.h
+index 0a8c6c4d1..c8d340a55 100644
+--- a/include/linux/freezer.h
++++ b/include/linux/freezer.h
+@@ -9,6 +9,7 @@
+ #include <linux/wait.h>
+ #include <linux/atomic.h>
+ #include <linux/jump_label.h>
++#include <linux/io_vthread.h>
+ 
+ #ifdef CONFIG_FREEZER
+ DECLARE_STATIC_KEY_FALSE(freezer_active);
+@@ -56,7 +57,7 @@ extern void thaw_process(struct task_struct *p);
+ static inline bool try_to_freeze(void)
+ {
+ 	might_sleep();
+-	if (likely(!freezing(current)))
++	if (likely(!freezing(current)) || io_vthread_freezer_defer(current))
+ 		return false;
+ 	if (!(current->flags & PF_NOFREEZE))
+ 		debug_check_no_locks_held();
+@@ -88,6 +89,7 @@ static inline void thaw_kernel_threads(void) {}
+ static inline void thaw_process(struct task_struct *p) {}
+ 
+ static inline bool try_to_freeze(void) { return false; }
++static inline bool freeze_task(struct task_struct *p) { return false; }
+ 
+ static inline void set_freezable(void) {}
+ 
+diff --git a/include/linux/posix-timers.h b/include/linux/posix-timers.h
+index 9a1a0c613..ed043ac01 100644
+--- a/include/linux/posix-timers.h
++++ b/include/linux/posix-timers.h
+@@ -223,7 +223,7 @@ struct k_itimer {
+ 	struct rcu_head		rcu;
+ } ____cacheline_aligned_in_smp;
+ 
+-void run_posix_cpu_timers(void);
++void run_posix_cpu_timers(struct task_struct *tsk);
+ void posix_cpu_timers_exit(struct task_struct *task);
+ void posix_cpu_timers_exit_group(struct task_struct *task);
+ void set_process_cpu_timer(struct task_struct *task, unsigned int clock_idx,
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 8b3d47a32..b82e29357 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -852,6 +852,13 @@ struct task_struct {
+ 	randomized_struct_fields_start
+ 
+ 	void				*stack;
++#ifdef CONFIG_IO_URING_VTHREAD
++	struct io_vthread *io_vthread;
++	struct task_struct *io_vthread_target;
++	struct io_vthread_pool *io_vthread_pool;
++	struct io_vthread *io_vthread_drain;
++	struct list_head *io_vthread_batch;
++#endif
+ 	refcount_t			usage;
+ 	/* Per task flags (PF_*), defined further below: */
+ 	unsigned int			flags;
+@@ -2425,6 +2432,10 @@ struct sched_cache_stat { };
+ #ifndef COMPILE_OFFSETS
+ 
+ extern void ___migrate_enable(void);
++#ifdef CONFIG_IO_URING_VTHREAD
++void sched_io_vthread_migrate_disable(struct task_struct *f);
++void sched_io_vthread_migrate_enable(struct task_struct *f);
++#endif
+ 
+ struct rq;
+ DECLARE_PER_CPU_SHARED_ALIGNED(struct rq, runqueues);
+@@ -2477,6 +2488,10 @@ static inline void __migrate_enable(void)
+ 	barrier();
+ 	p->migration_disabled = 0;
+ 	this_rq_pinned()--;
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (unlikely(p->io_vthread))
++		sched_io_vthread_migrate_enable(p);
++#endif
+ }
+ 
+ static inline void __migrate_disable(void)
+@@ -2497,6 +2512,10 @@ static inline void __migrate_disable(void)
+ 	guard(preempt)();
+ 	this_rq_pinned()++;
+ 	p->migration_disabled = 1;
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (unlikely(p->io_vthread))
++		sched_io_vthread_migrate_disable(p);
++#endif
+ }
+ #else /* !COMPILE_OFFSETS */
+ static inline void __migrate_disable(void) { }
+diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
+index e0c1ca8c6..ecef1e18c 100644
+--- a/include/linux/sched/task.h
++++ b/include/linux/sched/task.h
+@@ -29,6 +29,7 @@ struct kernel_clone_args {
+ 	int exit_signal;
+ 	u32 kthread:1;
+ 	u32 io_thread:1;
++	u32 no_mm_cid : 1; /* internal, kernel-only execution; never return to user */
+ 	u32 user_worker:1;
+ 	u32 no_files:1;
+ 	u32 umh:1;
+@@ -67,7 +68,7 @@ extern void init_idle(struct task_struct *idle, int cpu);
+ extern int sched_fork(u64 clone_flags, struct task_struct *p);
+ extern int sched_cgroup_fork(struct task_struct *p, struct kernel_clone_args *kargs);
+ extern void sched_cancel_fork(struct task_struct *p);
+-extern void sched_post_fork(struct task_struct *p);
++extern void sched_post_fork(struct task_struct *p, bool no_mm_cid);
+ extern void sched_dead(struct task_struct *p);
+ 
+ void __noreturn do_task_dead(void);
+@@ -100,6 +101,8 @@ extern pid_t kernel_clone(struct kernel_clone_args *kargs);
+ struct task_struct *copy_process(struct pid *pid, int trace, int node,
+ 				 struct kernel_clone_args *args);
+ struct task_struct *create_io_thread(int (*fn)(void *), void *arg, int node);
++/* The entry function must never return to userspace or register rseq. */
++struct task_struct *create_io_vthread(int (*fn)(void *), void *arg, int node);
+ struct task_struct *fork_idle(int);
+ extern pid_t kernel_thread(int (*fn)(void *), void *arg, const char *name,
+ 			    unsigned long flags);
+diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
+index 6c18854bf..7432fefd7 100644
+--- a/kernel/cgroup/freezer.c
++++ b/kernel/cgroup/freezer.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <linux/cgroup.h>
++#include <linux/io_vthread.h>
+ #include <linux/sched.h>
+ #include <linux/sched/task.h>
+ #include <linux/sched/signal.h>
+@@ -97,6 +98,30 @@ static void cgroup_dec_frozen_cnt(struct cgroup *cgrp)
+ 	WARN_ON_ONCE(cgrp->freezer.nr_frozen_tasks < 0);
+ }
+ 
++#ifdef CONFIG_IO_URING_VTHREAD
++bool io_vthread_cgroup_freezing(struct task_struct *task)
++{
++	lockdep_assert_held(&css_set_lock);
++	return test_bit(CGRP_FREEZE, &task_dfl_cgroup(task)->flags);
++}
 +
-+	/* one will be dropped by io_wq_free_work() after returning to io-wq */
-+	if (!(req->flags & REQ_F_REFCOUNT))
-+		__io_req_set_refcount(req, 2);
-+	else
-+		req_ref_get(req);
++void io_vthread_cgroup_set_frozen(struct task_struct *task, bool frozen)
++{
++	struct cgroup *cgrp;
 +
-+	if (io_vthread_worker(req))
++	lockdep_assert_held(&css_set_lock);
++	if (task->frozen == frozen)
 +		return;
-+
-+	io_wq_issue_work(req);
++	cgrp = task_dfl_cgroup(task);
++	task->frozen = frozen;
++	if (frozen)
++		cgroup_inc_frozen_cnt(cgrp);
++	else
++		cgroup_dec_frozen_cnt(cgrp);
++	cgroup_update_frozen(cgrp);
 +}
++#endif
 +
- inline struct file *io_file_get_fixed(struct io_kiocb *req, int fd,
- 				      unsigned int issue_flags)
+ /*
+  * Enter frozen/stopped state, if not yet there. Update cgroup's counters,
+  * and revisit the state of the cgroup, if necessary.
+@@ -149,13 +174,19 @@ void cgroup_leave_frozen(bool always_leave)
+  * Freeze or unfreeze the task by setting or clearing the JOBCTL_TRAP_FREEZE
+  * jobctl bit.
+  */
+-static void cgroup_freeze_task(struct task_struct *task, bool freeze)
++static void cgroup_freeze_task(struct task_struct *task, bool freeze, bool css_locked)
  {
-@@ -1590,7 +1661,7 @@ struct file *io_file_get_normal(struct io_kiocb *req, int fd)
- 	return file;
- }
+-	unsigned long flags;
++	unsigned long flags, css_flags __maybe_unused = 0;
++
++
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (!css_locked)
++		spin_lock_irqsave(&css_set_lock, css_flags);
++#endif
  
--static int io_req_sqe_copy(struct io_kiocb *req, unsigned int issue_flags)
-+int io_req_sqe_copy(struct io_kiocb *req, unsigned int issue_flags)
- {
- 	const struct io_cold_def *def = &io_cold_defs[req->opcode];
+ 	/* If the task is about to die, don't bother with freezing it. */
+ 	if (!lock_task_sighand(task, &flags))
+-		return;
++		goto out;
  
-@@ -1623,14 +1694,19 @@ static void io_queue_async(struct io_kiocb *req, unsigned int issue_flags, int r
- 		io_req_task_queue(req);
- 		break;
- 	case IO_APOLL_ABORTED:
--		io_queue_iowq(req);
-+		/*
-+		 * The ordinary NOWAIT attempt has already failed. Keep all
-+		 * existing poll/NOWAIT/link restrictions, then try on V.
-+		 */
-+		if (!io_vthread_stage_retry(req, issue_flags))
-+			io_queue_iowq(req);
- 		break;
- 	case IO_APOLL_OK:
- 		break;
+ 	if (freeze) {
+ 		task->jobctl |= JOBCTL_TRAP_FREEZE;
+@@ -165,7 +196,18 @@ static void cgroup_freeze_task(struct task_struct *task, bool freeze)
+ 		wake_up_process(task);
  	}
+ 
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (task->io_vthread && task->io_vthread->control_parked)
++		io_vthread_cgroup_set_frozen(task, freeze);
++#endif
+ 	unlock_task_sighand(task, &flags);
++out:
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (!css_locked)
++		spin_unlock_irqrestore(&css_set_lock, css_flags);
++	if (!freeze)
++		io_vthread_control_wake();
++#endif
  }
  
--static inline void io_queue_sqe(struct io_kiocb *req, unsigned int extra_flags)
-+static inline int io_queue_sqe(struct io_kiocb *req, unsigned int extra_flags)
- 	__must_hold(&req->ctx->uring_lock)
- {
- 	unsigned int issue_flags = IO_URING_F_NONBLOCK |
-@@ -1638,6 +1714,8 @@ static inline void io_queue_sqe(struct io_kiocb *req, unsigned int extra_flags)
- 	int ret;
+ /*
+@@ -204,7 +246,7 @@ static void cgroup_do_freeze(struct cgroup *cgrp, bool freeze, u64 ts_nsec)
+ 		 */
+ 		if (task->flags & PF_KTHREAD)
+ 			continue;
+-		cgroup_freeze_task(task, freeze);
++		cgroup_freeze_task(task, freeze, false);
+ 	}
+ 	css_task_iter_end(&it);
  
- 	ret = io_issue_sqe(req, issue_flags);
-+	if (unlikely(ret == -EIOCBQUEUED))
-+		return ret;
- 
+@@ -257,7 +299,7 @@ void cgroup_freezer_migrate_task(struct task_struct *task,
  	/*
- 	 * We async punt it if the file wasn't marked NOWAIT, or if the file
-@@ -1645,6 +1723,7 @@ static inline void io_queue_sqe(struct io_kiocb *req, unsigned int extra_flags)
+ 	 * Force the task to the desired state.
  	 */
- 	if (unlikely(ret))
- 		io_queue_async(req, issue_flags, ret);
-+	return 0;
+-	cgroup_freeze_task(task, test_bit(CGRP_FREEZE, &dst->flags));
++	cgroup_freeze_task(task, test_bit(CGRP_FREEZE, &dst->flags), true);
  }
  
- static void io_queue_sqe_fallback(struct io_kiocb *req)
-@@ -1726,6 +1805,10 @@ static int io_init_req(struct io_ring_ctx *ctx, struct io_kiocb *req,
- 	unsigned int sqe_flags;
- 	int personality;
+ void cgroup_freeze(struct cgroup *cgrp, bool freeze)
+diff --git a/kernel/cgroup/legacy_freezer.c b/kernel/cgroup/legacy_freezer.c
+index 8545e0d1b..630ecccb4 100644
+--- a/kernel/cgroup/legacy_freezer.c
++++ b/kernel/cgroup/legacy_freezer.c
+@@ -268,6 +268,13 @@ static void update_if_frozen(struct cgroup_subsys_state *css)
+ 	css_task_iter_start(css, 0, &it);
  
+ 	while ((task = css_task_iter_next(&it))) {
 +#ifdef CONFIG_IO_URING_VTHREAD
-+	req->io_vthread = NULL;
-+	INIT_LIST_HEAD(&req->vthread_node);
++		/* Virtual-thread quiescence can follow the initial freeze request. */
++		if (freezing(task) && !frozen(task) &&
++		    (READ_ONCE(task->io_vthread) ||
++		     READ_ONCE(task->io_vthread_pool) || (task->flags & PF_IO_WORKER)))
++			freeze_task(task);
 +#endif
- 	req->ctx = ctx;
- 	req->opcode = READ_ONCE(sqe->opcode);
- 	/* same numerical values with corresponding REQ_F_*, safe to copy */
-@@ -1810,7 +1893,7 @@ static int io_init_req(struct io_ring_ctx *ctx, struct io_kiocb *req,
- 		if (state->need_plug && def->plug) {
- 			state->plug_started = true;
- 			state->need_plug = false;
--			blk_start_plug_nr_ios(&state->plug, state->submit_nr);
-+			blk_start_plug_nr_ios(state->plug, state->submit_nr);
- 		}
+ 		if (freezing(task) && !frozen(task))
+ 			goto out_iter_end;
  	}
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 416758c8a..5b6aaaa8c 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -933,6 +933,13 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
  
-@@ -1870,6 +1953,22 @@ static __cold int io_submit_fail_init(const struct io_uring_sqe *sqe,
- 	return 0;
+ #ifdef CONFIG_THREAD_INFO_IN_TASK
+ 	refcount_set(&tsk->stack_refcount, 1);
++#ifdef CONFIG_IO_URING_VTHREAD
++	tsk->io_vthread = NULL;
++	tsk->io_vthread_target = NULL;
++	tsk->io_vthread_pool = NULL;
++	tsk->io_vthread_drain = NULL;
++	tsk->io_vthread_batch = NULL;
++#endif
+ #endif
+ 	account_kernel_stack(tsk, 1);
+ 
+@@ -2566,7 +2573,7 @@ __latent_entropy struct task_struct *copy_process(
+ 	 * hook. cgroup_post_fork() should come before sched_post_fork().
+ 	 */
+ 	cgroup_post_fork(p, args);
+-	sched_post_fork(p);
++	sched_post_fork(p, args->no_mm_cid && args->io_thread && args->fn);
+ 	perf_event_fork(p);
+ 
+ 	trace_task_newtask(p, clone_flags);
+@@ -2688,7 +2695,8 @@ struct task_struct * __init fork_idle(int cpu)
+  * The returned task is inactive, and the caller must fire it up through
+  * wake_up_new_task(p). All signals are blocked in the created task.
+  */
+-struct task_struct *create_io_thread(int (*fn)(void *), void *arg, int node)
++static struct task_struct *__create_io_thread(int (*fn)(void *), void *arg,
++					      int node, bool no_cid)
+ {
+ 	unsigned long flags = CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|
+ 			      CLONE_IO|CLONE_VM|CLONE_UNTRACED;
+@@ -2697,12 +2705,23 @@ struct task_struct *create_io_thread(int (*fn)(void *), void *arg, int node)
+ 		.fn		= fn,
+ 		.fn_arg		= arg,
+ 		.io_thread	= 1,
++		.no_mm_cid	= no_cid,
+ 		.user_worker	= 1,
+ 	};
+ 
+ 	return copy_process(NULL, 0, node, &args);
  }
  
-+/* a blockable force-async request issued inline beats an io-wq punt */
-+static bool io_req_force_async(struct io_kiocb *req)
++struct task_struct *create_io_thread(int (*fn)(void *), void *arg, int node)
 +{
-+	if (req->flags & REQ_F_FAIL)
-+		return true;
-+	if (!(req->flags & REQ_F_FORCE_ASYNC))
-+		return false;
-+#ifdef CONFIG_IO_URING_VTHREAD
-+	if (current->io_vthread_batch &&
-+	    !(req->ctx->int_flags & IO_RING_F_DRAIN_ACTIVE) &&
-+	    io_issue_defs[req->opcode].blockable)
-+		return false;
-+#endif
-+	return true;
++	return __create_io_thread(fn, arg, node, false);
 +}
 +
- static inline int io_submit_sqe(struct io_ring_ctx *ctx, struct io_kiocb *req,
- 			 const struct io_uring_sqe *sqe, unsigned int *left)
- 	__must_hold(&ctx->uring_lock)
-@@ -1907,7 +2006,7 @@ static inline int io_submit_sqe(struct io_ring_ctx *ctx, struct io_kiocb *req,
- 		/* last request of the link, flush it */
- 		req = link->head;
- 		link->head = NULL;
--		if (req->flags & (REQ_F_FORCE_ASYNC | REQ_F_FAIL))
-+		if (io_req_force_async(req))
- 			goto fallback;
- 
- 	} else if (unlikely(req->flags & (IO_REQ_LINK_FLAGS |
-@@ -1915,43 +2014,53 @@ static inline int io_submit_sqe(struct io_ring_ctx *ctx, struct io_kiocb *req,
- 		if (req->flags & IO_REQ_LINK_FLAGS) {
- 			link->head = req;
- 			link->last = req;
--		} else {
-+			return 0;
-+		}
-+		if (io_req_force_async(req)) {
- fallback:
- 			io_queue_sqe_fallback(req);
-+			return 0;
- 		}
--		return 0;
- 	}
- 
--	io_queue_sqe(req, IO_URING_F_INLINE);
--	return 0;
-+	return io_queue_sqe(req, IO_URING_F_INLINE);
- }
- 
- /*
-  * Batched submission is done, ensure local IO is flushed out.
-  */
--static void io_submit_state_end(struct io_ring_ctx *ctx)
-+static void io_submit_state_end(struct io_ring_ctx *ctx,
-+				struct io_wq_work_list *completed)
- {
- 	struct io_submit_state *state = &ctx->submit_state;
- 
- 	if (unlikely(state->link.head))
- 		io_queue_sqe_fallback(state->link.head);
--	/* flush only after queuing links as they can generate completions */
--	io_submit_flush_completions(ctx);
-+	/* Auxiliary CQEs may already occupy ring slots. Publish those here. */
-+	if (completed && !state->cq_flush) {
-+		*completed = state->compl_reqs;
-+		INIT_WQ_LIST(&state->compl_reqs);
-+	} else {
-+		/* Flush only after queuing links, which can generate completions. */
-+		io_submit_flush_completions(ctx);
-+	}
- 	if (state->plug_started)
--		blk_finish_plug(&state->plug);
-+		blk_finish_plug(state->plug);
- }
- 
- /*
-  * Start submission side cache.
-  */
- static void io_submit_state_start(struct io_submit_state *state,
--				  unsigned int max_ios)
-+				  struct blk_plug *plug, unsigned int max_ios)
- {
- 	state->plug_started = false;
- 	state->need_plug = max_ios > 2;
- 	state->submit_nr = max_ios;
- 	/* set only head, no need to init link_last in advance */
- 	state->link.head = NULL;
-+	/* on the submitter's stack, the block layer caches current->plug */
-+	state->plug = plug;
- }
- 
- static void io_commit_sqring(struct io_ring_ctx *ctx)
-@@ -2010,12 +2119,36 @@ static bool io_get_sqe(struct io_ring_ctx *ctx, const struct io_uring_sqe **sqe)
- 	return true;
- }
- 
-+static int io_submit_sqes_end(struct io_ring_ctx *ctx, unsigned int entries,
-+			      unsigned int left,
-+			      struct io_wq_work_list *completed)
-+	__must_hold(&ctx->uring_lock)
++struct task_struct *create_io_vthread(int (*fn)(void *), void *arg, int node)
 +{
-+	int ret = entries;
-+
-+	if (unlikely(left)) {
-+		ret -= left;
-+		/* try again if it submitted nothing and can't allocate a req */
-+		if (!ret && io_req_cache_empty(ctx))
-+			ret = -EAGAIN;
-+		current->io_uring->cached_refs += left;
-+	}
-+
-+	io_submit_state_end(ctx, completed);
-+	/* Commit SQ ring head once we've consumed and submitted all SQEs */
-+	io_commit_sqring(ctx);
-+	return ret;
++	return __create_io_thread(fn, arg, node, true);
 +}
 +
- int io_submit_sqes(struct io_ring_ctx *ctx, unsigned int nr)
- 	__must_hold(&ctx->uring_lock)
+ /*
+  *  Ok, this is the main fork-routine.
+  *
+diff --git a/kernel/freezer.c b/kernel/freezer.c
+index a76bf957f..79fd40ba0 100644
+--- a/kernel/freezer.c
++++ b/kernel/freezer.c
+@@ -109,7 +109,15 @@ static void fake_signal_wake_up(struct task_struct *p)
+ static int __set_task_frozen(struct task_struct *p, void *arg)
  {
- 	unsigned int entries;
- 	unsigned int left;
--	int ret;
-+	struct blk_plug plug;
-+#ifdef CONFIG_IO_URING_VTHREAD
-+	LIST_HEAD(vbatch);
-+#endif
+ 	unsigned int state = READ_ONCE(p->__state);
++	bool controlled = io_vthread_freezer_controlled(p);
  
- 	if (ctx->flags & IORING_SETUP_SQ_REWIND)
- 		entries = ctx->sq_entries;
-@@ -2026,13 +2159,18 @@ int io_submit_sqes(struct io_ring_ctx *ctx, unsigned int nr)
- 	if (unlikely(!entries))
++	/* Active IO drains first; an existing control stop is already quiescent. */
++	if (io_vthread_freezer_defer(p))
++		return 0;
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (p->io_vthread && READ_ONCE(p->io_vthread->carrier))
++		return 0;
++#endif
+ 	/*
+ 	 * Allow freezing the sched_delayed tasks; they will not execute until
+ 	 * ttwu() fixes them up, so it is safe to swap their state now, instead
+@@ -121,7 +129,8 @@ static int __set_task_frozen(struct task_struct *p, void *arg)
+ 	if (p != current && task_curr(p))
  		return 0;
  
--	ret = left = entries;
-+	left = entries;
+-	if (!(state & (TASK_FREEZABLE | __TASK_STOPPED | __TASK_TRACED)))
++	if (!(state & (TASK_FREEZABLE | __TASK_STOPPED | __TASK_TRACED)) &&
++	    !controlled)
+ 		return 0;
+ 
+ 	/*
+@@ -135,7 +144,7 @@ static int __set_task_frozen(struct task_struct *p, void *arg)
+ 	/*
+ 	 * It's dangerous to freeze with locks held; there be dragons there.
+ 	 */
+-	if (!(state & __TASK_FREEZABLE_UNSAFE))
++	if (!(state & __TASK_FREEZABLE_UNSAFE) && !controlled)
+ 		WARN_ON_ONCE(debug_locks && p->lockdep_depth);
+ #endif
+ 
+@@ -171,6 +180,11 @@ bool freeze_task(struct task_struct *p)
+ 		return false;
+ 	}
+ 
++	/* Do not interrupt an IO wait just to request a deferred freeze. */
++	if (io_vthread_freezer_defer(p)) {
++		spin_unlock_irqrestore(&freezer_lock, flags);
++		return true;
++	}
+ 	if (!(p->flags & PF_KTHREAD))
+ 		fake_signal_wake_up(p);
+ 	else
+@@ -203,8 +217,17 @@ static int __restore_freezer_state(struct task_struct *p, void *arg)
+ void __thaw_task(struct task_struct *p)
+ {
+ 	guard(spinlock_irqsave)(&freezer_lock);
 +#ifdef CONFIG_IO_URING_VTHREAD
-+	BUG_ON(current->io_vthread_batch);
-+	current->io_vthread_batch = &vbatch;
++	/* PM and a legacy cgroup may freeze the same parked V independently. */
++	if (p->io_vthread && freezing(p))
++		return;
 +#endif
- 	io_get_task_refs(left);
--	io_submit_state_start(&ctx->submit_state, left);
-+	io_submit_state_start(&ctx->submit_state, &plug, left);
- 
- 	do {
- 		const struct io_uring_sqe *sqe;
- 		struct io_kiocb *req;
-+		int ret;
- 
- 		if (unlikely(!io_alloc_req(ctx, &req)))
- 			break;
-@@ -2041,29 +2179,61 @@ int io_submit_sqes(struct io_ring_ctx *ctx, unsigned int nr)
- 			break;
- 		}
- 
-+		ret = io_submit_sqe(ctx, req, sqe, &left);
- 		/*
- 		 * Continue submitting even for sqe failure if the
- 		 * ring was setup with IORING_SETUP_SUBMIT_ALL
- 		 */
--		if (unlikely(io_submit_sqe(ctx, req, sqe, &left)) &&
--		    !(ctx->flags & IORING_SETUP_SUBMIT_ALL)) {
-+		if (unlikely(ret) && !(ctx->flags & IORING_SETUP_SUBMIT_ALL)) {
- 			left--;
- 			break;
- 		}
- 	} while (--left);
- 
--	if (unlikely(left)) {
--		ret -= left;
--		/* try again if it submitted nothing and can't allocate a req */
--		if (!ret && io_req_cache_empty(ctx))
--			ret = -EAGAIN;
--		current->io_uring->cached_refs += left;
--	}
+ 	if (frozen(p) && !task_call_func(p, __restore_freezer_state, NULL))
+ 		wake_up_state(p, TASK_FROZEN);
 +#ifdef CONFIG_IO_URING_VTHREAD
-+	{
-+		struct io_wq_work_list inline_completed = {};
-+		bool run_f = !list_empty(&vbatch);
-+		bool batch_cqe = run_f && entries - left > 1;
-+		int result;
-+
-+		current->io_vthread_batch = NULL;
-+		result = io_submit_sqes_end(ctx, entries, left,
-+					    batch_cqe ? &inline_completed :
-+							NULL);
-+		if (run_f) {
-+			LIST_HEAD(completed);
++	if (p->io_vthread)
++		io_vthread_control_wake();
++#endif
+ }
  
--	io_submit_state_end(ctx);
--	 /* Commit SQ ring head once we've consumed and submitted all SQEs */
--	io_commit_sqring(ctx);
--	return ret;
-+			/*
-+			 * Keep this submission's completions private while other callers
-+			 * can acquire uring_lock and use the ring's submit state.
-+			 */
-+			mutex_unlock(&ctx->uring_lock);
-+			io_vthread_batch(&vbatch, &completed, batch_cqe);
-+			mutex_lock(&ctx->uring_lock);
-+			if (batch_cqe) {
-+				if (!wq_list_empty(&inline_completed)) {
-+					struct io_wq_work_list *list =
-+						&ctx->submit_state.compl_reqs;
+ /*
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index b998ef6b8..e7fb1ef48 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -96,7 +96,9 @@
+ 
+ #include "../workqueue_internal.h"
+ #include "../../io_uring/io-wq.h"
++#include <linux/io_uring.h>
+ #include "../smpboot.h"
++#include <linux/io_vthread.h>
+ #include "../locking/mutex.h"
+ 
+ EXPORT_TRACEPOINT_SYMBOL_GPL(ipi_send_cpu);
+@@ -2475,9 +2477,8 @@ static void migrate_disable_switch(struct rq *rq, struct task_struct *p)
+ 		do_set_cpus_allowed(p, &ac);
+ }
+ 
+-void ___migrate_enable(void)
++static void migrate_enable_task(struct task_struct *p)
+ {
+-	struct task_struct *p = current;
+ 	struct affinity_context ac = {
+ 		.new_mask  = &p->cpus_mask,
+ 		.flags     = SCA_MIGRATE_ENABLE,
+@@ -2485,8 +2486,42 @@ void ___migrate_enable(void)
+ 
+ 	__set_cpus_allowed_ptr(p, &ac);
+ }
 +
-+					if (wq_list_empty(list)) {
-+						*list = inline_completed;
-+					} else {
-+						list->last->next =
-+							inline_completed.first;
-+						list->last =
-+							inline_completed.last;
-+					}
-+				}
-+				io_vthread_collect_cq(ctx, &completed);
-+				io_submit_flush_completions(ctx);
++void ___migrate_enable(void)
++{
++	migrate_enable_task(current);
++}
+ EXPORT_SYMBOL_GPL(___migrate_enable);
+ 
++#ifdef CONFIG_IO_URING_VTHREAD
++/*
++ * Only V's outermost migrate-disable takes a pin on the scheduling entity.
++ * Both this callback and its counterpart run with preemption disabled.
++ */
++void sched_io_vthread_migrate_disable(struct task_struct *f)
++{
++	struct task_struct *host = READ_ONCE(f->io_vthread->carrier);
++
++	if (!host->migration_disabled++)
++		this_rq_pinned()++;
++}
++
++void sched_io_vthread_migrate_enable(struct task_struct *f)
++{
++	struct task_struct *host = READ_ONCE(f->io_vthread->carrier);
++
++	if (host->migration_disabled > 1) {
++		host->migration_disabled--;
++		return;
++	}
++	if (host->cpus_ptr != &host->cpus_mask)
++		migrate_enable_task(host);
++	barrier();
++	host->migration_disabled = 0;
++	this_rq_pinned()--;
++}
++#endif
++
+ void migrate_disable(void)
+ {
+ 	__migrate_disable();
+@@ -2980,8 +3015,20 @@ static int affine_move_task(struct rq *rq, struct task_struct *p, struct rq_flag
+ 	 * holding proxy, (and potentially has been migrated outside its
+ 	 * current or previous affinity mask)
+ 	 */
++	bool proxy_donor = task_current_donor(rq, p) && !task_current(rq, p);
++	bool carrier_running = false;
++
++#ifdef CONFIG_IO_URING_VTHREAD
++	/*
++	 * A running carrier accounts for V's execution, even though its
++	 * own on_cpu is clear. The stopper must switch V out before moving
++	 * that entity, just as for a regular running task.
++	 */
++	carrier_running = proxy_donor &&
++			  READ_ONCE(p->io_vthread_target) == rq->curr;
++#endif
+ 	if (cpumask_test_cpu(task_cpu(p), &p->cpus_mask) ||
+-	    (task_current_donor(rq, p) && !task_current(rq, p))) {
++	    (proxy_donor && !carrier_running)) {
+ 		struct task_struct *push_task = NULL;
+ 
+ 		if ((flags & SCA_MIGRATE_ENABLE) &&
+@@ -3059,7 +3106,8 @@ static int affine_move_task(struct rq *rq, struct task_struct *p, struct rq_flag
+ 		return -EINVAL;
+ 	}
+ 
+-	if (task_on_cpu(rq, p) || READ_ONCE(p->__state) == TASK_WAKING) {
++	if (task_on_cpu(rq, p) || carrier_running ||
++	    READ_ONCE(p->__state) == TASK_WAKING) {
+ 		/*
+ 		 * MIGRATE_ENABLE gets here because 'p == current', but for
+ 		 * anything else we cannot do is_migration_disabled(), punt
+@@ -3356,7 +3404,16 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+ 	 * We should never call set_task_cpu() on a blocked task,
+ 	 * ttwu() will sort out the placement.
+ 	 */
+-	WARN_ON_ONCE(state != TASK_RUNNING && state != TASK_WAKING && !p->on_rq);
++#ifdef CONFIG_IO_URING_VTHREAD
++	/*
++	 * A borrowed virtual thread can be preempted after prepare_to_wait() but
++	 * before committing its sleep. It is off-rq by construction. Its
++	 * carrier owns placement; do not rewrite the wait state here.
++	 */
++	if (!READ_ONCE(p->io_vthread))
++#endif
++		WARN_ON_ONCE(state != TASK_RUNNING && state != TASK_WAKING &&
++			     !p->on_rq);
+ 
+ 	/*
+ 	 * Migrating fair class task must have p->on_rq = TASK_ON_RQ_MIGRATING,
+@@ -4266,6 +4323,14 @@ bool ttwu_state_match(struct task_struct *p, unsigned int state, int *success)
+  */
+ int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
+ {
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (unlikely(READ_ONCE(p->io_vthread))) {
++		int ret = io_vthread_wake(p, state);
++
++		if (ret >= 0)
++			return ret;
++	}
++#endif
+ 	guard(preempt)();
+ 	int cpu, success = 0;
+ 
+@@ -4310,6 +4375,11 @@ int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
+ 
+ 		if (!ttwu_state_match(p, state, &success))
+ 			break;
++#ifdef CONFIG_IO_URING_VTHREAD
++		if (unlikely(READ_ONCE(p->io_vthread_target)) &&
++		    io_vthread_defer_carrier_wake(p))
++			break;
++#endif
+ 
+ 		trace_sched_waking(p);
+ 
+@@ -4924,9 +4994,10 @@ void sched_cancel_fork(struct task_struct *p)
+ 
+ static void sched_mm_cid_fork(struct task_struct *t);
+ 
+-void sched_post_fork(struct task_struct *p)
++void sched_post_fork(struct task_struct *p, bool no_mm_cid)
+ {
+-	sched_mm_cid_fork(p);
++	if (!no_mm_cid)
++		sched_mm_cid_fork(p);
+ 	uclamp_post_fork(p);
+ 	scx_post_fork(p);
+ }
+@@ -5304,7 +5375,6 @@ prepare_task_switch(struct rq *rq, struct task_struct *prev,
+ 	__must_hold(__rq_lockp(rq))
+ {
+ 	kcov_prepare_switch(prev);
+-	sched_info_switch(rq, prev, next);
+ 	perf_event_task_sched_out(prev, next);
+ 	fire_sched_out_preempt_notifiers(prev, next);
+ 	kmap_local_sched_out();
+@@ -5373,6 +5443,7 @@ static struct rq *finish_task_switch(struct task_struct *prev)
+ 	finish_task(prev);
+ 	tick_nohz_task_switch();
+ 	finish_lock_switch(rq);
++	io_vthread_after_switch(prev);
+ 	finish_arch_post_lock_switch();
+ 	kcov_finish_switch(current);
+ 	/*
+@@ -5702,7 +5773,13 @@ unsigned long long task_sched_runtime(struct task_struct *p)
+ 	 * If we see ->on_cpu without ->on_rq, the task is leaving, and has
+ 	 * been accounted, so we're correct here as well.
+ 	 */
+-	if (!p->on_cpu || !task_on_rq_queued(p))
++	/* A virtual thread can leave an off-CPU carrier's runtime open. */
++	if ((!READ_ONCE(p->on_cpu)
++#ifdef CONFIG_IO_URING_VTHREAD
++	     && !READ_ONCE(p->io_vthread_target)
++#endif
++		     ) ||
++	    !task_on_rq_queued(p))
+ 		return p->se.sum_exec_runtime;
+ #endif
+ 
+@@ -6728,6 +6805,7 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ #define SM_NONE			0
+ #define SM_PREEMPT		1
+ #define SM_RTLOCK_WAIT		2
++#define SM_IO_VTHREAD_ENTER 3
+ 
+ /*
+  * Helper function for __schedule()
+@@ -7100,15 +7178,67 @@ find_proxy_task(struct rq *rq, struct task_struct *donor, struct rq_flags *rf)
+  *
+  * WARNING: must be called with preemption disabled!
+  */
++#ifdef CONFIG_IO_URING_VTHREAD
++
++static bool io_vthread_resched_pending(struct task_struct *p)
++{
++	return test_tsk_thread_flag(p, TIF_NEED_RESCHED) ||
++	       test_tsk_thread_flag(p, TIF_NEED_RESCHED_LAZY);
++}
++
++static bool io_vthread_can_defer_account(struct rq *rq,
++					 struct task_struct *host,
++					 struct task_struct *executor)
++{
++	/*
++	 * Fair time stays open on host. A periodic tick or an already armed
++	 * hrtick still advances EEVDF and can preempt the actual virtual thread.
++	 * Use the full path for configurations with other budget deadlines.
++	 */
++	if (IS_ENABLED(CONFIG_CFS_BANDWIDTH) ||
++	    tick_nohz_full_cpu(cpu_of(rq)) || sched_core_enabled(rq) ||
++	    scx_enabled() || rq->balance_callback)
++		return false;
++
++	return rq->donor == host && task_on_rq_queued(host) && host->se.on_rq &&
++	       !host->se.sched_delayed && !host->is_blocked &&
++	       host->sched_class == &fair_sched_class &&
++	       host->policy == SCHED_NORMAL &&
++	       executor->sched_class == &fair_sched_class &&
++	       executor->policy == SCHED_NORMAL && rq->cfs.curr == &host->se &&
++	       !rq->dl_server && !host->dl_server &&
++	       !io_vthread_resched_pending(host) &&
++	       !io_vthread_resched_pending(executor);
++}
++
++static void io_vthread_schedule_detach(struct io_vthread *f,
++				       struct task_struct *host,
++				       unsigned long state)
++{
++	if (state && state != TASK_DEAD)
++		WRITE_ONCE(f->sleeping, true);
++	io_vthread_psi_unbind(f->task);
++	host->in_iowait = f->carrier_iowait;
++	WRITE_ONCE(host->io_vthread_target, NULL);
++	WRITE_ONCE(f->carrier, NULL);
++}
++#endif
++
+ static void __sched notrace __schedule(int sched_mode)
+ {
+-	struct task_struct *prev, *next;
++	struct task_struct *prev, *next, *stats_prev, *stats_next;
++#ifdef CONFIG_IO_URING_VTHREAD
++	struct task_struct *io_vthread_direct = NULL;
++	struct io_vthread *f;
++	struct task_struct *host = NULL;
++#endif
+ 	/*
+ 	 * On PREEMPT_RT kernel, SM_RTLOCK_WAIT is noted
+ 	 * as a preemption by schedule_debug() and RCU.
+ 	 */
+ 	bool preempt = sched_mode > SM_NONE;
+ 	bool is_switch = false;
++	bool io_vthread_same_donor_return = false;
+ 	unsigned long *switch_count;
+ 	unsigned long prev_state;
+ 	struct rq_flags rf;
+@@ -7128,7 +7258,12 @@ static void __sched notrace __schedule(int sched_mode)
+ 
+ 	local_irq_disable();
+ 	rcu_note_context_switch(preempt);
+-	migrate_disable_switch(rq, prev);
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (unlikely(prev->io_vthread))
++		migrate_disable_switch(rq, rq->donor);
++	else
++#endif
++		migrate_disable_switch(rq, prev);
+ 
+ 	/*
+ 	 * Make sure that signal_pending_state()->signal_pending() below
+@@ -7152,11 +7287,7 @@ static void __sched notrace __schedule(int sched_mode)
+ 
+ 	hrtick_schedule_enter(rq);
+ 
+-	/* Promote REQ to ACT */
+-	rq->clock_update_flags <<= 1;
+-	update_rq_clock(rq);
+-	rq->clock_update_flags = RQCF_UPDATED;
+-
++	stats_prev = prev;
+ 	switch_count = &prev->nivcsw;
+ 
+ 	/* Task state changes only considers SM_PREEMPT as preemption */
+@@ -7167,6 +7298,96 @@ static void __sched notrace __schedule(int sched_mode)
+ 	 * that we form a control dependency vs deactivate_task() below.
+ 	 */
+ 	prev_state = READ_ONCE(prev->__state);
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (sched_mode == SM_IO_VTHREAD_ENTER && prev->io_vthread_target) {
++		io_vthread_psi_bind(prev->io_vthread_target);
++		prev->in_iowait |= prev->io_vthread_target->in_iowait;
++	}
++	f = prev->io_vthread;
++	if (f) {
++		host = READ_ONCE(f->carrier);
++		BUG_ON(!host || rq->donor != host ||
++		       host->io_vthread_target != prev);
++		stats_prev = host;
++		if (!preempt && prev_state &&
++		    signal_pending_state(prev_state, prev)) {
++			WRITE_ONCE(prev->__state, TASK_RUNNING);
++			prev_state = TASK_RUNNING;
++		}
++		if (!preempt &&
++		    (prev_state ||
++		     (f->worker && (READ_ONCE(f->rescue_next) ||
++				    (READ_ONCE(f->rescue_released) && !f->worker_only))))) {
++			if (prev_state)
++				switch_count = &prev->nvcsw;
++			/* Control stops must return to W to acknowledge its own state. */
++			if (f->worker && !is_migration_disabled(prev) &&
++			    ((prev_state & (__TASK_STOPPED | __TASK_TRACED | TASK_FROZEN)) ||
++			     ((prev_state & TASK_FREEZABLE) && cgroup_task_frozen(prev)))) {
++				WRITE_ONCE(f->control_yield, true);
++				io_vthread_direct = host;
++			}
++			if (prev_state == TASK_DEAD ||
++			    (!READ_ONCE(f->stopping) &&
++			     ((!f->worker && !is_migration_disabled(prev)) ||
++			      READ_ONCE(f->done) ||
++			      (f->worker && !is_migration_disabled(prev) &&
++			       (READ_ONCE(f->rescue_next) ||
++				(READ_ONCE(f->rescue_released) && !f->worker_only))))))
++				io_vthread_direct = host;
++			if (io_vthread_direct && prev_state != TASK_DEAD &&
++			    io_vthread_can_defer_account(rq, host, prev)) {
++				io_vthread_schedule_detach(f, host, prev_state);
++
++				next = host;
++				rq->next_class = host->sched_class;
++				goto io_vthread_executor;
 +			}
 +		}
-+		return result;
++	} else if (sched_mode == SM_IO_VTHREAD_ENTER && !prev_state &&
++		   prev->io_vthread_target &&
++		   io_vthread_can_defer_account(rq, prev,
++						prev->io_vthread_target)) {
++		next = prev;
++		rq->next_class = prev->sched_class;
++		goto io_vthread_executor;
++	}
++#endif
++
++	/* Promote REQ to ACT */
++	rq->clock_update_flags <<= 1;
++	update_rq_clock(rq);
++	rq->clock_update_flags = RQCF_UPDATED;
++
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (f) {
++		if (io_vthread_direct) {
++			io_vthread_schedule_detach(f, host, prev_state);
++		} else if (!preempt && prev_state) {
++			WRITE_ONCE(f->sleeping, true);
++			host->in_iowait = f->carrier_iowait || prev->in_iowait;
++			/* Publish host sleep before rechecking V, pairing with wake's MB. */
++			WRITE_ONCE(host->__state, prev_state);
++			/* Pair with io_vthread_wake before committing this sleep. */
++			smp_mb();
++			if (READ_ONCE(prev->__state) == TASK_RUNNING ||
++			    (f->worker && !f->rescue_parent &&
++			     signal_pending_state(prev_state, host))) {
++				if (f->worker && !f->rescue_parent &&
++				    test_tsk_thread_flag(host,
++							 TIF_NOTIFY_SIGNAL))
++					set_tsk_thread_flag(prev,
++							    TIF_NOTIFY_SIGNAL);
++				WRITE_ONCE(prev->__state, TASK_RUNNING);
++				WRITE_ONCE(host->__state, TASK_RUNNING);
++			} else {
++				/* EEVDF may delay dequeue. Wakeup must see this as blocked. */
++				host->is_blocked = 1;
++				block_task(rq, host, prev_state);
++			}
++		}
++	} else
++#endif
+ 	if (sched_mode == SM_IDLE) {
+ 		/* SCX must consult the BPF scheduler to tell if rq is empty */
+ 		if (!rq->nr_running && !scx_enabled()) {
+@@ -7188,7 +7409,56 @@ static void __sched notrace __schedule(int sched_mode)
+ 
+ pick_again:
+ 	assert_balance_callbacks_empty(rq);
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (io_vthread_direct || (sched_mode == SM_IO_VTHREAD_ENTER &&
++				  prev->io_vthread_target && !prev_state)) {
++		enum io_vthread_fair_retain_result retain =
++			IO_VTHREAD_FAIR_UNSUPPORTED;
++
++		next = io_vthread_direct ?: prev;
++		if (!io_vthread_direct && rq->donor == prev &&
++		    prev->sched_class == &fair_sched_class &&
++		    prev->policy == SCHED_NORMAL && !prev->is_blocked &&
++		    !rq->dl_server && !prev->dl_server) {
++			/*
++			 * The running fair entity and its slice stay in place. Its existing
++			 * tick still accounts for the time spent in the virtual thread.
++			 */
++			if (test_tsk_thread_flag(prev, TIF_NEED_RESCHED) ||
++			    test_tsk_thread_flag(prev, TIF_NEED_RESCHED_LAZY))
++				goto io_vthread_pick;
++			rq->next_class = prev->sched_class;
++			goto io_vthread_executor;
++		}
++		if (io_vthread_direct && prev_state != TASK_DEAD &&
++		    !READ_ONCE(prev->io_vthread->stopping)) {
++			retain = sched_io_vthread_retain_fair(rq, next);
++			if (retain == IO_VTHREAD_FAIR_RETAINED) {
++				rq->next_class = next->sched_class;
++				goto io_vthread_executor;
++			}
++		}
++		io_vthread_direct = NULL;
++		if (retain == IO_VTHREAD_FAIR_RESELECT)
++			goto io_vthread_pick;
++		put_prev_set_next_task(rq, rq->donor, next);
++	} else {
++io_vthread_pick:
++		next = pick_next_task(rq, &rf);
++		/*
++		 * A budget/reschedule check can pick the same carrier again. The fair
++		 * picker has already kept or installed its entity in that case.
++		 */
++		io_vthread_same_donor_return =
++			prev->io_vthread && next == rq->donor &&
++			!READ_ONCE(next->io_vthread_target) &&
++			next->sched_class == &fair_sched_class &&
++			next->policy == SCHED_NORMAL && !next->is_blocked &&
++			!rq->dl_server && !next->dl_server;
 +	}
 +#else
-+	return io_submit_sqes_end(ctx, entries, left, NULL);
+ 	next = pick_next_task(rq, &rf);
 +#endif
- }
- 
- static void io_rings_free(struct io_ring_ctx *ctx)
-@@ -2582,6 +2752,94 @@ struct file *io_uring_ctx_get_file(unsigned int fd, bool registered)
- 	return ERR_PTR(-EOPNOTSUPP);
- }
- 
-+static int io_iopoll_getevents(struct io_ring_ctx *ctx, u32 min_complete,
-+			       u32 flags, const void __user *argp, size_t argsz)
-+	__must_hold(&ctx->uring_lock)
-+{
-+	int ret;
-+
-+	ret = io_validate_ext_arg(ctx, flags, argp, argsz);
-+	if (likely(!ret))
-+		return io_iopoll_check(ctx, min_complete);
-+	return ret;
-+}
-+
-+static int io_wait_getevents(struct io_ring_ctx *ctx, u32 min_complete,
-+			     u32 flags, const void __user *argp, size_t argsz)
-+{
-+	struct ext_arg ext_arg = { .argsz = argsz };
-+	int ret;
-+
-+	ret = io_get_ext_arg(ctx, flags, argp, &ext_arg);
-+	if (likely(!ret))
-+		return io_cqring_wait(ctx, min_complete, flags, &ext_arg);
-+	return ret;
-+}
-+
-+static int io_getevents_ret(struct io_ring_ctx *ctx, int ret, int ret2)
-+{
-+	if (ret)
-+		return ret;
-+	/*
-+	 * EBADR indicates that one or more CQE were dropped. Once the user has
-+	 * been informed we can clear the bit as they are obviously ok with
-+	 * those drops.
-+	 */
-+	if (unlikely(ret2 == -EBADR))
-+		clear_bit(IO_CHECK_CQ_DROPPED_BIT, &ctx->check_cq);
-+	return ret2;
-+}
-+
-+static int io_uring_getevents(struct io_ring_ctx *ctx, int ret,
-+			      u32 min_complete, u32 flags,
-+			      const void __user *argp, size_t argsz)
-+{
-+	int ret2;
-+
-+	if (ctx->int_flags & IO_RING_F_SYSCALL_IOPOLL) {
-+		/*
-+		 * We disallow the app entering submit/complete with polling,
-+		 * but we still need to lock the ring to prevent racing with
-+		 * polled issue that got punted to a workqueue.
-+		 */
-+		mutex_lock(&ctx->uring_lock);
-+		ret2 = io_iopoll_getevents(ctx, min_complete, flags, argp,
-+					   argsz);
-+		mutex_unlock(&ctx->uring_lock);
-+	} else {
-+		ret2 = io_wait_getevents(ctx, min_complete, flags, argp, argsz);
-+	}
-+	return io_getevents_ret(ctx, ret, ret2);
-+}
-+
-+/* Finish an io_uring_enter() call that submitted and holds the uring_lock */
-+static int io_uring_enter_finish(struct io_ring_ctx *ctx, int ret,
-+				 u32 min_complete, u32 flags,
-+				 const void __user *argp, size_t argsz)
-+{
-+	int ret2;
-+
-+	if (!(flags & IORING_ENTER_GETEVENTS)) {
-+		mutex_unlock(&ctx->uring_lock);
-+		return ret;
-+	}
-+
-+	if (ctx->int_flags & IO_RING_F_SYSCALL_IOPOLL) {
-+		ret2 = io_iopoll_getevents(ctx, min_complete, flags, argp,
-+					   argsz);
-+		mutex_unlock(&ctx->uring_lock);
-+	} else {
-+		/*
-+		 * Ignore errors, we'll soon call io_cqring_wait() and it
-+		 * should handle ownership problems if any.
-+		 */
-+		if (ctx->flags & IORING_SETUP_DEFER_TASKRUN)
-+			(void)io_run_local_work_locked(ctx, min_complete);
-+		mutex_unlock(&ctx->uring_lock);
-+		ret2 = io_wait_getevents(ctx, min_complete, flags, argp, argsz);
-+	}
-+	return io_getevents_ret(ctx, ret, ret2);
-+}
- 
- SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
- 		u32, min_complete, u32, flags, const void __user *, argp,
-@@ -2639,57 +2897,14 @@ SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
- 			mutex_unlock(&ctx->uring_lock);
- 			goto out;
+ 	rq->next_class = next->sched_class;
+ 	if (sched_proxy_exec()) {
+ 		struct task_struct *prev_donor = rq->donor;
+@@ -7206,7 +7476,8 @@ static void __sched notrace __schedule(int sched_mode)
+ 				goto keep_resched;
+ 			}
  		}
--		if (flags & IORING_ENTER_GETEVENTS) {
--			if (ctx->int_flags & IO_RING_F_SYSCALL_IOPOLL)
--				goto iopoll_locked;
--			/*
--			 * Ignore errors, we'll soon call io_cqring_wait() and
--			 * it should handle ownership problems if any.
--			 */
--			if (ctx->flags & IORING_SETUP_DEFER_TASKRUN)
--				(void)io_run_local_work_locked(ctx, min_complete);
--		}
--		mutex_unlock(&ctx->uring_lock);
-+		ret = io_uring_enter_finish(ctx, ret, min_complete, flags, argp,
-+					    argsz);
-+		goto out;
+-		if (rq->donor == prev_donor && prev != next) {
++		if (rq->donor == prev_donor && prev != next &&
++		    !io_vthread_same_donor_return) {
+ 			struct task_struct *donor = rq->donor;
+ 			/*
+ 			 * When transitioning like:
+@@ -7227,6 +7498,31 @@ static void __sched notrace __schedule(int sched_mode)
+ 		rq_set_donor(rq, next);
  	}
  
--	if (flags & IORING_ENTER_GETEVENTS) {
--		int ret2;
--
--		if (ctx->int_flags & IO_RING_F_SYSCALL_IOPOLL) {
--			/*
--			 * We disallow the app entering submit/complete with
--			 * polling, but we still need to lock the ring to
--			 * prevent racing with polled issue that got punted to
--			 * a workqueue.
--			 */
--			mutex_lock(&ctx->uring_lock);
--iopoll_locked:
--			ret2 = io_validate_ext_arg(ctx, flags, argp, argsz);
--			if (likely(!ret2))
--				ret2 = io_iopoll_check(ctx, min_complete);
--			mutex_unlock(&ctx->uring_lock);
--		} else {
--			struct ext_arg ext_arg = { .argsz = argsz };
--
--			ret2 = io_get_ext_arg(ctx, flags, argp, &ext_arg);
--			if (likely(!ret2))
--				ret2 = io_cqring_wait(ctx, min_complete, flags,
--						      &ext_arg);
--		}
--
--		if (!ret) {
--			ret = ret2;
--
--			/*
--			 * EBADR indicates that one or more CQE were dropped.
--			 * Once the user has been informed we can clear the bit
--			 * as they are obviously ok with those drops.
--			 */
--			if (unlikely(ret2 == -EBADR))
--				clear_bit(IO_CHECK_CQ_DROPPED_BIT,
--					  &ctx->check_cq);
--		}
--	}
-+	if (flags & IORING_ENTER_GETEVENTS)
-+		ret = io_uring_getevents(ctx, ret, min_complete, flags, argp,
-+					 argsz);
- out:
- 	if (!(flags & IORING_ENTER_REGISTERED_RING))
- 		fput(file);
-diff --git a/io_uring/io_uring.h b/io_uring/io_uring.h
-index 896aab1ed..520a293b2 100644
---- a/io_uring/io_uring.h
-+++ b/io_uring/io_uring.h
-@@ -206,11 +206,13 @@ void __io_submit_flush_completions(struct io_ring_ctx *ctx);
++#ifdef CONFIG_IO_URING_VTHREAD
++io_vthread_executor:
++	if (READ_ONCE(next->io_vthread_target)) {
++		struct task_struct *f = READ_ONCE(next->io_vthread_target);
++
++		BUG_ON(!f->io_vthread || f->io_vthread->carrier != next);
++		if (f->io_vthread->worker && !f->io_vthread->rescue_parent &&
++		    test_tsk_thread_flag(next, TIF_NOTIFY_SIGNAL))
++			set_tsk_thread_flag(f, TIF_NOTIFY_SIGNAL);
++		/* A task may be preempted after setting sleep state but before schedule(). */
++		BUG_ON(f != prev && READ_ONCE(f->on_cpu));
++		if (READ_ONCE(f->io_vthread->sleeping)) {
++			/*
++			 * A carrier notification can legitimately cause a spurious wake.
++			 * Match ordinary scheduler semantics when returning from schedule().
++			 * Preserve a preempted, not-yet-committed prepare_to_wait state.
++			 */
++			WRITE_ONCE(f->__state, TASK_RUNNING);
++			WRITE_ONCE(f->io_vthread->sleeping, false);
++		}
++		BUG_ON(is_migration_disabled(f) && task_cpu(f) != cpu);
++		__set_task_cpu(f, cpu);
++		next = f;
++	}
++#endif
+ picked:
+ 	clear_tsk_need_resched(prev);
+ 	clear_preempt_need_resched();
+@@ -7266,9 +7562,24 @@ static void __sched notrace __schedule(int sched_mode)
+ 		 */
+ 		++*switch_count;
  
- struct io_wq_work *io_wq_free_work(struct io_wq_work *work);
- void io_wq_submit_work(struct io_wq_work *work);
-+void io_wq_issue_work(struct io_kiocb *req);
+-		psi_account_irqtime(rq, prev, next);
+-		psi_sched_switch(prev, next, !task_on_rq_queued(prev) ||
+-					     prev->se.sched_delayed);
++		/*
++		 * Runqueue wait/arrival statistics follow the real queued
++		 * entity on virtual-virtual thread transitions. A retained donor
++		 * never departs, and this path may have skipped the rq clock.
++		 */
++		stats_next = next;
++#ifdef CONFIG_IO_URING_VTHREAD
++		if (next->io_vthread)
++			stats_next = rq->donor;
++#endif
++		if (stats_prev != stats_next)
++			sched_info_switch(rq, stats_prev, stats_next);
++
++		psi_account_irqtime(rq, stats_prev, stats_next);
++		if (stats_prev != stats_next)
++			psi_sched_switch(stats_prev, stats_next,
++					 !task_on_rq_queued(stats_prev) ||
++					 stats_prev->se.sched_delayed);
  
- void io_free_req(struct io_kiocb *req);
- void io_queue_next(struct io_kiocb *req);
- void io_task_refs_refill(struct io_uring_task *tctx);
- bool __io_alloc_req_refill(struct io_ring_ctx *ctx);
-+int io_req_sqe_copy(struct io_kiocb *req, unsigned int issue_flags);
+ 		trace_sched_switch(preempt, prev, next, prev_state);
  
- void io_activate_pollwq(struct io_ring_ctx *ctx);
- void io_restriction_clone(struct io_restriction *dst, struct io_restriction *src);
-diff --git a/io_uring/opdef.c b/io_uring/opdef.c
-index cf3aa2242..fa07a2b94 100644
---- a/io_uring/opdef.c
-+++ b/io_uring/opdef.c
-@@ -69,6 +69,7 @@ const struct io_issue_def io_issue_defs[] = {
- 		.iopoll			= 1,
- 		.vectored		= 1,
- 		.async_size		= sizeof(struct io_async_rw),
-+		.blockable		= 1,
- 		.prep			= io_prep_readv,
- 		.issue			= io_read,
- 	},
-@@ -83,12 +84,14 @@ const struct io_issue_def io_issue_defs[] = {
- 		.iopoll			= 1,
- 		.vectored		= 1,
- 		.async_size		= sizeof(struct io_async_rw),
-+		.blockable		= 1,
- 		.prep			= io_prep_writev,
- 		.issue			= io_write,
- 	},
- 	[IORING_OP_FSYNC] = {
- 		.needs_file		= 1,
- 		.audit_skip		= 1,
-+		.blockable		= 1,
- 		.prep			= io_fsync_prep,
- 		.issue			= io_fsync,
- 	},
-@@ -101,6 +104,7 @@ const struct io_issue_def io_issue_defs[] = {
- 		.ioprio			= 1,
- 		.iopoll			= 1,
- 		.async_size		= sizeof(struct io_async_rw),
-+		.blockable		= 1,
- 		.prep			= io_prep_read_fixed,
- 		.issue			= io_read_fixed,
- 	},
-@@ -114,6 +118,7 @@ const struct io_issue_def io_issue_defs[] = {
- 		.ioprio			= 1,
- 		.iopoll			= 1,
- 		.async_size		= sizeof(struct io_async_rw),
-+		.blockable		= 1,
- 		.prep			= io_prep_write_fixed,
- 		.issue			= io_write_fixed,
- 	},
-@@ -132,6 +137,7 @@ const struct io_issue_def io_issue_defs[] = {
- 	[IORING_OP_SYNC_FILE_RANGE] = {
- 		.needs_file		= 1,
- 		.audit_skip		= 1,
-+		.blockable		= 1,
- 		.prep			= io_sfr_prep,
- 		.issue			= io_sync_file_range,
- 	},
-@@ -215,16 +221,19 @@ const struct io_issue_def io_issue_defs[] = {
- 	[IORING_OP_FALLOCATE] = {
- 		.needs_file		= 1,
- 		.hash_reg_file          = 1,
-+		.blockable		= 1,
- 		.prep			= io_fallocate_prep,
- 		.issue			= io_fallocate,
- 	},
- 	[IORING_OP_OPENAT] = {
- 		.filter_pdu_size	= sizeof_field(struct io_uring_bpf_ctx, open),
-+		.blockable		= 1,
- 		.prep			= io_openat_prep,
- 		.issue			= io_openat,
- 		.filter_populate	= io_openat_bpf_populate,
- 	},
- 	[IORING_OP_CLOSE] = {
-+		.blockable		= 1,
- 		.prep			= io_close_prep,
- 		.issue			= io_close,
- 	},
-@@ -236,6 +245,7 @@ const struct io_issue_def io_issue_defs[] = {
- 	},
- 	[IORING_OP_STATX] = {
- 		.audit_skip		= 1,
-+		.blockable		= 1,
- 		.prep			= io_statx_prep,
- 		.issue			= io_statx,
- 	},
-@@ -249,6 +259,7 @@ const struct io_issue_def io_issue_defs[] = {
- 		.ioprio			= 1,
- 		.iopoll			= 1,
- 		.async_size		= sizeof(struct io_async_rw),
-+		.blockable		= 1,
- 		.prep			= io_prep_read,
- 		.issue			= io_read,
- 	},
-@@ -262,17 +273,20 @@ const struct io_issue_def io_issue_defs[] = {
- 		.ioprio			= 1,
- 		.iopoll			= 1,
- 		.async_size		= sizeof(struct io_async_rw),
-+		.blockable		= 1,
- 		.prep			= io_prep_write,
- 		.issue			= io_write,
- 	},
- 	[IORING_OP_FADVISE] = {
- 		.needs_file		= 1,
- 		.audit_skip		= 1,
-+		.blockable		= 1,
- 		.prep			= io_fadvise_prep,
- 		.issue			= io_fadvise,
- 	},
- 	[IORING_OP_MADVISE] = {
- 		.audit_skip		= 1,
-+		.blockable		= 1,
- 		.prep			= io_madvise_prep,
- 		.issue			= io_madvise,
- 	},
-@@ -308,6 +322,7 @@ const struct io_issue_def io_issue_defs[] = {
- 	},
- 	[IORING_OP_OPENAT2] = {
- 		.filter_pdu_size	= sizeof_field(struct io_uring_bpf_ctx, open),
-+		.blockable		= 1,
- 		.prep			= io_openat2_prep,
- 		.issue			= io_openat2,
- 		.filter_populate	= io_openat_bpf_populate,
-@@ -327,6 +342,7 @@ const struct io_issue_def io_issue_defs[] = {
- 		.hash_reg_file		= 1,
- 		.unbound_nonreg_file	= 1,
- 		.audit_skip		= 1,
-+		.blockable		= 1,
- 		.prep			= io_splice_prep,
- 		.issue			= io_splice,
- 	},
-@@ -347,6 +363,7 @@ const struct io_issue_def io_issue_defs[] = {
- 		.hash_reg_file		= 1,
- 		.unbound_nonreg_file	= 1,
- 		.audit_skip		= 1,
-+		.blockable		= 1,
- 		.prep			= io_tee_prep,
- 		.issue			= io_tee,
- 	},
-@@ -360,22 +377,27 @@ const struct io_issue_def io_issue_defs[] = {
- #endif
- 	},
- 	[IORING_OP_RENAMEAT] = {
-+		.blockable		= 1,
- 		.prep			= io_renameat_prep,
- 		.issue			= io_renameat,
- 	},
- 	[IORING_OP_UNLINKAT] = {
-+		.blockable		= 1,
- 		.prep			= io_unlinkat_prep,
- 		.issue			= io_unlinkat,
- 	},
- 	[IORING_OP_MKDIRAT] = {
-+		.blockable		= 1,
- 		.prep			= io_mkdirat_prep,
- 		.issue			= io_mkdirat,
- 	},
- 	[IORING_OP_SYMLINKAT] = {
-+		.blockable		= 1,
- 		.prep			= io_symlinkat_prep,
- 		.issue			= io_symlinkat,
- 	},
- 	[IORING_OP_LINKAT] = {
-+		.blockable		= 1,
- 		.prep			= io_linkat_prep,
- 		.issue			= io_linkat,
- 	},
-@@ -387,19 +409,23 @@ const struct io_issue_def io_issue_defs[] = {
- 	},
- 	[IORING_OP_FSETXATTR] = {
- 		.needs_file = 1,
-+		.blockable		= 1,
- 		.prep			= io_fsetxattr_prep,
- 		.issue			= io_fsetxattr,
- 	},
- 	[IORING_OP_SETXATTR] = {
-+		.blockable		= 1,
- 		.prep			= io_setxattr_prep,
- 		.issue			= io_setxattr,
- 	},
- 	[IORING_OP_FGETXATTR] = {
- 		.needs_file = 1,
-+		.blockable		= 1,
- 		.prep			= io_fgetxattr_prep,
- 		.issue			= io_fgetxattr,
- 	},
- 	[IORING_OP_GETXATTR] = {
-+		.blockable		= 1,
- 		.prep			= io_getxattr_prep,
- 		.issue			= io_getxattr,
- 	},
-@@ -497,6 +523,7 @@ const struct io_issue_def io_issue_defs[] = {
- 	[IORING_OP_FTRUNCATE] = {
- 		.needs_file		= 1,
- 		.hash_reg_file		= 1,
-+		.blockable		= 1,
- 		.prep			= io_ftruncate_prep,
- 		.issue			= io_ftruncate,
- 	},
-@@ -553,6 +580,7 @@ const struct io_issue_def io_issue_defs[] = {
- 		.iopoll			= 1,
- 		.vectored		= 1,
- 		.async_size		= sizeof(struct io_async_rw),
-+		.blockable		= 1,
- 		.prep			= io_prep_readv_fixed,
- 		.issue			= io_read,
- 	},
-@@ -567,6 +595,7 @@ const struct io_issue_def io_issue_defs[] = {
- 		.iopoll			= 1,
- 		.vectored		= 1,
- 		.async_size		= sizeof(struct io_async_rw),
-+		.blockable		= 1,
- 		.prep			= io_prep_writev_fixed,
- 		.issue			= io_write,
- 	},
-diff --git a/io_uring/opdef.h b/io_uring/opdef.h
-index 667f981e6..c42ab222f 100644
---- a/io_uring/opdef.h
-+++ b/io_uring/opdef.h
-@@ -29,6 +29,8 @@ struct io_issue_def {
- 	unsigned		vectored : 1;
- 	/* set to 1 if this opcode uses 128b sqes in a mixed sq */
- 	unsigned		is_128 : 1;
-+	/* issue path is safe to run inline in blocking mode */
-+	unsigned blockable : 1;
+@@ -7299,6 +7610,15 @@ void __noreturn do_task_dead(void)
+ 		cpu_relax();
+ }
  
- 	/* size of async data needed, if any */
- 	unsigned short		async_size;
-diff --git a/io_uring/rw.c b/io_uring/rw.c
-index 95106dd1d..8788b5a0f 100644
---- a/io_uring/rw.c
-+++ b/io_uring/rw.c
-@@ -11,6 +11,7 @@
- #include <linux/nospec.h>
- #include <linux/io_uring/cmd.h>
- #include <linux/indirect_call_wrapper.h>
++#ifdef CONFIG_IO_URING_VTHREAD
++void sched_io_vthread_enter(void)
++{
++	lockdep_assert_preemption_disabled();
++	__schedule(SM_IO_VTHREAD_ENTER);
++}
++
++#endif
++
+ static inline void sched_submit_work(struct task_struct *tsk)
+ {
+ 	static DEFINE_WAIT_OVERRIDE_MAP(sched_map, LD_WAIT_CONFIG);
+@@ -7310,6 +7630,7 @@ static inline void sched_submit_work(struct task_struct *tsk)
+ 	 */
+ 	lock_map_acquire_try(&sched_map);
+ 
++	io_vthread_worker_sleep(tsk);
+ 	task_flags = tsk->flags;
+ 	/*
+ 	 * If a worker goes to sleep, notify and ask workqueue whether it
+@@ -7338,6 +7659,7 @@ static inline void sched_submit_work(struct task_struct *tsk)
+ 
+ static void sched_update_worker(struct task_struct *tsk)
+ {
++	io_vthread_worker_run(tsk);
+ 	if (tsk->flags & (PF_WQ_WORKER | PF_IO_WORKER)) {
+ 		if (tsk->flags & PF_WQ_WORKER)
+ 			wq_worker_running(tsk);
+@@ -7365,6 +7687,12 @@ asmlinkage __visible void __sched schedule(void)
+ 
+ 	if (!task_is_running(tsk))
+ 		sched_submit_work(tsk);
++#ifdef CONFIG_IO_URING_VTHREAD
++	else if (unlikely(tsk->io_vthread &&
++			  READ_ONCE(tsk->io_vthread->rescue_released) &&
++			  !is_migration_disabled(tsk)))
++		blk_flush_plug(tsk->plug, true);
++#endif
+ 	__schedule_loop(SM_NONE);
+ 	sched_update_worker(tsk);
+ }
+@@ -8513,6 +8841,11 @@ static void balance_push(struct rq *rq)
+ 	if (!cpu_dying(rq->cpu) || rq != this_rq())
+ 		return;
+ 
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (push_task->io_vthread)
++		push_task = rq->donor;
++#endif
++
+ 	/*
+ 	 * Both the cpu-hotplug and stop task are in this case and are
+ 	 * required to complete the hotplug process.
+diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
+index 06bddaa73..33992e7e2 100644
+--- a/kernel/sched/cputime.c
++++ b/kernel/sched/cputime.c
+@@ -6,6 +6,7 @@
+ #include <linux/sched/cputime.h>
+ #include <linux/tsacct_kern.h>
+ #include "sched.h"
 +#include <linux/io_vthread.h>
  
- #include <uapi/linux/io_uring.h>
+ #ifdef CONFIG_VIRT_CPU_ACCOUNTING_NATIVE
+  #include <asm/cputime.h>
+@@ -892,7 +893,10 @@ static void __vtime_account_kernel(struct task_struct *tsk,
  
-@@ -34,6 +35,13 @@ struct io_rw {
- 	rwf_t				flags;
+ void vtime_account_kernel(struct task_struct *tsk)
+ {
+-	struct vtime *vtime = &tsk->vtime;
++	struct vtime *vtime;
++
++	tsk = io_vthread_account_task(tsk);
++	vtime = &tsk->vtime;
+ 
+ 	if (!vtime_delta(vtime))
+ 		return;
+@@ -963,7 +967,13 @@ static void __vtime_account_idle(struct vtime *vtime)
+ 
+ void vtime_task_switch_generic(struct task_struct *prev)
+ {
+-	struct vtime *vtime = &prev->vtime;
++	struct task_struct *next = io_vthread_account_task(current);
++	struct vtime *vtime;
++
++	prev = io_vthread_account_task(prev);
++	if (prev == next)
++		return;
++	vtime = &prev->vtime;
+ 
+ 	write_seqcount_begin(&vtime->seqcount);
+ 	if (vtime->state == VTIME_IDLE)
+@@ -974,12 +984,12 @@ void vtime_task_switch_generic(struct task_struct *prev)
+ 	vtime->cpu = -1;
+ 	write_seqcount_end(&vtime->seqcount);
+ 
+-	vtime = &current->vtime;
++	vtime = &next->vtime;
+ 
+ 	write_seqcount_begin(&vtime->seqcount);
+-	if (is_idle_task(current))
++	if (is_idle_task(next))
+ 		vtime->state = VTIME_IDLE;
+-	else if (current->flags & PF_VCPU)
++	else if (next->flags & PF_VCPU)
+ 		vtime->state = VTIME_GUEST;
+ 	else
+ 		vtime->state = VTIME_SYS;
+@@ -1189,7 +1199,8 @@ u64 kcpustat_field(enum cpu_usage_stat usage, int cpu)
+ 			return cpustat[usage];
+ 		}
+ 
+-		err = kcpustat_field_vtime(cpustat, curr, usage, cpu, &val);
++		err = kcpustat_field_vtime(cpustat, io_vthread_account_task(curr),
++				    usage, cpu, &val);
+ 		rcu_read_unlock();
+ 
+ 		if (!err)
+@@ -1288,7 +1299,8 @@ void kcpustat_cpu_fetch(struct kernel_cpustat *dst, int cpu)
+ 			return;
+ 		}
+ 
+-		err = kcpustat_cpu_fetch_vtime(dst, src, curr, cpu);
++		err = kcpustat_cpu_fetch_vtime(dst, src,
++					   io_vthread_account_task(curr), cpu);
+ 		rcu_read_unlock();
+ 
+ 		if (!err)
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index ade1eceb3..4d1b0c649 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -1407,9 +1407,14 @@ static s64 update_se(struct rq *rq, struct sched_entity *se)
+ 		struct task_struct *donor = task_of(se);
+ 		struct task_struct *running = rq->curr;
+ 		/*
+-		 * If se is a task, we account the time against the running
+-		 * task, as w/ proxy-exec they may not be the same.
++		 * Ordinary proxy execution charges the actual runner. A
++		 * virtual thread runs on behalf of its carrier, which owns
++		 * the entire accounting interval across virtual thread switches.
+ 		 */
++#ifdef CONFIG_IO_URING_VTHREAD
++		if (running->io_vthread)
++			running = rq->donor;
++#endif
+ 		running->se.exec_start = now;
+ 		running->se.sum_exec_runtime += delta_exec;
+ 
+@@ -15303,6 +15308,63 @@ static void set_next_task_fair(struct rq *rq, struct task_struct *p, bool first)
+ 	sched_fair_update_stop_tick(rq, p);
+ }
+ 
++#ifdef CONFIG_IO_URING_VTHREAD
++/*
++ * Only the virtual thread changes: the fair donor remains continuously current.
++ * Do not synthesize a wait interval, put it into the tree, or renew its slice.
++ * This is deliberately separate from the RT/DL proxy balancing callbacks.
++ */
++enum io_vthread_fair_retain_result
++sched_io_vthread_retain_fair(struct rq *rq, struct task_struct *p)
++{
++	struct sched_entity *se = &p->se;
++	bool throttled = false;
++
++	lockdep_assert_rq_held(rq);
++	if (rq->donor != p || p->sched_class != &fair_sched_class ||
++	    p->policy != SCHED_NORMAL || p->is_blocked ||
++	    rq->curr->sched_class != &fair_sched_class ||
++	    rq->curr->policy != SCHED_NORMAL || !task_on_rq_queued(p) ||
++	    p->dl_server || rq->dl_server || rq->cfs.curr != &p->se)
++		return IO_VTHREAD_FAIR_UNSUPPORTED;
++
++	for_each_sched_entity(se) {
++		struct cfs_rq *cfs_rq = cfs_rq_of(se);
++
++		if (cfs_rq->h_curr != se || !se->on_rq ||
++		    cfs_rq_throttled(cfs_rq))
++			return IO_VTHREAD_FAIR_UNSUPPORTED;
++	}
++
++	/*
++	 * rq clock was updated by __schedule(). This also charges the
++	 * cgroup and fair-server budgets and advances EEVDF deadlines.
++	 */
++	update_curr_fair(rq);
++	se = &p->se;
++	for_each_sched_entity(se) {
++		struct cfs_rq *cfs_rq = cfs_rq_of(se);
++
++		update_load_avg(cfs_rq, se, UPDATE_TG);
++		throttled |= account_cfs_rq_runtime(cfs_rq, 0);
++	}
++	if (throttled)
++		task_throttle_setup_work(p);
++
++	/*
++	 * Accounting may have requested preemption. Never consume that request
++	 * by forcing the same donor through the direct-return branch.
++	 */
++	if (throttled || test_tsk_thread_flag(rq->curr, TIF_NEED_RESCHED) ||
++	    test_tsk_thread_flag(rq->curr, TIF_NEED_RESCHED_LAZY))
++		return IO_VTHREAD_FAIR_RESELECT;
++
++	update_misfit_status(p, rq);
++	sched_fair_update_stop_tick(rq, p);
++	return IO_VTHREAD_FAIR_RETAINED;
++}
++#endif
++
+ void init_cfs_rq(struct cfs_rq *cfs_rq)
+ {
+ 	cfs_rq->tasks_timeline = RB_ROOT_CACHED;
+diff --git a/kernel/sched/psi.c b/kernel/sched/psi.c
+index 4e1524106..019685451 100644
+--- a/kernel/sched/psi.c
++++ b/kernel/sched/psi.c
+@@ -140,6 +140,7 @@
+ #include <linux/workqueue.h>
+ #include <linux/psi.h>
+ #include "sched.h"
++#include <linux/io_vthread.h>
+ 
+ static int psi_bug __read_mostly;
+ 
+@@ -923,6 +924,43 @@ void psi_task_change(struct task_struct *task, int clear, int set)
+ 	psi_write_end(cpu);
+ }
+ 
++#ifdef CONFIG_IO_URING_VTHREAD
++static void psi_vthread_memstall(struct task_struct *host, bool stalled)
++{
++	int clear = 0, set = 0;
++
++	host->in_memstall = stalled;
++	if (stalled) {
++		set = TSK_MEMSTALL;
++		if (host->psi_flags & TSK_RUNNING)
++			set |= TSK_MEMSTALL_RUNNING;
++		set &= ~host->psi_flags;
++	} else {
++		clear = host->psi_flags & (TSK_MEMSTALL | TSK_MEMSTALL_RUNNING);
++	}
++	if (!static_branch_likely(&psi_disabled) && (clear || set))
++		psi_task_change(host, clear, set);
++}
++
++void io_vthread_psi_bind(struct task_struct *task)
++{
++	struct io_vthread *v = task->io_vthread;
++	struct task_struct *host = v->account_task;
++
++	psi_vthread_memstall(host, v->carrier_memstall || task->in_memstall);
++	host->in_iowait = v->carrier_iowait || task->in_iowait;
++}
++
++void io_vthread_psi_unbind(struct task_struct *task)
++{
++	struct io_vthread *v = task->io_vthread;
++	struct task_struct *host = v->account_task;
++
++	psi_vthread_memstall(host, v->carrier_memstall);
++	host->in_iowait = v->carrier_iowait;
++}
++#endif
++
+ void psi_task_switch(struct task_struct *prev, struct task_struct *next,
+ 		     bool sleep)
+ {
+@@ -1072,7 +1110,12 @@ void psi_memstall_enter(unsigned long *flags)
+ 	rq = this_rq_lock_irq(&rf);
+ 
+ 	current->in_memstall = 1;
+-	psi_task_change(current, 0, TSK_MEMSTALL | TSK_MEMSTALL_RUNNING);
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (current->io_vthread)
++		io_vthread_psi_bind(current);
++	else
++#endif
++		psi_task_change(current, 0, TSK_MEMSTALL | TSK_MEMSTALL_RUNNING);
+ 
+ 	rq_unlock_irq(rq, &rf);
+ }
+@@ -1102,7 +1145,12 @@ void psi_memstall_leave(unsigned long *flags)
+ 	rq = this_rq_lock_irq(&rf);
+ 
+ 	current->in_memstall = 0;
+-	psi_task_change(current, TSK_MEMSTALL | TSK_MEMSTALL_RUNNING, 0);
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (current->io_vthread)
++		io_vthread_psi_bind(current);
++	else
++#endif
++		psi_task_change(current, TSK_MEMSTALL | TSK_MEMSTALL_RUNNING, 0);
+ 
+ 	rq_unlock_irq(rq, &rf);
+ }
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index e656c7059..1a5d886e9 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -2773,6 +2773,16 @@ struct sched_class {
+ #endif
  };
  
-+bool io_rw_is_nowait(struct io_kiocb *req)
-+{
-+	struct io_rw *rw = io_kiocb_to_cmd(req, struct io_rw);
++#ifdef CONFIG_IO_URING_VTHREAD
++enum io_vthread_fair_retain_result {
++	IO_VTHREAD_FAIR_UNSUPPORTED,
++	IO_VTHREAD_FAIR_RETAINED,
++	IO_VTHREAD_FAIR_RESELECT,
++};
++enum io_vthread_fair_retain_result
++sched_io_vthread_retain_fair(struct rq *rq, struct task_struct *p);
++#endif
 +
-+	return rw->flags & RWF_NOWAIT;
-+}
-+
- static bool io_file_supports_nowait(struct io_kiocb *req, __poll_t mask)
+ static inline void put_prev_task(struct rq *rq, struct task_struct *prev)
  {
- 	/* If FMODE_NOWAIT is set for a file, we're golden */
-@@ -489,8 +497,9 @@ static bool io_rw_should_reissue(struct io_kiocb *req)
+ 	WARN_ON_ONCE(rq->donor != prev);
+diff --git a/kernel/sched/stats.h b/kernel/sched/stats.h
+index ebe0a7765..a3d2cde4d 100644
+--- a/kernel/sched/stats.h
++++ b/kernel/sched/stats.h
+@@ -2,6 +2,8 @@
+ #ifndef _KERNEL_STATS_H
+ #define _KERNEL_STATS_H
  
- 	if (!S_ISBLK(mode) && !S_ISREG(mode))
- 		return false;
--	if ((req->flags & REQ_F_NOWAIT) || (io_wq_current_is_worker() &&
--	    !(req->flags & REQ_F_IOPOLL)))
-+	if ((req->flags & REQ_F_NOWAIT) ||
-+	    ((io_wq_current_is_worker() || io_vthread_current_is_issuer()) &&
-+	     !(req->flags & REQ_F_IOPOLL)))
- 		return false;
- 	/*
- 	 * If ref is dying, we might be running poll reap from the exit work.
-diff --git a/io_uring/rw.h b/io_uring/rw.h
-index 1179506f9..056c87a75 100644
---- a/io_uring/rw.h
-+++ b/io_uring/rw.h
-@@ -51,3 +51,5 @@ void io_req_rw_complete(struct io_tw_req tw_req, io_tw_token_t tw);
- int io_read_mshot_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
- int io_read_mshot(struct io_kiocb *req, unsigned int issue_flags);
- void io_rw_cache_free(const void *entry);
-+
-+bool io_rw_is_nowait(struct io_kiocb *req);
-diff --git a/io_uring/tctx.c b/io_uring/tctx.c
-index 466b7300e..3c91a8218 100644
---- a/io_uring/tctx.c
-+++ b/io_uring/tctx.c
-@@ -11,6 +11,7 @@
- 
- #include "io_uring.h"
- #include "tctx.h"
 +#include <linux/io_vthread.h>
- #include "bpf_filter.h"
++
+ #ifdef CONFIG_SCHEDSTATS
  
- static struct io_wq *io_init_wq_offload(struct io_ring_ctx *ctx,
-@@ -250,6 +251,7 @@ __cold void io_uring_clean_tctx(struct io_uring_task *tctx)
- 		io_uring_del_tctx_node(index);
- 		cond_resched();
+ extern struct static_key_false sched_schedstats;
+@@ -134,6 +136,11 @@ static inline void psi_enqueue(struct task_struct *p, int flags)
+ 	/* psi_sched_switch() will handle the flags */
+ 	if (task_on_cpu(task_rq(p), p))
+ 		return;
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (task_rq(p)->curr->io_vthread &&
++	    io_vthread_account_task(task_rq(p)->curr) == p)
++		return;
++#endif
+ 
+ 	if (p->se.sched_delayed) {
+ 		/* CPU migration of "sleeping" task */
+diff --git a/kernel/signal.c b/kernel/signal.c
+index a5e15bf09..79619d251 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -45,6 +45,7 @@
+ #include <linux/compiler.h>
+ #include <linux/posix-timers.h>
+ #include <linux/cgroup.h>
++#include <linux/io_vthread.h>
+ #include <linux/audit.h>
+ #include <linux/sysctl.h>
+ #include <uapi/linux/pidfd.h>
+@@ -158,7 +159,8 @@ static bool recalc_sigpending_tsk(struct task_struct *t)
+ 
+ void recalc_sigpending(void)
+ {
+-	if (!recalc_sigpending_tsk(current) && !freezing(current)) {
++	if (!recalc_sigpending_tsk(current) &&
++	    (!freezing(current) || io_vthread_freezer_defer(current))) {
+ 		if (unlikely(test_thread_flag(TIF_SIGPENDING)))
+ 			clear_thread_flag(TIF_SIGPENDING);
  	}
-+	io_vthread_pool_exit(current);
- 	if (wq) {
- 		/*
- 		 * Must be after io_uring_del_tctx_node() (removes nodes under
-diff --git a/io_uring/vthread.c b/io_uring/vthread.c
-new file mode 100644
-index 000000000..23040ae9c
---- /dev/null
-+++ b/io_uring/vthread.c
-@@ -0,0 +1,880 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Kernel virtual thread with a stable task and stack. */
-+#include <linux/io_vthread.h>
-+#include <linux/blkdev.h>
-+#include <linux/cred.h>
-+#include <linux/freezer.h>
-+#include <linux/cgroup.h>
-+#include <linux/delay.h>
-+#include <linux/sched/task_stack.h>
-+#include <linux/sched/mm.h>
-+#include <linux/init.h>
-+#include <linux/io_uring_types.h>
-+#include <linux/io_uring.h>
-+#include <linux/sched/task.h>
-+#include <linux/sched/signal.h>
-+#include <linux/slab.h>
-+#include <linux/rwsem.h>
-+#include <linux/sysctl.h>
-+#include <linux/task_work.h>
-+#include <linux/sched/wake_q.h>
-+#include <linux/wait_bit.h>
-+#include <linux/hashtable.h>
-+#include <asm/io_vthread.h>
-+#include "io_uring.h"
-+#include "io-wq.h"
-+#include "opdef.h"
-+#include "refs.h"
-+#include "rw.h"
-+#include "tctx.h"
-+#include "tw.h"
-+
-+/*
-+ * All pool-list access is in process context: its single owner gets
-+ * entries; workers return completed entries. IRQ/NMI
-+ * wake paths touch task pi_lock and V state, never this pool lock.
-+ */
-+struct io_vthread_pool {
-+	spinlock_t lock;
-+	struct list_head all, available;
-+	struct task_struct *owner;
-+	struct rcu_head rcu;
-+	unsigned int nr;
-+};
-+static DECLARE_WAIT_QUEUE_HEAD(control_wait);
-+
-+void io_vthread_control_wake(void)
-+{
-+	wake_up_all(&control_wait);
-+}
-+
-+static int pool_limit = 32;
-+static int max_limit = 4096;
-+
-+enum io_vthread_exec_flag {
-+	IO_VTHREAD_QUEUED,
-+	IO_VTHREAD_RESCUING,
-+	IO_VTHREAD_FULL_WORK,
-+};
-+
-+static void reader_notify(struct io_vthread *v, struct wake_q_head *wake_q)
-+{
-+}
-+
-+/*
-+ * The owner's pi_lock protects both registration and eligibility changes.
-+ * An observer retains the task while its list node can be linked here.
-+ */
-+static void rescue_notify_waiters(struct io_vthread *v, void *lock,
-+				  struct wake_q_head *wake_q)
-+{
-+}
-+
-+/*
-+ * Native dequeue and rescue claim can happen in either order. Once dequeued,
-+ * only that caller may resume the request after the rescuer releases it.
-+ */
-+void io_vthread_work_queued(struct io_kiocb *req, struct wake_q_head *wake_q)
-+{
-+	struct io_vthread *v = req->io_vthread;
-+	unsigned long flags;
-+
-+	BUG_ON(!v || READ_ONCE(v->exec_flags));
-+	raw_spin_lock_irqsave(&v->task->pi_lock, flags);
-+	/* Publish the initialized continuation before a rescuer claims it. */
-+	smp_store_release(&v->exec_flags, BIT(IO_VTHREAD_QUEUED));
-+	rescue_notify_waiters(v, NULL, wake_q);
-+	raw_spin_unlock_irqrestore(&v->task->pi_lock, flags);
-+	reader_notify(v, wake_q);
-+}
-+
-+void io_vthread_work_dequeued(struct io_kiocb *req)
-+{
-+	struct io_vthread *v = req->io_vthread;
-+
-+	BUG_ON(!v || !test_and_clear_bit(IO_VTHREAD_QUEUED, &v->exec_flags));
-+}
-+
-+static void retire_rescue_watchers(struct io_vthread *v)
-+{
-+	struct io_vthread *waiter, *next;
-+	unsigned long flags;
-+
-+	raw_spin_lock_irqsave(&v->task->pi_lock, flags);
-+	list_for_each_entry_safe(waiter, next, &v->rescue_waiters, rescue_watch)
-+		list_del_init(&waiter->rescue_watch);
-+	WRITE_ONCE(v->task->io_vthread, NULL);
-+	raw_spin_unlock_irqrestore(&v->task->pi_lock, flags);
-+}
-+
-+int io_vthread_wake(struct task_struct *p, unsigned int state)
-+{
-+	struct io_vthread *v;
-+	struct task_struct *host = NULL;
-+	unsigned long flags;
-+	int success = 0;
-+
-+	rcu_read_lock();
-+	raw_spin_lock_irqsave(&p->pi_lock, flags);
-+	v = READ_ONCE(p->io_vthread);
-+	if (!v)
-+		success = -1; /* The virtual thread retired; use native ttwu. */
-+	if (v && !(READ_ONCE(p->__state) & state) &&
-+	    (READ_ONCE(p->saved_state) & state)) {
-+		/* Retain the event without executing before __thaw_task(). */
-+		p->saved_state = TASK_RUNNING;
-+		success = 1;
-+	}
-+	if (v && (READ_ONCE(p->__state) & state)) {
-+		WRITE_ONCE(p->__state, TASK_RUNNING);
-+		/* Pair with the carrier sleep-state publication and recheck. */
-+		smp_mb();
-+		success = 1;
-+
-+		rcu_read_lock();
-+		host = READ_ONCE(v->carrier);
-+		if (host && !refcount_inc_not_zero(&host->usage))
-+			host = NULL;
-+		rcu_read_unlock();
-+	}
-+	raw_spin_unlock_irqrestore(&p->pi_lock, flags);
-+	if (host) {
-+		/*
-+		 * The carrier's on_cpu is zero while V executes. Do not enqueue it
-+		 * on another CPU until V has physically switched away.
-+		 */
-+		atomic_set(&v->wake_pending, 1);
-+		/* Publish the wake before testing switch completion. */
-+		smp_mb();
-+		/* Acquire the completed context switch before waking the carrier. */
-+		if (!smp_load_acquire(&p->on_cpu) &&
-+		    atomic_xchg(&v->wake_pending, 0))
-+			wake_up_process(host);
-+		put_task_struct(host);
-+	}
-+	rcu_read_unlock();
-+	return success;
-+}
-+/* Called with the carrier pi_lock held, after native state matching. */
-+bool io_vthread_defer_carrier_wake(struct task_struct *host)
-+{
-+	struct task_struct *task;
-+	struct io_vthread *v;
-+	bool deferred = false;
-+
-+	rcu_read_lock();
-+	task = READ_ONCE(host->io_vthread_target);
-+	v = task ? READ_ONCE(task->io_vthread) : NULL;
-+	if (v) {
-+		/* Includes carrier-directed signals/task_work, not only V-directed wakes. */
-+		atomic_set(&v->wake_pending, 1);
-+		/* Pair with the post-switch wake_pending exchange. */
-+		smp_mb();
-+		/* A running V must finish switching before its carrier is queued. */
-+		if (smp_load_acquire(&task->on_cpu))
-+			deferred = true;
-+		else
-+			atomic_xchg(&v->wake_pending, 0);
-+	}
-+	rcu_read_unlock();
-+	return deferred;
-+}
-+
-+void io_vthread_after_switch(struct task_struct *p)
-+{
-+	struct io_vthread *v;
-+	struct task_struct *host;
-+
-+	if (!READ_ONCE(p->io_vthread))
-+		return;
-+	rcu_read_lock();
-+	v = READ_ONCE(p->io_vthread);
-+	/* Pair with wake_pending publication before the on_cpu recheck. */
-+	smp_mb();
-+	if (v && atomic_xchg(&v->wake_pending, 0)) {
-+		host = READ_ONCE(v->carrier);
-+		if (host && refcount_inc_not_zero(&host->usage)) {
-+			wake_up_process(host);
-+			put_task_struct(host);
-+		}
-+	}
-+	rcu_read_unlock();
-+}
-+
-+void io_vthread_worker_sleep(struct task_struct *t)
-+{
-+	struct io_vthread *v = t->io_vthread;
-+
-+	if (v && v->worker && !READ_ONCE(v->done) &&
-+	    !READ_ONCE(v->rescue_next) &&
-+	    !(READ_ONCE(v->rescue_released) &&
-+	      !v->worker_only && !READ_ONCE(t->migration_disabled))) {
-+		io_wq_worker_sleeping(READ_ONCE(v->carrier));
-+	}
-+}
-+void io_vthread_worker_run(struct task_struct *t)
-+{
-+	struct io_vthread *v = t->io_vthread;
-+
-+	if (v && v->worker && READ_ONCE(v->carrier))
-+		io_wq_worker_running(READ_ONCE(v->carrier));
-+}
-+
-+void io_vthread_prepare_exit(void)
-+{
-+	if (!current->io_vthread_pool)
-+		return;
-+	if (current->io_uring)
-+		io_uring_task_cancel();
-+	else
-+		io_vthread_pool_exit(current);
-+}
-+
-+/* Drain before de_thread() or the core barrier waits for sibling tasks. */
-+void io_vthread_prepare_exec(void)
-+{
-+	io_vthread_prepare_exit();
-+}
-+
-+bool io_vthread_current_is_worker(void)
-+{
-+	struct io_vthread *v;
-+	struct task_struct *host;
-+
-+	if (!in_task())
+@@ -912,6 +914,7 @@ static bool prepare_signal(int sig, struct task_struct *p, bool force)
+ 			signal->group_stop_count = 0;
+ 			signal->group_exit_code = 0;
+ 		}
++		io_vthread_control_wake();
+ 	}
+ 
+ 	return !sig_ignored(p, sig, force);
+@@ -927,6 +930,10 @@ static bool prepare_signal(int sig, struct task_struct *p, bool force)
+  */
+ static inline bool wants_signal(int sig, struct task_struct *p)
+ {
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (sig == SIGSTOP && p->io_vthread && p->io_vthread->control_parked)
 +		return false;
-+	v = current->io_vthread;
-+	if (!v || !v->worker)
-+		return false;
-+	host = READ_ONCE(v->carrier);
-+	return host && (host->flags & PF_IO_WORKER) && host->worker_private;
++#endif
+ 	if (sigismember(&p->blocked, sig))
+ 		return false;
+ 
+@@ -1167,6 +1174,12 @@ int send_signal_locked(int sig, struct kernel_siginfo *info,
+ 	/* Should SIGKILL or SIGSTOP be received by a pid namespace init? */
+ 	bool force = false;
+ 
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (sig == SIGSTOP && type == PIDTYPE_PID && t->io_vthread) {
++		t = t->group_leader;
++		type = PIDTYPE_TGID;
++	}
++#endif
+ 	if (info == SEND_SIG_NOINFO) {
+ 		/* Force if sent from an ancestor pid namespace */
+ 		force = !task_pid_nr_ns(current, task_active_pid_ns(t));
+@@ -2529,6 +2542,114 @@ int ptrace_notify(int exit_code, unsigned long message)
+ 	return signr;
+ }
+ 
++#ifdef CONFIG_IO_URING_VTHREAD
++static bool vthread_cgroup_pending(struct task_struct *task)
++{
++#ifdef CONFIG_CGROUPS
++	bool pending;
++
++	rcu_read_lock();
++	pending = test_bit(CGRP_FREEZE, &task_dfl_cgroup(task)->flags);
++	rcu_read_unlock();
++	return pending;
++#else
++	return false;
++#endif
 +}
 +
-+/* Keep cancellation on the request's identity even during cross-pool rescue. */
-+bool io_vthread_cancel_work(struct io_kiocb *req)
++void io_vthread_control_park(struct task_struct *task)
 +{
-+	struct io_vthread *v;
-+	struct task_struct *task = NULL;
++	struct io_vthread *v = task->io_vthread;
 +	unsigned long flags;
 +	bool notify = false;
 +
-+	rcu_read_lock();
-+	v = READ_ONCE(req->io_vthread);
-+	if (v && refcount_inc_not_zero(&v->task->usage)) {
-+		task = v->task;
-+		raw_spin_lock_irqsave(&task->pi_lock, flags);
-+		/* Match the request incarnation while vset_req() excludes reuse. */
-+		if (v->req == req && READ_ONCE(req->io_vthread) == v) {
-+			set_tsk_thread_flag(task, TIF_NOTIFY_SIGNAL);
-+			notify = true;
++	if (lock_task_sighand(task, &flags)) {
++		WRITE_ONCE(v->control_parked, true);
++		if (task->jobctl & JOBCTL_STOP_PENDING) {
++			notify = task_participate_group_stop(task);
++			task->jobctl |= JOBCTL_STOPPED;
 +		}
-+		raw_spin_unlock_irqrestore(&task->pi_lock, flags);
++		unlock_task_sighand(task, &flags);
 +	}
-+	rcu_read_unlock();
-+	if (task) {
-+		if (notify && !wake_up_state(task, TASK_INTERRUPTIBLE))
-+			kick_process(task);
-+		put_task_struct(task);
-+	}
-+	return task != NULL;
-+}
++#ifdef CONFIG_CGROUPS
++	if (vthread_cgroup_pending(task) || cgroup_task_frozen(task)) {
++		unsigned long cgflags;
 +
-+/* The native completion reference stays with the deferred reissue. */
-+bool io_vthread_defer_reissue(struct io_kiocb *req)
-+{
-+	struct io_vthread *v;
-+	struct task_struct *task = NULL;
-+	unsigned long flags;
-+	bool deferred = false;
-+
-+	rcu_read_lock();
-+	v = READ_ONCE(req->io_vthread);
-+	if (v && refcount_inc_not_zero(&v->task->usage)) {
-+		task = v->task;
-+		raw_spin_lock_irqsave(&task->pi_lock, flags);
-+		if (v->req == req && READ_ONCE(req->io_vthread) == v) {
-+			v->reissue_pending = true;
-+			deferred = true;
++		spin_lock_irqsave(&css_set_lock, cgflags);
++		if (lock_task_sighand(task, &flags)) {
++			io_vthread_cgroup_set_frozen(
++				task, v->control_parked &&
++					      io_vthread_cgroup_freezing(task));
++			unlock_task_sighand(task, &flags);
 +		}
-+		raw_spin_unlock_irqrestore(&task->pi_lock, flags);
++		spin_unlock_irqrestore(&css_set_lock, cgflags);
 +	}
-+	rcu_read_unlock();
-+	if (task)
-+		put_task_struct(task);
-+	return deferred;
-+}
-+
-+/* Serialize detachment with task_work arriving before the issue stack returns. */
-+static bool vfinish_req(struct io_vthread *v, struct io_kiocb *req)
-+{
-+	unsigned long flags;
-+	bool reissue;
-+
-+	raw_spin_lock_irqsave(&v->task->pi_lock, flags);
-+	BUG_ON(v->req != req || READ_ONCE(req->io_vthread) != v);
-+	WRITE_ONCE(req->io_vthread, NULL);
-+	WRITE_ONCE(v->req, NULL);
-+	reissue = v->reissue_pending;
-+	v->reissue_pending = false;
-+	raw_spin_unlock_irqrestore(&v->task->pi_lock, flags);
-+	return reissue;
-+}
-+
-+static void vreissue(struct io_kiocb *req)
-+{
-+	/* Re-enter native completion handling on the request's submitting task. */
-+	req->io_task_work.func = io_req_task_complete;
-+	io_req_task_work_add(req);
-+}
-+
-+static void vset_req(struct io_vthread *v, struct io_kiocb *req)
-+{
-+	unsigned long flags;
-+
-+	raw_spin_lock_irqsave(&v->task->pi_lock, flags);
-+	if (req)
-+		clear_tsk_thread_flag(v->task, TIF_NOTIFY_SIGNAL);
-+	WRITE_ONCE(v->req, req);
-+	raw_spin_unlock_irqrestore(&v->task->pi_lock, flags);
-+}
-+
-+static int vthread_main(void *arg)
-+{
-+	struct io_vthread *v = arg;
-+	char comm[TASK_COMM_LEN] = "iou-vthread";
-+
-+	set_task_comm(current, comm);
-+	for (;;) {
-+		struct io_kiocb *req;
-+		unsigned long flags;
-+
-+		if (READ_ONCE(v->stopping))
-+			do_exit(0);
-+
-+		BUG_ON(!v->carrier || v->done);
-+		if (!v->req) {
-+			BUG_ON(v->worker || list_empty(&v->pending));
-+			req = list_first_entry(&v->pending, struct io_kiocb,
-+					       vthread_node);
-+			list_del_init(&req->vthread_node);
-+			io_req_set_refcount(req);
-+			req_ref_get(req);
-+			WRITE_ONCE(req->io_vthread, v);
-+			/* This S-side request has not been published to io-wq. */
-+			clear_tsk_thread_flag(current, TIF_NOTIFY_SIGNAL);
-+			WRITE_ONCE(v->req, req);
-+		}
-+		req = v->req;
-+		v->defer_cqe = false;
-+		if (signal_pending(current)) {
-+			struct ksignal ksig;
-+
-+			if (get_signal(&ksig)) {
-+				io_req_task_queue_fail(req, -ECANCELED);
-+				goto issue_done;
-+			}
-+		}
-+		if (test_bit(IO_VTHREAD_FULL_WORK, &v->exec_flags))
-+			io_wq_issue_work(req);
-+		else
-+			io_vthread_run_req(req);
-+issue_done:
-+		if (task_work_pending(current)) {
-+			/*
-+			 * Task work may sleep after the opcode has completed. Publish this
-+			 * request before it can become the active continuation on a worker.
-+			 */
-+			if (v->defer_cqe) {
-+				v->defer_cqe = false;
-+				io_vthread_post_cqe(req);
-+			}
-+			task_work_run();
-+		}
-+		clear_tsk_thread_flag(current, TIF_NOTIFY_SIGNAL);
-+		WARN_ON_ONCE(current->journal_info || current->plug);
-+
-+		if (!READ_ONCE(v->worker)) {
-+			/*
-+			 * Keep the execution pin until S drains this list. Releasing the last
-+			 * reference here could sleep between requests without a resumable req.
-+			 */
-+			if (vfinish_req(v, req)) {
-+				vreissue(req);
-+				if (req_ref_put_and_test_atomic(req))
-+					io_free_req(req);
-+			} else if (v->defer_cqe)
-+				list_add_tail(&req->vthread_node,
-+					      &v->cq_completed);
-+			else
-+				list_add_tail(&req->vthread_node,
-+					      &v->completed);
-+			if (!list_empty(&v->pending))
-+				continue;
-+		} else {
-+			/* S reclaims the remainder before it publishes this continuation. */
-+			BUG_ON(!list_empty(&v->pending) ||
-+			       !list_empty(&v->completed) ||
-+			       !list_empty(&v->cq_completed) || v->defer_cqe);
-+		}
-+		v->worker_only = false;
-+		WARN_ON_ONCE(!list_empty(&v->readers) || !list_empty(&v->write_reserves));
-+		WRITE_ONCE(v->done, true);
-+		/* Pair with the owner's task_call_func() freezer inspection. */
-+		raw_spin_lock_irqsave(&v->pool->owner->pi_lock, flags);
-+		WRITE_ONCE(v->freezer_idle, true);
-+		raw_spin_unlock_irqrestore(&v->pool->owner->pi_lock, flags);
-+		/* Creation retries and other publisher task_work must drain first. */
-+		if (freezing(v->pool->owner))
-+			freeze_task(v->pool->owner);
-+		set_current_state(TASK_UNINTERRUPTIBLE | TASK_FREEZABLE);
-+		schedule();
-+	}
-+}
-+
-+static struct io_vthread *vget(void)
-+{
-+	struct io_vthread_pool *p = current->io_vthread_pool;
-+	struct io_vthread *v;
-+
-+	if (!p) {
-+		p = kzalloc_obj(*p);
-+		if (!p)
-+			return NULL;
-+		spin_lock_init(&p->lock);
-+		INIT_LIST_HEAD(&p->all);
-+		INIT_LIST_HEAD(&p->available);
-+		p->owner = current;
-+		smp_store_release(&current->io_vthread_pool, p);
-+	}
-+	spin_lock(&p->lock);
-+	list_for_each_entry(v, &p->available, idle_node) {
-+		if (!v->busy && v->task->mm == current->mm &&
-+		    v->task->files == current->files &&
-+		    v->task->fs == current->fs &&
-+		    v->task->nsproxy == current->nsproxy) {
-+			list_del_init(&v->idle_node);
-+			v->busy = true;
-+			spin_unlock(&p->lock);
-+			return v;
-+		}
-+	}
-+	if (p->nr >= READ_ONCE(pool_limit)) {
-+		spin_unlock(&p->lock);
-+		return NULL;
-+	}
-+	spin_unlock(&p->lock);
-+	v = kzalloc_obj(*v);
-+	if (!v)
-+		return NULL;
-+	INIT_LIST_HEAD(&v->idle_node);
-+	INIT_LIST_HEAD(&v->pending);
-+	INIT_LIST_HEAD(&v->completed);
-+	INIT_LIST_HEAD(&v->cq_completed);
-+	INIT_LIST_HEAD(&v->rescue_waiters);
-+	INIT_LIST_HEAD(&v->rescue_watch);
-+	INIT_LIST_HEAD(&v->readers);
-+	INIT_LIST_HEAD(&v->write_reserves);
-+	INIT_HLIST_NODE(&v->reader_wait_node);
-+	v->pool = p;
-+	v->busy = true;
-+	v->done = true;
-+	v->freezer_idle = true;
-+	v->task = create_io_vthread(vthread_main, v, NUMA_NO_NODE);
-+	if (IS_ERR(v->task)) {
-+		kfree(v);
-+		return NULL;
-+	}
-+	/* A fresh virtual thread has no task_work from its submitter. */
-+	clear_tsk_thread_flag(v->task, TIF_NOTIFY_SIGNAL);
-+	get_task_struct(v->task);
-+	v->task->io_vthread = v;
-+	io_vthread_control_park(v->task);
-+	/* No wake_up_new_task: V never owns an independently runnable entity. */
-+	spin_lock(&p->lock);
-+	p->nr++;
-+	list_add_tail_rcu(&v->node, &p->all);
-+	spin_unlock(&p->lock);
-+
-+	return v;
-+}
-+
-+static void vput(struct io_vthread *v)
-+{
-+	BUG_ON(v->carrier || READ_ONCE(v->task->on_cpu));
-+	BUG_ON(v->reissue_pending || !list_empty(&v->readers) ||
-+	       !list_empty(&v->write_reserves));
-+	BUG_ON(READ_ONCE(v->exec_flags) || v->rescue_next || v->rescue_parent ||
-+	       v->rescue_lock || v->rescue_released || v->rescue_watched);
-+	BUG_ON(!list_empty(&v->pending) || !list_empty(&v->completed) ||
-+	       !list_empty(&v->cq_completed));
-+	vset_req(v, NULL);
-+	spin_lock(&v->pool->lock);
-+	BUG_ON(!list_empty(&v->idle_node));
-+	v->busy = false;
-+	list_add(&v->idle_node, &v->pool->available);
-+	spin_unlock(&v->pool->lock);
-+}
-+
-+static bool vbind(struct io_vthread *v, bool worker)
-+{
-+	struct task_struct *host = current;
-+
-+	BUG_ON(host->io_vthread_target || host->io_vthread || v->carrier);
-+	BUG_ON(READ_ONCE(v->task->on_cpu));
-+	for (;;) {
-+		struct ksignal ksig;
-+		DEFINE_WAIT(wait);
-+
-+		/* The carrier acknowledges its own stop before re-entering V. */
-+		if (worker && (host->flags & PF_IO_WORKER) &&
-+		    signal_pending(host) && !fatal_signal_pending(host))
-+			get_signal(&ksig);
-+		prepare_to_wait(&control_wait, &wait, TASK_INTERRUPTIBLE);
-+		if (io_vthread_control_resume(v->task)) {
-+			finish_wait(&control_wait, &wait);
-+			break;
-+		}
-+		if (!worker || (v->rescue_parent && fatal_signal_pending(host))) {
-+			finish_wait(&control_wait, &wait);
-+			return false;
-+		}
-+		schedule_timeout(HZ / 10);
-+		finish_wait(&control_wait, &wait);
-+	}
-+	/*
-+	 * Once published, a normal scheduler entry can select V for this
-+	 * carrier. Reach the explicit switch before allowing preemption.
-+	 */
-+	lockdep_assert_irqs_enabled();
-+	preempt_disable();
-+	raw_spin_lock_irq(&v->task->pi_lock);
-+	v->worker = worker;
-+	if (!worker)
-+		io_vthread_init_user_access(v->task);
-+#ifdef CONFIG_PSI
-+	v->carrier_memstall = host->in_memstall;
 +#endif
-+	v->carrier_iowait = host->in_iowait;
-+	WRITE_ONCE(v->account_task, host);
-+	WRITE_ONCE(v->carrier, host);
-+	WRITE_ONCE(host->io_vthread_target, v->task);
-+	/* A worker binding an event-blocked V sleeps without running its stack. */
-+	if (worker && (v->worker_only || smp_load_acquire(&v->waiting_lock)) &&
-+	    READ_ONCE(v->task->__state) != TASK_RUNNING) {
-+		/*
-+		 * Lock wait loops tolerate a spurious wake; their next check can now
-+		 * run the existing bounded rescue protocol with worker == true.
-+		 */
-+		WRITE_ONCE(v->task->__state, TASK_RUNNING);
++	/* An idle V has no carrier that could execute try_to_freeze(). */
++	raw_spin_lock_irqsave(&task->pi_lock, flags);
++	if (READ_ONCE(v->freezer_idle) && !frozen(task))
++		WRITE_ONCE(task->__state, TASK_UNINTERRUPTIBLE | TASK_FREEZABLE);
++	raw_spin_unlock_irqrestore(&task->pi_lock, flags);
++	if (freezing(task))
++		freeze_task(task);
++	if (notify) {
++		read_lock(&tasklist_lock);
++		do_notify_parent_cldstop(task, false, CLD_STOPPED);
++		read_unlock(&tasklist_lock);
 +	}
-+	if (READ_ONCE(v->task->__state) != TASK_RUNNING) {
-+		unsigned int state = READ_ONCE(v->task->__state);
++}
 +
-+		WRITE_ONCE(host->__state, state);
-+		/* Pair with io_vthread_wake before committing the carrier sleep. */
-+		smp_mb();
-+		if (READ_ONCE(v->task->__state) == TASK_RUNNING ||
-+		    (worker && !v->rescue_parent &&
-+		     signal_pending_state(state, host))) {
-+			if (worker && !v->rescue_parent &&
-+			    test_tsk_thread_flag(host, TIF_NOTIFY_SIGNAL))
-+				set_tsk_thread_flag(v->task, TIF_NOTIFY_SIGNAL);
-+			WRITE_ONCE(v->task->__state, TASK_RUNNING);
-+			WRITE_ONCE(host->__state, TASK_RUNNING);
++bool io_vthread_control_resume(struct task_struct *task)
++{
++	struct io_vthread *v = task->io_vthread;
++	unsigned long flags, cgflags __maybe_unused;
++	bool ready = false, cg_locked __maybe_unused;
++
++retry:
++	cg_locked = false;
++#ifdef CONFIG_CGROUPS
++	if (cgroup_task_frozen(task) ||
++	    (READ_ONCE(task->jobctl) & JOBCTL_TRAP_FREEZE)) {
++		spin_lock_irqsave(&css_set_lock, cgflags);
++		cg_locked = true;
++	}
++#endif
++	if (lock_task_sighand(task, &flags)) {
++		bool blocked;
++
++#ifdef CONFIG_CGROUPS
++		if (!cg_locked &&
++		    (task->frozen || (task->jobctl & JOBCTL_TRAP_FREEZE))) {
++			unlock_task_sighand(task, &flags);
++			goto retry;
 +		}
-+	}
-+	/*
-+	 * The immediate scheduler entry disables IRQs again. Keep them off
-+	 * across this boundary; finish_task_switch restores them on the
-+	 * selected stack. Worker accounting here is non-sleeping, as in the
-+	 * scheduler's ordinary worker-sleep hook.
-+	 */
-+	raw_spin_unlock(&v->task->pi_lock);
-+	if (worker && READ_ONCE(host->__state) != TASK_RUNNING)
-+		io_wq_worker_sleeping(host);
-+
-+	sched_io_vthread_enter();
-+	lockdep_assert_irqs_enabled();
-+	BUG_ON(current != host || host->io_vthread_target || v->carrier);
-+	WRITE_ONCE(v->account_task, NULL);
-+	preempt_enable();
-+	if (!(READ_ONCE(v->task->flags) & PF_EXITING))
-+		io_vthread_control_park(v->task);
-+	return true;
-+}
-+
-+/*
-+ * W keeps its one native work item. A temporarily borrowed V stays on
-+ * that V's native queue (or is reserved by its normal dequeuer).
-+ */
-+static void run_worker_stack(struct io_vthread *v)
-+{
-+	WRITE_ONCE(current->io_vthread_drain, v);
-+	while (!READ_ONCE(v->done)) {
-+		vbind(v, true);
-+		WRITE_ONCE(v->control_yield, false);
-+	}
-+	WRITE_ONCE(current->io_vthread_drain, NULL);
-+}
-+
-+static bool __io_vthread_stage(struct io_kiocb *req, unsigned int flags,
-+			       bool retry)
-+{
-+	struct io_ring_ctx *ctx = req->ctx;
-+	const struct io_issue_def *def = &io_issue_defs[req->opcode];
-+
-+	if (!current->io_vthread_batch || !(flags & IO_URING_F_INLINE) ||
-+	    !def->blockable || current->io_vthread)
-+		return false;
-+	if (ctx->flags & (IORING_SETUP_SQPOLL | IORING_SETUP_IOPOLL |
-+			  IORING_SETUP_SQ_REWIND | IORING_SETUP_DEFER_TASKRUN))
-+		return false;
-+	if (req->flags &
-+	    (REQ_F_NOWAIT | REQ_F_FAIL | REQ_F_LINK | REQ_F_HARDLINK |
-+	     REQ_F_LINK_TIMEOUT | REQ_F_ARM_LTIMEOUT | REQ_F_IO_DRAIN))
-+		return false;
-+	if (ctx->int_flags & IO_RING_F_DRAIN_ACTIVE)
-+		return false;
-+	if (req->opcode != IORING_OP_SPLICE && io_file_can_poll(req))
-+		return false;
-+	/* Before a forced-async issue, REQ_F_NOWAIT may not be initialized. */
-+	if ((def->pollin || def->pollout) && io_rw_is_nowait(req))
-+		return false;
-+	if ((def->pollin || def->pollout) && req->file &&
-+	    req->file->f_mode & FMODE_NOWAIT) {
-+		/*
-+		 * Preserve the native NOWAIT fast path. Only an existing io-wq
-+		 * fallback or a forced-async regular-file request may enter V.
-+		 */
-+		if (!def->pollout || (req->file->f_flags & O_DIRECT) ||
-+		    !S_ISREG(file_inode(req->file)->i_mode) ||
-+		    (!retry && !(req->flags & REQ_F_FORCE_ASYNC)))
-+			return false;
-+	}
-+	if (!current->mm || current->journal_info || current->reclaim_state ||
-+	    current->bio_list || current->nameidata ||
-+	    (current->flags &
-+	     (PF_MEMALLOC | PF_MEMALLOC_NOFS | PF_MEMALLOC_NOIO)))
-+		return false;
-+	if (io_req_sqe_copy(req, IO_URING_F_INLINE))
-+		return false;
-+	if (!(req->flags & REQ_F_CREDS)) {
-+		req->creds = get_current_cred();
-+		req->flags |= REQ_F_CREDS;
-+	}
-+	list_add_tail(&req->vthread_node, current->io_vthread_batch);
-+	return true;
-+}
-+
-+bool io_vthread_stage(struct io_kiocb *req, unsigned int flags)
-+{
-+	return __io_vthread_stage(req, flags, false);
-+}
-+
-+bool io_vthread_stage_retry(struct io_kiocb *req, unsigned int flags)
-+{
-+	const struct io_issue_def *def = &io_issue_defs[req->opcode];
-+
-+	if (!req->file || !S_ISREG(file_inode(req->file)->i_mode) ||
-+	    !def->pollout || (req->file->f_flags & O_DIRECT))
-+		return false;
-+	return __io_vthread_stage(req, flags, true);
-+}
-+
-+/* Called only after V has physically returned to S. */
-+static void vdrain_completed(struct list_head *completed)
-+{
-+	while (!list_empty(completed)) {
-+		struct io_kiocb *req = list_first_entry(
-+			completed, struct io_kiocb, vthread_node);
-+		list_del_init(&req->vthread_node);
-+
-+		if (req_ref_put_and_test_atomic(req))
-+			io_free_req(req);
-+	}
-+}
-+
-+void io_vthread_batch(struct list_head *batch, struct list_head *cq_completed,
-+		      bool batch_cqe)
-+{
-+	while (!list_empty(batch)) {
-+		LIST_HEAD(completed);
-+		struct io_vthread *v = vget();
-+
-+		if (!v) {
-+			struct io_kiocb *req = list_first_entry(
-+				batch, struct io_kiocb, vthread_node);
-+			list_del_init(&req->vthread_node);
-+
-+			io_queue_iowq(req);
-+			continue;
++#endif
++		blocked = (task->jobctl &
++			   (JOBCTL_STOP_PENDING | JOBCTL_STOPPED)) ||
++			  task->signal->group_stop_count ||
++			  (task->signal->flags & SIGNAL_STOP_STOPPED);
++#ifdef CONFIG_CGROUPS
++		if (cg_locked && io_vthread_cgroup_freezing(task))
++			blocked = true;
++#endif
++		ready = (v->stopping || fatal_signal_pending(task) || !blocked) &&
++			io_vthread_freezer_claim(task);
++		if (ready) {
++#ifdef CONFIG_CGROUPS
++			if (cg_locked)
++				io_vthread_cgroup_set_frozen(task, false);
++#endif
 +		}
-+		BUG_ON(v->req || !list_empty(&v->pending) ||
-+		       !list_empty(&v->completed) ||
-+		       !list_empty(&v->cq_completed));
-+		/* No pointer to S's stack/list head may survive into a worker. */
-+		list_splice_init(batch, &v->pending);
-+		WRITE_ONCE(v->waiting_lock, NULL);
-+		v->done = false;
-+		v->sleeping = false;
-+		atomic_set(&v->wake_pending, 0);
-+
-+		v->batch_cqe = batch_cqe;
-+		if (!vbind(v, false)) {
-+			struct io_kiocb *req, *next;
-+
-+			list_splice_init(&v->pending, batch);
-+			v->done = true;
-+			vput(v);
-+			list_for_each_entry_safe(req, next, batch, vthread_node) {
-+				list_del_init(&req->vthread_node);
-+				io_queue_iowq(req);
-+			}
-+			break;
-+		}
-+
-+		/*
-+		 * Only the active request goes to io-wq. S keeps all unstarted work.
-+		 * This must precede enqueue: a W may bind immediately after enqueue.
-+		 */
-+		list_splice_init(&v->pending, batch);
-+		list_splice_init(&v->completed, &completed);
-+		list_splice_tail_init(&v->cq_completed, cq_completed);
-+		if (READ_ONCE(v->done)) {
-+			BUG_ON(v->req);
-+			vput(v);
-+		} else {
-+			struct io_kiocb *req = v->req;
-+
-+			BUG_ON(!req || req->io_vthread != v);
-+
-+			io_queue_iowq(req);
-+		}
-+		/*
-+		 * Last-reference cleanup may sleep. Publish the active continuation
-+		 * first, and never access V after enqueue: W may already have freed it.
-+		 */
-+		vdrain_completed(&completed);
++		unlock_task_sighand(task, &flags);
 +	}
++#ifdef CONFIG_CGROUPS
++	if (cg_locked)
++		spin_unlock_irqrestore(&css_set_lock, cgflags);
++#endif
++	return ready;
 +}
++#endif
 +
-+bool io_vthread_worker(struct io_kiocb *req)
-+{
-+	struct io_vthread *v = req->io_vthread;
-+	bool full = false, reissue;
-+
-+	if (!v) {
-+		/*
-+		 * Each ordinary W has its own one-at-a-time V reserve, separate from
-+		 * S's bounded pool. Use precisely the native issue body, including poll and cancellation.
-+		 */
-+		if (current->io_vthread || !(current->flags & PF_IO_WORKER) ||
-+		    !current->worker_private ||
-+		    !io_issue_defs[req->opcode].blockable ||
-+		    req->ctx->flags &
-+			    (IORING_SETUP_SQPOLL | IORING_SETUP_IOPOLL |
-+			     IORING_SETUP_DEFER_TASKRUN))
-+			return false;
-+		v = vget();
-+		if (!v) {
-+			io_req_task_queue_fail(req, -ENOMEM);
-+			return true;
-+		}
-+		BUG_ON(v->req || v->exec_flags);
-+		req_ref_get(
-+			req); /* execution pin, in addition to native work/CQE refs */
-+		WRITE_ONCE(req->io_vthread, v);
-+		vset_req(v, req);
-+		io_vthread_init_user_access(v->task);
-+		v->done = false;
-+		v->sleeping = false;
-+		v->batch_cqe = false;
-+		WRITE_ONCE(v->waiting_lock, NULL);
-+		atomic_set(&v->wake_pending, 0);
-+		set_bit(IO_VTHREAD_FULL_WORK, &v->exec_flags);
-+
-+		full = true;
-+	}
-+	BUG_ON(v->req != req);
-+	if (test_bit_acquire(IO_VTHREAD_RESCUING, &v->exec_flags)) {
-+		wait_on_bit(&v->exec_flags, IO_VTHREAD_RESCUING,
-+			    TASK_UNINTERRUPTIBLE);
-+	}
-+	BUG_ON(test_bit(IO_VTHREAD_QUEUED, &v->exec_flags));
-+	/*
-+	 * Fatal worker-allocation failure: finish on the cancellation caller's
-+	 * share. Correctness takes priority over an early S return in this case.
-+	 */
-+	run_worker_stack(v);
-+	BUG_ON(!READ_ONCE(v->done));
-+	if (full)
-+		clear_bit(IO_VTHREAD_FULL_WORK, &v->exec_flags);
-+	reissue = vfinish_req(v, req);
-+	vput(v);
-+	if (reissue)
-+		vreissue(req);
-+	/* Drop the execution pin; native free_work drops its own work reference. */
-+	if (req_ref_put_and_test_atomic(req))
-+		io_free_req(req);
-+	return true;
-+}
-+
-+static void vfree_rcu(struct rcu_head *rcu)
-+{
-+	struct io_vthread *v = container_of(rcu, struct io_vthread, rcu);
-+
-+	put_task_struct(v->task);
-+	kfree(v);
-+}
-+
-+void io_vthread_pool_exit(struct task_struct *owner)
-+{
-+	struct io_vthread_pool *p = owner->io_vthread_pool;
-+	struct io_vthread *v, *tmp;
-+
-+	if (!p)
-+		return;
-+	BUG_ON(owner != current);
-+	list_for_each_entry_safe(v, tmp, &p->all, node) {
-+		/* io_uring's cancellation/drain must have completed active requests. */
-+		while (READ_ONCE(v->busy)) {
-+			if (task_work_pending(current))
-+				task_work_run();
-+			schedule_timeout_uninterruptible(1);
-+		}
-+		v->stopping = true;
-+		v->done = true;
-+
-+		vbind(v, false);
-+
-+		BUG_ON(READ_ONCE(v->task->__state) != TASK_DEAD);
-+		spin_lock(&p->lock);
-+		list_del_rcu(&v->node);
-+		if (!list_empty(&v->idle_node))
-+			list_del_init(&v->idle_node);
-+		spin_unlock(&p->lock);
-+		retire_rescue_watchers(v);
-+		call_rcu(&v->rcu, vfree_rcu);
-+	}
-+	WRITE_ONCE(owner->io_vthread_pool, NULL);
-+	kfree_rcu(p, rcu);
-+}
-+
-+static const struct ctl_table vthread_sysctls[] = {
-+	{
-+		.procname = "io_uring_vthread_pool_limit",
-+		.data = &pool_limit,
-+		.maxlen = sizeof(int),
-+		.mode = 0644,
-+		.proc_handler = proc_dointvec_minmax,
-+		.extra1 = SYSCTL_ONE,
-+		.extra2 = &max_limit,
-+	},
-+};
-+
-+static int __init io_vthread_init(void)
-+{
-+	register_sysctl("kernel", vthread_sysctls);
-+	return 0;
-+}
-+subsys_initcall(io_vthread_init);
-diff --git a/kernel/exit.c b/kernel/exit.c
-index 97686af89..6848ddee1 100644
---- a/kernel/exit.c
-+++ b/kernel/exit.c
-@@ -63,6 +63,7 @@
- #include <linux/rcuwait.h>
- #include <linux/compat.h>
- #include <linux/io_uring.h>
+ /**
+  * do_signal_stop - handle group stop for SIGSTOP and other stop signals
+  * @signr: signr causing group stop if initiating
+@@ -2602,6 +2723,13 @@ static bool do_signal_stop(int signr)
+ 			if (!task_is_stopped(t) &&
+ 			    task_set_jobctl_pending(t, signr | gstop)) {
+ 				sig->group_stop_count++;
++#ifdef CONFIG_IO_URING_VTHREAD
++				if (t->io_vthread && t->io_vthread->control_parked) {
++					task_participate_group_stop(t);
++					t->jobctl |= JOBCTL_STOPPED;
++					continue;
++				}
++#endif
+ 				if (likely(!(t->ptrace & PT_SEIZED)))
+ 					signal_wake_up(t, 0);
+ 				else
+diff --git a/kernel/time/posix-cpu-timers.c b/kernel/time/posix-cpu-timers.c
+index d73d31c79..c706a070b 100644
+--- a/kernel/time/posix-cpu-timers.c
++++ b/kernel/time/posix-cpu-timers.c
+@@ -1461,10 +1461,8 @@ static void handle_posix_cpu_timers(struct task_struct *tsk)
+  * already updated our counts.  We need to check if any timers fire now.
+  * Interrupts are disabled.
+  */
+-void run_posix_cpu_timers(void)
++void run_posix_cpu_timers(struct task_struct *tsk)
+ {
+-	struct task_struct *tsk = current;
+-
+ 	lockdep_assert_irqs_disabled();
+ 
+ 	/*
+diff --git a/kernel/time/timer.c b/kernel/time/timer.c
+index ae9abf146..c9208566c 100644
+--- a/kernel/time/timer.c
++++ b/kernel/time/timer.c
+@@ -31,6 +31,7 @@
+ #include <linux/time.h>
+ #include <linux/jiffies.h>
+ #include <linux/posix-timers.h>
 +#include <linux/io_vthread.h>
- #include <linux/kprobes.h>
- #include <linux/rethook.h>
- #include <linux/sysfs.h>
-@@ -921,6 +922,11 @@ static void synchronize_group_exit(struct task_struct *tsk, long code)
- 	core_state = signal->core_state;
- 	spin_unlock_irq(&sighand->siglock);
+ #include <linux/cpu.h>
+ #include <linux/syscalls.h>
+ #include <linux/delay.h>
+@@ -2469,6 +2470,10 @@ void update_process_times(int user_tick)
+ {
+ 	struct task_struct *p = current;
  
 +#ifdef CONFIG_IO_URING_VTHREAD
-+	/* Virtual threads are drained by their pool owner and are not core waiters. */
-+	if (READ_ONCE(tsk->io_vthread))
-+		core_state = NULL;
++	if (p->io_vthread)
++		p = READ_ONCE(p->io_vthread->carrier);
 +#endif
- 	if (unlikely(core_state))
- 		coredump_task_exit(tsk, core_state);
+ 	/* Note: this timer irq context must be accounted for as well. */
+ 	account_process_tick(p, user_tick);
+ 	run_local_timers();
+@@ -2479,7 +2484,7 @@ void update_process_times(int user_tick)
+ #endif
+ 	sched_tick();
+ 	if (IS_ENABLED(CONFIG_POSIX_TIMERS))
+-		run_posix_cpu_timers();
++		run_posix_cpu_timers(p);
  }
-@@ -941,6 +947,7 @@ void __noreturn do_exit(long code)
- 	kcov_task_exit(tsk);
- 	kmsan_task_exit(tsk);
  
-+	io_vthread_prepare_exit();
- 	synchronize_group_exit(tsk, code);
- 	ptrace_event(PTRACE_EVENT_EXIT, code);
- 	user_events_exit(tsk);
+ #ifdef CONFIG_HOTPLUG_CPU
 -- 
 2.43.0
 
