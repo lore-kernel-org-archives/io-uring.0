@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048134;
-	b=DdU4XBjHijlrDEBVw8ycdwd+GWtmVkNXzTbJ9nQ/4BaaqmHOQDIE+5U3oDQyqvwOBhwL
-	 Tg4vvNtxxTbeTtbg6gZTr/N6B8kNoiP9SuFJzVxrOanmPPas9MmeLfdH5EfcKQbVbIyIc
-	 9L+YQGb1a7Lu1NoF3tnqIQxb4V4Phbrfw3+oGJq+uGE3w2k1n5yXVN3stWywLfEy47chL
-	 SYYpscsLwlROkCb/XbGkw27ICcZ1ypkgpJU3mAWEZGsk6wGVaEPv1SzhoK9dZ67W1xuuY
-	 rhgbPNPmkJKyeBsyjYck/Sf71oDjh3FrWzr+IyDfe3Z+SyWqxwJDxycTEDLyCJ/+rRQ==
+	t=1797048137;
+	b=hYtwd7kVpOdwMB+GqDEJB9UlHyvQ3Bn0N59ErmM171OH6v1Py9ta2o/ENX2tvO8Idp6u
+	 NuK9VA53TnAo0Op4fln1adO/UxH+Xfs4DtAGTl50bRt3WQeYbKoh4f4ngqexZU/PUE+Fh
+	 4F9L6v2T46ImQOYEnrCsulBiWif8zoPYOxDsX7Or4VNR38ysudYdDD8Vi+mLmIZtHwoJC
+	 Jz+6qQH2Hh/4MID9JJYQ7M3H89jqZTb827puF28tYUAeWFtoImBX+OBdJqkYeWF0NQq0r
+	 JX7V6stl8xptpDQ7nzp4DrpJjMt1U3m4vJKd4PDSZK9xnxLVfCbGoTyx76HvHSbKVkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048137;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=bhvy7yhdPYa64PjRiyU4LWVmE2Wm0SxWkV/zgs8dZ4M=;
-	b=nbjpUD9Jq5CxbdTOB/3B7Gxs4FaMI5ybEcJ2ytHY0HDlAn2j22EbZmDvkSceEmdWxLzb
-	 2y/xvqZ3WZnFXZzbp+9GcvopnqVP77OQ1yhJMmwnDEkkLlpBEB2qX/rDagKLHJTOfkFLo
-	 z/4LyXu3321FDzdB0bIEddxcZamvvedkq1HnrTVjzGPD35hgwU8SJCtxV3H6GqB497kxO
-	 5gwhba9ZQoiEh33XBe/hUtVp6pqAD8jKOMTKsRyQqjN/Y2Z48e6/b+IKho8ux6/nGuae6
-	 WBYvHqwCgPw8JlwdcQA5AWYwPAbcrtxEBm80HMvlQbTvQIchKhUk9CicPY61jtteQJA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=JusPMIpwB/Ok3I+N37NxNLoC7L4gL9dNXSQTOh1yqzA=;
+	b=5QoK8m7SJHoeKbic1LXm+O5mlKuMXmLpjg17T55C/HDXz0yEDRMQS+DYceWvH+N56qBF
+	 QWjgWP8ksQFpDYuJdFKFk0pt43s4Ym2+ef3OhnP8AWuDeAZAJi4jmGihmpeEUU3WkgMHX
+	 ghgNCytj+nIEIfXZYvGKZbcSPW+V8YOSwjTXfjE+Bxj1RuX3Fm9WdEcHGcEjUu65d+lEv
+	 PEz2VzZvZcJf8Tkl2V1wFJgOdhVl0K36MvPuuXMB6x1fAnhtgCPztBGx/VHpsGWYxQpDJ
+	 3UlmRnozMGY/y4FbADrcI2IH2RJuvS706TUWD2dCXqAbf6Wb4WYR0T+m3XYOBLhS/Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iscas.ac.cn;
 	spf=pass smtp.mailfrom=iscas.ac.cn;
@@ -25,21 +25,23 @@ Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21687606A31D
-	for <io-uring@vger.kernel.org>; Sat, 12 Dec 2026 04:02:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21687606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC49C606A330
+	for <io-uring@vger.kernel.org>; Sat, 12 Dec 2026 04:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC49C606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
 Received: from summer05 (unknown [111.199.69.137])
-	by APP-01 (Coremail) with SMTP id qwCowACHrvg5xxxrIBvEAg--.2683S2;
-	Sat, 12 Dec 2026 12:02:09 +0800 (CST)
+	by APP-01 (Coremail) with SMTP id qwCowACHrvg5xxxrIBvEAg--.2683S5;
+	Sat, 12 Dec 2026 12:02:12 +0800 (CST)
 From: Weichen Zhang <zhangweichen2026@iscas.ac.cn>
 To: axboe@kernel.dk
 Cc: io-uring@vger.kernel.org
-Subject: [RFC PATCH 0/3] io_uring: speculative issue on kernel virtual threads
-Date: Sat, 12 Dec 2026 12:01:57 +0800
-Message-ID: <cover.1797005462.git.zhangweichen2026@iscas.ac.cn>
+Subject: [RFC PATCH 3/3] io_uring: help queued lock owners within worker limits
+Date: Sat, 12 Dec 2026 12:02:00 +0800
+Message-ID: <4398cdb7a68be69fd005827d156add7457470616.1797005462.git.zhangweichen2026@iscas.ac.cn>
 X-Mailer: git-send-email 2.56.0.windows.4
+In-Reply-To: <cover.1797005462.git.zhangweichen2026@iscas.ac.cn>
+References: <cover.1797005462.git.zhangweichen2026@iscas.ac.cn>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -50,172 +52,1088 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qwCowACHrvg5xxxrIBvEAg--.2683S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3AFykuw1xAr43KrW8KryfJFb_yoWxXFWxpF
-	Z8Krn5Ar4kC347A3s7Aw47CryfXayrCa17GryDWr1UAwn8KFyayryDtFy3XF1UAr97tr10
-	qr4I934v9ayqvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkqb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF
-	1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
-	rwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r
-	1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij
-	64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr
-	0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF
-	0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU5BpBDUUUUU==
+X-CM-TRANSID:qwCowACHrvg5xxxrIBvEAg--.2683S5
+X-Coremail-Antispam: 1UD129KBjvAXoWfXw1rXFWDGF47Ww4DGF4kWFg_yoW5ur1rAo
+	WfX3Waq3W8JFn8AFy8Jw17JFy8Wa1kG3srAr1rCrs8ArnFvryvvw13ur43ZF45J3W09a1x
+	GryxW3ySvF18KF97n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUYu7k0a2IF6w4kM7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0
+	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87
+	I2jVAFwI0_JrWl82xGYIkIc2x26xkF7I0E14v26r1I6r4UM28lY4IEw2IIxxk0rwA2F7IY
+	1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20x
+	vEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
+	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0E
+	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04
+	k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18
+	MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr4
+	1lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1l
+	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4
+	A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU59iSJUUUUU==
 X-CM-SenderInfo: x2kd0wpzhluxdhqsij2w6l2u1dvotugofq/
 
-Hi Jens,
+A worker can wait for a lock held by a queued virtual thread while every
+worker is occupied by another waiter. Let that worker temporarily execute
+the queued owner on its own scheduling entity. Return after the required
+unlock and unwind nested dependencies in stack order.
 
-We have been exploring an implementation of the speculative issue model
-from your thread identity handoff RFC using pooled kernel virtual threads.
-Each virtual thread has its own task_struct and kernel stack and borrows
-the scheduling entity of a submitter or an io-wq worker. The submitter
-enters it directly to issue a batch. If it sleeps, control returns to the
-submitter, and a worker later resumes the same virtual thread.
+Claim the owner with an atomic state transition and leave its work item
+in io-wq. The ordinary dequeuer waits for that claim to end. Watch owner
+eligibility and lock release so another waiter can help when necessary.
+The same protocol covers owners from another submission context.
 
-Our prototype measurements compare native io_uring, thread identity handoff
-(TIH) and this implementation. Microbenchmarks use an 8-vCPU x86-64
-hardware-assisted VM, one submitter and a worker limit of four per class.
-Values are the median of three runs. Throughput is operations per second.
+Connect mutex and rwsem waits and unlocks to this protocol. Track rwsem
+readers separately so a writer can help queued read owners as well.
 
-  Operation       FS      QD       Native          TIH     Proposed
-  fsync           tmpfs    1       31,007    1,076,706      479,831
-  fsync           tmpfs   32      673,135    2,642,863    2,592,527
-  statx           tmpfs   32      380,086      855,596      828,501
-  fadvise         ext4    32      573,051    2,079,744    1,915,306
+Enable IO_URING_VTHREAD after the execution, scheduling and helping paths
+are in place.
 
-At QD32, these operations reach 2.18 to 3.85 times native throughput and
-92.1 to 98.1 percent of TIH throughput.
+Signed-off-by: Weichen Zhang <zhangweichen2026@iscas.ac.cn>
+---
+ include/linux/rwsem.h  |  12 +-
+ init/Kconfig           |   9 +
+ io_uring/vthread.c     | 568 ++++++++++++++++++++++++++++++++++++++++-
+ kernel/locking/mutex.c |  20 +-
+ kernel/locking/rwsem.c | 134 ++++++++--
+ 5 files changed, 717 insertions(+), 26 deletions(-)
 
-We also tested batches that put dirty ext4 fsync requests before fast
-tmpfs fsync, statx and fadvise requests. With one submitter and four
-workers, the submitter can keep trying the fast requests after the fsync
-requests occupy the workers. Fast-request p99 latency, in microseconds,
-includes the time from batch submission to CQE observation.
-
-  Batch             Native        TIH    Proposed
-   8 slow + 24 fast   3,932      3,604         418
-  16 slow + 48 fast   7,995      4,850         754
-
-Application tests use 32-vCPU, 96-GiB KVM guests with disjoint server and
-client CPU sets. Each method chose its best configuration from the same
-candidate set after taking the median of three runs. Complete application
-request p99 latencies are in microseconds.
-
-  Application and workload             Native        TIH    Proposed
-  PostgreSQL 18.1, scattered-page SQL     2,596      1,083       1,148
-  QEMU 8.2.2 NBD, intermittent 4K write     161        104         110
-  Samba 4.19.5 SMB, intermittent 4K write  192        139         145
-
-PostgreSQL uses a 16-GiB table, 4-GiB shared_buffers and a loopback NFSv3
-tablespace backed by ext4. The QEMU and Samba backends use buffered ext4
-files. The TIH application build also attempts handoff at the buffered
-FMODE_NOWAIT write fallback. Both speculative implementations retain the
-native nonblocking attempt before that fallback.
-
-A virtual thread keeps its task pointer, stack, lock ownership and
-journal_info across sleep and worker continuation. Submitter and worker
-identities also stay fixed. The virtual-thread pool lets speculation
-proceed independently of idle workers.
-
-Entering and leaving a virtual thread adds overhead when IO completes
-synchronously. This accounts for the lower throughput on very short QD1
-operations. A batch shares a virtual thread across its synchronous
-requests to amortize that cost. Each virtual thread uses an ordinary task
-allocation and a full kernel stack.
-
-The series starts with the io_uring workflow, then adds carrier scheduling
-and lock-owner helping:
-
-* Stage eligible requests during submission and issue them after dropping
-  uring_lock. On sleep, enqueue the active continuation on io-wq and try
-  the remaining requests on another virtual thread. Publish synchronous
-  CQEs in a batch through the submitter.
-
-* Keep the carrier as the runnable scheduling entity while current and
-  the kernel stack identify the virtual thread. Direct switches retain
-  the carrier's fair entity and runtime interval. Ticks and ordinary
-  scheduling account for and preempt it. A worker stays bound while its
-  virtual thread sleeps. Wakeups reach that worker, including wakeups
-  recorded before a carrier is attached.
-
-* A worker waiting for a mutex or rwsem can temporarily run a queued lock
-  holder, including one from another submission context. Read-lock
-  records let a writer help the relevant virtual-thread readers.
-  It returns after the required unlock and unwinds nested dependencies
-  in stack order. The borrowed virtual thread stays in io-wq; its ordinary
-  dequeuer waits for the rescue claim to end. Complete blockable worker
-  requests also run on virtual threads and use the same helping protocol.
-
-The patches apply to Linux 7.3-rc2. The scheduling interface separates the
-virtual thread from its carrier; this series supplies the x86-64 context
-switch implementation and uses CONFIG_SCHED_PROXY_EXEC. It reuses the
-blockable opcode classification and submission refactoring from your RFC.
-
-We would appreciate your thoughts on the virtual-thread execution model
-and the sleep-to-io-wq transition.
-
-Thanks,
-Weichen Zhang
-
-Weichen Zhang (3):
-  io_uring: issue speculative IO on kernel virtual threads
-  sched: run io_uring virtual threads on carrier scheduling entities
-  io_uring: help queued lock owners within worker limits
-
- arch/x86/include/asm/io_vthread.h |   32 +
- arch/x86/kernel/fpu/core.c        |   15 +-
- arch/x86/kernel/process_64.c      |   64 +-
- fs/coredump.c                     |    8 +
- fs/exec.c                         |    3 +
- include/linux/cgroup.h            |   11 +
- include/linux/freezer.h           |    4 +-
- include/linux/io_uring_types.h    |    6 +-
- include/linux/io_vthread.h        |  204 ++++
- include/linux/posix-timers.h      |    2 +-
- include/linux/rwsem.h             |   12 +-
- include/linux/sched.h             |   19 +
- include/linux/sched/task.h        |    5 +-
- init/Kconfig                      |    9 +
- io_uring/Makefile                 |    1 +
- io_uring/eventfd.c                |    4 +-
- io_uring/io-wq.c                  |  112 ++-
- io_uring/io-wq.h                  |    4 +
- io_uring/io_uring.c               |  395 ++++++--
- io_uring/io_uring.h               |    2 +
- io_uring/opdef.c                  |   29 +
- io_uring/opdef.h                  |    2 +
- io_uring/rw.c                     |   13 +-
- io_uring/rw.h                     |    2 +
- io_uring/tctx.c                   |    2 +
- io_uring/vthread.c                | 1438 +++++++++++++++++++++++++++++
- kernel/cgroup/freezer.c           |   52 +-
- kernel/cgroup/legacy_freezer.c    |    7 +
- kernel/exit.c                     |    7 +
- kernel/fork.c                     |   23 +-
- kernel/freezer.c                  |   27 +-
- kernel/locking/mutex.c            |   20 +-
- kernel/locking/rwsem.c            |  134 ++-
- kernel/sched/core.c               |  373 +++++++-
- kernel/sched/cputime.c            |   26 +-
- kernel/sched/fair.c               |   66 +-
- kernel/sched/psi.c                |   52 +-
- kernel/sched/sched.h              |   10 +
- kernel/sched/stats.h              |    7 +
- kernel/signal.c                   |  130 ++-
- kernel/time/posix-cpu-timers.c    |    4 +-
- kernel/time/timer.c               |    7 +-
- 42 files changed, 3160 insertions(+), 183 deletions(-)
- create mode 100644 arch/x86/include/asm/io_vthread.h
- create mode 100644 include/linux/io_vthread.h
- create mode 100644 io_uring/vthread.c
-
-
-base-commit: df2908090cda368b01ff43709f51890076c56157
+diff --git a/include/linux/rwsem.h b/include/linux/rwsem.h
+index 6a1a7bae5..9062fbe54 100644
+--- a/include/linux/rwsem.h
++++ b/include/linux/rwsem.h
+@@ -319,16 +319,20 @@ do {								\
+  * [ This API should be avoided as much as possible - the
+  *   proper abstraction for this case is completions. ]
+  */
+-extern void down_read_non_owner(struct rw_semaphore *sem) __acquires_shared(sem);
+-extern void up_read_non_owner(struct rw_semaphore *sem) __releases_shared(sem);
+ #else
+ # define down_read_nested(sem, subclass)		down_read(sem)
+ # define down_read_killable_nested(sem, subclass)	down_read_killable(sem)
+ # define down_write_nest_lock(sem, nest_lock)	down_write(sem)
+ # define down_write_nested(sem, subclass)	down_write(sem)
+ # define down_write_killable_nested(sem, subclass)	down_write_killable(sem)
+-# define down_read_non_owner(sem)		down_read(sem)
+-# define up_read_non_owner(sem)			up_read(sem)
++#endif
++
++#if defined(CONFIG_DEBUG_LOCK_ALLOC) || defined(CONFIG_IO_URING_VTHREAD)
++extern void down_read_non_owner(struct rw_semaphore *sem) __acquires_shared(sem);
++extern void up_read_non_owner(struct rw_semaphore *sem) __releases_shared(sem);
++#else
++# define down_read_non_owner(sem) down_read(sem)
++# define up_read_non_owner(sem) up_read(sem)
+ #endif
+ 
+ #endif /* _LINUX_RWSEM_H */
+diff --git a/init/Kconfig b/init/Kconfig
+index 8583d9f06..5e9a1d532 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
+@@ -934,6 +934,15 @@ config UCLAMP_BUCKETS_COUNT
+ 
+ 	  If in doubt, use the default value.
+ 
++config IO_URING_VTHREAD
++	bool "io_uring speculative execution on virtual threads"
++	depends on X86_64 && IO_URING && SMP && SCHED_PROXY_EXEC
++	help
++	  Issue blockable io_uring requests on pooled kernel virtual threads.
++	  Each virtual thread has a task and kernel stack, and borrows the
++	  scheduling entity of a submitter or io-wq worker. On sleep, the
++	  submitter queues the continuation for a worker to resume.
++
+ config SCHED_PROXY_EXEC
+ 	bool "Proxy Execution"
+ 	# Avoid some build failures w/ PREEMPT_RT until it can be fixed
+diff --git a/io_uring/vthread.c b/io_uring/vthread.c
+index 23040ae9c..c4681bb72 100644
+--- a/io_uring/vthread.c
++++ b/io_uring/vthread.c
+@@ -57,8 +57,236 @@ enum io_vthread_exec_flag {
+ 	IO_VTHREAD_FULL_WORK,
+ };
+ 
++/* Reader records are published only after acquisition and removed before unlock. */
++static DEFINE_RAW_SPINLOCK(reader_lock);
++static DEFINE_HASHTABLE(reader_owners, 8);
++static DEFINE_HASHTABLE(reader_waiters, 8);
++
++static void reader_notify_sem(struct rw_semaphore *sem,
++			      struct wake_q_head *wake_q)
++{
++	struct io_vthread *v;
++
++	hash_for_each_possible(reader_waiters, v, reader_wait_node,
++			       (unsigned long)sem) {
++		if (v->waiting_read_sem == sem)
++			wake_q_add(wake_q, v->task);
++	}
++}
++
+ static void reader_notify(struct io_vthread *v, struct wake_q_head *wake_q)
+ {
++	struct io_vthread_reader *r;
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&reader_lock, flags);
++	list_for_each_entry(r, &v->readers, v_node)
++		reader_notify_sem(r->sem, wake_q);
++	raw_spin_unlock_irqrestore(&reader_lock, flags);
++}
++
++static void reader_unwait(struct io_vthread *v)
++{
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&reader_lock, flags);
++	if (!hlist_unhashed(&v->reader_wait_node))
++		hash_del(&v->reader_wait_node);
++	v->waiting_read_sem = NULL;
++	raw_spin_unlock_irqrestore(&reader_lock, flags);
++}
++
++static bool reader_owned(struct io_vthread *v, struct rw_semaphore *sem)
++{
++	struct io_vthread_reader *r;
++	unsigned long flags;
++	bool found = false;
++
++	raw_spin_lock_irqsave(&reader_lock, flags);
++	list_for_each_entry(r, &v->readers, v_node) {
++		if (r->sem == sem) {
++			found = true;
++			break;
++		}
++	}
++	raw_spin_unlock_irqrestore(&reader_lock, flags);
++	return found;
++}
++
++static void reader_require_worker(struct io_vthread *v)
++{
++	v->worker_only = true;
++	if (!v->worker) {
++		/* Queue before acquiring an ownerless or unrecorded read lock. */
++		set_current_state(TASK_UNINTERRUPTIBLE);
++		schedule();
++	}
++}
++
++struct io_vthread_reader *io_vthread_read_prepare(struct rw_semaphore *sem,
++						  bool trylock, bool non_owner)
++{
++	struct io_vthread *v;
++	struct io_vthread_reader *r;
++	unsigned long flags;
++	int i;
++
++	v = current->io_vthread;
++	if (!in_task() || !v)
++		return NULL;
++	if (non_owner) {
++		reader_require_worker(v);
++		return NULL;
++	}
++	raw_spin_lock_irqsave(&reader_lock, flags);
++	list_for_each_entry(r, &v->readers, v_node) {
++		if (r->sem == sem) {
++			raw_spin_unlock_irqrestore(&reader_lock, flags);
++			return r;
++		}
++	}
++	raw_spin_unlock_irqrestore(&reader_lock, flags);
++	for (i = 0; i < ARRAY_SIZE(v->inline_readers); i++) {
++		r = &v->inline_readers[i];
++		if (!r->sem)
++			goto found;
++	}
++	r = kzalloc(sizeof(*r), trylock ? GFP_NOWAIT : GFP_NOFS);
++	if (!r) {
++		if (trylock)
++			return ERR_PTR(-ENOMEM);
++		reader_require_worker(v);
++		return NULL;
++	}
++	r->dynamic = true;
++found:
++	r->sem = sem;
++	r->v = v;
++	return r;
++}
++
++void io_vthread_read_acquired(struct io_vthread_reader *r, bool success)
++{
++	unsigned long flags;
++
++	if (!r)
++		return;
++	if (!success) {
++		if (!r->depth) {
++			r->sem = NULL;
++			if (r->dynamic)
++				kfree(r);
++		}
++		return;
++	}
++	raw_spin_lock_irqsave(&reader_lock, flags);
++	if (!r->depth++) {
++		list_add_tail(&r->v_node, &r->v->readers);
++		hash_add(reader_owners, &r->hash_node, (unsigned long)r->sem);
++	}
++	raw_spin_unlock_irqrestore(&reader_lock, flags);
++}
++
++void io_vthread_read_release(struct rw_semaphore *sem)
++{
++	struct io_vthread *v;
++	struct io_vthread_reader *r, *free = NULL;
++	DEFINE_WAKE_Q(wake_q);
++	unsigned long flags;
++
++	v = current->io_vthread;
++	if (!in_task() || !v)
++		return;
++	raw_spin_lock_irqsave(&reader_lock, flags);
++	list_for_each_entry(r, &v->readers, v_node) {
++		if (r->sem != sem)
++			continue;
++		if (!--r->depth) {
++			hash_del(&r->hash_node);
++			list_del(&r->v_node);
++			r->sem = NULL;
++			if (r->dynamic)
++				free = r;
++		}
++		reader_notify_sem(sem, &wake_q);
++		break;
++	}
++	raw_spin_unlock_irqrestore(&reader_lock, flags);
++	kfree(free);
++	wake_up_q(&wake_q);
++}
++
++void io_vthread_write_acquired(struct io_vthread_reader *r, bool success)
++{
++	if (!r)
++		return;
++	if (success)
++		list_add_tail(&r->v_node, &r->v->write_reserves);
++	else
++		io_vthread_read_acquired(r, false);
++}
++
++struct io_vthread_reader *io_vthread_read_downgrade(struct rw_semaphore *sem)
++{
++	struct io_vthread *v;
++	struct io_vthread_reader *r;
++
++	v = current->io_vthread;
++	if (!in_task() || !v)
++		return NULL;
++	list_for_each_entry(r, &v->write_reserves, v_node) {
++		if (r->sem == sem) {
++			list_del(&r->v_node);
++			return r;
++		}
++	}
++	return NULL;
++}
++
++void io_vthread_write_release(struct rw_semaphore *sem)
++{
++	struct io_vthread_reader *r = io_vthread_read_downgrade(sem);
++
++	if (r)
++		io_vthread_read_acquired(r, false);
++}
++
++static bool reader_claim(struct rw_semaphore *sem, struct io_vthread *self)
++{
++	struct io_vthread_reader *r;
++	struct io_vthread *target = NULL;
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&reader_lock, flags);
++	if (hlist_unhashed(&self->reader_wait_node)) {
++		self->waiting_read_sem = sem;
++		hash_add(reader_waiters, &self->reader_wait_node,
++			 (unsigned long)sem);
++	}
++	hash_for_each_possible(reader_owners, r, hash_node,
++			       (unsigned long)sem) {
++		unsigned long queued = BIT(IO_VTHREAD_QUEUED);
++
++		if (r->sem != sem || r->v == self)
++			continue;
++		target = r->v;
++		raw_spin_lock(&target->task->pi_lock);
++		if (try_cmpxchg_acquire(&target->exec_flags, &queued,
++					BIT(IO_VTHREAD_QUEUED) |
++						BIT(IO_VTHREAD_RESCUING))) {
++			target->rescue_lock = sem;
++			target->rescue_rwsem = true;
++			target->rescue_reader = true;
++			raw_spin_unlock(&target->task->pi_lock);
++			WRITE_ONCE(self->rescue_next, target);
++			break;
++		}
++		raw_spin_unlock(&target->task->pi_lock);
++	}
++	raw_spin_unlock_irqrestore(&reader_lock, flags);
++	if (!READ_ONCE(self->rescue_next) && io_vthread_rwsem_owner(sem))
++		__set_current_state(TASK_RUNNING);
++	return READ_ONCE(self->rescue_next) != NULL;
+ }
+ 
+ /*
+@@ -68,6 +296,13 @@ static void reader_notify(struct io_vthread *v, struct wake_q_head *wake_q)
+ static void rescue_notify_waiters(struct io_vthread *v, void *lock,
+ 				  struct wake_q_head *wake_q)
+ {
++	struct io_vthread *waiter;
++
++	list_for_each_entry(waiter, &v->rescue_waiters, rescue_watch) {
++		if (lock && waiter->rescue_watch_lock != lock)
++			continue;
++		wake_q_add(wake_q, waiter->task);
++	}
+ }
+ 
+ /*
+@@ -95,6 +330,150 @@ void io_vthread_work_dequeued(struct io_kiocb *req)
+ 	BUG_ON(!v || !test_and_clear_bit(IO_VTHREAD_QUEUED, &v->exec_flags));
+ }
+ 
++static void release_rescue(struct io_vthread *v)
++{
++	DEFINE_WAKE_Q(wake_q);
++	unsigned long flags;
++
++	WRITE_ONCE(v->rescue_released, false);
++	v->rescue_parent = NULL;
++	v->rescue_lock = NULL;
++	v->rescue_rwsem = false;
++	v->rescue_reader = false;
++	/* The ordinary worker can release the pool's reference after wakeup. */
++	rcu_read_lock();
++	raw_spin_lock_irqsave(&v->task->pi_lock, flags);
++	clear_bit_unlock(IO_VTHREAD_RESCUING, &v->exec_flags);
++	/* Publish release before inspecting a concurrent native dequeue. */
++	smp_mb__after_atomic();
++	if (test_bit(IO_VTHREAD_QUEUED, &v->exec_flags))
++		rescue_notify_waiters(v, NULL, &wake_q);
++	raw_spin_unlock_irqrestore(&v->task->pi_lock, flags);
++	reader_notify(v, &wake_q);
++	wake_up_bit(&v->exec_flags, IO_VTHREAD_RESCUING);
++	rcu_read_unlock();
++	wake_up_q(&wake_q);
++	if (freezing(v->task))
++		freeze_task(v->task);
++}
++
++static unsigned long rescue_lock_owner(void *lock, bool rwsem)
++{
++	return rwsem ? io_vthread_rwsem_owner(lock) : mutex_get_owner(lock);
++}
++
++static bool rescue_target_owns(struct io_vthread *v)
++{
++	if (v->rescue_reader)
++		return reader_owned(v, v->rescue_lock);
++	return rescue_lock_owner(v->rescue_lock, v->rescue_rwsem) ==
++		(unsigned long)v->task;
++}
++
++static void io_vthread_lock_wait(void *lock, bool rwsem)
++{
++	struct io_vthread *self = current->io_vthread;
++	struct task_struct *host, *owner;
++	struct io_vthread *target;
++	unsigned long queued = BIT(IO_VTHREAD_QUEUED);
++	unsigned long flags;
++
++	/*
++	 * Remember an initial S-side lock sleep. A worker must retry the lock
++	 * loop once rather than waiting for a wake that may require queued V.
++	 */
++	smp_store_release(&self->waiting_lock, lock);
++	if (!self->worker || !self->req ||
++	    (READ_ONCE(self->rescue_released) && !self->worker_only) ||
++	    READ_ONCE(current->migration_disabled) ||
++	    READ_ONCE(current->__state) == TASK_RUNNING)
++		return;
++	host = READ_ONCE(self->carrier);
++	if (!host || !(host->flags & PF_IO_WORKER) || !host->worker_private)
++		return;
++
++	rcu_read_lock();
++	owner = (struct task_struct *)rescue_lock_owner(lock, rwsem);
++	if (!owner && rwsem) {
++		reader_claim(lock, self);
++		goto out;
++	}
++	if (!owner || owner == current)
++		goto out;
++	target = READ_ONCE(owner->io_vthread);
++	if (!target)
++		goto out;
++	raw_spin_lock_irqsave(&owner->pi_lock, flags);
++	if (rescue_lock_owner(lock, rwsem) != (unsigned long)owner) {
++		/* The unlock may have handed the mutex to a different queued V. */
++		__set_current_state(TASK_RUNNING);
++		raw_spin_unlock_irqrestore(&owner->pi_lock, flags);
++		goto out;
++	}
++	if (READ_ONCE(owner->io_vthread) != target ||
++	    READ_ONCE(current->__state) == TASK_RUNNING) {
++		raw_spin_unlock_irqrestore(&owner->pi_lock, flags);
++		goto out;
++	}
++	if (!try_cmpxchg_acquire(&target->exec_flags, &queued,
++				 BIT(IO_VTHREAD_QUEUED) |
++					 BIT(IO_VTHREAD_RESCUING))) {
++		/* In particular the owner may still run on S and queue later. */
++		BUG_ON(self->rescue_watched);
++		get_task_struct(owner);
++		self->rescue_watched = owner;
++		self->rescue_watch_lock = lock;
++		list_add_tail(&self->rescue_watch, &target->rescue_waiters);
++		raw_spin_unlock_irqrestore(&owner->pi_lock, flags);
++		goto out;
++	}
++	raw_spin_unlock_irqrestore(&owner->pi_lock, flags);
++
++	/*
++	 * A sleeping queued target is allowed. vbind waits for its real event
++	 * on this carrier, so it cannot become ready with no worker to run it.
++	 */
++	if (rescue_lock_owner(lock, rwsem) != (unsigned long)owner ||
++	    READ_ONCE(target->done) ||
++	    READ_ONCE(current->__state) == TASK_RUNNING) {
++		release_rescue(target);
++		goto out;
++	}
++	target->rescue_lock = lock;
++	target->rescue_rwsem = rwsem;
++	WRITE_ONCE(self->rescue_next, target);
++out:
++	rcu_read_unlock();
++}
++
++void io_vthread_mutex_wait(struct mutex *lock)
++{
++	io_vthread_lock_wait(lock, false);
++}
++
++void io_vthread_rwsem_wait(struct rw_semaphore *sem)
++{
++	io_vthread_lock_wait(sem, true);
++}
++
++void io_vthread_mutex_unwait(void)
++{
++	struct io_vthread *v = current->io_vthread;
++	struct task_struct *owner = v->rescue_watched;
++	unsigned long flags;
++
++	WRITE_ONCE(v->waiting_lock, NULL);
++	reader_unwait(v);
++	if (!owner)
++		return;
++	raw_spin_lock_irqsave(&owner->pi_lock, flags);
++	list_del_init(&v->rescue_watch);
++	v->rescue_watched = NULL;
++	v->rescue_watch_lock = NULL;
++	raw_spin_unlock_irqrestore(&owner->pi_lock, flags);
++	put_task_struct(owner);
++}
++
+ static void retire_rescue_watchers(struct io_vthread *v)
+ {
+ 	struct io_vthread *waiter, *next;
+@@ -107,6 +486,145 @@ static void retire_rescue_watchers(struct io_vthread *v)
+ 	raw_spin_unlock_irqrestore(&v->task->pi_lock, flags);
+ }
+ 
++static void io_vthread_lock_released(void *lock, bool contended, bool rwsem,
++				      bool downgraded)
++{
++	struct io_vthread *v = current->io_vthread;
++
++	if (contended) {
++		DEFINE_WAKE_Q(wake_q);
++		unsigned long flags;
++
++		/*
++		 * The native unlock wakes the first waiter. Another waiter may be
++		 * the only carrier available to help the new owner.
++		 */
++		raw_spin_lock_irqsave(&current->pi_lock, flags);
++		rescue_notify_waiters(v, lock, &wake_q);
++		raw_spin_unlock_irqrestore(&current->pi_lock, flags);
++		wake_up_q(&wake_q);
++	}
++	if (rwsem && (!downgraded || v->rescue_reader) && reader_owned(v, lock))
++		return;
++	if (READ_ONCE(v->rescue_lock) != lock ||
++	    READ_ONCE(v->rescue_rwsem) != rwsem)
++		return;
++	WRITE_ONCE(v->rescue_released, true);
++	/*
++	 * Unlock is also legal inside an atomic section. In that case the
++	 * next legal schedule point (or request completion) returns to W.
++	 */
++	if (!v->worker_only && preemptible() && !rcu_preempt_depth() &&
++	    !READ_ONCE(current->migration_disabled))
++		schedule();
++}
++
++void io_vthread_mutex_released(struct mutex *lock, bool contended)
++{
++	io_vthread_lock_released(lock, contended, false, false);
++}
++
++void io_vthread_rwsem_released(struct rw_semaphore *sem)
++{
++	io_vthread_lock_released(sem, true, true, false);
++}
++
++void io_vthread_rwsem_downgraded(struct rw_semaphore *sem)
++{
++	/* The former write owner is now a registered reader. Retry the parent. */
++	io_vthread_lock_released(sem, true, true, true);
++}
++
++bool io_vthread_freezer_controlled(struct task_struct *task)
++{
++	struct io_vthread *v;
++
++	guard(rcu)();
++	v = READ_ONCE(task->io_vthread);
++	return v && !READ_ONCE(v->carrier) && READ_ONCE(v->control_parked) &&
++		(cgroup_task_frozen(task) ||
++		 (READ_ONCE(task->jobctl) & (JOBCTL_STOPPED | JOBCTL_TRACED)));
++}
++
++static bool pool_needs_drain(struct io_vthread_pool *pool)
++{
++	struct io_vthread *v;
++
++	list_for_each_entry_rcu(v, &pool->all, node) {
++		if (!READ_ONCE(v->freezer_idle) && !frozen(v->task) &&
++		    !io_vthread_freezer_controlled(v->task))
++			return true;
++	}
++	return false;
++}
++
++/*
++ * Freeze only between batches. A queued continuation may own locks and needs
++ * an io-wq carrier to finish. Keep that carrier available until it drains the
++ * continuation. The publisher must quiesce before its worker can freeze.
++ */
++bool io_vthread_freezer_defer(struct task_struct *task)
++{
++	struct io_vthread *v, *root;
++	struct io_vthread_pool *pool;
++	bool controlled;
++
++	guard(rcu)();
++	v = READ_ONCE(task->io_vthread);
++	root = READ_ONCE(task->io_vthread_drain);
++
++	if (v && !READ_ONCE(v->freezer_idle) &&
++	    !io_vthread_freezer_controlled(task))
++		return true;
++	controlled = root && (frozen(root->task) ||
++			      io_vthread_freezer_controlled(root->task));
++	if (root && !READ_ONCE(root->freezer_idle) && !controlled)
++		return true;
++	pool = smp_load_acquire(&task->io_vthread_pool);
++	if (pool && pool_needs_drain(pool))
++		return true;
++	return io_wq_worker_needs_drain(task, controlled);
++}
++EXPORT_SYMBOL_GPL(io_vthread_freezer_defer);
++
++static bool vthread_same_cgroup(struct task_struct *task)
++{
++#ifdef CONFIG_CGROUPS
++	bool same;
++
++	rcu_read_lock();
++	same = task_css_set(task) == task_css_set(current);
++	rcu_read_unlock();
++	return same;
++#else
++	return true;
++#endif
++}
++
++/* Called under siglock; serialize activation with remote freezer state changes. */
++bool io_vthread_freezer_claim(struct task_struct *task)
++{
++	struct io_vthread *v = task->io_vthread;
++	bool ready = true;
++
++	raw_spin_lock(&task->pi_lock);
++	if ((v->freezer_idle || frozen(task)) && freezing(task) &&
++	    !(v->freezer_idle && READ_ONCE(current->io_vthread_drain) == v &&
++	      test_bit(IO_VTHREAD_FULL_WORK, &v->exec_flags) &&
++	      vthread_same_cgroup(task)) &&
++	    !v->stopping && !fatal_signal_pending(task)) {
++		ready = false;
++	} else if (v->freezer_idle || frozen(task)) {
++		WRITE_ONCE(task->__state, TASK_RUNNING);
++		task->saved_state = TASK_RUNNING;
++		WRITE_ONCE(v->freezer_idle, false);
++	}
++	if (ready)
++		WRITE_ONCE(v->control_parked, false);
++	raw_spin_unlock(&task->pi_lock);
++	return ready;
++}
++
+ int io_vthread_wake(struct task_struct *p, unsigned int state)
+ {
+ 	struct io_vthread *v;
+@@ -607,12 +1125,52 @@ static bool vbind(struct io_vthread *v, bool worker)
+  * W keeps its one native work item. A temporarily borrowed V stays on
+  * that V's native queue (or is reserved by its normal dequeuer).
+  */
+-static void run_worker_stack(struct io_vthread *v)
++static void run_worker_stack(struct io_vthread *root)
+ {
+-	WRITE_ONCE(current->io_vthread_drain, v);
+-	while (!READ_ONCE(v->done)) {
+-		vbind(v, true);
+-		WRITE_ONCE(v->control_yield, false);
++	struct io_vthread *v = root;
++
++	WRITE_ONCE(current->io_vthread_drain, root);
++	while (!READ_ONCE(root->done)) {
++		struct io_vthread *next, *parent;
++
++		if (!vbind(v, true)) {
++			parent = v->rescue_parent;
++			BUG_ON(!parent);
++			release_rescue(v);
++			wake_up_process(parent->task);
++			v = parent;
++			continue;
++		}
++		if (READ_ONCE(v->control_yield)) {
++			WRITE_ONCE(v->control_yield, false);
++			continue;
++		}
++		next = v->rescue_next;
++		if (next) {
++			WRITE_ONCE(v->rescue_next, NULL);
++			if (READ_ONCE(v->task->__state) == TASK_RUNNING ||
++			    !rescue_target_owns(next)) {
++				release_rescue(next);
++				wake_up_process(v->task);
++				continue;
++			}
++			next->rescue_parent = v;
++
++			v = next;
++			continue;
++		}
++		parent = v->rescue_parent;
++		if (!parent)
++			break;
++		BUG_ON(!READ_ONCE(v->rescue_released) && !READ_ONCE(v->done));
++
++		release_rescue(v);
++		/*
++		 * A different waiter may have won the mutex. Re-run the parent's
++		 * normal mutex loop so it can retry against the new owner.
++		 */
++		wake_up_process(parent->task);
++		v = parent;
+ 	}
+ 	WRITE_ONCE(current->io_vthread_drain, NULL);
+ }
+diff --git a/kernel/locking/mutex.c b/kernel/locking/mutex.c
+index 942a939ce..667f99aa6 100644
+--- a/kernel/locking/mutex.c
++++ b/kernel/locking/mutex.c
+@@ -19,6 +19,7 @@
+  * Also see Documentation/locking/mutex-design.rst.
+  */
+ #include <linux/mutex.h>
++#include <linux/io_vthread.h>
+ #include <linux/ww_mutex.h>
+ #include <linux/sched/signal.h>
+ #include <linux/sched/rt.h>
+@@ -576,10 +577,19 @@ static noinline void __sched __mutex_unlock_slowpath(struct mutex *lock, unsigne
+ void __sched mutex_unlock(struct mutex *lock)
+ {
+ #ifndef CONFIG_DEBUG_LOCK_ALLOC
+-	if (__mutex_unlock_fast(lock))
++	if (__mutex_unlock_fast(lock)) {
++#ifdef CONFIG_IO_URING_VTHREAD
++		if (unlikely(current->io_vthread))
++			io_vthread_mutex_released(lock, false);
++#endif
+ 		return;
++	}
+ #endif
+ 	__mutex_unlock_slowpath(lock, _RET_IP_);
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (unlikely(current->io_vthread))
++		io_vthread_mutex_released(lock, true);
++#endif
+ }
+ EXPORT_SYMBOL(mutex_unlock);
+ 
+@@ -723,7 +733,15 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
+ 
+ 		raw_spin_unlock_irqrestore_wake(&lock->wait_lock, flags, &wake_q);
+ 
++#ifdef CONFIG_IO_URING_VTHREAD
++		if (!use_ww_ctx && unlikely(current->io_vthread))
++			io_vthread_mutex_wait(lock);
++#endif
+ 		schedule_preempt_disabled();
++#ifdef CONFIG_IO_URING_VTHREAD
++		if (!use_ww_ctx && unlikely(current->io_vthread))
++			io_vthread_mutex_unwait();
++#endif
+ 
+ 		first = lock->first_waiter == &waiter;
+ 
+diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
+index b9c180ac1..677cf409d 100644
+--- a/kernel/locking/rwsem.c
++++ b/kernel/locking/rwsem.c
+@@ -16,6 +16,7 @@
+  */
+ 
+ #include <linux/types.h>
++#include <linux/io_vthread.h>
+ #include <linux/kernel.h>
+ #include <linux/sched.h>
+ #include <linux/sched/rt.h>
+@@ -1111,7 +1112,15 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+ 			/* Ordered by sem->wait_lock against rwsem_mark_wake(). */
+ 			break;
+ 		}
++#ifdef CONFIG_IO_URING_VTHREAD
++		if (unlikely(current->io_vthread))
++			io_vthread_rwsem_wait(sem);
++#endif
+ 		schedule_preempt_disabled();
++#ifdef CONFIG_IO_URING_VTHREAD
++		if (unlikely(current->io_vthread))
++			io_vthread_mutex_unwait();
++#endif
+ 		lockevent_inc(rwsem_sleep_reader);
+ 		set_current_state(state);
+ 	}
+@@ -1212,7 +1221,15 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+ 				goto trylock_again;
+ 		}
+ 
++#ifdef CONFIG_IO_URING_VTHREAD
++		if (unlikely(current->io_vthread))
++			io_vthread_rwsem_wait(sem);
++#endif
+ 		schedule_preempt_disabled();
++#ifdef CONFIG_IO_URING_VTHREAD
++		if (unlikely(current->io_vthread))
++			io_vthread_mutex_unwait();
++#endif
+ 		lockevent_inc(rwsem_sleep_writer);
+ 		set_current_state(state);
+ trylock_again:
+@@ -1570,24 +1587,31 @@ static inline bool is_rwsem_reader_owned(struct rw_semaphore *sem)
+ void __sched down_read(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
++	struct io_vthread_reader *reader = io_vthread_read_prepare(sem, false, false);
++
+ 	might_sleep();
+ 	rwsem_acquire_read(&sem->dep_map, 0, 0, _RET_IP_);
+ 
+ 	LOCK_CONTENDED(sem, __down_read_trylock, __down_read);
++	io_vthread_read_acquired(reader, true);
+ }
+ EXPORT_SYMBOL(down_read);
+ 
+ int __sched down_read_interruptible(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
++	struct io_vthread_reader *reader = io_vthread_read_prepare(sem, false, false);
++
+ 	might_sleep();
+ 	rwsem_acquire_read(&sem->dep_map, 0, 0, _RET_IP_);
+ 
+ 	if (LOCK_CONTENDED_RETURN(sem, __down_read_trylock, __down_read_interruptible)) {
+ 		rwsem_release(&sem->dep_map, _RET_IP_);
++		io_vthread_read_acquired(reader, false);
+ 		return -EINTR;
+ 	}
+ 
++	io_vthread_read_acquired(reader, true);
+ 	return 0;
+ }
+ EXPORT_SYMBOL(down_read_interruptible);
+@@ -1595,14 +1619,18 @@ EXPORT_SYMBOL(down_read_interruptible);
+ int __sched down_read_killable(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
++	struct io_vthread_reader *reader = io_vthread_read_prepare(sem, false, false);
++
+ 	might_sleep();
+ 	rwsem_acquire_read(&sem->dep_map, 0, 0, _RET_IP_);
+ 
+ 	if (LOCK_CONTENDED_RETURN(sem, __down_read_trylock, __down_read_killable)) {
+ 		rwsem_release(&sem->dep_map, _RET_IP_);
++		io_vthread_read_acquired(reader, false);
+ 		return -EINTR;
+ 	}
+ 
++	io_vthread_read_acquired(reader, true);
+ 	return 0;
+ }
+ EXPORT_SYMBOL(down_read_killable);
+@@ -1613,7 +1641,13 @@ EXPORT_SYMBOL(down_read_killable);
+ int down_read_trylock(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
+-	int ret = __down_read_trylock(sem);
++	struct io_vthread_reader *reader = io_vthread_read_prepare(sem, true, false);
++	int ret;
++
++	if (IS_ERR(reader))
++		return 0;
++	ret = __down_read_trylock(sem);
++	io_vthread_read_acquired(reader, ret == 1);
+ 
+ 	if (ret == 1)
+ 		rwsem_acquire_read(&sem->dep_map, 0, 1, _RET_IP_);
+@@ -1627,9 +1661,12 @@ EXPORT_SYMBOL(down_read_trylock);
+ void __sched down_write(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
++	struct io_vthread_reader *reader = io_vthread_read_prepare(sem, false, false);
++
+ 	might_sleep();
+ 	rwsem_acquire(&sem->dep_map, 0, 0, _RET_IP_);
+ 	LOCK_CONTENDED(sem, __down_write_trylock, __down_write);
++	io_vthread_write_acquired(reader, true);
+ }
+ EXPORT_SYMBOL(down_write);
+ 
+@@ -1639,15 +1676,19 @@ EXPORT_SYMBOL(down_write);
+ int __sched down_write_killable(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
++	struct io_vthread_reader *reader = io_vthread_read_prepare(sem, false, false);
++
+ 	might_sleep();
+ 	rwsem_acquire(&sem->dep_map, 0, 0, _RET_IP_);
+ 
+ 	if (LOCK_CONTENDED_RETURN(sem, __down_write_trylock,
+ 				  __down_write_killable)) {
+ 		rwsem_release(&sem->dep_map, _RET_IP_);
++		io_vthread_write_acquired(reader, false);
+ 		return -EINTR;
+ 	}
+ 
++	io_vthread_write_acquired(reader, true);
+ 	return 0;
+ }
+ EXPORT_SYMBOL(down_write_killable);
+@@ -1658,7 +1699,13 @@ EXPORT_SYMBOL(down_write_killable);
+ int down_write_trylock(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
+-	int ret = __down_write_trylock(sem);
++	struct io_vthread_reader *reader = io_vthread_read_prepare(sem, true, false);
++	int ret;
++
++	if (IS_ERR(reader))
++		return 0;
++	ret = __down_write_trylock(sem);
++	io_vthread_write_acquired(reader, ret == 1);
+ 
+ 	if (ret == 1)
+ 		rwsem_acquire(&sem->dep_map, 0, 1, _RET_IP_);
+@@ -1674,7 +1721,12 @@ void up_read(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
+ 	rwsem_release(&sem->dep_map, _RET_IP_);
++	io_vthread_read_release(sem);
+ 	__up_read(sem);
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (unlikely(current->io_vthread))
++		io_vthread_rwsem_released(sem);
++#endif
+ }
+ EXPORT_SYMBOL(up_read);
+ 
+@@ -1685,7 +1737,12 @@ void up_write(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
+ 	rwsem_release(&sem->dep_map, _RET_IP_);
++	io_vthread_write_release(sem);
+ 	__up_write(sem);
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (unlikely(current->io_vthread))
++		io_vthread_rwsem_released(sem);
++#endif
+ }
+ EXPORT_SYMBOL(up_write);
+ 
+@@ -1695,33 +1752,62 @@ EXPORT_SYMBOL(up_write);
+ void downgrade_write(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
++	struct io_vthread_reader *reader = io_vthread_read_downgrade(sem);
++
+ 	lock_downgrade(&sem->dep_map, _RET_IP_);
+ 	__downgrade_write(sem);
++	io_vthread_read_acquired(reader, true);
++#ifdef CONFIG_IO_URING_VTHREAD
++	if (unlikely(current->io_vthread))
++		io_vthread_rwsem_downgraded(sem);
++#endif
+ }
+ EXPORT_SYMBOL(downgrade_write);
+ 
++#ifdef CONFIG_IO_URING_VTHREAD
++unsigned long io_vthread_rwsem_owner(struct rw_semaphore *sem)
++{
++#ifndef CONFIG_PREEMPT_RT
++	unsigned long owner = atomic_long_read(&sem->owner);
++	/* Reader ownership is a hint, not a complete owner list. */
++	if (owner & RWSEM_READER_OWNED)
++		return 0;
++	return owner & ~RWSEM_OWNER_FLAGS_MASK;
++#else
++	return 0;
++#endif
++}
++#endif
++
+ #ifdef CONFIG_DEBUG_LOCK_ALLOC
+ 
+ void down_read_nested(struct rw_semaphore *sem, int subclass)
+ 	__no_context_analysis
+ {
++	struct io_vthread_reader *reader = io_vthread_read_prepare(sem, false, false);
++
+ 	might_sleep();
+ 	rwsem_acquire_read(&sem->dep_map, subclass, 0, _RET_IP_);
+ 	LOCK_CONTENDED(sem, __down_read_trylock, __down_read);
++	io_vthread_read_acquired(reader, true);
+ }
+ EXPORT_SYMBOL(down_read_nested);
+ 
+ int down_read_killable_nested(struct rw_semaphore *sem, int subclass)
+ 	__no_context_analysis
+ {
++	struct io_vthread_reader *reader = io_vthread_read_prepare(sem, false, false);
++
+ 	might_sleep();
+ 	rwsem_acquire_read(&sem->dep_map, subclass, 0, _RET_IP_);
+ 
+ 	if (LOCK_CONTENDED_RETURN(sem, __down_read_trylock, __down_read_killable)) {
+ 		rwsem_release(&sem->dep_map, _RET_IP_);
++		io_vthread_read_acquired(reader, false);
+ 		return -EINTR;
+ 	}
+ 
++	io_vthread_read_acquired(reader, true);
+ 	return 0;
+ }
+ EXPORT_SYMBOL(down_read_killable_nested);
+@@ -1729,52 +1815,68 @@ EXPORT_SYMBOL(down_read_killable_nested);
+ void _down_write_nest_lock(struct rw_semaphore *sem, struct lockdep_map *nest)
+ 	__no_context_analysis
+ {
++	struct io_vthread_reader *reader = io_vthread_read_prepare(sem, false, false);
++
+ 	might_sleep();
+ 	rwsem_acquire_nest(&sem->dep_map, 0, 0, nest, _RET_IP_);
+ 	LOCK_CONTENDED(sem, __down_write_trylock, __down_write);
++	io_vthread_write_acquired(reader, true);
+ }
+ EXPORT_SYMBOL(_down_write_nest_lock);
+ 
+-void down_read_non_owner(struct rw_semaphore *sem)
+-	__no_context_analysis
+-{
+-	might_sleep();
+-	__down_read(sem);
+-	/*
+-	 * The owner value for a reader-owned lock is mostly for debugging
+-	 * purpose only and is not critical to the correct functioning of
+-	 * rwsem. So it is perfectly fine to set it in a preempt-enabled
+-	 * context here.
+-	 */
+-	__rwsem_set_reader_owned(sem, NULL);
+-}
+-EXPORT_SYMBOL(down_read_non_owner);
+ 
+ void down_write_nested(struct rw_semaphore *sem, int subclass)
+ 	__no_context_analysis
+ {
++	struct io_vthread_reader *reader = io_vthread_read_prepare(sem, false, false);
++
+ 	might_sleep();
+ 	rwsem_acquire(&sem->dep_map, subclass, 0, _RET_IP_);
+ 	LOCK_CONTENDED(sem, __down_write_trylock, __down_write);
++	io_vthread_write_acquired(reader, true);
+ }
+ EXPORT_SYMBOL(down_write_nested);
+ 
+ int __sched down_write_killable_nested(struct rw_semaphore *sem, int subclass)
+ 	__no_context_analysis
+ {
++	struct io_vthread_reader *reader = io_vthread_read_prepare(sem, false, false);
++
+ 	might_sleep();
+ 	rwsem_acquire(&sem->dep_map, subclass, 0, _RET_IP_);
+ 
+ 	if (LOCK_CONTENDED_RETURN(sem, __down_write_trylock,
+ 				  __down_write_killable)) {
+ 		rwsem_release(&sem->dep_map, _RET_IP_);
++		io_vthread_write_acquired(reader, false);
+ 		return -EINTR;
+ 	}
+ 
++	io_vthread_write_acquired(reader, true);
+ 	return 0;
+ }
+ EXPORT_SYMBOL(down_write_killable_nested);
+ 
++
++#endif
++
++#if defined(CONFIG_DEBUG_LOCK_ALLOC) || defined(CONFIG_IO_URING_VTHREAD)
++void down_read_non_owner(struct rw_semaphore *sem)
++	__no_context_analysis
++{
++	might_sleep();
++	io_vthread_read_prepare(sem, false, true);
++	__down_read(sem);
++	/*
++	 * The owner value for a reader-owned lock is mostly for debugging
++	 * purpose only and is not critical to the correct functioning of
++	 * rwsem. So it is perfectly fine to set it in a preempt-enabled
++	 * context here.
++	 */
++	__rwsem_set_reader_owned(sem, NULL);
++}
++EXPORT_SYMBOL(down_read_non_owner);
++
+ void up_read_non_owner(struct rw_semaphore *sem)
+ 	__no_context_analysis
+ {
 -- 
 2.43.0
 
