@@ -1,79 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797087883;
-	b=dk2/7d2RqtC3xsKp7q0zy0DJbjoYz1tGIXEJRwjymELoxmkbvFy7L+9LSLdCiQS0APkK
-	 lk8XHYz6PhcFYtoWgpfTkxxF2umd4PHRerELqodz8aSo+lKXnuxXXFoSLbADDeDyCnAbt
-	 B3paaDjgVnjjVdzqRx8P957nOvHHuL9Vm6tPLAsSmseTfd+aAsujbWUmrBDJmK5PhM0Ts
-	 rCac3lWFsc2A0ix/+zsOKrMJ60foFjToKhw8Lc2gfFGqON++LAUuEnTZuL37pNxaWiWc2
-	 PpOSSNpLpkDcvOVOcISqc0vPSsIUGMg2nDwlWnwiW+chVQ9jynAKCOHKco6JZumWRZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087883;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4+gV5DiHpED0dChn//y54w3fCcva+Exm4F6ivrb6fGc=;
-	b=pl6z2VibDc0p4gjBMvLMZBoik0TnK1KLp6p/5zGKciy3/HvK/MzkP747VNlKADu2XR4h
-	 NLG0XSbpMv6/j+6SAlIB9xfe2jmbHODd2ij3MPwGHtUn01EBy7MWOeluOyhpYjXNI85q3
-	 tZYqrWITAq+Lf/vFZLpBSDlh0RejfuCLYm0Yy9V+bHEOyusR0baVzt1iFde+dkwPzCjCE
-	 vlHURfWSz6In64Cx4g2wg9k6k3F08Bny5lNB+SJ4LCCwNfXg7jIcFp38zB7QsFo4WDNt1
-	 FrdRv4WubxwUea7FmeIcP9shi5bULoQrcBSYv9It4KS1H4bOB1Bw94R/87AT7GL0kcg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naKnqDzp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E41606A31A;
-	Sat, 12 Dec 2026 15:04:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naKnqDzp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797087883;
-	b=vc7aFP8SC52qD/GvA5BvgrOIOAIHa6ByNKwAq9+dH8uz9Sdr8F1ADBIXieSroD2SHZPf
-	 H2DKDxb8LcTir4CVQl822faFhHestLOuCJNpIEyIRsCUFecjU82OXiEUgxYsU0EIPfISs
-	 Dlz5PB4PkSwH692SAeFbq5Gbd39L5xNH4C9C4/HJ3bma0H5LhW9uDDLuj08M6GxQy3Vrg
-	 8m7x4cRCLSEgf48qIqm1Jyt30zSQbZ1kh57qVgZuXKEMzJbePKL2TH+cnhq+K4n0YxQu4
-	 0vFzmkMmesyXvE+C9+a0miuXAKgCOPGKAZgJ0z6QWULP5Waf/WGC5cxFOWIe/zBdf9w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797087883;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4+gV5DiHpED0dChn//y54w3fCcva+Exm4F6ivrb6fGc=;
-	b=ymQLbzwVbt/ss/rkiHEUXVGbY4J3tSNrjVO+Wjyk0YJfIxG8CHYuknztsN1ABF4mBP/X
-	 FfQjb6zv2vsBuqop2fcWoTBsBBpvI17dmfe5nTvcUJLMt78uh2sSZEBxjZV6q9WtXRhto
-	 yGXmwLcTbacEpYpNNJfIdGw7HquFq0Faad5fD54Pc6OsHFYhh9b4+tauWjShHeQ9/EmxA
-	 Qoy0nUpW8IS6Tg/OPW1P1+mGs2IaKeE4a51e/nC6SOwM22ktoFwpLOFQNX2xuN5JbK5yy
-	 JyGen8I5w/+lCT4Z0pFu04/EnrHRVl/s+UDiv41YwFKlgEcmfkNTr95rMHOk9QeJU2g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797088189;
+	b=Nl/WtiV9VJRYYK96Ll+VuJcMXLDCFVPSQlT7rOanPb4jN79sCMcd4YI7nF9lCq09fDWP
+	 VzyXtQjaATep5cYU7c8Zm8/7CPtFAgFQB42E2sPLbS1pfUvH11yWDL0TRWYnk8KGnNkp+
+	 SoP2npEcCYw65f5cnajl1pEvvUvh0OFDbXG9CK+DEwnnmhEQLXtkeqUQ/uUE22q0Hbu9G
+	 lPJ0LHtArbdT9D2KsP6WVLTa1ZfRVxjI7HrCjPTVFb6nRSBpu7qXY/gfsJhxGompf42Jt
+	 5EvNyfpNWYDqbYkyEjdYt7+lx/RY5wW/f+x2bPsnBDfIQjh0KZHtDempcihBXYuvZrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797088189;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=L5DOPFRwSUIQgCzDuW7tgFtguVqCEXmhg7gh5v/5wOI=;
+	b=DMa5MZDXJS3bxjrSRKhRxIjbMZo71uNyW2d550elzD9XRp7peWAhcIBAM0l3GD7TbvwG
+	 B3AlKi2uKOkdae7XG5omzk471aN31+azF4hO+tyRkfxR0unakZU+CRXzrYa0DyBnO0mHC
+	 EbD3t1o+BQ8Yh/hXL3wGTqrJSdzVNUlrev27h6AX8b5a0MCrDU9q1QUOZTuOip1c9ShjL
+	 PVxYkEOglZWxJrzLxJ6E4CFBMKkJWNg/HSj1e2rXY16jhcvGLmLji3Yi1G1w80M64DdXv
+	 fYzCkaR0dt3ZkD76wT9NRxn7Dxm8aAB2vHBO2t0TMETNJhNWuCpdBdIG7+Wqnd9j0oQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HW7GeYFy;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F8CB1F01562;
-	Sat, 12 Dec 2026 15:04:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797087883;
-	bh=4+gV5DiHpED0dChn//y54w3fCcva+Exm4F6ivrb6fGc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=naKnqDzpyN/fDGxRIRkQ+WJcqDhESbzXT0yExuu33DLTbT3oQ6cABQNyuJ4OUqQP1
-	 4HyCCy+je2EYwbB/WmDH/VtOpHiocpnoOv/n3QsXVYa5GUYvXBhmfVx32ai6U0ZcuM
-	 y85rNvQ9+daQ5suncE1ZIKy/StkyE3tfNqlimmOfK4skbSI++r8VZbDuqZkqBxyMXv
-	 w2o2Q85C0e3r7nVfKpbmABOiZJeCNE8FUUUemS36K3H3Ht2dOqLhIwrwDvaXzE0ISW
-	 hh6QAVRv/Oeo4dCbx/7qv9CeKw3Rbufv8kTGkYDpUUiNszzepWfPFAz8sL6oe9+LaT
-	 HtyJC/Xj3rSog==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CE83F52F30;
-	Sat, 12 Dec 2026 15:04:41 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 23:04:40 +0800
-Subject: [PATCH] io_uring/bpf-ops: serialize bpf_io_unreg() with ring
- teardown
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A8F606A325
+	for <io-uring@vger.kernel.org>; Sat, 12 Dec 2026 15:09:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79A8F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HW7GeYFy
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso10363615ad.0
+        for <io-uring@vger.kernel.org>; Sat, 12 Dec 2026 07:09:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797088188; x=1797692988; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L5DOPFRwSUIQgCzDuW7tgFtguVqCEXmhg7gh5v/5wOI=;
+        b=HW7GeYFyIx+LcS4W+1Pid0G2RKoI2jFqB3ExjhCSnezlN9POAaRumwmzZ6TQl3z8Jb
+         UEtBLEISlmdd53ieqRYv3t5La4cSs/tI9SJ3j+xD9DxaNKkZ5uxX/umxVAzKiwWZl2FI
+         a9fEbkJXxjGJx8K9qTmGd4Z6b7A9ritKGncmer3hWaEK6wdmnQPG0EG3f7ho/AvWNT9u
+         O4mFOMSSYRox164lV3zvzHDQ6PoPE060Q2h61XB3KV9sC1iQqihT0vrcRWEoZOIFGqK7
+         Ma/RYhHDHo9T1Q4r2OginPBpR2XHCdOiRWOID9cczbAUeqMYjbuNMopLFficgwce2t6p
+         3PQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797088188; x=1797692988;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L5DOPFRwSUIQgCzDuW7tgFtguVqCEXmhg7gh5v/5wOI=;
+        b=dVZow7rbOxP715hu+wroQMULBTgetkjnDRbJxvO8vZZGTjZr4RCZ3q4dVO4sCUtf+V
+         75PWGxsLVoYc9w0cWRm7UWj31D6TIDdT5BksOGzalf69faKQ5fceY943y0BVCdJBrgSW
+         pwBSkFxm84mDtEjPBY2mdvbociPhKewS8GTVjOCoM1yG4MtOiNm6QJR9FIretlZ3+HS/
+         kHlD4/C0rOOcjnLaWJAPiBh7sBsS5SMn5pet2FK9yvKmFUs8rrovE/smrHTcF3gpiR57
+         U8Oomju4u/w68PKn8OT86h/9P5+9cStI9zTbA/KVQCMMydLgRIS6w3NvnIWdDWSQouON
+         LKEA==
+X-Forwarded-Encrypted: i=1; AL+hErF2lUm9TsXGNI3O/rIi3dC7MaIewZbgvtYZOiAlrb7dvOU9z+i+cCOGMbDLzAj5KLVQehZJJtRFJw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxF1bi/TlnIquI/Be9FA07GVVSP3vQ75BbMYweCA+mfuVNWx/I
+	Evwfwp32bvG0HYXzHqrmMk6T99yzSjGkF3UGc52KNS2Lc4ZL7+S5ilWA
+X-Gm-Gg: AZFdTZfA4zPBwunLXqMIrGyUBR1qs9x9kp/JroaY4Ds5Y3xO5JIKuMh2hNH1dOLBpUY
+	eGJt6MfBP6ZtiZMjKR1hEkqjRqmYwPPvBvf5Ye+MkMLdk95kDyq91ouplokXJBzsoxFfKGMhQr+
+	s4+d3XKS++EpKE2aA8wnWQyYDZrzkW8fdNsVKBIjZQJrtQA6d2ImvgRAD9JjPaVbbV6MSnxg5Gb
+	m/OnGpFVIt9f54vD+B7JhHyNnjXzmZVxVgwcgJyabdJ+fgszlqfwUB0YG3nP4MQuZq83Mh/Fjll
+	b5q/fi1iUlTyRyFgxopymi0wpb/RGg5C6Fg2XUEfb+XqTHVust6bGolxHvjFIcT/7V85mcuBOzq
+	dbVPzdeeGWlIGWXdI9EfiQTLqSLw+0NKRGjx+Y4wMSUL30/ppmwTlMSA+UvyHV5PC6ARJpJwMZP
+	LkpwkmuHCkzBOUpsJ0evDW3B13EzRvzIu0iU7/PVkODkn1x43MGXXV5qWN/ralUB+H+uwe6APci
+	1SjTMjSQ3FT5dmVO0MWl0H+jCPpkbe01zmMfexc/pQVcMPpwlfYF2H5rYpoLx+yn1MkUfIwCoXR
+	uy6fwX050hp2pXcdEFCGV8r6UswWWf7H6HeQxRrJEywzvQFdP9Y=
+X-Received: by 2002:a17:903:2441:b0:2ed:1cb7:79a2 with SMTP id d9443c01a7336-2f49acc62a5mr16873675ad.25.1797088187606;
+        Sat, 12 Dec 2026 07:09:47 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:18be::277:27])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d61598sm4694005ad.6.2026.12.12.07.09.32
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 12 Dec 2026 07:09:47 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: linux-fsdevel@vger.kernel.org
+Cc: Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Benjamin LaHaise <bcrl@kvack.org>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Tyler Hicks <code@tyhicks.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Jan Harkes <jaharkes@cs.cmu.edu>,
+	Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	linux-nfs@vger.kernel.org,
+	linux-unionfs@vger.kernel.org,
+	ecryptfs@vger.kernel.org,
+	linux-cifs@vger.kernel.org,
+	codalist@coda.cs.cmu.edu,
+	linux-block@vger.kernel.org,
+	io-uring@vger.kernel.org,
+	linux-aio@kvack.org,
+	linux-mm@kvack.org,
+	nvdimm@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-ext4@vger.kernel.org
+Subject: [RFC PATCH] fs: report writeback errors to fsync after a synchronous write
+Date: Sat, 12 Dec 2026 23:08:17 +0800
+Message-ID: <20261212150819.32498-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -83,182 +128,478 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-v1-1-d73c186f46b0@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQ7CIBCF4as0s3YSGSMar2JcUBzouADClMak6
- d3Fdvkt3v9WUK7CCo9hhcqLqOTUYU4D+MmlyCjvbqAzWUOGsLjZTxjki0tQQsmtSoo4loC5KLZ
- UOaJlZ6/GE1/uN+ipUrkv9pvn67C28cN+/rdh2367lpIciAAAAA==
-X-Change-ID: 20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-6ea651c2e387
-To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797087881; l=6786;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=ZLILoqMu40InYwzJ2/2tFR8nIXbm/4SAg0RiaJ3Hd6w=;
- b=EJ9zHABtBLhaiFeJHCssemgkmP9MS9A6ZKwsSDs+GY1Wi8pDdNSpglb3/WyX9UHc5cegXPxm+
- rlS8n/6SpFgBf2E0e6ht5Xfl/oIUSQxnQ3/Cg+gSNtWo3IS+IUHvoRW
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+A synchronous write (O_SYNC, O_DSYNC, RWF_SYNC, RWF_DSYNC, or any write on
+a sync mount or file) ends in the filesystem's ->fsync(), which advances
+file->f_wb_err. A later fsync() on the same open file then returns 0, even
+when the error belongs to an older write elsewhere in the file. The
+application blames the synchronous write and is told by fsync() that all
+data is safe, while the older data is lost.
 
-On !PREEMPT_RT, bpf_io_unreg() can race with io_ring_ctx_free() and hit
-a use-after-free on ctx->uring_lock during mutex_unlock().
+write(2) promises that writeback errors "will be reported by a subsequent
+fsync(2) (whether or not they were also reported by write())". Commit
+e6005436f6cc ("NFS: Don't report ENOSPC write errors twice") states the
+same rule for EIO.
 
-A mutex must stay allocated until mutex_unlock() has returned.
-bpf_io_unreg() holds no reference on the ring and relies on
-io_unregister_bpf_ops() to serialize against teardown, unlocking
-ctx->uring_lock while still holding io_bpf_ctrl_mutex.  However,
-io_unregister_bpf_ops() first takes ctx->uring_lock without
-io_bpf_ctrl_mutex and returns early when ctx->bpf_ops is NULL.  If
-io_unregister_bpf_ops() contends on ctx->uring_lock while bpf_io_unreg()
-holds it, it can acquire the lock as soon as __mutex_unlock_slowpath()
-clears lock->owner, observe the cleared ctx->bpf_ops, skip
-io_bpf_ctrl_mutex, and free ctx before __mutex_unlock_slowpath()
-acquires lock->wait_lock:
+Add a second errseq cursor, f_fsync_err: the value of f_wb_err that the
+last file sync request reported. The next request returns the error if
+f_wb_err has moved on since, whoever moved it. The requests are fsync,
+fdatasync, msync, sync_file_range, and fsync through aio and io_uring.
+vfs_fsync_range() returns the same as before to its in-kernel callers.
 
-    bpf_io_unreg()                    io_ring_ctx_free()
-    ==============                    ==================
-    mutex_lock(io_bpf_ctrl_mutex)
-    mutex_lock(ctx->uring_lock)
-    io_eject_bpf(ctx)
-                                      io_unregister_bpf_ops(ctx)
-                                        mutex_lock(ctx->uring_lock)
-                                          lock wait_lock
-                                          set MUTEX_FLAG_WAITERS
-    mutex_unlock(ctx->uring_lock)
-      clear owner
-                                          __mutex_trylock() succeeds
-                                          unlock wait_lock
-                                        ctx->bpf_ops is NULL -> return
-                                      ...
-                                      kfree(ctx)
-      lock wait_lock  <-- UAF
+fsync() cannot tell whose data was lost, so it also fails once after a
+synchronous write that failed and was then retried with success. Two
+concurrent fsync() calls on one open file may both return the error.
 
-Since commit a905ff43362e ("io_uring: free the ring from an RCU work"),
-the RCU grace period runs before io_ring_ctx_free() and the final free
-is a plain kfree(ctx), matching the original layout when
-io_unregister_bpf_ops() was introduced.
+An NFS client still does not repeat ENOSPC, EDQUOT and EFBIG in fsync()
+after write() has reported them. As before, such an error can also hide an
+EIO.
 
-Record on ctx whether BPF ops have ever been installed in a dedicated
-sticky flag (under CONFIG_IO_URING_BPF_OPS, packing into existing
-padding) and check it in io_unregister_bpf_ops() instead of peeking at
-ctx->bpf_ops under ctx->uring_lock.  Since bpf_io_reg() holds a file
-reference across io_install_bpf(), any write to ctx->bpf_ops_used
-happens before io_ring_ctx_free() runs, so the lockless check is
-race-free.  Rings that never installed BPF ops still avoid the global
-io_bpf_ctrl_mutex (and now skip ctx->uring_lock as well), while rings
-that did install BPF ops always synchronize through io_bpf_ctrl_mutex
-so ctx stays alive until bpf_io_unreg() has returned from
-mutex_unlock(&ctx->uring_lock).
+msync() on overlayfs and Coda syncs the underlying file directly, so their
+->fsync() marks an error that it returns as reported on that file too.
 
-Cc: stable@vger.kernel.org
-Fixes: 98f37634b12b ("io_uring/bpf-ops: implement bpf ops registration")
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+Found with the help of our verification tool and the AI coding assistant
+Claude. Claude was also used to write the patch, the tests and this text.
+
+Link: https://lore.kernel.org/r/87fub75xxr.fsf@notabene.neil.brown.name
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
 ---
-This issue was investigated and the patch drafted with the assistance of
-an AI coding assistant, and the change has been reviewed and verified by
-the submitter.
+RFC because of the second cursor. In April 2017 [1] Jeff wrote "My feeling
+here is that fsync should still report an error after a failed write, but
+maybe that's wrong?". Neil found that a "well defined error-return point in
+fsync feels like a nice design", but saw two ways to get it: write() fails
+until fsync() is called ("probably bad"), or two counters in struct file ("I
+don't like that much"), and went back to "Once is enough". In September, in
+the thread in the Link, Jeff wrote that "write(2) should never advance your
+errseq_t cursor, so only an fsync will 'clear' an earlier error", and Neil
+wrote the text that is now in write(2). This patch is the two counters. If
+once is enough after all, I can send a fix for write(2) instead.
 
-Design note:
-- A dedicated bool bpf_ops_used packed into existing padding was chosen
-  over a bit in ctx->int_flags because ctx->int_flags has lockless
-  readers on hot paths (e.g. io_uring_enter(), io_req_complete_post(),
-  io_msg_need_remote()), whereas io_install_bpf() writes this state
-  under io_bpf_ctrl_mutex and ctx->uring_lock.
+No Fixes tag: before errseq_t, in v4.12, a synchronous write already cleared
+AS_EIO for the next fsync(). The promise in write(2) came with v4.13.
 
-Testing:
-- Built arm64 kernel with CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
-  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_IO_URING_BPF_OPS=y, and
-  CONFIG_PREEMPT_RT disabled (plus W=1 builds of io_uring/bpf-ops.o and
-  io_uring/io_uring.o with CONFIG_IO_URING_BPF_OPS=y and =n) and booted
-  under QEMU (4 vCPUs).
-- Verified with pahole that sizeof(struct io_ring_ctx) remains unchanged
-  (2624 bytes, 41 cachelines) under both CONFIG_IO_URING_BPF_OPS=y and
-  =n, with bpf_ops_used packed alongside poll_multi_queue in the
-  existing padding before iopoll_list.
-- Unpatched (axboe/linux.git io_uring-7.4 b24e8943f901): widening the
-  __mutex_unlock_slowpath() window after clearing lock->owner with a
-  temporary debug delay reproduced BUG: KASAN: slab-use-after-free in
-  _raw_spin_lock_irqsave() <- __mutex_unlock_slowpath() <-
-  bpf_io_unreg() after io_ring_ctx_free_work() freed ctx.
-- Patched: functional checks (BPF ops attach/detach, re-attach, and
-  non-BPF rings), 4x100 race iterations with the same temporary delay,
-  and 4x500 race iterations on the clean patched kernel passed with
-  zero KASAN or lockdep warnings (tainted=0).
-- Scope note: runtime testing was performed on arm64 QEMU only; x86_64
-  runtime testing, CONFIG_PREEMPT_RT, CONFIG_KCSAN, and the liburing
-  test suite were not run.
----
- include/linux/io_uring_types.h |  8 ++++++++
- io_uring/bpf-ops.c             | 14 +++++++-------
- 2 files changed, 15 insertions(+), 7 deletions(-)
+A flag set by generic_write_sync() would be smaller, but an fsync() that runs
+between the advance of f_wb_err and the setting of the flag would return 0.
 
-diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 7a835113eac3..4e71b367a84b 100644
---- a/include/linux/io_uring_types.h
-+++ b/include/linux/io_uring_types.h
-@@ -379,6 +379,14 @@ struct io_ring_ctx {
- 		 */
- 		atomic_t		cancel_seq;
+struct file grows from 176 to 184 bytes in my x86_64 config, within the 192
+bytes of its cache-aligned slab object.
+
+Not fixed:
+- fsync() on overlayfs: a synchronous write reports the error through the
+  real file, and ovl_fsync() cannot tell an fsync() from an nfsd COMMIT.
+  Only the first should repeat the error: when I let COMMIT repeat the error
+  of a WRITE, the client dropped data that it now sends again. Should
+  overlayfs record the error in its own file when the write fails?
+- fsync() on eCryptfs: a synchronous write ends in ecryptfs_fsync() too.
+- fsync() on Coda, if its cache is on a sync mount.
+- In-kernel servers that sync a write and later flush the same file: ksmbd
+  and the nvmet and target file backends.
+- Errors that are not in wb_err, such as a failed flush of the disk cache, or
+  a failed FSYNC reply from a FUSE server.
+
+Tested on v7.4-rc5 in QEMU. On ext4, blkdebug fails every write to the first
+block of a 32 KiB file. After a plain write to that block, sync(), and an
+RWF_DSYNC write to another block that returns EIO, the next call returns:
+
+                              before   after
+  fsync                       0        EIO
+  fdatasync                   0        EIO
+  msync                       0        EIO
+  sync_file_range             0        EIO
+  aio fsync                   0        EIO
+  io_uring fsync              0        EIO
+  fsync through overlayfs     0        0
+
+and the call after that returns 0. A raw block device gives the same for
+fsync. One thread repeating a write to the bad block and fsync(), against
+another repeating RWF_DSYNC writes on the same descriptor: fsync() returned
+0 after hundreds of 3000 failed writes before, and after none with the patch.
+
+Unchanged on ext4: a healthy file, fsync() with no synchronous write, a
+second open file, a file opened after the error was reported, and repeated
+RWF_DSYNC writes with no fsync().
+
+On NFSv3, 11 sequences of plain, synchronous and direct writes to a server
+with a bad block and a full disk, with default, write=eager, write=wait and
+sync mounts, 13 runs on each kernel. fsync() now also returns the error after
+write() returned EIO, unless ENOSPC hides it, and after a synchronous
+O_DIRECT write, which returns success because nfs_file_direct_write() ignores
+the error. No error that fsync() returned before is lost; with write=eager,
+timing decides on both kernels whether write() or fsync() returns ENOSPC, and
+whether ENOSPC hides an EIO. COMMIT after another client's failed stable
+WRITE is unchanged, with ext4 and with overlayfs exported.
+
+Also new:
+- fsync() returns an error that was only reported to a loop device set up on
+  the same open file.
+- msync() on overlayfs returns EIO after a synchronous write that failed. An
+  msync() after an fsync() that returned the error still returns 0.
+- msync() over two files stops at the first one if it has such an error, as
+  it does for any other error.
+
+Not tested: other local filesystems, NFSv4 and DAX. Coda is only compiled.
+
+The patch applies to v7.4-rc6.
+
+[1] https://groups.google.com/g/linux.kernel/c/VN0zMe8swlw
+
+Reproducer, on two existing 32 KiB files whose first block cannot be
+written. Before the patch it prints:
+
+  /tmp/bad-older-fsync: fsync: Input/output error
+  /tmp/bad-older-write: RWF_DSYNC write at 16384: Input/output error; fsync: ok
+
+  #define _GNU_SOURCE
+  #include <errno.h>
+  #include <fcntl.h>
+  #include <stdio.h>
+  #include <string.h>
+  #include <sys/uio.h>
+  #include <unistd.h>
+
+  static void run(const char *path, int dsync_write)
+  {
+  	struct iovec iov = { "BBBBBBBB", 8 };
+  	int fd = open(path, O_RDWR);
+
+  	pwrite(fd, "AAAAAAAA", 8, 0);	/* the disk fails this block */
+  	sync();
+  	printf("%s:", path);
+  	if (dsync_write)
+  		printf(" RWF_DSYNC write at 16384: %s;",
+  		       pwritev2(fd, &iov, 1, 16384, RWF_DSYNC) < 0 ?
+  		       strerror(errno) : "ok");
+  	printf(" fsync: %s\n", fsync(fd) < 0 ? strerror(errno) : "ok");
+  	close(fd);
+  }
+
+  int main(void)
+  {
+  	run("/tmp/bad-older-fsync", 0);
+  	run("/tmp/bad-older-write", 1);
+  }
+
+ Documentation/filesystems/vfs.rst |  6 +++++
+ block/bdev.c                      |  1 +
+ drivers/dax/device.c              |  1 +
+ fs/aio.c                          |  3 ++-
+ fs/coda/file.c                    |  3 +++
+ fs/file_table.c                   |  2 ++
+ fs/nfs/file.c                     | 12 ++++++++-
+ fs/open.c                         |  1 +
+ fs/overlayfs/file.c               |  6 ++++-
+ fs/sync.c                         | 56 ++++++++++++++++++++++++++++++++++++---
+ include/linux/fs.h                |  7 ++++-
+ io_uring/sync.c                   |  2 +-
+ mm/msync.c                        |  2 +-
+ 13 files changed, 93 insertions(+), 9 deletions(-)
+
+diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
+index 1824462..54f58a3 100644
+--- a/Documentation/filesystems/vfs.rst
++++ b/Documentation/filesystems/vfs.rst
+@@ -720,6 +720,12 @@ request, subsequent requests on the same file descriptor should return
+ 0, unless further writeback errors have occurred since the previous file
+ synchronization.
  
-+#ifdef CONFIG_IO_URING_BPF_OPS
-+		/*
-+		 * Sticky flag set once BPF ops are installed; placed here to
-+		 * reuse the padding hole before ->iopoll_list.
-+		 */
-+		bool			bpf_ops_used;
-+#endif
++A synchronous write (O_SYNC, O_DSYNC, RWF_SYNC, RWF_DSYNC, or any write on a
++sync mount or file) may also report a writeback error, possibly one of an
++earlier write.  It is not a file sync request, so the next file sync request
++should report the error again.
++fsync on a stacked filesystem does not do so yet.
 +
- 		/*
- 		 * ->iopoll_list is protected by the ctx->uring_lock for
- 		 * io_uring instances that don't use IORING_SETUP_SQPOLL.
-diff --git a/io_uring/bpf-ops.c b/io_uring/bpf-ops.c
-index 419a515a3a0d..98771f85e900 100644
---- a/io_uring/bpf-ops.c
-+++ b/io_uring/bpf-ops.c
-@@ -198,6 +198,7 @@ static int io_install_bpf(struct io_ring_ctx *ctx, struct io_uring_bpf_ops *ops,
- 	ops->priv = ctx;
- 	ops->link = link;
- 	ctx->bpf_ops = ops;
-+	ctx->bpf_ops_used = true;
- 	ctx->loop_step = ops->loop_step;
- 	return 0;
- }
-@@ -259,14 +260,13 @@ static void bpf_io_unreg(void *kdata, struct bpf_link *link)
- void io_unregister_bpf_ops(struct io_ring_ctx *ctx)
- {
- 	/*
--	 * ->bpf_ops is write protected by io_bpf_ctrl_mutex and uring_lock,
--	 * and read protected by either. Try to avoid taking the global lock
--	 * for rings that never had any bpf installed.
-+	 * Avoid taking the global lock for rings that never had any bpf
-+	 * installed. Once bpf ops have been installed, always synchronize
-+	 * through io_bpf_ctrl_mutex so ctx cannot be freed while
-+	 * bpf_io_unreg() is still unlocking ctx->uring_lock.
- 	 */
--	scoped_guard(mutex, &ctx->uring_lock) {
--		if (!ctx->bpf_ops)
--			return;
--	}
-+	if (!ctx->bpf_ops_used)
-+		return;
+ Ideally, the kernel would report errors only on file descriptions on
+ which writes were done that subsequently failed to be written back.  The
+ generic pagecache infrastructure does not track the file descriptions
+diff --git a/block/bdev.c b/block/bdev.c
+index f20f91b..ab1fba7 100644
+--- a/block/bdev.c
++++ b/block/bdev.c
+@@ -1033,6 +1033,7 @@ int bdev_open(struct block_device *bdev, blk_mode_t mode, void *holder,
+ 		bdev_file->f_mode |= FMODE_WRITE_RESTRICTED;
+ 	bdev_file->f_mapping = bdev->bd_mapping;
+ 	bdev_file->f_wb_err = filemap_sample_wb_err(bdev_file->f_mapping);
++	bdev_file->f_fsync_err = bdev_file->f_wb_err;
+ 	bdev_file->private_data = holder;
  
- 	guard(mutex)(&io_bpf_ctrl_mutex);
- 	guard(mutex)(&ctx->uring_lock);
-
----
-base-commit: b24e8943f90105a06677ab3c187ee8f93a4f2183
-change-id: 20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-6ea651c2e387
-
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
-
-
+ 	return 0;
+diff --git a/drivers/dax/device.c b/drivers/dax/device.c
+index e52f488..978fad5 100644
+--- a/drivers/dax/device.c
++++ b/drivers/dax/device.c
+@@ -343,6 +343,7 @@ static int dax_open(struct inode *inode, struct file *filp)
+ 	filp->f_mapping = inode->i_mapping;
+ 	filp->f_wb_err = filemap_sample_wb_err(filp->f_mapping);
+ 	filp->f_sb_err = file_sample_sb_err(filp);
++	filp->f_fsync_err = filp->f_wb_err;
+ 	filp->private_data = dev_dax;
+ 	inode->i_flags = S_DAX;
+ 
+diff --git a/fs/aio.c b/fs/aio.c
+index 8cf0287..e73896f 100644
+--- a/fs/aio.c
++++ b/fs/aio.c
+@@ -1705,7 +1705,8 @@ static void aio_fsync_work(struct work_struct *work)
+ 	struct aio_kiocb *iocb = container_of(work, struct aio_kiocb, fsync.work);
+ 
+ 	scoped_with_creds(iocb->fsync.creds)
+-		iocb->ki_res.res = vfs_fsync(iocb->fsync.file, iocb->fsync.datasync);
++		iocb->ki_res.res = vfs_fsync_request(iocb->fsync.file, 0,
++						     LLONG_MAX, iocb->fsync.datasync);
+ 
+ 	put_cred(iocb->fsync.creds);
+ 	iocb_put(iocb);
+diff --git a/fs/coda/file.c b/fs/coda/file.c
+index c9fba41..786a081 100644
+--- a/fs/coda/file.c
++++ b/fs/coda/file.c
+@@ -313,6 +313,9 @@ int coda_fsync(struct file *coda_file, loff_t start, loff_t end, int datasync)
+ 	host_file = cfi->cfi_container;
+ 
+ 	err = vfs_fsync(host_file, datasync);
++	/* msync() syncs host_file directly and must not repeat the error. */
++	if (err)
++		file_check_and_advance_fsync_err(host_file);
+ 	if (!err && !datasync)
+ 		err = venus_fsync(coda_inode->i_sb, coda_i2f(coda_inode));
+ 	inode_unlock(coda_inode);
+diff --git a/fs/file_table.c b/fs/file_table.c
+index 666104f..1e1841d 100644
+--- a/fs/file_table.c
++++ b/fs/file_table.c
+@@ -220,6 +220,7 @@ static int init_file(struct file *f, int flags, const struct cred *cred)
+ 	f->f_pos	= 0;
+ 	f->f_wb_err	= 0;
+ 	f->f_sb_err	= 0;
++	f->f_fsync_err	= 0;
+ 
+ 	/*
+ 	 * We're SLAB_TYPESAFE_BY_RCU so initialize f_ref last. While
+@@ -366,6 +367,7 @@ static void file_init_path(struct file *file, const struct path *path,
+ 	file->f_mapping = path->dentry->d_inode->i_mapping;
+ 	file->f_wb_err = filemap_sample_wb_err(file->f_mapping);
+ 	file->f_sb_err = file_sample_sb_err(file);
++	file->f_fsync_err = file->f_wb_err;
+ 	if (fop->llseek)
+ 		file->f_mode |= FMODE_LSEEK;
+ 	if ((file->f_mode & FMODE_READ) &&
+diff --git a/fs/nfs/file.c b/fs/nfs/file.c
+index 38f830a..3004c12 100644
+--- a/fs/nfs/file.c
++++ b/fs/nfs/file.c
+@@ -734,6 +734,13 @@ static const struct vm_operations_struct nfs_file_vm_ops = {
+ 	.page_mkwrite = nfs_vm_page_mkwrite,
+ };
+ 
++/* fsync() does not repeat these errors after write() has reported them. */
++static void nfs_write_reported(struct file *file, int error)
++{
++	if (error == -EDQUOT || error == -EFBIG || error == -ENOSPC)
++		file_check_and_advance_fsync_err(file);
++}
++
+ ssize_t nfs_file_write(struct kiocb *iocb, struct iov_iter *from)
+ {
+ 	struct file *file = iocb->ki_filp;
+@@ -801,8 +808,10 @@ ssize_t nfs_file_write(struct kiocb *iocb, struct iov_iter *from)
+ 					iocb->ki_pos - 1);
+ 	}
+ 	result = generic_write_sync(iocb, written);
+-	if (result < 0)
++	if (result < 0) {
++		nfs_write_reported(file, result);
+ 		return result;
++	}
+ 
+ out:
+ 	/* Return error values */
+@@ -815,6 +824,7 @@ out:
+ 	case -ENOSPC:
+ 		nfs_wb_all(inode);
+ 		error = file_check_and_advance_wb_err(file);
++		nfs_write_reported(file, error);
+ 		if (error < 0)
+ 			result = error;
+ 	}
+diff --git a/fs/open.c b/fs/open.c
+index bb484b0..c39aab6 100644
+--- a/fs/open.c
++++ b/fs/open.c
+@@ -947,6 +947,7 @@ static int do_dentry_open(struct file *f,
+ 	f->f_mapping = inode->i_mapping;
+ 	f->f_wb_err = filemap_sample_wb_err(f->f_mapping);
+ 	f->f_sb_err = file_sample_sb_err(f);
++	f->f_fsync_err = f->f_wb_err;
+ 
+ 	if (unlikely(f->f_flags & O_PATH)) {
+ 		f->f_mode = FMODE_PATH | FMODE_OPENED;
+diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
+index 7433220..4eb5f06 100644
+--- a/fs/overlayfs/file.c
++++ b/fs/overlayfs/file.c
+@@ -462,7 +462,11 @@ static int ovl_fsync(struct file *file, loff_t start, loff_t end, int datasync)
+ 		return PTR_ERR(upperfile);
+ 
+ 	with_ovl_creds(file_inode(file)->i_sb)
+-		return vfs_fsync_range(upperfile, start, end, datasync);
++		ret = vfs_fsync_range(upperfile, start, end, datasync);
++	/* msync() syncs upperfile directly and must not repeat the error. */
++	if (ret)
++		file_check_and_advance_fsync_err(upperfile);
++	return ret;
+ }
+ 
+ static int ovl_mmap(struct file *file, struct vm_area_struct *vma)
+diff --git a/fs/sync.c b/fs/sync.c
+index 4a84dd8..8931ac0 100644
+--- a/fs/sync.c
++++ b/fs/sync.c
+@@ -201,6 +201,49 @@ int vfs_fsync(struct file *file, int datasync)
+ }
+ EXPORT_SYMBOL(vfs_fsync);
+ 
++/**
++ * file_check_and_advance_fsync_err - get the error fsync still has to report
++ * @file:		file to check
++ *
++ * A synchronous write reports writeback errors through @file too, and the
++ * error may belong to an older write.  Find the error that was last reported
++ * through @file, and mark it as reported by a file sync request.
++ *
++ * Return: that error, or 0 if a file sync request has reported it before.
++ */
++int file_check_and_advance_fsync_err(struct file *file)
++{
++	int err;
++
++	if (READ_ONCE(file->f_fsync_err) == READ_ONCE(file->f_wb_err))
++		return 0;
++
++	spin_lock(&file->f_lock);
++	err = errseq_check(&file->f_wb_err, file->f_fsync_err);
++	file->f_fsync_err = file->f_wb_err;
++	spin_unlock(&file->f_lock);
++	return err;
++}
++EXPORT_SYMBOL(file_check_and_advance_fsync_err);
++
++/**
++ * vfs_fsync_request - vfs_fsync_range() for a file sync request of user space
++ * @file:		file to sync
++ * @start:		offset in bytes of the beginning of data range to sync
++ * @end:		offset in bytes of the end of data range (inclusive)
++ * @datasync:		perform only datasync
++ *
++ * Return: a writeback error that no file sync request has reported yet, or the
++ * result of vfs_fsync_range().
++ */
++int vfs_fsync_request(struct file *file, loff_t start, loff_t end, int datasync)
++{
++	int ret = vfs_fsync_range(file, start, end, datasync);
++	int err = file_check_and_advance_fsync_err(file);
++
++	return err ? err : ret;
++}
++
+ static int do_fsync(unsigned int fd, int datasync)
+ {
+ 	CLASS(fd, f)(fd);
+@@ -208,7 +251,7 @@ static int do_fsync(unsigned int fd, int datasync)
+ 	if (fd_empty(f))
+ 		return -EBADF;
+ 
+-	return vfs_fsync(fd_file(f), datasync);
++	return vfs_fsync_request(fd_file(f), 0, LLONG_MAX, datasync);
+ }
+ 
+ SYSCALL_DEFINE1(fsync, unsigned int, fd)
+@@ -274,7 +317,7 @@ int sync_file_range(struct file *file, loff_t offset, loff_t nbytes,
+ 	if (flags & SYNC_FILE_RANGE_WAIT_BEFORE) {
+ 		ret = file_fdatawait_range(file, offset, endbyte);
+ 		if (ret < 0)
+-			goto out;
++			goto report;
+ 	}
+ 
+ 	if (flags & SYNC_FILE_RANGE_WRITE) {
+@@ -285,12 +328,19 @@ int sync_file_range(struct file *file, loff_t offset, loff_t nbytes,
+ 		else
+ 			ret = filemap_flush_range(mapping, offset, endbyte);
+ 		if (ret < 0)
+-			goto out;
++			goto report;
+ 	}
+ 
+ 	if (flags & SYNC_FILE_RANGE_WAIT_AFTER)
+ 		ret = file_fdatawait_range(file, offset, endbyte);
+ 
++report:
++	if (flags & (SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WAIT_AFTER)) {
++		int err = file_check_and_advance_fsync_err(file);
++
++		if (err)
++			ret = err;
++	}
+ out:
+ 	return ret;
+ }
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 5b3a100..1b3d79d 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -1246,8 +1246,9 @@ static inline int ra_has_index(struct file_ra_state *ra, pgoff_t index)
+  * @f_pipe: specific to pipes
+  * @f_pos: file position
+  * @f_security: LSM security context of this file
+- * @f_wb_err: writeback error
++ * @f_wb_err: writeback error last reported through this file
+  * @f_sb_err: per sb writeback errors
++ * @f_fsync_err: value of @f_wb_err last reported by a file sync request
+  * @f_ep: link of all epoll hooks for this file
+  * @f_task_work: task work entry point
+  * @f_llist: work queue entrypoint
+@@ -1284,6 +1285,7 @@ struct file {
+ 	/* --- cacheline 2 boundary (128 bytes) --- */
+ 	errseq_t			f_wb_err;
+ 	errseq_t			f_sb_err;
++	errseq_t			f_fsync_err;
+ #ifdef CONFIG_EPOLL
+ 	struct hlist_head		*f_ep;
+ #endif
+@@ -2677,6 +2679,9 @@ static inline int file_write_and_wait(struct file *file)
+ extern int vfs_fsync_range(struct file *file, loff_t start, loff_t end,
+ 			   int datasync);
+ extern int vfs_fsync(struct file *file, int datasync);
++int file_check_and_advance_fsync_err(struct file *file);
++int vfs_fsync_request(struct file *file, loff_t start, loff_t end,
++		      int datasync);
+ 
+ extern int sync_file_range(struct file *file, loff_t offset, loff_t nbytes,
+ 				unsigned int flags);
+diff --git a/io_uring/sync.c b/io_uring/sync.c
+index ab7fa1c..dd8034e 100644
+--- a/io_uring/sync.c
++++ b/io_uring/sync.c
+@@ -78,7 +78,7 @@ int io_fsync(struct io_kiocb *req, unsigned int issue_flags)
+ 	/* fsync always requires a blocking context */
+ 	WARN_ON_ONCE(issue_flags & IO_URING_F_NONBLOCK);
+ 
+-	ret = vfs_fsync_range(req->file, sync->off, end > 0 ? end : LLONG_MAX,
++	ret = vfs_fsync_request(req->file, sync->off, end > 0 ? end : LLONG_MAX,
+ 				sync->flags & IORING_FSYNC_DATASYNC);
+ 	io_req_set_res(req, ret, 0);
+ 	return IOU_COMPLETE;
+diff --git a/mm/msync.c b/mm/msync.c
+index 90b491a..775b18a 100644
+--- a/mm/msync.c
++++ b/mm/msync.c
+@@ -93,7 +93,7 @@ SYSCALL_DEFINE3(msync, unsigned long, start, size_t, len, int, flags)
+ 				(vma->vm_flags & VM_SHARED)) {
+ 			get_file(file);
+ 			mmap_read_unlock(mm);
+-			error = vfs_fsync_range(file, fstart, fend, 1);
++			error = vfs_fsync_request(file, fstart, fend, 1);
+ 			fput(file);
+ 			if (error || start >= end)
+ 				goto out;
