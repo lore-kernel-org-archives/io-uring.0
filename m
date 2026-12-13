@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199442;
-	b=ykc/A6ak5E4TXKpn9l6hyeugMWRx/OF9g/CBhJvnpnV88fHuYPxFsNtj3DmBr1YTVgp/
-	 zY+r0T79VD6ev8TVIwvKd9KAktjKOeH78wbTIaaoLTssCprmRN3HGOoaDDiltdHgvsUm9
-	 soHb2lXOwXRwRB/k2dgNKdy2YqQqpBCsTQibMGCeQ9XRXZfsfknms5/WqbzMZVGmBM95S
-	 dBOJJj8tOXGr/05+7JIODImiES8IXy5UD+EclV2BFRs6cV7mKMC3QQWFRATNrhUX6K6AK
-	 KcuEKBuPr+hU/TlYyL9fM5mvUbgyuvrDfaav1lFs/JuWhTpQBsnLwDzFhWWdFmmbKKQ==
+	t=1797199444;
+	b=u5v5sb5PY/jQCNnaRUi0lk3DV3JPqAxPlvSIOvmjKej4U8/aLuF1cBI3Ag8afSQFEhxi
+	 sUU/Zn1XSBcj9x43/XK1dgDNQe56ibhsw1bDUatR9zkDfVK/PGApXIJF0O43KRA6iy7q7
+	 0ZH10/WJDowdjU6k6O5qW/NlYo9gg6UPThlzWD9QVhGHmU1PgNHofo/1FVU8XqQnqKMGZ
+	 UNhykVjD6cKYvNFLkxBkuSWdSR6XSot1o5tLTXDEVhX/uz3So+LUKOD6o05QQW6PjH4uY
+	 QQGiRywJZVOgLYmoOb3H6vVyu6IdbGNxbtGCDBpr1MIOAObGwegxhtDITNw1idldkXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199444;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=R6948NmuC4b3hXChaFagpkFYdOdAA1c979DcPBBr6Qs=;
-	b=3rHCAT/wU4zU1uDb9aAK2Wb1xW+SudeOM1N0k/WtBjPMfKnMUy8y3P8oyzh8Z2uxeGp1
-	 voPfEA6/QFO33iC4gmh6bhl+poU8Jm8Ge1qXCvZO7IQgFZyixl9f4o9p1cBlAZZW37mhv
-	 G94eccCrvpe/K8ux7+AdIkgXO7OjDEeHpNZEoYup+jEkn5Gu0sJw1GRkiQ2ljf1MNlX+Q
-	 bPXnbx5KaA3bkoW1yIecGwm8h68jC72NfyIAHV88CFb4kJXEo4uhOuZofFauyGUD6KBhc
-	 uB0/1UPUzyI3L8CJrIdrdUzD8dbdhYZEIchsRTG5sMviSg6ou7IGxnNCcaI1I96YliQ==
+	 Content-Transfer-Encoding;
+	bh=I8HMV57WYb3iLfn7EeFGS9j0NKLvmVYn0yN4HXQhAic=;
+	b=5X3BsXIKl616i1ZpKtmLwh6viLPJSY3mPOra8KqycvXF5TAcx3kUyDWkgIyswY+MgWxR
+	 QIl4v4gqypEL+YO+Mj6wz3oqY7+ZbCk5DB6P63Xzo0ww7LEWrx1P/nVjqzdSrK/W9vA5T
+	 sSGT52lSPZy9z1xfvbCrnoSubJqW1nPhvjIOithNXYoz24jGKVAeFVQ241jMhMlFoiAyL
+	 ZKkdPJZj2u+pcHL7Zt/IFcvb3st+G1rKWabxiRGwtwAcRHQAax+ez/nsDFk5EW6NhPLSd
+	 WDbNFnP9fFiSxPrN7mcDhjjK0XrFBFFPbjD7yEZ3S0r6KcdIV0kjtXy6wo6G7FN3VUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jZBFmyIQ;
-	arc=none smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zdujdGWZ;
+	arc=none smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BCA9606A32C
-	for <io-uring@vger.kernel.org>; Sun, 13 Dec 2026 22:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BCA9606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C634F606A31D
+	for <io-uring@vger.kernel.org>; Sun, 13 Dec 2026 22:04:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C634F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jZBFmyIQ
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-70b875f6f13so3295493eaf.0
-        for <io-uring@vger.kernel.org>; Sun, 13 Dec 2026 14:04:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zdujdGWZ
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71b7b706946so1074800eaf.3
+        for <io-uring@vger.kernel.org>; Sun, 13 Dec 2026 14:04:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797199441; x=1797804241; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=R6948NmuC4b3hXChaFagpkFYdOdAA1c979DcPBBr6Qs=;
-        b=jZBFmyIQaNYLhtU0hhNxeBep0zd1c5mZM0qnU80RoTb+8hXW+A0OJxFZd/D36YuZgl
-         I1AVYgIpbwLKnHPMC4TV8h4VxXiQ5H1a0hCYBGXXyP11lBs74zfPS4zG4Gf3dmvyt8Va
-         zYJvaL1/DJNZ5KU2w4QvjU4KL9XS1o4kyfWGHhIrgV11wTlTF8bK4FFo3GjO4QWiozYO
-         XynaT6uU0UEKO54RXR1++3I2hh5SHqMgRp0qUt9Y68XSY2/rDitqbvMDvH7rjdfXkpzq
-         XofP8FIf4XEvWb+YHTQZKkpqc2VmyOBHAx8XlH3mpYISQi058RJ2DajG8IayKSdN22e3
-         1BEA==
+        d=kernel.dk; s=google; t=1797199443; x=1797804243; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=I8HMV57WYb3iLfn7EeFGS9j0NKLvmVYn0yN4HXQhAic=;
+        b=zdujdGWZfPXplAxMzLOJiiSXyPnkQM4aKPTKuzJuoF5diqTXZ+m6Cp/TbzAoyxEYET
+         2QhXtJ3x7nsXuS0oZWtuLANzmHz7BNIl0sakzSMGoGaBL/7OHbiOeWMsZA2/f/BnyCIJ
+         PBVXCGIhoRRjuMxI2xGJpXw9aG00xZkaKF/lTssVcL6Rjr+buQq933z82GPnE4bTjV6v
+         Jefz8n10NzJtY0Ym5nxqk4XPtI2Q6TjFNfFj7N8noHb49L13D+mbQRdd3yw/do29ncCc
+         jUokgqXotJLdEOafIWMjWoDOUxUx9zlYD1ujxOrLSPlO3Ext2UC95vxLS7eEkRSUwxAF
+         bg9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797199441; x=1797804241;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R6948NmuC4b3hXChaFagpkFYdOdAA1c979DcPBBr6Qs=;
-        b=SObFgKVv2vfDQuZDOn43eEGA213xFfIQ9BCDyuWwoWaz504u7GMatFkmRuSRLHHfSH
-         4UYxGIxu1Pe6IAouNFAuwJm/+Pr3qYVVVFgd2bQv1+SLh7YjM178m3ULK+pKVWwJ2+EP
-         /u+ZjJfPoVbOFwemnMiQG5aYuc+Y4HTKfI6W+2iOr2J00fpzJ8HG8KxGyqZtwIUeh7Lu
-         0yaKuX9b8EoYLe+lV7S2QWQkeSA9KUswr1IOmu1gijktLb6zEUyB5NyU/REQLYKt/6sI
-         DNO/GpxOoUQhORTWAFLCpvGu6TkgUUmXcI4xHAfFKTwaxwl/dpXJzuAMZAwYIytreSJ6
-         ahLg==
-X-Gm-Message-State: APuU4Z8gf+a3Rnf5bPos76zchLun9vew90ytlSgXu3fRtR6yLI+zxvcY
-	OKnFBLuBNy3SKlk4KNB/Ry6vNAhuttLrPbpU5XLv/Lqk61FHTBt0MKGld0cZG9PSXv8NPHXgRs+
-	hS64hjwA=
-X-Gm-Gg: AZFdTZez1wR85W1c2dvyf7RchucdtXplEFOHoLgtK4r7/NLeYGqk7SObnT9ELeypT7L
-	CC0cslD86rBvaNbFJ8+gU2NGDM9oFqZXGGxHjeGkeIprGtxHe3OQaXRjexfezOmRcaultHLm6Uy
-	tDod5AEo80rEuFoLyNi3VsPV3aKuUOJDs8EjpIjsq0c+19wVNbX/zv/JBuAO3RBCSf5Md1YtSe4
-	FSEYCpdCy9Bpj26siy0xdIY7w4Ya2MkFOTJUAbrvPWeiqtCooGXvqpZEXC8GK0dXAFfwkqnvx67
-	u1/c5H6xiRwW/b9yH5KXm/S2BD8eZ6TkXwayqU5rv1mkx7S/Smf2KLgA/yghRPGhkkVOv8wcPo6
-	DdVAy7sR96NxKzX+Y8vtfuQj+gC83gRMFoNYghSgnyGjIo+TU5zJxcBz9h07E9BSkqg6Iy7qaKp
-	gQqTy7x/upUmFSzn8k7IhPe6tK/pPNksDOj4hV0652Ut6JLZYYrVUud4BlTPgZp2yn+g6vBMJMg
-	lml4ZGNM9leVnvXpRdz+43GERYVx8I94fyw+cCnqhNBarlGcgY6OQHKvGn2p+sk8kMy3Fm3URui
-	M/esGCwfWFokyVBoE3pgEff7srDQUa4D0lKfSrb5WDP8pNjjZ9fCeMvhoyU37xIKxiClrSvmOIK
-	zBMCHRvegQAo/Lqghdit9ty5loBvzw2a7x28h
-X-Received: by 2002:a05:6820:1ca5:b0:6fb:b922:8d30 with SMTP id 006d021491bc7-71c5f9ddd8bmr5231701eaf.2.1797199441300;
-        Sun, 13 Dec 2026 14:04:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797199443; x=1797804243;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=I8HMV57WYb3iLfn7EeFGS9j0NKLvmVYn0yN4HXQhAic=;
+        b=O40BskqASU40Fi41eAjuOIoqYDHWTt9G3laZYAtQh9D0alRRBwI699k2UBsJ04dAPG
+         zn480MprAzhp89i2VP4xbbUXLPJjdfNnA7dFKNXzXZChdSbSxCMy9T4cgxgTLpchtcvH
+         KwQbfq5upD0k3grCI6fPe6wyFj519KBP9r3mYujjC88nSeUSUJRWe/5llgDk8kjFPrEW
+         C/APxLG7syc/dWh7Fiu1u4Z1EoQW1COnmj1gAEbhhC8fPw986eH56jA3VXqvuYoBCPpW
+         2e2cAkMeQ0rm2ciXCUx36pgw1D46PHxixX/GP8h/75i/ARHUbsHm8eni92F6l3mbP0Nh
+         81pA==
+X-Gm-Message-State: APuU4Z/mpMYM1VR0eNiLQf0nBcEZy4JarrEymHvlPK26jtC2c6HJ+Gvz
+	zdMqeYmGyI88so7eRiI3kgPRIvYJNuM12ArdkPoS/mMbWlxD7IrkFzzGa7/VIrLct74YlGZcuqe
+	SnLDHpY8=
+X-Gm-Gg: AZFdTZeo5xgwh2/Hdv1RA6+ErkU04q7eH04lYfVe8xqxcsS7I88GQvFzxT//24gGRLW
+	+RnnCSwJWMAcMm0NcGAMCMAPbu2iyEpH/1lF0+UVWODELAgeODJQ98Oo8YF9f1D+ZHUB1E8q89c
+	E+SwXbG+JWYmUgWvXYyJ77Cko4SuKNb1kxeBcil9X7YGGx/l4QlABUrUIs6aDzyqrcz79fYK+Ee
+	1yO0+pueqx4yn749RA6tHde1v76yZOIyE1n6V+lW4xO2L6ei1TfLAN77Ad7GtAobM8do4km0Lc7
+	a/+mlJ9uFZXWmC3ZCUSxEFOWdQU0cghpUz5IyRie3PhAp3QPlJ8bfAbw6cmmwAgn1lC+5ttK5R+
+	EVZ3v2na/63vXdIAKL/QbKKPnq/h61T3F6Sgzz6CAoveQxBhUSGqLfF+p3sOKag0Lbrk71tL3hY
+	3Y/qIbPtwjekSsrIZbnc+UTylq6qW3wWn+y/2bRvhpKMmWEh82YNRd8eXsgKzPUw3XmtTSbCNLU
+	cy03n4DBqqPbO1yy6wrUzfPf2JjBX+kxHKDtOqw/I7w/EycLuQdBq607RnmNwkZju9oLd3hPhn8
+	NkfZEcl8+xxNTdbcq8Ut0GRyql6TGtXzwcTvW7sTR+XKvN2P8UQ6PkvYe14Xp6pKvwc1vwZRXkL
+	RtZa3Du+dLRkUbJlPg4fmSCogkQ/sCzVuyY1j
+X-Received: by 2002:a05:6820:310c:b0:71b:16dd:fc2a with SMTP id 006d021491bc7-71c623b6a2amr4736759eaf.50.1797199442826;
+        Sun, 13 Dec 2026 14:04:02 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5dc3fa77sm5871865eaf.10.2026.12.13.14.03.59
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5dc3fa77sm5871865eaf.10.2026.12.13.14.04.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:04:00 -0800 (PST)
+        Sun, 13 Dec 2026 14:04:02 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 3/4] io_uring/net: recheck buffer exhaustion after bundled receives
-Date: Sun, 13 Dec 2026 22:03:53 +0000
-Message-ID: <20261213220354.2621924-4-axboe@kernel.dk>
+Subject: [PATCH 7.3.y 4/4] io_uring/rsrc: don't coalesce folios that don't fit in a bvec
+Date: Sun, 13 Dec 2026 22:03:54 +0000
+Message-ID: <20261213220354.2621924-5-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261213220354.2621924-1-axboe@kernel.dk>
 References: <20261213220354.2621924-1-axboe@kernel.dk>
@@ -99,88 +98,63 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tomás Senart <ts@perfloop.ai>
+Commit b24e8943f90105a06677ab3c187ee8f93a4f2183 upstream.
 
-Commit 493c207696962f0914aadeaf14ae6e423f34bfce upstream.
+When a registered buffer is backed by huge pages, the pages of each
+folio are coalesced into a single bvec, with the offset into the first
+folio and the length of each folio stored in bv_offset and bv_len. Both
+are unsigned int, while the import side works with the full 64-bit
+folio_shift.
 
-A bundle preview can reach the published tail without consuming all of
-its buffers. A short receive into an incremental buffer can leave that
-same buffer available, yet REQ_F_BL_EMPTY ends the multishot request
-without IORING_CQE_F_MORE. A short receive can also leave unused
-ordinary ring entries from a multi-entry preview.
+For a buffer that starts 4G or more into such a folio, bv_offset is
+truncated and fixed buffer IO goes to the wrong place in the folio.
 
-Validate the empty hint against the committed head before ending a
-bundled receive. Keep the ring check in kbuf and leave buffer
-consumption and the other receive completion paths unchanged. An empty
-hint left by an -EAGAIN attempt also no longer ends the request after
-the application adds buffers.
+Since the 1G cap on registered buffers was lifted, bv_len can be
+truncated as well. A buffer that covers a whole 16G folio ends up with
+a bv_len of 0, and io_import_fixed() then does:
 
-This affects single-shot bundles too: with 8192 bytes queued and one 64
-KiB incremental buffer, a receive with len 4096 now returns 8192 instead
-of stopping at 4096. With len 2048 and a 6144-byte multishot limit, the
-first two completions keep MORE and the third is terminal, instead of
-requiring a new SQE for each completion.
+	if (offset >= bvec->bv_len) {
+		...
+		seg_skip = 1 + (offset >> imu->folio_shift);
+		bvec += seg_skip;
 
-Commit 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties
-the buffer ring") also made these bounded receives end early, so this is
-in part a v7.4-rc1 regression. Real exhaustion and other terminal
-conditions still end the request. No CPU or latency improvement is
-claimed.
+for any offset, which isn't when the buffer is a single folio. A folio
+of that size can't be described by a single bvec, so don't coalesce
+those and leave them as one bvec per page.
 
-Tested the bounded cases in QEMU with the liburing-based
-recv-bundle-exhaustion.c reproducer. Bundle/incremental testing was also
-performed in QEMU on master and for-next.
-
-Fixes: 2f9c9515bdfd ("io_uring/net: support bundles for recv")
-Fixes: ae98dbf43d75 ("io_uring/kbuf: add support for incremental buffer consumption")
-Fixes: 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties the buffer ring")
-Signed-off-by: Tomás Senart <ts@perfloop.ai>
-Link: https://patch.msgid.link/20261210-hjct-bundle-exhaustion-v1-1-d2cb10e55d91@perfloop.ai
+Cc: stable@vger.kernel.org
+Fixes: a8edbb424b13 ("io_uring/rsrc: enable multi-hugepage buffer coalescing")
+Fixes: b4e41050b212 ("io_uring/rsrc: raise registered buffer 1GB limit")
+Reported-by: JongHyuk Kim <malhyuk97@gmail.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/kbuf.h | 12 ++++++++++++
- io_uring/net.c  |  2 +-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ io_uring/rsrc.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/io_uring/kbuf.h b/io_uring/kbuf.h
-index 401773e1ef80..4a7dccc0ac23 100644
---- a/io_uring/kbuf.h
-+++ b/io_uring/kbuf.h
-@@ -94,6 +94,18 @@ bool io_kbuf_commit(struct io_kiocb *req,
- struct io_mapped_region *io_pbuf_get_region(struct io_ring_ctx *ctx,
- 					    unsigned int bgid);
+diff --git a/io_uring/rsrc.c b/io_uring/rsrc.c
+index d1ba00390c58..082482df5ace 100644
+--- a/io_uring/rsrc.c
++++ b/io_uring/rsrc.c
+@@ -903,9 +903,15 @@ static struct io_rsrc_node *io_sqe_buffer_register(struct io_ring_ctx *ctx,
+ 		goto done;
+ 	}
  
-+/* Validate a selection's empty hint after committing the consumed buffers. */
-+static inline bool io_kbuf_is_empty(struct io_kiocb *req,
-+				    struct io_buffer_list *bl)
-+{
-+	if (!(req->flags & REQ_F_BL_EMPTY))
-+		return false;
-+	if (!bl || !(bl->flags & IOBL_BUF_RING))
-+		return true;
-+	/* Paired with the producer's release-store of the tail. */
-+	return bl->head == smp_load_acquire(&bl->buf_ring->tail);
-+}
-+
- static inline bool io_kbuf_recycle_ring(struct io_kiocb *req,
- 					struct io_buffer_list *bl)
- {
-diff --git a/io_uring/net.c b/io_uring/net.c
-index 688db0f4af4d..7ba978b36d0f 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -903,7 +903,7 @@ static inline bool io_recv_finish(struct io_kiocb *req,
- 		if (sr->mshot_len && sel->val >= sr->mshot_len)
- 			sr->flags |= IORING_RECV_MSHOT_CAP;
- 		/* bundle with no more immediate buffers, we're done */
--		if (req->flags & REQ_F_BL_EMPTY)
-+		if (io_kbuf_is_empty(req, sel->buf_list))
- 			goto finish;
- 		/*
- 		 * If more is available AND it was a full transfer, retry and
+-	/* If it's huge page(s), try to coalesce them into fewer bvec entries */
++	/*
++	 * If it's huge page(s), try to coalesce them into fewer bvec entries.
++	 * A bvec has 32-bit bv_len and bv_offset and can't describe a folio
++	 * of 4G or more (16G hugetlb on arm64 64K pages and powerpc), leave
++	 * those as one bvec per page.
++	 */
+ 	if (nr_pages > 1 && io_check_coalesce_buffer(pages, nr_pages, &data)) {
+-		if (data.nr_pages_mid != 1)
++		if (data.nr_pages_mid != 1 &&
++		    data.folio_shift < BITS_PER_TYPE(unsigned int))
+ 			coalesced = io_coalesce_buffer(&pages, &nr_pages, &data);
+ 	}
+ 
 -- 
 2.55.0
 
