@@ -1,127 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797122197;
-	b=eik/27fbNwQIPq95WDeaBHfWzhOqkJkyMmH2wAOwqnMeYwZUjkcGLE3kAsuF1r6esk7m
-	 IcrB5aMez/5mmpiSucZcrurNLc0ZHvd320HDvGOwJPiz3N7+YcUXjbq5Mjg06rxZT8XIe
-	 XyF16T/zIjtlTkGktCtDNaM93bmU5YvzxCmWNzck492xFkcGpq4Y/noc37FiL9DXc1HMM
-	 b9kSf0E0yYlCIY3V9ZeKQgOYjgN7TR3CmVEX6MBTxToWFuBmnt+bMgJJK04t+rcp9moVu
-	 RhXrzp3tIRC3OtHwjwd1jFXa+3jOda8QMzR5o0PMixJA/x8f1EoQKCZDMRe9KQT18KQ==
+	t=1797134915;
+	b=asiQCvwtRfGcrQ5MJbqh3t5gKnkrlkSA45jpDBHDYuZIBSsZh++XwXxdoY7hxVja34PN
+	 ppteNA1n/CEbuvKezoCJYPUVly4MjiT6QCPiw+VzBFO4R/4IBuBaktq9mlz5Wz2IYmT85
+	 ELyXNQz9dDV2ZjZApp4ZV+raLTR6yL2iBMAO8c87obcIZxMwxRcFwBZxnlrDPBen8ZFdD
+	 KlTAvONsCxQvF7Zi3JR3NtnxQBgkWXlwxOlNNbxasFUsHdEIfHSML+HEQ/BUJJF1XLid/
+	 S0VyAZ9q10SK1tSh0p7FFsJxQrjJFVxPJ90c+YxZMpFa1Jv83kV4O4iBqemXb1cRjHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797122197;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=J8+p12TFv8chuublNVfJDgBlLhnAOAIcnmPr9T3WguU=;
-	b=NaxI55JAXqO2h4vcMnah7RtOCo+ZvaG/qjBEYhn0pZW5ooZ8DRcEYxCh2BwSYF8QrMBD
-	 OjbJQDWByXZ7EQCiT0ns1W+Gtmfib7l9GG55BBHz5nqL0PW1KsbiDf3jlczuCgHqppl0M
-	 uJXNNgk6pbCdD7YomO+DpduoaD3LqYosv1L6r5PO1xNCYkoExkANicJTFCwhnuLjSD684
-	 NxlrLzyHQDvQfkxJrP6dRDyi0jSze2CyP0/yVCl6xmscdmU79d7XJJPoR8vCxqH4fxbl5
-	 5MsK4tspEs0JTmaI/2vV8Mh/6RCxQnIIx8PdVpOJ2kpUDFrSqw2eCFfud/57RRN0KJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797134915;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yqkYCC+hV7k/hok+wBynEXVFgyxBscdW/mNcgOtcLLk=;
+	b=jCkkMJ/NjFNz1pPkf9/xoY2X992UUPt+Bt7pH1jL0tkg8Ev7U+bL8kTucvm6Dr6qEu6j
+	 bZPWUbhCrZ+iLP2nItKTs0Gp0Fv3D3/XICsGYmbgsthbLOlnguxRUUgOYJR4og3+k8D9d
+	 2fVke26lWCsadBy8caaPwNCZeKoWLxMtgTE5lrDac+jy4yumSkaKc9ruV58l2JeT3DCO1
+	 nAxQsLykOnGsZMX1ugiGStjoiJ+zDg2UPOJGDMEwIMB12xSg72L5206Qp0A5CgzotTSgt
+	 UbrkUrrb+qTrVmeDjJrWSzDZ8JG8eEPL3hc8nz5Is8+nRm97Rxn7fuEA2r5RLmwIAaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LomtB2AK;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xMsBaEQB;
+	arc=none smtp.remote-ip=203.205.221.164
+Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B8A606A32C
-	for <io-uring@vger.kernel.org>; Sun, 13 Dec 2026 00:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36B8A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D73606A31D;
+	Sun, 13 Dec 2026 04:08:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D73606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LomtB2AK
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f04bea9a93so19882875ad.3
-        for <io-uring@vger.kernel.org>; Sat, 12 Dec 2026 16:36:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797122196; x=1797726996; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=J8+p12TFv8chuublNVfJDgBlLhnAOAIcnmPr9T3WguU=;
-        b=LomtB2AKmNQJfqdKuXF+dxmMrjw5QlzA06D3tzQaOPawNCQrgitR2nn9xst/VoEaBr
-         hG6kYOxLSTQaGoe2dj90L3gE3UxJWUQ2qNWCjEP0/sRVCadUoV+GUu4f9fmk1MqtsBGH
-         J79QcA9OAOA7Uuqj4ohboKXLPwIcNu+NtZY64VPsi8lQHpbGsEm9JdkJSQK/ogo6Lk3H
-         bkTW4j0ky/8GBENRrIloDkmnQkiAjcwzyoYzt8j7oAGKgCuNtWWk5kKl5MEHeMO6BOI2
-         FjHQ6X2O2UwITJ+bo2NchzEXZhAYbOuzy0IHwe2aznL8OYtl6WBB9dy/LoSgZwIx8K64
-         9tqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797122196; x=1797726996;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J8+p12TFv8chuublNVfJDgBlLhnAOAIcnmPr9T3WguU=;
-        b=LMSzTVd4KyruF9tJ1RJY42hBki5effR/KV+XDD84Drx7Vzb75GIWHSzjkZFKCONSK0
-         oPE/ZOorLHtS2othKAguplsN9+EoX2Wjcmj3x0xQJaL02hPMQmPpRH1+McIOdR+uw5ic
-         v78ywZczzunLgpJhWKA4zg6ujKhMfLOypd4eu/rIkLMBDTrUd6nNrbl6/hyz5ZBM1+Hl
-         iE81nvBVpmpoK3o0yg5LvXy5S7LdXtwnhzvIYbwT+GwTvHUjOBgvyoaBRayR/gpPHdcT
-         +PziydMZ0zbRzdj6gAzBHToMX1U4k509ZYON+NG+4MGIpyDIZ9BGo5sq27GW9R0iC0zP
-         6sQA==
-X-Forwarded-Encrypted: i=1; AL+hErHhJ5Km3C0m6agxbVSNwOIGuQzpYFWHdxTuqi59BIU8XgZ1tdAvRz5VmbtrlZ9onrWL2oLOkfx0gQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOshnwwMikLYsb8nIYCAuFj49yO8aOet9F4yvMLIO8vfvZaMIx
-	xwlCSGPlVm0ozzyFzmcWU7tw7Yd1qLBHC8N7WJyryQQKraa8IpwzFJcz
-X-Gm-Gg: AZFdTZedbjKZmeux2EaihqHgJ+VX6sKMyqscGmdvMquITMyIZOsc7mwI0d0TZqD6doT
-	Bkktm5JLgiunaDqXWdDYRwTnbbjv8m+q7LAfjKxXxi1y/hPGf+SUPXrFne176tmp9FrQCR99PQR
-	HuMch1ES72breul85AZQiZND2+ojyppxmdo73dPjsQFI/+NXqdksk5KfMZafbweAD21L1nR96fH
-	glEE+nbNyckz6lSK1m7gY3vxPQfpvMWO/4VqnF+Ui+CE7EgCm6VaQDlhc0rQgw3iwJlsT0RIxmp
-	Xx4qgkMVv/IDDiYCrtN2n6c2u545q7AC01fbCcK8NoBmdos51bfCweSsG/icN9URjaYIpM7LndS
-	ZDaXJhrldGVpfIcPFLO627935bk9Sc0Ni2dkkN+I5rxEjXHlAi6O9dLQcbbO9wMDuz8cocjPhYc
-	oZuDiou0h1wOZH3xKa7aJTLPhxMfYWs0IyHPouNsIWpTuka3eUlxZVxMfszHmvPXaHnylEfw7qr
-	MMvkDaC+KMayrT1DAGhbP+zFwTEv0CwOsQFCdAUdKp4wjxwAjZCMpFAN7LynoR393m/W9sfyLFk
-	JeqUbDRivu5S+XSzCNaV23PfWNqlL1y8L/fABcxAboAOh7Qj040=
-X-Received: by 2002:a17:902:d548:b0:2f4:9703:a118 with SMTP id d9443c01a7336-2f4a93e8df3mr16571885ad.18.1797122196483;
-        Sat, 12 Dec 2026 16:36:36 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac5:55f0:18be::277:27])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9c04dsm9360165ad.62.2026.12.12.16.36.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 16:36:36 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: Jeff Layton <jlayton@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org,
-	NeilBrown <neil@brown.name>,
-	Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
-	Matthew Wilcox <willy@infradead.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Benjamin LaHaise <bcrl@kvack.org>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Chuck Lever <cel@kernel.org>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Tyler Hicks <code@tyhicks.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Jan Harkes <jaharkes@cs.cmu.edu>,
-	Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	linux-nfs@vger.kernel.org,
-	linux-unionfs@vger.kernel.org,
-	ecryptfs@vger.kernel.org,
-	linux-cifs@vger.kernel.org,
-	codalist@coda.cs.cmu.edu,
-	linux-block@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xMsBaEQB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797134910; bh=yqkYCC+hV7k/hok+wBynEXVFgyxBscdW/mNcgOtcLLk=;
+	h=From:To:Cc:Subject:Date;
+	b=xMsBaEQBRVOHVXiKKURfJlHyERPjTZPsPdp+LD3/33Vt1XrmaX10ZnYKQ4fAFS5EW
+	 hn15wOXYSVHUch3bSVTAt0ZSRsTZEl1Ui6M8huyXWTGriyNu2Ib6cNXU4KwTKxhb68
+	 CBOnjiaQrndgyYrn8X5iyGV1GIGj9RrwNBrHn53A=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 21630E4C; Sun, 13 Dec 2026 12:08:22 +0800
+X-QQ-mid: xmsmtpt1797134902t74odu9qq
+Message-ID: <tencent_7BF8BA57151B424BF0CC689D2D57A7E7EE08@qq.com>
+X-QQ-XMAILINFO: N2tAbpslmkSCKzmm3YmUJYyWRrsgqwUlIFhdU1DO/i6nh5dd7guCHhvcfaGKi/
+	 3T4w99kQSz2hwJm/lpO6xU1UdwgT/pgFz1sUtQXTB9hmLv4NdyEg9IKXNBneIvUj4yEeZtrmV21q
+	 jdbEagjKe60vFgBklLcYd5/b/AYKVby2kESbyl34HVpOpKdTOIFO5a487jFY/mWQFPOCsmihVgwy
+	 tTmFEPL/6JwMgIo01h2s6oiY3TVwNo0M1x2R5tofUjQdSur56CX5E4BVHULmGnn7nMmMyyWhhoAO
+	 A2IQH1XUqIaXFlZ+pPDHlhpFfYpY/ex9jHyJevc4kWqr8gQOf6wfPQEV7zwYq0RKaA4HDPNi2/jy
+	 PWjA55Yse//l6UDFbBTj5j0Bw1ZvYxTpixBqfEPB9Ak5C28pf8iDCm/9vPMxlVhRwNe6wnjrT9jH
+	 9Fr5LKiiuXlK5c1Yg5nNdzTzwplXV0tik/bP7iHHYK4BhMmh4/y7TIp76HuI6/nb7GKHczFeWFwa
+	 fBZ3Lh7moL3AOxSaBv3IuSeftj1ar1Ds911ypHNvw33k1qb1s3ilJeA/g7GHkV3qRdpS9kCZXYU9
+	 WYjVyyUsMvjnCU3XVe3BRa1gtPAs0IaJfg30pDDbaB0W3rctpFYHWL99DlXI8FCHYap92enbC5ED
+	 cg4ZN4owC5QuVf2G7F9NhW8I/PaldFq6LsESabFfaSsutuigt6ZOU94+k/PJ4QjRfA6L/8jE08OD
+	 fapirhSR0hc1pt3WbpI1sHmM2ZR4wqZ10nhzCMHyCGbLXI10lGQapzqh5lCW8wvHjUAjikY2MDyK
+	 /H0EduaQuRgX9A0rZiorMEJDWkfYtZLaamxQ9ffe5wBNDeVgig2PB+G4xkhPJKcU2lzIoE9O6Tr2
+	 1NAWLz6pmhIJsqlFCNd+zoVg5Juyd9WtCVTh4y3KFmCFeESLVSBGYMFx4wkGb0MpzIDvyBwMF9+9
+	 FuHK20xwaR3kmLwLMwT/WqSt7umyeeAZk+ZOxU8FiwIoHEY0mU+h1X7j7CMq4QTBffY/40YvBfwW
+	 884gYJtGiAM1oT7AZy7jNErYtGtyteP7uN5Urk6bOJdmeV6FZTA5GY+oXISraQ5D/ufqNEA7zhrE
+	 iZgNd7LU/THNB8KQBvOCkbBgqDGSncNjGdQqhj
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Jingyi Sun <1045704958@qq.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Pavel Begunkov <asml.silence@gmail.com>,
 	io-uring@vger.kernel.org,
-	linux-aio@kvack.org,
-	linux-mm@kvack.org,
-	nvdimm@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-ext4@vger.kernel.org
-Subject: Re: [RFC PATCH] fs: report writeback errors to fsync after a synchronous write
-Date: Sun, 13 Dec 2026 08:36:11 +0800
-Message-ID: <20261213003611.85837-1-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <9be145a514f2d784195d978bd2e28ed2613c1fd5.camel@kernel.org>
-References: <20261212150819.32498-1-dingf3ng@gmail.com> <9be145a514f2d784195d978bd2e28ed2613c1fd5.camel@kernel.org>
+	linux-kernel@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] io_uring: avoid 32-bit overflow of min_wait_usec in io_get_ext_arg()
+Date: Sun, 13 Dec 2026 12:08:14 +0800
+X-OQ-MSGID: <20261213040814.29669-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -133,35 +82,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, 2026-12-12, Jeff Layton wrote:
-> I don't think you want a separate errseq_t for this.
->
-> What we should do instead is just take a sample of the inode's errseq_t
-> before doing the synchronous write and then check for errors vs. that
-> sample after doing the writeback.
+In io_get_ext_arg(), min_wait_usec is a __u32 value supplied from user
+space and NSEC_PER_USEC is 1000L.  On 32-bit architectures where long is
+32 bits, multiplying min_wait_usec by NSEC_PER_USEC is evaluated in
+32-bit arithmetic before widening to ktime_t (s64).
 
-That's better, struct file stays as it is. I'll do that in v2.
+For any min_wait_usec >= 4294968 (~4.295 seconds), the product silently
+wraps modulo 2^32.  For example, passing min_wait_usec = 4295000 with
+ts = NULL on an unmodified 32-bit ARM kernel wraps min_time to 32704 ns
+and causes io_uring_enter() to return -ETIME after ~1 ms instead of
+waiting ~4295 ms (verified on QEMU arm vs arm64: 1 ms vs 4298 ms).
 
-I think the sample has to be advanced, though. If nobody has seen an older
-error yet, errseq_sample() returns 0, and errseq_check() against 0 would fail
-every synchronous write until somebody calls fsync(). With
-errseq_check_and_advance() on the local sample, only the first one fails.
-fsync() still returns the error, because f_wb_err has not moved.
+Use us_to_ktime(), which widens the microsecond argument to u64 before
+multiplying by NSEC_PER_USEC, in both the registered-wait and normal
+ext_arg paths.
 
-> The main difficulty is that the vfs_fsync_range() call in
-> generic_write_sync needs a mechanism to tell the ->fsync() op not to
-> check_and_advance because you plan to do it yourself for that case.
+Fixes: 7ed9e09e2d13 ("io_uring: wire up min batch wake timeout")
+Fixes: aa00f67adc2c ("io_uring: add support for fixed wait regions")
+Cc: stable@vger.kernel.org
 
-Would a flag in the datasync argument be OK? It already reaches every
-->fsync(), and the filesystems could pass it on to
-file_write_and_wait_range() and file_check_and_advance_wb_err(), which have
-about 35 callers. But many filesystems test datasync as a bool, so they
-would have to mask the flag, or an O_SYNC write would turn into O_DSYNC
-there. Or do you have something else in mind?
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+---
+ io_uring/io_uring.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-By the way, QEMU can hit this bug. Since 10.0, with aio=io_uring and
-cache=writeback, it sends plain writes, RWF_DSYNC writes and fsync on the
-same open file. When I made a plain write fail in writeback, the next
-RWF_DSYNC write returned EIO, its retry worked, and the fsync returned 0.
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index d8491f86e480..63c5944c88b8 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -2789,7 +2789,7 @@ static int io_get_ext_arg(struct io_ring_ctx *ctx, unsigned flags,
+ 
+ 		if (w->flags & ~IORING_REG_WAIT_TS)
+ 			return -EINVAL;
+-		ext_arg->min_time = READ_ONCE(w->min_wait_usec) * NSEC_PER_USEC;
++		ext_arg->min_time = us_to_ktime(READ_ONCE(w->min_wait_usec));
+ 		ext_arg->sig = u64_to_user_ptr(READ_ONCE(w->sigmask));
+ 		ext_arg->argsz = READ_ONCE(w->sigmask_sz);
+ 		if (w->flags & IORING_REG_WAIT_TS) {
+@@ -2818,7 +2818,7 @@ static int io_get_ext_arg(struct io_ring_ctx *ctx, unsigned flags,
+ 	if (copy_from_user(&arg, uarg, sizeof(arg)))
+ 		return -EFAULT;
+ #endif
+-	ext_arg->min_time = arg.min_wait_usec * NSEC_PER_USEC;
++	ext_arg->min_time = us_to_ktime(arg.min_wait_usec);
+ 	ext_arg->sig = u64_to_user_ptr(arg.sigmask);
+ 	ext_arg->argsz = arg.sigmask_sz;
+ 	if (arg.ts) {
+-- 
+2.43.0
 
-Ding Feng
