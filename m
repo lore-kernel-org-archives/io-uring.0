@@ -1,94 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199444;
-	b=u5v5sb5PY/jQCNnaRUi0lk3DV3JPqAxPlvSIOvmjKej4U8/aLuF1cBI3Ag8afSQFEhxi
-	 sUU/Zn1XSBcj9x43/XK1dgDNQe56ibhsw1bDUatR9zkDfVK/PGApXIJF0O43KRA6iy7q7
-	 0ZH10/WJDowdjU6k6O5qW/NlYo9gg6UPThlzWD9QVhGHmU1PgNHofo/1FVU8XqQnqKMGZ
-	 UNhykVjD6cKYvNFLkxBkuSWdSR6XSot1o5tLTXDEVhX/uz3So+LUKOD6o05QQW6PjH4uY
-	 QQGiRywJZVOgLYmoOb3H6vVyu6IdbGNxbtGCDBpr1MIOAObGwegxhtDITNw1idldkXw==
+	t=1797200901;
+	b=yAWkd0KXCjQt24Xe8t7iw1iBzkhDO61VhqnLCHTgg9KJN6mZdNMbTfb87ljHAbOmtA2E
+	 2c+DeQzYlLbxEKNngfkNMG6jiwzfa+X6byOAYAvif4afd/NbbsEsxs8FeY4DxIhB9A5fx
+	 axPvja5VvnsCNpnTfOJuvb59kBGS3loAx4X6545md8mLRkWuTdeCYWqzP+Lo+9lM2wSoF
+	 mpBa7LlnTGvceBKW4yT/c+ZRN5Eqsz62LBxx5pt64O73QE8vzWLXTAYqKi5si0zA+2eLb
+	 SpuBpxlNtS+/EXyn05WKMTxj5V4QNpn6xM5YzxDU7AQgsL9KOrlWq+MPhQmi1XjPPQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199444;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=I8HMV57WYb3iLfn7EeFGS9j0NKLvmVYn0yN4HXQhAic=;
-	b=5X3BsXIKl616i1ZpKtmLwh6viLPJSY3mPOra8KqycvXF5TAcx3kUyDWkgIyswY+MgWxR
-	 QIl4v4gqypEL+YO+Mj6wz3oqY7+ZbCk5DB6P63Xzo0ww7LEWrx1P/nVjqzdSrK/W9vA5T
-	 sSGT52lSPZy9z1xfvbCrnoSubJqW1nPhvjIOithNXYoz24jGKVAeFVQ241jMhMlFoiAyL
-	 ZKkdPJZj2u+pcHL7Zt/IFcvb3st+G1rKWabxiRGwtwAcRHQAax+ez/nsDFk5EW6NhPLSd
-	 WDbNFnP9fFiSxPrN7mcDhjjK0XrFBFFPbjD7yEZ3S0r6KcdIV0kjtXy6wo6G7FN3VUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200901;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
+	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
+	b=iHtoPv1qxwsEV/G08BqHfQA+PrErJXMIvUNSl7svPomrHdxusJowP7+C42fpomKuvhgj
+	 G0OT/o3QJrDx37B0k2SzujIkHdP03a8HJkNy0ukyuefn8C4bGp1/bUwMWD3XXCwkFPgzV
+	 wUIB6IQ8doJDM24pAkcctdWxBCH8X3SH/YBUVH355fEh3qagLWnynA8DqeCAJSBiOuvuD
+	 dxi3nnvONG0/fSvBcUmBH7UEN88h5xLkSdHvvZ2J6jcfSS/5rxYITfGwsAOe+E9qIwF1n
+	 CkJw9Weibp+sZGGncrtPRco3QvDcIlWoWGyzCX7rgopvJmPH+Sod2Rj2F9HD4hsBwQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zdujdGWZ;
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX3AhNMW;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C634F606A31D
-	for <io-uring@vger.kernel.org>; Sun, 13 Dec 2026 22:04:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C634F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C56606A32C
+	for <io-uring@vger.kernel.org>; Sun, 13 Dec 2026 22:28:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67C56606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zdujdGWZ
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71b7b706946so1074800eaf.3
-        for <io-uring@vger.kernel.org>; Sun, 13 Dec 2026 14:04:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kX3AhNMW
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDM8UQ71284616
+	for <io-uring@vger.kernel.org>; Sun, 13 Dec 2026 22:28:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=; b=AyailCx8kpsvlMlb
+	TkAIFO50emn2JETPKzhvEqngFllWua8SvK82fkgVI8j+GrYNg0Toc5fHFuugEH6V
+	WbvFo44bcqA2/fNKC0SNBalWZxJL8LN4pj5Sr4Owf4oCoqNa8E5r5jh2mBzhIvKB
+	w7vhfZSFCLBb7j+DedeFT0yNn+4WmSDMTBix4XgLvLvo9KpR0xt3KY/kKNupF/C4
+	MMfXMR3ZpHbPCqevu5cgH0lI9XBBECcZBECEciyLO2URUZUabpqzwZOKykI71okm
+	dyK3OyDa5np95nDtjIRvZ2BACebukCg7KBgIr5h/MDv6C+1eM9PVtS1lHf7RIkRU
+	PuKyAA==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyj33mcj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <io-uring@vger.kernel.org>; Sun, 13 Dec 2026 22:28:19 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55daa76673aso78481191cf.3
+        for <io-uring@vger.kernel.org>; Sun, 13 Dec 2026 14:28:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797199443; x=1797804243; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I8HMV57WYb3iLfn7EeFGS9j0NKLvmVYn0yN4HXQhAic=;
-        b=zdujdGWZfPXplAxMzLOJiiSXyPnkQM4aKPTKuzJuoF5diqTXZ+m6Cp/TbzAoyxEYET
-         2QhXtJ3x7nsXuS0oZWtuLANzmHz7BNIl0sakzSMGoGaBL/7OHbiOeWMsZA2/f/BnyCIJ
-         PBVXCGIhoRRjuMxI2xGJpXw9aG00xZkaKF/lTssVcL6Rjr+buQq933z82GPnE4bTjV6v
-         Jefz8n10NzJtY0Ym5nxqk4XPtI2Q6TjFNfFj7N8noHb49L13D+mbQRdd3yw/do29ncCc
-         jUokgqXotJLdEOafIWMjWoDOUxUx9zlYD1ujxOrLSPlO3Ext2UC95vxLS7eEkRSUwxAF
-         bg9A==
+        d=oss.qualcomm.com; s=google; t=1797200898; x=1797805698; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
+        b=kX3AhNMWUOQgFBkKQ5Sni+0AlkMxj0rM7uwQgTpgVflp/LHXLKtpRaZfqeOWe/sGgp
+         g/u6ScOgpBqfwB670Pp1ko964Vm54/1rfr5Bu6FOUYKDef+iqMUdfftzDDWK9+BAm0vM
+         IMF91ATtiXVTsYdDBzObeIbcc+mRkNOwT8a/PHAZq8XrOh3zOn2PV7q8w1i7ye+Ay9l/
+         oD03FPobUPbNptevr99M4Oo0XAJgEYTKIyVmQtfJoxpLWDpYxSSanxOhYJuwVpshVh07
+         3SW02OYBr2aDXp2QTDuHQ0LR+p/miiuYxFGeEOhPW/m6/ZA6dEMUdj7JZ4GPmkk4Dut0
+         Rf0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797199443; x=1797804243;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I8HMV57WYb3iLfn7EeFGS9j0NKLvmVYn0yN4HXQhAic=;
-        b=O40BskqASU40Fi41eAjuOIoqYDHWTt9G3laZYAtQh9D0alRRBwI699k2UBsJ04dAPG
-         zn480MprAzhp89i2VP4xbbUXLPJjdfNnA7dFKNXzXZChdSbSxCMy9T4cgxgTLpchtcvH
-         KwQbfq5upD0k3grCI6fPe6wyFj519KBP9r3mYujjC88nSeUSUJRWe/5llgDk8kjFPrEW
-         C/APxLG7syc/dWh7Fiu1u4Z1EoQW1COnmj1gAEbhhC8fPw986eH56jA3VXqvuYoBCPpW
-         2e2cAkMeQ0rm2ciXCUx36pgw1D46PHxixX/GP8h/75i/ARHUbsHm8eni92F6l3mbP0Nh
-         81pA==
-X-Gm-Message-State: APuU4Z/mpMYM1VR0eNiLQf0nBcEZy4JarrEymHvlPK26jtC2c6HJ+Gvz
-	zdMqeYmGyI88so7eRiI3kgPRIvYJNuM12ArdkPoS/mMbWlxD7IrkFzzGa7/VIrLct74YlGZcuqe
-	SnLDHpY8=
-X-Gm-Gg: AZFdTZeo5xgwh2/Hdv1RA6+ErkU04q7eH04lYfVe8xqxcsS7I88GQvFzxT//24gGRLW
-	+RnnCSwJWMAcMm0NcGAMCMAPbu2iyEpH/1lF0+UVWODELAgeODJQ98Oo8YF9f1D+ZHUB1E8q89c
-	E+SwXbG+JWYmUgWvXYyJ77Cko4SuKNb1kxeBcil9X7YGGx/l4QlABUrUIs6aDzyqrcz79fYK+Ee
-	1yO0+pueqx4yn749RA6tHde1v76yZOIyE1n6V+lW4xO2L6ei1TfLAN77Ad7GtAobM8do4km0Lc7
-	a/+mlJ9uFZXWmC3ZCUSxEFOWdQU0cghpUz5IyRie3PhAp3QPlJ8bfAbw6cmmwAgn1lC+5ttK5R+
-	EVZ3v2na/63vXdIAKL/QbKKPnq/h61T3F6Sgzz6CAoveQxBhUSGqLfF+p3sOKag0Lbrk71tL3hY
-	3Y/qIbPtwjekSsrIZbnc+UTylq6qW3wWn+y/2bRvhpKMmWEh82YNRd8eXsgKzPUw3XmtTSbCNLU
-	cy03n4DBqqPbO1yy6wrUzfPf2JjBX+kxHKDtOqw/I7w/EycLuQdBq607RnmNwkZju9oLd3hPhn8
-	NkfZEcl8+xxNTdbcq8Ut0GRyql6TGtXzwcTvW7sTR+XKvN2P8UQ6PkvYe14Xp6pKvwc1vwZRXkL
-	RtZa3Du+dLRkUbJlPg4fmSCogkQ/sCzVuyY1j
-X-Received: by 2002:a05:6820:310c:b0:71b:16dd:fc2a with SMTP id 006d021491bc7-71c623b6a2amr4736759eaf.50.1797199442826;
-        Sun, 13 Dec 2026 14:04:02 -0800 (PST)
-Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5dc3fa77sm5871865eaf.10.2026.12.13.14.04.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:04:02 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: stable@vger.kernel.org
-Cc: io-uring@vger.kernel.org,
-	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 4/4] io_uring/rsrc: don't coalesce folios that don't fit in a bvec
-Date: Sun, 13 Dec 2026 22:03:54 +0000
-Message-ID: <20261213220354.2621924-5-axboe@kernel.dk>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261213220354.2621924-1-axboe@kernel.dk>
-References: <20261213220354.2621924-1-axboe@kernel.dk>
+        d=1e100.net; s=20260707; t=1797200898; x=1797805698;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
+        b=MBMsWlSn6nhXmYSxu8ItdV7s5khK4XiuF1Ee15rDdSioW+DmRjWse6vtC/xGcUvv8a
+         8p9ZEHdl6EcIY1JJ5xoliwVuKIhnVpoS9rNDkz4PME4SQS7bGzqz6SLpPZFiXwHNiN1i
+         HukWa1F81HPo5jm1Qtlg9F1J5ZiIYHhRn1AGeuQi4m/e4dCXROh0EaaIC8yH4ArToFQM
+         pUTu5xrPxm09jgchHxqc0UX3nB4Sv5dn+fxRCIEv9PxeXkZc7W7ru/zWGezF3JYrlCgC
+         NsqRfu5QxpFCZDJpFPr44LqULahr33jT1gvTQpeslqhY1R6rT8NRTnhyzcxsQAFOpsJW
+         svPA==
+X-Forwarded-Encrypted: i=1; AL+hErE+0uadZt5e4BEt92jRGW1UtDtVP19NEkItulvgTXsMIZ8PeiQw22z+QVus6YWcw7FX9w1KxOu2Bg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mgB/7X6Rc30HImVIaa6xM7gEOrixM3cg/gy7o9bYyQ0UUrcDQ
+	XYxNDRNREpMKNGbwXwc4cB22bUusHGDxgU3B0CmU22xcZMDVmyTSDYUfs5qUMlwkiAHluB3J2Lb
+	wdmqI+wYtOtiTxdTMQcb/53DFdwfgoVA7qIBti0EjNPno2plpXv0pzdTulQhUGg==
+X-Gm-Gg: AZFdTZegp6FkP5uKV39FtB3bbIt51oWNMGhrxVA+tuvP5oVXAk9KCoO7lHSbXStvJqi
+	/4krVBXHUf9cJIXHcE7EHAVOJEGUQshdyKhpq77HgMBN54kxgWnbHvsbkRl/y0LK1Vxj3vB7kNr
+	cp0DK2FXIb2Pp+nLXph3iZWLsDzCZjvrWLzIhFElo0/PyfJ/oJseM9hVO7gfWo0P3yGk69GSUcm
+	wKWDpkxpEKkhqY8AHzBgT3FvkptjDG1RW5fCPrUMJwASVA25OifuwdwPjdpJqAXSa3GuKRKovPx
+	6agaFqs1jNoWwfJ71G3Lpo+TZeyvQDuUtzpAkDA7dljsZ7HSv5WL6iANXsHEBHHOHnwBzqwCRzv
+	6XwFe/xtBhOv09e4BZD566D4qDmHizy18lk7hXjrGdcyMg8Qjlmk56xVS/O+2bXPzLGpjjl9N+5
+	B9jq6Z/sucQuKPxqmbHw==
+X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250541cf.74.1797200898411;
+        Sun, 13 Dec 2026 14:28:18 -0800 (PST)
+X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250241cf.74.1797200897977;
+        Sun, 13 Dec 2026 14:28:17 -0800 (PST)
+Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261266sm6341703f8f.46.2026.12.13.14.28.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 14:28:16 -0800 (PST)
+Message-ID: <94e10187-70b9-4aad-8732-80e3e6458a61@oss.qualcomm.com>
+Date: Sun, 13 Dec 2026 23:28:13 +0100
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -98,63 +114,119 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/8] serial: core: add atomic framed transmit execution
+Content-Language: en-US
+To: James Hilliard <james.hilliard1@gmail.com>, Arnd Bergmann
+ <arnd@arndb.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Jiri Slaby <jirislaby@kernel.org>,
+        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+        Richard Henderson <richard.henderson@linaro.org>,
+        Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+        Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+        Helge Deller <deller@gmx.de>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Yoshinori Sato <ysato@users.sourceforge.jp>,
+        Rich Felker <dalias@libc.org>,
+        John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+        "David S. Miller" <davem@davemloft.net>,
+        Andreas Larsson <andreas@gaisler.com>, Chris Zankel <chris@zankel.net>,
+        Max Filippov <jcmvbkbc@gmail.com>,
+        Alexander Viro <viro@zeniv.linux.org.uk>,
+        Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
+        linux-arch@vger.kernel.org, linux-serial@vger.kernel.org,
+        linux-api@vger.kernel.org, io-uring@vger.kernel.org,
+        linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org,
+        linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+        linux-sh@vger.kernel.org, sparclinux@vger.kernel.org,
+        linux-fsdevel@vger.kernel.org
+References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
+ <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: 7Itz0gtkxuZi4-gJh-udH5eBlx317ZHn
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfXzkp+N2SGzxmv
+ tIFT29PSBkQeiACszvP0mOW4rEbk5tHZ8ORYULF4L2ieYZF0Fr5Hp4rTf9D13LJE2QimJD+mbTk
+ n5plRj4rvBpNBkNRiHxM0J2xIae0xOjmiQPGsMnTlYyUSytfW7D5NRagzjh9P14Hnav5GGELxbK
+ c72S/2T95VY1d40d2jRtLjwVancih/BY5wu79TwT9EWmpL0PvmK8IOBGiv7vgbImERtX+euDw08
+ CwsCLYLk14Nu5PbggaKt7ppqwu2L2OD1FVyl9HX8bxlk1c8XBZpxvf18rootCuC/GQvPWiFlV3T
+ zk8PuKgTP6dLdrgBRp0+a5Juen2iiUOUCNj0viZlb/7VdhpccGd5cD6KQsIGTRZhVzgvWAdq5Qf
+ 66og5yf16Bnh+AG4kAHMQtmFC5+tObJcENb1t2hO0mJPoOS/R1lfntnTk1fC0Z3O9OTpG15tpNv
+ JyW54m4iGzP9yPp0EEg==
+X-Authority-Analysis: v=2.4 cv=M4HYuCws c=1 sm=1 tr=0 ts=6b1f1c03 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=pGLkceISAAAA:8 a=j-Tuh90M1zDYSXcz0NgA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfX2H+Yxc6aZ/3R
+ rYL3gOXH0gSBORNtiZLdCmhsQI87pBwBuXJBLFON+rk+7lG1BQ3qo28bC92QBTYh6PRjOAKJDv3
+ SuPcuKTbH1fzYHBQ0nzhMDAG+SBhQYE=
+X-Proofpoint-ORIG-GUID: 7Itz0gtkxuZi4-gJh-udH5eBlx317ZHn
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 malwarescore=0 priorityscore=1501 phishscore=0
+ adultscore=0 impostorscore=0 suspectscore=0 clxscore=1011 bulkscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612130088
 
-Commit b24e8943f90105a06677ab3c187ee8f93a4f2183 upstream.
+Hi James,
 
-When a registered buffer is backed by huge pages, the pages of each
-folio are coalesced into a single bvec, with the offset into the first
-folio and the length of each folio stored in bv_offset and bv_len. Both
-are unsigned int, while the import side works with the full 64-bit
-folio_shift.
+On 10/12/26 20:28, James Hilliard wrote:
+> Ordinary TTY writes do not reserve a UART through physical transmitter
+> completion. They cannot express a group of indivisible frames separated
+> by wire-idle intervals.
+> 
+> Require a writable file for transmission. Copy and validate the bounded
+> descriptor array and payload before taking the TTY writer lock so a
+> user fault cannot hold off ordinary writers. Serialize the hardware
+> operation with ordinary writes, termios changes and port removal.
+> 
+> Drain earlier output, reserve TX and let the driver release the line
+> before the first guard. Reserve time using the driver's start reference:
+> when the first byte cannot be timestamped, the minimum interval begins
+> at transmitter-empty. Count a frame only after the transmitter is empty
+> and the requested guard has elapsed. Defer priority characters until
+> the message ends. If the hardware cannot reach a safe boundary, report
+> I/O failure and retain TX ownership until shutdown rather than appending
+> ordinary output to an incomplete frame.
+> 
+> Provide driver hooks to commit a complete frame and to bracket RS-485
+> direction changes. Export the TTY write serialization helpers for
+> modular serial core.
+> 
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> ---
+>   drivers/tty/serial/serial_core.c | 629 ++++++++++++++++++++++++++++++++++++++-
 
-For a buffer that starts 4G or more into such a folio, bv_offset is
-truncated and fixed buffer IO goes to the wrong place in the folio.
+Too big to be reviewed (at least by a regular human).
 
-Since the 1G cap on registered buffers was lifted, bv_len can be
-truncated as well. A buffer that covers a whole 16G folio ends up with
-a bv_len of 0, and io_import_fixed() then does:
+Splitting suggestion (also helping bisectablity):
 
-	if (offset >= bvec->bv_len) {
-		...
-		seg_skip = 1 + (offset >> imu->folio_shift);
-		bvec += seg_skip;
+- export the tty writer lock helpers
+- serial tX reservation (most important change)
+- framed TX caps reported
+- framed msg validation
+- transmit framed msg
+- RS-485 support for framed TX
 
-for any offset, which isn't when the buffer is a single folio. A folio
-of that size can't be described by a single bvec, so don't coalesce
-those and leave them as one bvec per page.
-
-Cc: stable@vger.kernel.org
-Fixes: a8edbb424b13 ("io_uring/rsrc: enable multi-hugepage buffer coalescing")
-Fixes: b4e41050b212 ("io_uring/rsrc: raise registered buffer 1GB limit")
-Reported-by: JongHyuk Kim <malhyuk97@gmail.com>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
- io_uring/rsrc.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/io_uring/rsrc.c b/io_uring/rsrc.c
-index d1ba00390c58..082482df5ace 100644
---- a/io_uring/rsrc.c
-+++ b/io_uring/rsrc.c
-@@ -903,9 +903,15 @@ static struct io_rsrc_node *io_sqe_buffer_register(struct io_ring_ctx *ctx,
- 		goto done;
- 	}
- 
--	/* If it's huge page(s), try to coalesce them into fewer bvec entries */
-+	/*
-+	 * If it's huge page(s), try to coalesce them into fewer bvec entries.
-+	 * A bvec has 32-bit bv_len and bv_offset and can't describe a folio
-+	 * of 4G or more (16G hugetlb on arm64 64K pages and powerpc), leave
-+	 * those as one bvec per page.
-+	 */
- 	if (nr_pages > 1 && io_check_coalesce_buffer(pages, nr_pages, &data)) {
--		if (data.nr_pages_mid != 1)
-+		if (data.nr_pages_mid != 1 &&
-+		    data.folio_shift < BITS_PER_TYPE(unsigned int))
- 			coalesced = io_coalesce_buffer(&pages, &nr_pages, &data);
- 	}
- 
--- 
-2.55.0
+>   drivers/tty/tty.h                |   3 -
+>   drivers/tty/tty_io.c             |   8 +
+>   include/linux/serial_core.h      |  68 +++++
+>   include/linux/tty.h              |   3 +
+>   5 files changed, 694 insertions(+), 17 deletions(-)
 
