@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797263751;
-	b=HLZX5oSP4vOGLrQPa0Agv3ef6+t27vmSQTyBlsB7gQraYPLUKOmmpaIoenVDTH3dj+En
-	 CTVfXCsu2NxBSkDk/4RlFjh/ANb8nUnkAfatMGgyINipAZJDXnZLXcdX+egiyrvBisnJI
-	 eZWx3ZnNm147lXAjmIL4er1D26DxcbX8lJltU9J2C2R+OJBFKGXdz2tWmv3wJ5AVUnp85
-	 o51VWr28KgV5OzJDxMxWiUbCtXw5SDLvgBdu12SqDAghdYXvUnGkGK/ULtZr+wWG8RJRN
-	 1WLuhyacKsz9utQd1ogccrEP5pSItAQioki1T68xonpUektS52qrAejoqESlCQ7Si7w==
+	t=1797264340;
+	b=PsvYUb8qXmVoOfCIrUlL5HMGS/PJh88CSUt9iMEfbDoVP1/PNIQVVeWRPR6laCxGIgGi
+	 0+erEx+3cuoRMhBnDLYYhsH971boM5R9I+498zLgYchF9cvbigVPxgBxPgFKRljzqyDmT
+	 Z1vAcjfdNLCo7oQRHLv70jmn2XCm4wqseHRSOEYBxXswvNRJUVImsRFdwUV63QL+xSaNo
+	 B+G/qoDhxFe0uv9dbnZkTKW1kHXDiZmunhaFarq8QDKNWk+FhzwW9rouZXUgS3SrspNcl
+	 xIbiGKEJIptPGcHfVIfDQzoMgd2sbAVUn9xMjgZiFylI1ZlH8EKxbwp7E5sDB3dLDzA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264340;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Iw5LUZJfI9nzGILWdbpL0h3fzfI0j8Pp5MrKO6c97Is=;
-	b=uJnz7MMYHfmvF5MLdsTWVH0J+7ZVwtCApP+S+Bn1SP6N7xPc/+KEz+FA/a5N6mTIjnjj
-	 tGQ89kyGmKpC04frJQ5WHwi6Hxom3NlySxzmF+1Qbz1JZoeR3Kf81R+PoIr435vMaoE1M
-	 RMSssBUWqc13AJlRqwTeKeFxLTqhFhzAbBai8X3mNhi5iwJ25MjEXoNivi6b1stgTDaBn
-	 U0vynjZmwJDCV4tMJA3glu8vLvJd2bZBAShBZABtDOFOR/WMHpoNJHOxMVimwBcZ/yCxN
-	 lmt7Z3h8rnwb4gtTVZqD1NmtrBsBl3cfQxhDOH06yEWo7RLhXx+K6/kFHRpXNTRjSdQ==
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+60tnNXqdHR4LUEkW5NUkb9JkZLBZA4aqoP1vQYq4MA=;
+	b=TzuC4G8B9p7X39+WN5HDi1jKXaOWDKsvBn7p38iJpdXRvcYmvB5Srxb/HF2Fdr3KOzdQ
+	 zXCq/koIpUoN5dPb/P+xGTA+3LbrUOMiviOmUcoLkUzk02RCiYtH5QdNHYgtQp0rll3YF
+	 3PA3KVbIu3jItudyJjy1T7EtYtWqODA4OtBYLZOqSxmYKO47XPyLuSHIlxunfD19Anu0r
+	 u2sM6lU8puPBAzNpRR5m9pVYg/ZMOKxDq2jOPisU/Y/kM4o56X20+UiPTMAVOH9LB8jy+
+	 bDlegc0SH5ac3x9mmpF7FctRbYmy7zxxcifJHVdbAdNRpFQ75YelC06iawvsT3CD3Xg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcPL650c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T92tg7rV;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26CE606A31D;
-	Mon, 14 Dec 2026 15:55:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CC8606A327;
+	Mon, 14 Dec 2026 16:05:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcPL650c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T92tg7rV
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797263751;
-	b=cOvWpGOhCkKNlaUZtdgcegwI2h5jcbZP8NsQFefGV/KknALiqYjhM29Yx9pjMgtAP8rV
-	 FHutCV+PkOdam4QYcokv+0TzUBQcY9/gau2jgSb0TrPnEZyE9tl1YDvBf5citj2vqPXVN
-	 56u5n2Su4vM3vrpAN9ZjbkrIOq+HbIqU6xpI0ZHmjCSGTlEtafQWYOAE0M7IMPaMiIIQW
-	 7STYeVKyK95yIRSC9gnfxP6YW8IQhJB607gMS+xHXsrB1fCGcvh04HuebuXkFW0lNx78w
-	 F9VYNq47P8xiuwlp0kELPUEoN0AmEnZmebk/1GECAmYbAtE6vZuaBJmrCyBEVYo+ZYA==
+	t=1797264340;
+	b=I95E6fxAGQdfgkx8lAxn+ht76BJvVmj8ebpF8bKuyx8TNhYo1/oIxlfUNOB0NF63J2/U
+	 dzJfJ7yFwbR3vbXcDYpAVOb6tTcXqdnhCPK37kkxIy4uvd6LJETz1SgpOIwvBW/5hpx8o
+	 KR8PDAbZFLBJJuZFFJvgUWLcGgqOO85rmNPIae4jR2g3wLUMdrrAZityCnCtBfF9aY+8t
+	 MXuWvHKwNkVfA+w9NChGQSrzWFDdPd0uIcdi13DMw4BhWMgFh7Kcz/eiZ5uouiH8drfrq
+	 uushVxye4nmljso+29rPtcVS0z4QtujY6aVoP4E7ERzctaXBSO84aIGjm1rOAKfeMEA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797263751;
+	c=relaxed/relaxed; t=1797264340;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Iw5LUZJfI9nzGILWdbpL0h3fzfI0j8Pp5MrKO6c97Is=;
-	b=rRhKXco7qu6YC6YvUPAOZk0kVXeKKw3yWqB0PA8TW9c3cO4aHChUYT4Cma1JEpXvt8Uf
-	 P1vBLm4+jSFSWeu8MT1QP/nvWSfe6bpGFKtyv9ZUnA7CjICghRm8JPwBLm9OQ0WVI3zCJ
-	 1+EO7VXkYIrwASPS4P3gLrSen17mYGiWioF3FGsd/vb649Tet2gmJOUhp9KzTIyxBY7wJ
-	 c1DIQm1yjJeNx8VSn5Wd0XyR7aioAFvbVsBKLRkEzgEyQ0J/sjvq2Ct+jw1q4DljeLXg+
-	 Vgo1sFNFWsfi3yzGSSlrKFDdDtFfCqxBsa/0K3gfhYQJphqcITC+r3JV3g/Z1eFTNmA==
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+60tnNXqdHR4LUEkW5NUkb9JkZLBZA4aqoP1vQYq4MA=;
+	b=vLeiE7XTay2xg2ELbL6vYVzXwo99NiFRZ2sPiKL4eXMWPmJ5mW4r2+MAqg3rMd7SGUL7
+	 7PoNHrcDYTDYhICqkprmBox6RVtBRTmaS2pjTxivg7AognL2vCRDrQnGLttIIXl3aZnpd
+	 DLeUKPh03bkN/SC+7vd/bePbNM6xvwr7xWWlUsAyrY94Rqc/rmVyaW8wDELuVXKfN0H+R
+	 P3RXaIy2/AgQHqDsrm/cpg5lf049MreUzfhVTzcDVHMmHzV7SsLwe6KqvWDTR+gyOzRpG
+	 wffXxY2SSaaJyJfaV79lhfvAHo/3jVVnBI/aEy1CbwaLlrgKf2iDNe83z7FkUubk7rg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CBD351F00936;
-	Mon, 14 Dec 2026 15:55:50 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 23CF31F01564;
+	Mon, 14 Dec 2026 16:05:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263751;
-	bh=Iw5LUZJfI9nzGILWdbpL0h3fzfI0j8Pp5MrKO6c97Is=;
+	s=k20260515; t=1797264339;
+	bh=+60tnNXqdHR4LUEkW5NUkb9JkZLBZA4aqoP1vQYq4MA=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=VcPL650c36ofJV33DcQMjmXbaaUChVrUuKk0/1r083AYhpmpiWe1uUZIqAvyoaYjT
-	 Ce+sMUtyLAVwqDEBdCTathXWeZFD2eG/f9i/V7hPLhlFz0njtT88IZ9U5zlvvndOAG
-	 H/ApgmZzJLFua9LN+31UNzKSFRF7K7PWA9fFZXm8YDfk7VeRn1TBqOXUfF4U45/y/s
-	 45ydZF81ZxNQHbJJG3JcebYrFo65e9tZxyip39G4Cs1TFk61XlJcDAZemHGgmw6JZk
-	 G+kNSPe75jQbIHavtihsOoAeMk9/QqhePBOzp/DsD1pAbUnZvkBDuwHqfIErJUlF5S
-	 NSA5R0btf1VHg==
+	b=T92tg7rV/NfZzM4Wze+8Ae3IPZ/DhbZDzGq6T32+lcenTEyO3LNB6yd5rWdLKPg7l
+	 yxr+OtrL5h/pITHFlmFXg8Vx/lAoFpCe5CYFlSnTdGTYwNFAx6T5qLYsUeJX3ZAuYH
+	 ZhD+6XmgeUibPJ762Yny1ECiv+KBkbFVkEUSQqnYgEIQF81qec9y7ScR2LNWoDrVuo
+	 7Ia9uY8UqHXugZPIfZoyh/ElG9p5PPiKM/oZ39dUX9tj0bpfulWYVXrV/mDQBhYYIq
+	 jEeb1LzIctqdXwckJMlXPfKgMRyjm7L6VkGPgSEp5INSKYaQnhVAy1FGu/o+mgJ7l/
+	 KBcAdiyJbfe5g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2C06753C1C;
-	Mon, 14 Dec 2026 15:55:50 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 79D6453C27;
+	Mon, 14 Dec 2026 16:05:38 +0000 (UTC)
 From: =?utf-8?q?Tom=C3=A1s_Senart_via_B4_Relay?= <devnull+ts.perfloop.ai@kernel.org>
-Date: Mon, 14 Dec 2026 16:55:50 +0100
-Subject: [PATCH] io_uring/waitid: don't copy siginfo on cancellation
+Date: Mon, 14 Dec 2026 17:05:38 +0100
+Subject: [PATCH v2] io_uring/waitid: don't copy siginfo on cancellation
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -83,29 +83,30 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261214-byhh-waitid-cancel-siginfo-v1-1-bea5e2d32ee4@perfloop.ai>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQ7CIBCF4as0s3YSQbTGq5gugE7LGAOGQa1pe
- ndBl//Ly7eCUGYSuHQrZHqxcIo11K4DH2ycCXmsDXqvT0org+4TAr4tFx7R2+jpjsIzxylh3yt
- P2lhzPhyhAo9MEy8//Dr8W57uRr40sT2cFUKXKxPaNKWMkZYC2/YFPqmnd5kAAAA=
+Message-Id: <20261214-byhh-waitid-cancel-siginfo-v2-1-37fe34ef9997@perfloop.ai>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/42OQQ6DIBREr2JY9zcFsTZd9R6NC8CP/MaAAWs1x
+ rtX7AW6fDOTl1lZwkiY2L1YWcSJEgW/gzgVzDjlOwRqd2biIq5ccAl6cQ4+ikZqwShvsIdEHXk
+ boK65QSGVvJUV2wVDREvzIX82P05v/UIzZmNeaJUQdNw1Lkc2RPA4j7lylMYQl+PYxLPirw8TB
+ w4aVYWiLQWifAwYbR/CcFbEmm3bvpWDqs3zAAAA
 X-Change-ID: 20261214-byhh-waitid-cancel-siginfo-771ce24a4835
 To: Jens Axboe <axboe@kernel.dk>
 Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, =?utf-8?q?Tom=C3=A1s_Senart?= <tsenart@gmail.com>
+ stable@vger.kernel.org, =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797263749; l=5098;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797264338; l=5314;
  i=ts@perfloop.ai; s=linux-zswap-send; h=from:subject:message-id;
- bh=iu4u6NJJGecpgvJfXJdNmOXHQvUGYM0pLip1KrbYlkY=;
- b=UtrmGdpQbqxc8trjKFa/oAhnYGOObeUxRXCKTXHsAQLuq6Nsjpzg1o9U2IjiLqpS/FvVM2mP2
- C8JhDy5pRwVD/GXRZSBJmvn8hrH2PSw+mll/tllql728PU45Ar4JQh9
+ bh=v9O4lCRHdGwQ/51CTHm9zFw1cvMv9yKcWlSknhLO5ys=;
+ b=f1gT7rcrACiwCFVRWhlWXVCtzRNvaKDzOOu42dLharpbbJbyOshJVdGkp94EX1BZSbzxTt19w
+ +6EtiRCHTAPBx1iKU5qb/NSXXqCssay9RbP4EAGLmaZlEUgnxLYNeeH
 X-Developer-Key: i=ts@perfloop.ai; a=ed25519;
  pk=b+DBayzsW8pO9vRMlsrjlegfP4eogiqFEXM4mEKusH8=
 X-Endpoint-Received: by B4 Relay for ts@perfloop.ai/linux-zswap-send with
  auth_id=1492
 X-Original-From: =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>
 Reply-To: ts@perfloop.ai
+Content-Transfer-Encoding: 8bit
 
-From: Tomás Senart <tsenart@gmail.com>
+From: Tomás Senart <ts@perfloop.ai>
 
 When an io_uring fd is shared across processes with separate address
 spaces (for example via fork(), SCM_RIGHTS, or pidfd_getfd()), canceling
@@ -137,7 +138,11 @@ reproducer is available privately to maintainers on request).
 Fixes: f31ecf671ddc ("io_uring: add IORING_OP_WAITID support")
 Cc: stable@vger.kernel.org
 Assisted-by: Perfloop
-Signed-off-by: Tomás Senart <tsenart@gmail.com>
+Signed-off-by: Tomás Senart <ts@perfloop.ai>
+---
+Changes in v2:
+- Fix author and Signed-off-by email address to ts@perfloop.ai (no code changes).
+- Link to v1: https://lore.kernel.org/io-uring/20261214-byhh-waitid-cancel-siginfo-v1-1-bea5e2d32ee4@perfloop.ai/
 ---
  io_uring/waitid.c | 28 +++++++++-------------------
  1 file changed, 9 insertions(+), 19 deletions(-)
