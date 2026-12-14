@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797204306;
-	b=zMewooYY5DGc8esDA0jYKhSXWpNzsoOXEpyB39Dbdxlxr5Iwy+AXLuwn7hJYeOkP7Okd
-	 Xv46740d6EkawOtUNW8WpFuJ6rXfD/C6gLE2muTL+Q/D6sepfBCxBJy+DJjcT0RXdwZBL
-	 iQ2ZqmL9qRaY//dwwYiy1gm4veWHNCATMA5FZ8jEQvbgT/ni4bhjrpIeYuTbDy4rhC/Ko
-	 xxQlzFwIo+r3WJGiyfygEKfjwJzE6HkqPuWJIuyT7TATlx5vmMFGMl6czxegSozkZSF14
-	 6LznvIAd6hQG9MNe2SJNj60LV76W9iFoytQaZlEeknNDsb3YRbePpEWKBEpJQwi/0HA==
+	t=1797220671;
+	b=2K0wvjU1u64pDq2c87NJfVO6nEEToNMqaMX6jHBmz267oIycF73L1wEsLXwSOw92YSNv
+	 zOrRaOWnO8jaQnky5iF/9+9ZqH9xw+5bbGeaZQWy8bepsSlJj58PD6aZbLVQcXbL4pOLu
+	 QtWXftnqDWvNpIVMYbcKV2nfHi4K6eljgg5y0oZdGfmCBMAQ387Jwr7wdGb5AfPyC9Idh
+	 2kOLrY2tpmMlkkpUaqsX8HkvewMjJ8OtPEG2J6PGYD9rbSWPOXQvwJj1Q7JLSniUH5TYl
+	 1d4oNWhzdV2Dye40M2bu5BhdS/nM0Mmnt++RUujzf1H/Q9fWTAKpZCKsuSYxwBqaSDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220671;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2QSWjkcA/0Je3l0vFWGHs346FwYNioVByeNTDcyhF+Y=;
-	b=eYGuDcySZ/I9va2cQpYDfYcMNM5Y0epegeBBa3GYs4BsqXdMv/iDrYhVe6M9sd2XuATn
-	 utAjRlJRlk0sa8dju4KOzhXHgx1gjm5xjXjkild+++/OS9+5KxUbDNtqOK3Hmj4N5pSLW
-	 EO/ig7i1l4ra60tBCXczFkJyu3kgRHgN8Fd9aCHOojbpMbgbwNGRuX4XYaTH+Ux23FFC4
-	 7hh6W6slOlqVnN3DKhwm95xNh4dsviQJkZqMDzqKUiubpcQrqaRJuhXObiRaSwoqSK5vb
-	 KTRb2ILZtfOO7YKtm7Hl7gKOz07K9WHMWMQ/lFAf9pwNAlKh5xgZfJ//Z1Zy4TKvVoA==
+	bh=WRfEc+yR2WaA5vM53SaLoKaBnTILKV68P4avbWiKjP8=;
+	b=XvZ0K32yFaKxHvwWZTJpY6f4i9Bxfnct+67SJdusmQLu4InAHggBmFvNh76tv3Djm6gc
+	 WCOSlkistzLXOD21rbSER0/sl6fckg3Z+LpdjPQcQrgCmCLa9zzCn2fS/mSvXs12eE/fE
+	 AElDYJ0MWAXGXdpoPsMHY2TTYOHggS3LZQKk2sumC/qr5m/4xGGGUfY+JPwWGgVOLH5Ps
+	 eAfvbONOiqBqLlhMuUFSl0iVER0yCjeeU+RXh6HYJ2H8EHa5JhfW1gdVi35zJYVrQD5XM
+	 ce4vFjy9Wj1dUrfobd7T9j7f3OnOgcEJqbFF+vwBLWUddC3jWnyyRbUuH31bdtEb+Zw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQMYIEw7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAkb9zDo;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20073606A31D;
-	Sun, 13 Dec 2026 23:25:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D075606A31D;
+	Mon, 14 Dec 2026 03:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQMYIEw7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAkb9zDo
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797204305;
-	b=EVCFuQAOVIIPWCrvZinuthyYwtRCft7HOAz5CJCs780iUzIuVMvf3IV2syFvedq05bes
-	 Qx1vDa4tBPRNNtiZMw8cWbhr86w37g0PB8EUH3GrRCpaBZyOCXiZm1AY6iv2gHDJG9yOR
-	 +2K0L5d90bfDahGfT33bMotOvGNYSBmdmHZRVsWVNvm9cmgy1kctsewjnH0QpNLcY10wa
-	 85ZU7VAmIT14R7v/Of6sHg11Fu4vuP9ZCZ2WHv2dLwHXFC+MApnsRHDyMZjgIGIFeXTRF
-	 noFNQY5YQr0wAjQcwQUYhXSWUu3RmmGOxDw5UcBQ1lZhFwhvXJUrPR42hTvwHXxEpNw==
+	t=1797220670;
+	b=v8C3ny4fCiLUuINLr2cmXdIyleIbrdUgWNZzXGmZiqlEUzT2pZUknth5tf4vzBvWpwqd
+	 B40LqZIFDBFvghESWYugWyqlT9DnelHCbQUvBdKtZ1y4k10EWarhMLzPy3Oi8twKZXEie
+	 SBJ5Wmp63eRRagiTtuAOdlfJmJvhnqr+Ii6JBXkMF2VVmgIr51f9ScCbOFMHRgrGfMmPh
+	 e5k+YpMxB+ZHZlePfC51rVHqnupbzEEPM+vIYJvMy43RHyP4BF6D66BOts9XYMJrW/Z5w
+	 OcKRVnDgCSGGo7yDZZEor4IDetA6qkZPfwWjNGzq1wNouzf6V3rS3KDZRflwdmyD45A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797204305;
+	c=relaxed/relaxed; t=1797220670;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2QSWjkcA/0Je3l0vFWGHs346FwYNioVByeNTDcyhF+Y=;
-	b=lrySyngluQ/Twj7kDNabKkvI3zJaMroVx0DJXy1va/G0GijKMxMJ354fWAtBQqTEij3J
-	 aTlJH9XrXnKCzLqgAlT5EaKfc8wxlH7RFcukJm0lJ7XJFQjR15qlrc2ALX712AvpkORoG
-	 0gUOn2tuE3jG+E+15z3lmwSSvSHyGiLSDdHSPtu7amXM63NYcdv/PzmxumFdUmmOFEgyn
-	 Eu0v39cA6KbQq0iK391oHZ98JKv1tHwmFDDeVKSXGj7W7fmYP0JJY2EIth85PYXlkj42o
-	 HkvPlf2g1awUJa7ntUk/oFSgAThLEaj6TXb1Nk1SCdeV0NO9TyUk6rGXEeKISuhfM6A==
+	bh=WRfEc+yR2WaA5vM53SaLoKaBnTILKV68P4avbWiKjP8=;
+	b=hzaMJB5Jlk3XlLy1KF0sI6l2RJ/34DNwPIBnZ5dbmGyj6oyiTc/esvA4srzbdctGtjlO
+	 xQ8bsJu0dwql4bsXrFhswJwRq2vDW3VErW+tkhh9w7rqiWbgY6KEmlb9sdrS9XRqXqYV9
+	 OQLp22z6xcIoPNA61X8LNieU7g44cK8fKYtZL/qZFibbEGC2zKjk/vkI7DdcIAfj5WZWR
+	 n2NdWM7PGqdCAApZKDo0D+Puk+hrjK8VrTi2xdu9UhNEi+A4otjjll6yNmhvNMMOJVXxj
+	 zXSeRvZIa0JAxDVApMpgrKTcbCki6ZPL8Obmv4HDIfIUcBQoafgeGA0AvfKAa4SVtLA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2D5BC1F00936;
-	Sun, 13 Dec 2026 23:25:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A00D31F01563;
+	Mon, 14 Dec 2026 03:57:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797204305;
-	bh=2QSWjkcA/0Je3l0vFWGHs346FwYNioVByeNTDcyhF+Y=;
+	s=k20260515; t=1797220670;
+	bh=WRfEc+yR2WaA5vM53SaLoKaBnTILKV68P4avbWiKjP8=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=HQMYIEw7w9+I3G2BpXrrh8pBKlaJxqNBOLhfFMW+thPlqYW0zODoI8o3gOrnxtaje
-	 iVRS0qBZPVEZn/SaiO3iGfNh4JFMnasQPqUxh2vLEj3vCDDdpIrBVP2KD/6XgZ9rKn
-	 nLGNOPLC/8IOiyhLmu2w57SoD1D9Q6G4qYY2iXGkiDfHlxSnjjHz6Qmi0S/GEvrjiO
-	 Oa7fawDmcjza1vizTB/rZCLC5+/0WyUFHAa0MYBIIJLURa0TnhJmTCKbmQBl3e+vfH
-	 A/d6X3ZlBunH+/DvQQfQf8/6pnaf8lt8Tr08b3Kg1BlsydlgOSG7ry+PId/mRjPiaB
-	 5nZQxL3BPLZCg==
+	b=BAkb9zDoIBi1Qx3BP/we0Ukd9TDA5nmZn3WQzaixcFYEsCjLPlFwZvspINpfDoaKp
+	 8wJoqT7T5t27PdqF+SnkaJRc8uRuB1OlA1tY1k9ceVcN/xTBOEscYPIQlxS4P6IKK2
+	 wLlucyJ9txGncFvkoPb446GIzJJmw4AOJXRWV1Lxbnf/PwQ+FkCJAbgGHW0MdYY+dM
+	 MfhXZX9Y9bKHEE5KeMA21+j8n6IJ4GB0EuRdXpasovBW+8UuhBJZ2zntj7KX2TbLf0
+	 6XsVrvs3D2silUEeKDTeE2rwbOnNpX71Qb3c7h/tLbjdj4/oLYaHuXfD1DRuqPVSdS
+	 LoGBPJX+1e9og==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 828EA53770;
-	Sun, 13 Dec 2026 23:25:04 +0000 (UTC)
-From: Colton Pawielski via B4 Relay <devnull+colton.pawielski.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 23:25:05 +0000
-Subject: [PATCH] io_uring/memmap: give ring mappings the kernel's cache
- colour
+	by lkml.kernel.org (Postfix) with ESMTP id 3047653909;
+	Mon, 14 Dec 2026 03:57:49 +0000 (UTC)
+From: Samridh via B4 Relay <devnull+samridh.modal.com@kernel.org>
+Date: Sun, 13 Dec 2026 22:57:36 -0500
+Subject: [PATCH] fuse: advance the file position of async direct I/O
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -84,149 +83,132 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-upstream-io_uring-mmap-colour-v1-1-6411733081b5@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFApH2sC/x3MSwqEMAwA0KtI1gbaCg7MVUSk1ugE7IfUiiDe3
- TLLt3k3ZBKmDN/mBqGTM8dQodsG3M+GjZCXajDK9NroDkvKh5D1yHEqwmFD721CF/dYBJe10/O
- HVD8rB/VIQitf/38Yn+cFmXeBzG8AAAA=
-X-Change-ID: 20261213-upstream-io_uring-mmap-colour-df31b7e06b0c
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org, Helge Deller <deller@gmx.de>, 
- linux-sh@vger.kernel.org, stable@vger.kernel.org, 
- Colton Pawielski <colton.pawielski@gmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797204304; l=5069;
- i=colton.pawielski@gmail.com; s=20261021; h=from:subject:message-id;
- bh=IHv5PqAAczHtDz4wUhd0w3jwjWbhspuPRvoFz/mqaBg=;
- b=i/sn30igqzkO1PI03Plr5iJOIHT1y5DvKGkwLhkQ+VC8JuKJsf2lygssigVePaKIrT4v6kCzE
- uoTscZO3fOHBhnw2Y50cqfPtkBJvk/YSSzlMffV3jFlizGDMcsq4Irl
-X-Developer-Key: i=colton.pawielski@gmail.com; a=ed25519;
- pk=QFoKkkRiV70QY509+evUr/DtmgPqjU3fLV0TaScMuE4=
-X-Endpoint-Received: by B4 Relay for colton.pawielski@gmail.com/20261021
- with auth_id=1266
-X-Original-From: Colton Pawielski <colton.pawielski@gmail.com>
-Reply-To: colton.pawielski@gmail.com
+Message-Id: <20261213-samridh-fuse-async-dio-pos-v1-1-290d1ea29082@modal.com>
+X-B4-Tracking: v=1; b=H4sIADBpH2sC/yXMwQqDMAwA0F+RnA2YKrL5K+Kha9OZwVpp5piI/
+ 263Hd/l7aCchRWGaofMb1FJsYDqCtxs451RfDGYxvRkqEW1zyx+xrAqo9UtOvSScEmKPVFjLlf
+ bBRegBEvmIJ9fPk5/63p7sHt9RziOE92uYYV+AAAA
+X-Change-ID: 20261213-samridh-fuse-async-dio-pos-6110289a4fcf
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>, 
+ Jens Axboe <axboe@kernel.dk>, io-uring@vger.kernel.org, 
+ stable@vger.kernel.org, Samridh <samridh@modal.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797220669; l=3755;
+ i=samridh@modal.com; s=20261208; h=from:subject:message-id;
+ bh=0Plj/gQtCEuIqQQz5I68KF5p4Iv7BFDMqUmBF501g0Y=;
+ b=reQrQ2Oej4Pz6UpHSQb7soAKHOmt1hhbgfAgHPlr/4OpmMujaw6i6RL1kTVAgT6LVcQIy5Eb3
+ 9PVErzJnKtCC+vC9uRyQv/fGvBmwuoip/XSwj0/y0wmcPNSxSdFSTYO
+X-Developer-Key: i=samridh@modal.com; a=ed25519;
+ pk=I3ItLRmIPxYynrapgTe5NRG+jJC28D50c6S+4At2r4I=
+X-Endpoint-Received: by B4 Relay for samridh@modal.com/20261208 with
+ auth_id=1789
+X-Original-From: Samridh <samridh@modal.com>
+Reply-To: samridh@modal.com
 Content-Transfer-Encoding: 7bit
 
-From: Colton Pawielski <colton.pawielski@gmail.com>
+From: Samridh <samridh@modal.com>
 
-io_uring_get_unmapped_area() gives the architecture a NULL file and
-MAP_SHARED so that, on CPUs with aliasing data caches, the user
-mapping of the rings gets the same cache colour as the kernel's
-mapping of the same pages. The colour comes from pgoff, but pgoff is
-only set to the kernel address on parisc (SHM_COLOUR). Everywhere else
-it is 0, so architectures that colour shared mappings by pgoff (sh,
-mips, sparc64, arm with a VIPT aliasing cache, ...) always place the
-mapping at colour 0, whatever the colour of the kernel address. This
-affects every region mapped through this path: the SQ/CQ rings, the
-SQ entries, provided buffer rings and zcrx regions.
+fuse_direct_read_iter() and fuse_direct_write_iter() don't advance
+iocb->ki_pos for an async kiocb. fuse_aio_complete() also calls
+->ki_complete() without updating it. The block layer and iomap advance
+ki_pos before completing a request.
 
-On an SH7751R (32 KiB 2-way D-cache, 16 KiB per way, 4 KiB pages),
-whenever the colours differ, the kernel and the application use
-different cache lines for the same memory: io_uring_enter() does not
-see the SQ tail the application wrote and submits nothing, and the
-application does not see the CQEs.
+io_uring reads and writes at offset -1 take the new file position from
+ki_pos. On virtiofs with cache=never, two 4 KiB io_uring writes at the
+end of a 64 KiB file leave it at 68 KiB instead of 72 KiB. The second
+write lands on top of the first.
 
-Pass the kernel address as pgoff on every architecture, as the comment
-above it already describes. Nothing changes on parisc, which already
-got this pgoff. Architectures that do not colour shared anonymous
-mappings ignore pgoff when there is no file.
+Advance ki_pos by the number of bytes transferred in both paths.
 
-Tested on an SH7751R (I-O DATA LANDISK). Before, NOPs on rings of 4
-and 64 entries did not complete in most runs, while rings of 256
-entries and more happened to work, presumably because their memory
-comes from higher-order allocations, which are 16 KiB aligned and so
-have colour 0. With this patch, rings of 4 to 4096 entries complete
-batches of NOPs and an IORING_OP_READ with the expected user_data and
-results.
+I wrote this patch with help from an AI coding assistant (Claude Code),
+then reviewed and tested it.
 
-Fixes: 32832a407a71 ("io_uring: Fix io_uring mmap() by using architecture-provided get_unmapped_area()")
+Fixes: bcba24ccdc82 ("fuse: enable asynchronous processing direct IO")
+Fixes: 23c94e1cdcbf ("fuse: Switch to using async direct IO for FOPEN_DIRECT_IO")
 Cc: stable@vger.kernel.org
-Signed-off-by: Colton Pawielski <colton.pawielski@gmail.com>
+Signed-off-by: Samridh <samridh@modal.com>
 ---
-Reproducer: before this patch it failed in 3 of 5 runs on the SH7751R
-(it passes when the kernel's ring page happens to have colour 0);
-after it, every run gives "io_uring_enter() = 1, CQ tail 1, user_data 42".
+Hang Zhengyang's patch [1] fixes the io_uring side. Each patch applies
+without the other. This one alone fixes extending writes and the
+async_dio=0 path. Queued requests also need [1].
 
-  /* Submit one IORING_OP_NOP and check that it completes. */
-  #include <linux/io_uring.h>
-  #include <stdio.h>
-  #include <string.h>
-  #include <sys/mman.h>
-  #include <sys/syscall.h>
-  #include <unistd.h>
+I tested with a program that compares io_uring reads and writes at
+offset -1 with read(2) and write(2). On a libfuse passthrough with
+direct_io, 30 of 34 cases fail on mainline. With this patch alone none
+fail when async_dio is off and 22 fail when it is on. With this patch
+and [1] none fail, and the same holds on virtiofs.
 
-  int main(void)
-  {
-  	struct io_uring_params p;
-  	struct io_uring_sqe *sqe;
-  	struct io_uring_cqe *cqe;
-  	char *sq, *cq;
-  	int fd, ret;
-
-  	memset(&p, 0, sizeof(p));
-  	fd = syscall(__NR_io_uring_setup, 4, &p);
-  	if (fd < 0)
-  		return perror("io_uring_setup"), 1;
-  	sq = mmap(NULL, p.sq_off.array + p.sq_entries * 4, PROT_READ | PROT_WRITE,
-  		  MAP_SHARED, fd, IORING_OFF_SQ_RING);
-  	cq = mmap(NULL, p.cq_off.cqes + p.cq_entries * sizeof(*cqe),
-  		  PROT_READ | PROT_WRITE, MAP_SHARED, fd, IORING_OFF_CQ_RING);
-  	sqe = mmap(NULL, p.sq_entries * sizeof(*sqe), PROT_READ | PROT_WRITE,
-  		   MAP_SHARED, fd, IORING_OFF_SQES);
-  	if (sq == MAP_FAILED || cq == MAP_FAILED || sqe == MAP_FAILED)
-  		return perror("mmap"), 1;
-
-  	memset(sqe, 0, sizeof(*sqe));
-  	sqe->opcode = IORING_OP_NOP;
-  	sqe->user_data = 42;
-  	((unsigned int *)(sq + p.sq_off.array))[0] = 0;
-  	__atomic_store_n((unsigned int *)(sq + p.sq_off.tail), 1, __ATOMIC_RELEASE);
-
-  	ret = syscall(__NR_io_uring_enter, fd, 1, 1, IORING_ENTER_GETEVENTS, NULL, 0);
-  	cqe = (struct io_uring_cqe *)(cq + p.cq_off.cqes);
-  	printf("io_uring_enter() = %d, CQ tail %u, user_data %llu\n", ret,
-  	       __atomic_load_n((unsigned int *)(cq + p.cq_off.tail), __ATOMIC_ACQUIRE),
-  	       (unsigned long long)cqe->user_data);
-  	return ret != 1 || cqe->user_data != 42;
-  }
-
-IORING_SETUP_NO_MMAP rings are still incoherent on aliasing caches:
-the kernel vmap()s the user pages at an unrelated colour, and on the
-SH7751R the rings only work when the user memory starts at a 16 KiB
-boundary. This patch does not change that; one option would be to
-refuse NO_MMAP (and user-provided buffer rings) when
-cpu_dcache_is_aliasing() is true. I can send that if it is wanted.
-
-The bug was reproduced and the fix written with the help of an AI
-coding assistant (Claude). I have reviewed the change and run the
-tests above on the hardware.
+[1] https://lore.kernel.org/io-uring/20261206093438.2059689-1-hang.zhengyang1010@gmail.com/
 ---
- io_uring/memmap.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ fs/fuse/file.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/io_uring/memmap.c b/io_uring/memmap.c
-index 8d88fc7221afa98af4379240b637ed16719ba660..630eb60acf1fff6783f000b403c90d702ce4d598 100644
---- a/io_uring/memmap.c
-+++ b/io_uring/memmap.c
-@@ -385,10 +385,9 @@ unsigned long io_uring_get_unmapped_area(struct file *filp, unsigned long addr,
- 	 */
- 	filp = NULL;
- 	flags |= MAP_SHARED;
--	pgoff = 0;	/* has been translated to ptr above */
-+	pgoff = (uintptr_t)ptr >> PAGE_SHIFT;
- #ifdef SHM_COLOUR
- 	addr = (uintptr_t) ptr;
--	pgoff = addr >> PAGE_SHIFT;
- #else
- 	addr = 0UL;
- #endif
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index c64b2a8b5e04..7d55413b8bca 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -659,6 +659,17 @@ static ssize_t fuse_get_res_by_io(struct fuse_io_priv *io)
+ 	return io->bytes < 0 ? io->size : io->bytes;
+ }
+ 
++/*
++ * The submitter doesn't advance ki_pos for a queued request, so do it here,
++ * like the other direct I/O implementations do before ->ki_complete().
++ */
++static void fuse_aio_ki_complete(struct fuse_io_priv *io, ssize_t res)
++{
++	if (res > 0)
++		io->iocb->ki_pos = io->offset + res;
++	io->iocb->ki_complete(io->iocb, res);
++}
++
+ static void fuse_aio_invalidate_worker(struct work_struct *work)
+ {
+ 	struct fuse_io_priv *io = container_of(work, struct fuse_io_priv, work);
+@@ -668,7 +679,7 @@ static void fuse_aio_invalidate_worker(struct work_struct *work)
+ 	pgoff_t end = (io->offset + res - 1) >> PAGE_SHIFT;
+ 
+ 	invalidate_inode_pages2_range(mapping, start, end);
+-	io->iocb->ki_complete(io->iocb, res);
++	fuse_aio_ki_complete(io, res);
+ 	kref_put(&io->refcnt, fuse_io_release);
+ }
+ 
+@@ -728,7 +739,7 @@ static void fuse_aio_complete(struct fuse_io_priv *io, int err, ssize_t pos)
+ 			return;
+ 		}
+ 
+-		io->iocb->ki_complete(io->iocb, res);
++		fuse_aio_ki_complete(io, res);
+ 	}
+ 
+ 	kref_put(&io->refcnt, fuse_io_release);
+@@ -1834,6 +1845,8 @@ static ssize_t fuse_direct_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 
+ 	if (!is_sync_kiocb(iocb)) {
+ 		res = __fuse_direct_IO(iocb, to, true);
++		if (res > 0)
++			iocb->ki_pos += res;
+ 	} else {
+ 		struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
+ 
+@@ -1858,6 +1871,8 @@ static ssize_t fuse_direct_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 		task_io_account_write(res);
+ 		if (!is_sync_kiocb(iocb)) {
+ 			res = __fuse_direct_IO(iocb, from, exclusive);
++			if (res > 0)
++				iocb->ki_pos = pos + res;
+ 		} else {
+ 			struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
+ 
 
 ---
-base-commit: e1a93c1918306748a44cba93fdb3acc0cbfc2c68
-change-id: 20261213-upstream-io_uring-mmap-colour-df31b7e06b0c
+base-commit: a316cba8eb36442d3a7a9d077cae2ff0d23d5942
+change-id: 20261213-samridh-fuse-async-dio-pos-6110289a4fcf
 
 Best regards,
--- 
-Colton Pawielski <colton.pawielski@gmail.com>
+--  
+Samridh <samridh@modal.com>
 
 
