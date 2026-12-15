@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347954;
-	b=oEBP+uU1ZleYmFbX0oKAxZSsTwyLqu55+6KlHrhxYuvtoPVTKTN/dExbmTakryxHXrVh
-	 vFEBDVcRyqVQ9abrag4EhPW1YK22O+VqiPkaSOdSaP9Prxru26C2hiP0aOenQgdKI2Gz5
-	 R8JP0RyxcdZNUt/tLZyvknIsLpOLfdGO+NfCRHIR6H4eUlGPPImbiiRg+Q3RbsIfZnMhD
-	 tk1t4oUaYCBoJl9X+7Jmo8OZ56YVKIl+g8DcYjRDtYbOMTLGc9WKN8IbwqD4r068dCeYc
-	 LGZ5JqAVkAau/iezuc3tc4YHZqP0BMtoEpbo0HZzE+rObip57igwEK4FYZmfRlRMV1A==
+	t=1797348099;
+	b=owf5FetfpCaB27WEhWpUJdo4RgCqMj+l1fZk6Kn8DWM4sImLrMTHh+ObeCARijmgr+Dx
+	 TJsxnV/80+MXRfO4MnjCOAJKRk867KRKucdyaL8WPbANvbotCrlqg6EPXZ6UZAyHE+Nhu
+	 Og5LjR8Zu12IFhZcr20UTyWLkVY5geLdWPtxguGZ7HFYC1k/wsRCox8NdKmgyfBIpCqCy
+	 YO/ylhk0rr+f999DiFd5JRPzhwrN/d0Nhm/zmci9XHkMQY9vEZk7Oe8YxQZAcc0hbcQwX
+	 +Q52Cw1pFw1D9udfmS3gQPfEpQlz/zmnkszLFvQwUX5xdoU9kXrUfOzMktNf1C6fd3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348099;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=7hkourcSE9CavP9AFzvu9cGoIdsYPD4wYDqJZ4E9fAw=;
-	b=r71kDICwP3OUzoKrIz5zDmKA6vgp/RWIDlyfxRz0hRjMwUL8UKfgsDCyf2h5OoizH9Y2
-	 dQ4Eyivexo3EIYHvosTzySJjmPKxrglWuMLoSXwVnWN1dYGSaP3YR2VflOCi9SDTiMmRb
-	 C4UEzxob5evFtsN4aq+NSNFI4sbc7xjF5OYAD6tyMYOblxaeDKTpvUCRLJxxQ65q62+dJ
-	 Wyr/ZKqrTuOkJHMoH/vus/K5VatNs9N06Euo/BmBPMmj3Cd1gUxnCAPETdalhYOUluMfb
-	 UpAKyDhU7AD7jDt12BDl7fe2n7SERyLDbwK3LFHsnxgsQcV34d7UF9oDkwMGSufEdGg==
+	bh=bmgbgpPQ5cVA1KqRgQkbChd44AKCzrnga+dJ2qSS4is=;
+	b=BevI9mmkPX28otOOnd0BIoqflt2ZxHDyw89/vG9QnwgHIYnGUEYorjHu7uPAelzYRSpx
+	 7QpmuLh4MsRXdSZLq+cUHXXZ5ub6ZYudbsOWJw1DZDLZJZgEjG7H6UL9CRbAO3KRERsS0
+	 PPXshS3TyjQCpIiFi0XDyjlAWZMfhC+BiQw/URmumQpzIlfhc4fc9rVoRheH3pngf5B04
+	 qEBvNfOCfeUxUPbKaitr/ZueUMg1x5YlkfVcXwtX8of/g+ZcbJq+DCORu67w8s6I1sjfO
+	 N70ua7szVF1HjXXKIEBWLMex3Z8azooCZo20Ev7vag1PEYVGmtZ+kYsICj/jQmznu3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--gnoack.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b0IVIAzO;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aitVIF4q;
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369F4606A336
-	for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 15:19:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 369F4606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B475606A322
+	for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 15:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B475606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--gnoack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b0IVIAzO
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bca7de6f4dso7435365e9.3
-        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 07:19:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aitVIF4q
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c525e30e645so80065266b.3
+        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 07:21:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797347953; x=1797952753; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797348098; x=1797952898; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=7hkourcSE9CavP9AFzvu9cGoIdsYPD4wYDqJZ4E9fAw=;
-        b=b0IVIAzO23VvgWTGSZDEylE44k6Zc1ryiwlr6AlFYZqMgm140AUbjNyldRCGwaT7ND
-         LyDGnX3QMwkYzmUg8qp9YgQ0FtN4D66HGhjiB8BlFv4p/a4vXZVfa59qYaVCVkTL3E4e
-         x4kaRuYs1UlTSH+8ExUvTZgMtrw3MHb8BBGkGZRa7umxaGphKAUKWRE6jRVRwpnxHw22
-         6xuXHD5amPMXtqZkgQDMhKQ3jFGg17GvXZvJCWno8c521yZi0q/KwGYprdQDnmkX5X4K
-         8SQL+OB0BvZYJFMqzoNEnFPPApO/Sq21y+lYEZRe4BYAZw3B2vHdzZax8CztgbNvK4hV
-         9HRQ==
+        bh=bmgbgpPQ5cVA1KqRgQkbChd44AKCzrnga+dJ2qSS4is=;
+        b=aitVIF4qOuKPiI1nIsSWqHOJvw4DMEgj7IGoTczrvznxf1yD2CayW+tr+lW4xtNSc9
+         Ksn6YokfliD3stGDJSo/knmomMiOZot5RuyDSEQHQPbhDa1FkqXY9QxrcgPFA8P3aePg
+         YXGneqrUgmwi/9FO6NG3q+0izEbi8OWUkgfAGASKx75cPQyygYJ7nzmhBM/D25ZvP2ln
+         qKerpPxG56eyTgQfucoRTXgvrK71VikyRdEeo4hRiS++KYW1p3azi5JX61WSAmSkP3jq
+         zr0X9OqK/f57oR/t6axrdOMVJTVcr/SoZnyBfBGw48O2VnlGbGkdGVWvf9+JoWxOmEy9
+         1KZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797347953; x=1797952753;
+        d=1e100.net; s=20260707; t=1797348098; x=1797952898;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7hkourcSE9CavP9AFzvu9cGoIdsYPD4wYDqJZ4E9fAw=;
-        b=ZbNcIx2Eo0Ye3UFG5sVYk+4GHZYm7QHoKyq4LWr9NW7SiCeL0ufJCJKndF+G8qD6pi
-         W78vVgjWLWF6EbfXEd0XOKKHiQ+SyEZQk+TIZqZR5c0Nxv0mGFHakWr54yJx5nrl5grS
-         3mMLArZYfpTjjlVN9WUzHT0na3yDz5wwfwVG7SXpEWtFr8McxTG1/Ndnd4a5DDK+nFXs
-         wMLY1iuCplMj7CBlJnaDW084z3+mK/8cvha2wB/hHKAHQQsNCOKeCzb6PpQyuV26biHN
-         STiOC+0T06PKl/sykDXs/oDjzFxICjsAp3fSnfa4aqVctrfNBFKndwQTc9lk2/7c+u6e
-         kCQw==
-X-Forwarded-Encrypted: i=1; AL+hErGOtjD/2tCN8hG/6k6KS/lH6ipb/Xaofi2fIwdDuP+urcan1HMdEUlo2r4ym+9CLlRLvfJ4NCT/7w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6/kWB2y2LGtlKi12yCyrPqZhpndAIr6zb7YAxtKxZfj5cR6w/
-	fWSscSQuYdmUNPZweShPid1Nk+vcgcbliB3pifjE6nMpQhTpbzKF+Mt4vKUeg8M3P2hbPDuVVik
-	8Zqx0wg==
-X-Received: from wrpz1.prod.google.com ([2002:adf:f741:0:b0:4b7:fd6a:1010])
- (user=gnoack job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:4513:b0:4a1:da58:1ee
- with SMTP id 5b1f17b1804b1-4bc368c02acmr199060215e9.31.1797347952150; Tue, 15
- Dec 2026 07:19:12 -0800 (PST)
-Date: Tue, 15 Dec 2026 16:19:09 +0100
-In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+        bh=bmgbgpPQ5cVA1KqRgQkbChd44AKCzrnga+dJ2qSS4is=;
+        b=CFfAQDedvVDuqfE5XtohR3oojFLBprNiZS5gdTvciFdls880bpWgvnV+1v4umueIxo
+         IBEbshElj+pPWrHD0Gh3ydInfhQL5RhnOvETxpmcto6PpTLaqBKt+fEo5RaRkB2xiGhG
+         4JmXQFUFwrfsofUzSXR2IJTqWSpvp0hvA41gLAwfv3r/TxgNbtsaX9ESBw5+hVz21dko
+         RRfgKW1+EahiUkstjcnXvs+xB5eJv4MPV0KPrsTOiKTo/LP5MBpskdexFEZBNIvxtnkz
+         ZX2lG15LrD7cQO+WO5RHljcgAsH/0GpjmneS4vwN0HSHStwA+4I6n1APtA3gow/6cK57
+         d/NQ==
+X-Forwarded-Encrypted: i=1; AL+hErH4jxA7evwzrPE+5WoukIEHAQT89F0Nf2qE6X3UoyNk2/NtZ602Hve3tmcJQvsCdADHWB0f4O2EKg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9edVcZKVU17VcJO4iWF7D+hnKK4uFDi0bxjr0yTYQgK4I13LR2
+	n07EU0+LiSE0AoTTJ5jL9LhCJ8QWAtO6RGTyzIBOWb8DX8vhWUPCf6hYDj4q7bNYhAAa7FkJs8o
+	LGrCCXw==
+X-Received: from wrri6.prod.google.com ([2002:adf:fc06:0:b0:4a3:6d62:8107])
+ (user=gnoack job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:5190:b0:c55:a097:ae23
+ with SMTP id a640c23a62f3a-c564b7c6002mr240438566b.15.1797348097160; Tue, 15
+ Dec 2026 07:21:37 -0800 (PST)
+Date: Tue, 15 Dec 2026 16:21:34 +0100
+In-Reply-To: <20261214-b4-ofd-seals-v1-5-568b92b95aa7@bacik.io>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -80,9 +80,9 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-Message-ID: <ayFabYutgXp3UohF@google.com>
-Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io> <20261214-b4-ofd-seals-v1-5-568b92b95aa7@bacik.io>
+Message-ID: <ayFa_gNSr8VDK6lt@google.com>
+Subject: Re: [PATCH RFC 05/13] fs: add F_OFD_SEAL_IOCTL
 From: "=?utf-8?Q?G=C3=BCnther?= Noack" <gnoack@google.com>
 To: Josef Bacik <josef@bacik.io>
 Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
@@ -100,195 +100,120 @@ Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hello!
-
-To start with, I have huge sympathy for this proposal.  If I am reading thi=
-s
-correctly, stuff like SEAL_BENEATH would make it possible to build Capsicum=
--like
-sandboxes where only access to certain directories works (combined with fai=
-lfs).
-That would be very nice. :) So, all wordy responses below are in the hope o=
-f
-driving this forward and weeding out issues at an early stage. :)
-
-
-On Mon, Dec 14, 2026 at 02:37:33PM -0500, Josef Bacik wrote:
-> If you pass an fd to another task, it can do a lot more with it than you
-> might want.  It can open the file again through /proc/self/fd with a
-> different mode, do any ioctl, fchmod() it, connect a socket to something
-> else, or leave a directory with "..".  There's no way to tell it "this is=
- a
-> handle, use it, but don't change what it is".
+On Mon, Dec 14, 2026 at 02:37:50PM -0500, Josef Bacik wrote:
+> A task that's only supposed to read and write a file can also use it for
+> all the ioctls that the driver has, for example to reconfigure a tap
+> device.
 >=20
-> I want this for cells [1], which get their files from whoever creates the=
-m,
-> but I think it's useful for everybody who passes fds to something that th=
-ey
-> don't trust.  So this adds seals to struct file, a bit like those of a
-> memfd.  Each of them takes something away from everybody who has the file=
-,
-> and nobody can remove it:
+> Add F_OFD_SEAL_IOCTL, which makes ioctl() fail with EPERM before the file
+> system or the driver sees it.  IORING_OP_URING_CMD fails as well, except
+> for sockets, where it's for socket calls.
 >=20
->     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
->     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
->     F_OFD_SEAL_META      changing its inode, like with fchmod()
->     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
->     F_OFD_SEAL_BENEATH   leaving the directory
->     F_OFD_SEAL_ADDR      binding or connecting the socket
->     F_OFD_SEAL_SOCKOPT   changing the options of the socket
->     F_OFD_SEAL_SEAL      adding more seals
-
-I assume that "mode" is considered part of flags here?  (Might be worth
-mentioning)
-
-Minor wording nit: s/changing its inode/mutating its inode/?  (The inode it=
-self
-anyway stays the same, but the inode properties change.)
-
-
-A question about F_OFD_SEAL_SEAL:
-
-You are not going into very deep detail on this, so I assume that the purpo=
-se of
-SEAL_SEAL is to prevent funny "spooky action at at distance" interactions
-between processes that share FDs, such as a parent process opening the FD a=
-nd
-sealing it, passing it down to a more constrained (sandboxed) child process=
-, and
-then when the child process were able to seal the file even further, that w=
-ould
-then affect the parent as well?  So by slapping SEAL_SEAL on it before shar=
-ing,
-the parent can prevent that?
-
-(a) Aspirationally, I wish it was possible for the child to seal the file e=
-ven
-    further for its own use case, without that affecting the parent's use.
-    (Dropping the things that you can do yourself feels generally like a go=
-od
-    thing for sandboxing.)
-
-(b) How about programs that already do file descriptor sharing across proce=
-sses
-    today?  Does that mean that they would now have a spooky sealing intera=
-ction
-    that they would need to fix by adding SEAL_SEAL?
-
-    (For example, if a program seals IOCTL on its stdout, other programs us=
-ing
-    that TTY would presumably have issues detecting it as a terminal,
-    determining terminal size, etc.)
-
-It feels like these issues could potentially be prevented by rooting the
-sealability of a file during its initial creation at open(), socket() etc? =
- That
-would mean, either you'd have to specifically make a file sealable during o=
-pen()
-so that it then *is* sealable (preventing (b)), or you'd need to just direc=
-tly
-apply the necessary seals directly at file creation time?  (Yes, it's just =
-a
-quick idea, I don't find the idea of adding flags to open() very compelling
-either.) =20
-
-The other alternative that would address it is presumbably to attach it to =
-the
-FD like FreeBSD did with FD_RESOLVE_BENEATH, so that the flag does not affe=
-ct
-other processes?  That feels a bit cleaner and then presumably wouldn't req=
-uire
-SEAL_SEAL?  On the other hand, it requires more care for propagating it
-correctly (e.g., https://nvd.nist.gov/vuln/detail/cve-2026-101306).
-
-
-> Landlock and seccomp are for tasks, so you'd have to set them up in every
-> task that gets the file, and they can't tell it from the other files that
-> the task has.
-
-FYI: Landlock does track a small subset of Landlock access rights attached =
-to
-the opened file (TRUNCATE and IOCTL_DEV, and probably the one about metadat=
-a
-editing in the future) - these are in the LSM blob in struct file.
-
-When you pass such a file to another task that is not in a Landlock domain =
-(or
-that is in a different Landlock domain), the truncation- and IOCTL permissi=
-ons
-that apply are the ones that were in effect *at the time of opening the fil=
-e in
-the other process*.
-
-FWIW, apart from these access rights calculated at the time of opening the =
-file,
-you can also inspect the Landlock domain that the file was opened with thro=
-ugh
-->f_cred on the struct file, so it is possible to tell such files apart if =
-they
-get passed around across Landlock domain boundaries.
-
-
-> FreeBSD has Capsicum and FD_RESOLVE_BENEATH for this, which are on the fd=
-.
-> The seals are in struct file, so dup(), SCM_RIGHTS and so on don't have t=
-o
-> know about them.  The downside is that they're also for the task that add=
-s
-> them, so if that still wants to do any of this, it has to open the file
-> twice.
+> Only a few ioctls that don't do any harm still work, such as FIONBIO,
+> FIONREAD and those that isatty() needs.  Some drivers just look at the
+> number of an ioctl, so FIONREAD and the tty ones could mean something els=
+e
+> to them.  So only let these through to files that are known to have them,
+> and add file_is_tty() for that.
 >=20
-> struct file grows from 176 to 184 bytes.  That's still three cache lines,
-> but now ioctl(), sendto(), lookups that start at an fd and so on have to
-> read the third one as well.
+> Signed-off-by: Josef Bacik <josef@bacik.io>
+> ---
+>  drivers/tty/tty_io.c           | 12 ++++++++
+>  fs/ioctl.c                     | 52 ++++++++++++++++++++++++++++++++++
+>  fs/ofd_seals.c                 |  3 +-
+>  include/linux/tty.h            |  3 ++
+>  include/uapi/linux/ofd_seals.h |  2 ++
+>  io_uring/uring_cmd.c           |  6 ++++
+>  6 files changed, 77 insertions(+), 1 deletion(-)
 >=20
-> I'd like to know what you think about the whole idea, and also about:
->=20
-> - F_ADD_SEALS.  Bit 31 says that it's not about a memfd.  fcntl.h reserve=
-s
->   that for signed error codes, but it's never returned.  F_GET_SEALS has =
-no
->   argument, so adding 0 seals is how you read them.  I can also add new
->   fcntl commands instead.
->=20
-> - F_OFD_SEAL_ALL.  A newer kernel can have more seals, so a program that
->   uses this may break there.  Without it, you'd have to change all progra=
-ms
->   for each new seal.
+> diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
+> index 150052f6d9dbf..fc16d9f8fa10e 100644
+> --- a/drivers/tty/tty_io.c
+> +++ b/drivers/tty/tty_io.c
+> @@ -739,6 +739,18 @@ int tty_hung_up_p(struct file *filp)
+>  }
+>  EXPORT_SYMBOL(tty_hung_up_p);
+> =20
+> +/**
+> + * file_is_tty - is an open file a tty?
+> + * @filp: the open file
+> + *
+> + * Return: true if @filp is a tty, even if it was hung up
+> + */
+> +bool file_is_tty(const struct file *filp)
+> +{
+> +	return filp->f_op->unlocked_ioctl =3D=3D tty_ioctl ||
+> +	       filp->f_op =3D=3D &hung_up_tty_fops;
+> +}
+> +
+>  void __stop_tty(struct tty_struct *tty)
+>  {
+>  	if (tty->flow.stopped)
+> diff --git a/fs/ioctl.c b/fs/ioctl.c
+> index b3a9eee7f1d73..95b29f8e41a0f 100644
+> --- a/fs/ioctl.c
+> +++ b/fs/ioctl.c
+> @@ -24,6 +24,8 @@
+>  #include <linux/fscrypt.h>
+>  #include <linux/fileattr.h>
+>  #include <linux/ofd_seals.h>
+> +#include <linux/termios.h>
+> +#include <linux/tty.h>
+> =20
+>  #include "internal.h"
+> =20
+> @@ -590,6 +592,48 @@ static int do_vfs_ioctl(struct file *filp, unsigned =
+int fd,
+>  	return -ENOIOCTLCMD;
+>  }
+> =20
+> +/*
+> + * F_OFD_SEAL_IOCTL only allows what is known to be harmless, so that it=
+ also
+> + * covers the commands that somebody adds later.
+> + */
+> +static int ioctl_sealed(const struct file *filp, unsigned int cmd)
+> +{
+> +	const struct inode *inode;
+> +
+> +	if (!file_sealed(filp, F_OFD_SEAL_IOCTL))
+> +		return 0;
+> +
+> +	switch (cmd) {
+> +	case FIOCLEX:
+> +	case FIONCLEX:
+> +	case FIONBIO:
+> +	case FIOQSIZE:
+> +	case FIGETBSZ:
+> +	case FS_IOC_FIEMAP:
+> +		return 0;
+> +	/*
+> +	 * Some drivers only look at the number of a command, so the rest is
+> +	 * only for files that are known to mean the same thing by it.
+> +	 */
+> +	case FIONREAD:
+> +		inode =3D file_inode(filp);
+> +		if ((S_ISREG(inode->i_mode) && !IS_ANON_FILE(inode)) ||
+> +		    S_ISFIFO(inode->i_mode) || S_ISSOCK(inode->i_mode) ||
+> +		    file_is_tty(filp))
+> +			return 0;
+> +		return -EPERM;
+> +	/* isatty() and the window size */
+> +	case TCGETS:
+> +#ifdef TCGETS2
+> +	case TCGETS2:
+> +#endif
+> +	case TIOCGWINSZ:
+> +		return file_is_tty(filp) ? 0 : -ENOTTY;
+> +	default:
+> +		return -EPERM;
+> +	}
+> +}
 
-I agree, this feels like it is backwards incompatible.  (The reasoning is t=
-he
-same as in Landlock, where users also have to spell out everything that the=
-y
-want to restrict, so that it is backwards compatible.)
-
-
-> - Who can add seals.  That's the user who opened the file, or CAP_SYS_ADM=
-IN
->   in that user's namespace.
-
-From a sandboxing perspective, I find that making decisions based on user I=
-D is
-always slightly irritating, since even within the same user ID, there are
-processes at multiple levels of privilege, for lack of a better word.
-(Different AppArmor/SELinux/Landlock sandbox, different seccomp policy, loc=
-ked
-into a failfs, etc.)  When talking about processes, ptrace-ability tends to=
- be a
-better proxy for "who has more privileges than who", but I assume you can't=
- map
-it to that any more when you only have a struct file?
-
-The use case where UID-based decision making doesn't work well is the one w=
-here
-a process launches a subprocess in a more restricted seccomp/Landlock polic=
-y
-running as the same UID, passing down its pre-opened sealed file.  In that =
-case,
-when the decision is made based on UID, the restricted process might still =
-be
-able to seal the file further and that will then also affect the parent pro=
-cess
-who shared the same struct file.
+FYI we are solving a similar allow-listing issue for IOCTLs in Landlock as =
+well,
+where we allow "harmless" IOCTLs: See documentation for
+LANDLOCK_ACCESS_FS_IOCTL_DEV at
+https://docs.kernel.org/userspace-api/landlock.html#filesystem-flags.
 
 =E2=80=94G=C3=BCnther
