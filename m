@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332710;
-	b=Qlt6N1l90THJHgshpsqC09ItWlF8WlfVxyGtPM0o7CLXsURrPC53Xp2c79lr3dLmwlDM
-	 afIO26jJ03qf9LB58IwFZad0D4z35jkWtDyxkxkMYRc69/s5ibMaay/9JlNLEnfWAcl8e
-	 14tyZyqkQyF3xWH/q3zap97XC5Of91GtI0vfKzye2LQSRwJC0BD3L9cNeL1BXsskiWvNg
-	 EJl6mYkhS9dfox685bB1izdaJVqzMrK/JN/yh1weGE+wq6d9noncXxdOR6DYRmy6jrmC3
-	 SMqOZAoZ8RI4utIwEXxCZf0/WUDhAXezCwKujQBKr9HKh21GpsI494vgzdLLlpLqFeQ==
+	t=1797332714;
+	b=2QZmTM6VWKC/9GHU9oSrHKHie1UQNV419fPESYknqOj0Yh+PUoEXWeeZDBYskjEi8wTl
+	 2QE8xG8tYv9DcZfWZzM65/uiHFHzwdjtLj6HdFXszvF8R7cq2K9Zdn9czhzYCJ/ITa3C+
+	 5kBz93J+RE8XZ5IX2impTdifpevlydLsdZLT5rmc+aMkNkpLTkM9ppWLHwgeO4dvgb+nv
+	 HclhA7+Uf3tnA7nCujmQpTMQPzyPwWm5Kdr+PoXT7yvbtPpmrVxh9RTLBczLLtMNAiGgn
+	 PhkpbMQxfnVuuCuQpsTe3MEzvU2L1ZEUJpfhIkyRZDDfiWledqycqRweTews0jyhVGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332714;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=8oSCiSR00iIYywx5URYm8f69HL/7yx3wCrQcz/Eugks=;
-	b=HRzNJtC40YvYuPddTAn/DC3zWLX5GOk44b7wTg4PDSQ8eLIBI+l9qlHe5byeMA+vjJ/Q
-	 70EHfvi+vjSBi/KlzPQrHWB4lVY6Ka+C6d+na4ZOIET4dK87Ujejo6gugUzcUBLqYNg1b
-	 Mp5F69rx6vtscfPHpqfQaQfhDZqzhnjZSe1BTd2O8Yh+xUC08jnb28IhEmBtLSF75SY3J
-	 DsqcyOpyN02X4IJP1Le64vXs6KnwlJv02KJI0s8TfJDmZu2Ila8h8dGJSYYo97p8DQ8gU
-	 L2lGxbpWpw/DegbCx5eiRKrqE1TZsMLpDyPNrRsyWWCdFz+DTsrY2f597fBV2ikhJMA==
+	bh=JZ5lirBehlH2Q4R1ZUFCTgwVmbvQZlhUfNyVaXsSnlg=;
+	b=3xfe5LmybO8IbN6qar7ljoFSQ1QiEjMQPoJCu0GlTyQn9fxrx/DBn75SwoAwOJ3gLWMs
+	 odBkgL0jzX46yLoZe+cimIl8RXQ6enVGQonTGOwluDaL3Okia7n7h9FrsyoeDrqlcJsCH
+	 vr37P1rxo82ydURHmO2PWlnNIcalpgZsFFv4yZTU8TsgWB6xC+Bhm+L7TKkCYqj3VxMdn
+	 yxDPy1PfByo6NpZhu2HFNtT7oJYqWuY4Vd/guCNPJKIQRfW3jkTZ52pqswENsb/6UoQok
+	 O29+hQ5kLWIRilkwFD95PUziauytQsy69Sp7Z6PLQad8PMyH3/zoEuoJ8cSDXU8GRdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C4w1deoA;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BAJNBZGc;
+	arc=none smtp.remote-ip=74.125.229.6
+Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EDD7606A689
-	for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 11:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EDD7606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEEA606A696
+	for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 11:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABEEA606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C4w1deoA
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38741546de9so129397eec.0
-        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 03:05:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BAJNBZGc
+Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-35adc681e1aso652198eec.0
+        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 03:05:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797332709; x=1797937509; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797332713; x=1797937513; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8oSCiSR00iIYywx5URYm8f69HL/7yx3wCrQcz/Eugks=;
-        b=C4w1deoAEkIbgyUaH2fXxzbNcv0Zhjzb271BxfaKchOA8+/4jpodbaDqmBfMEngUAj
-         0R42wRgCNNApsuLNCY22OoyT+jgLFvkr37p5LOJE4l/wqv61iTfhVAC2qR/1pGjqjuvY
-         ovLK+igb90+WvmMx+R54i3/owup+SzVK1ZTWnXGFIhlMP883ffCrqCk/k/FEYap3rSIl
-         oa7rsrw6r132IMfZsmUPUGs85MPA14pP4NzzHNNizogOyeIpRJTeoQ4Trbbmihoy2noP
-         pHDhqCaqnHY0wwkD1RuZOFXbPUN2aSYBKVMLTaLeacQF20mlLnZ5YvI8c04o8h+0tYox
-         k2kQ==
+        bh=JZ5lirBehlH2Q4R1ZUFCTgwVmbvQZlhUfNyVaXsSnlg=;
+        b=BAJNBZGctytOk0DYlxnJLg0jO3o77KrVjzwEWz7SkTe3K/tXPJSyzywM35uDbRnwrM
+         qfinAK7s1iqfMVKeI1Q7hTTL0E6Gu3ifHHahVXJCYJ2wklnNyVlkOhc6gLD87EbUq+SZ
+         tn3NhcMowvoC6wp7PCLTDv5WqVqlvjh/FKS5yu1Kc4m+f23pL2jKhi89L5zanGj0PKZM
+         S8SQOMox5FQzz/FUvA/40MYFGuZB+oBCMYFCMTf1NmSSGsszN58c01F2HkLj2vMrYM6h
+         qb7+aufqo6kK3ioQZjT/U+otTfqOKQpJnQ1uib6TEQFTLLLXOA9k1DoW13FD36parOsp
+         B/TQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797332709; x=1797937509;
+        d=1e100.net; s=20260707; t=1797332713; x=1797937513;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8oSCiSR00iIYywx5URYm8f69HL/7yx3wCrQcz/Eugks=;
-        b=YnZP5Nn7w/+s5PHCLbiHawXJVJ9YUWGvfrMQ7WC8jqqebJ8LJ6xmHVe2psIXUpk4CI
-         xO4rlVrMVZrGgbknnePN0FfEWWcX3wdzL5jjAN6SSfGCsK2f6ykKLZsNituJIQvoMXWJ
-         IzCuDa6lvAaBVuRDae0kBGTmqgS/qH6dieel20JnMocMddfLlTde1mjxpDtE48L4idIw
-         rqSRYryBCZK/4zffUFPdzxsQepPTNxOtGc0aUmIEuzjunLeS3f7a1UM7CSJTp1PF+l4h
-         ssFSDZN1cfhExOWpkcHUyKnmLf/qQ4a6oSwS8kpI+yL5i290FIv9ASPJj5j6qbHvNvNc
-         tI2w==
-X-Gm-Message-State: AB4q+uHAhyNy6VW9kJmGtkCtX80xkR+mYCaatKcMc47pZGmxmrBsFgI5
-	Q3Lsx/zexkZzs4wsi+elkQWBxQhaABI5Fdd9yLRUzTcg85+z/84aaJrP
-X-Gm-Gg: AZFdTZdn4tQR77HdWw+T5zhyPOpK5VqpX/6ZYwnE0ElZsiAuKTlnj359zPIe9g6LHa2
-	rJl48vTW7HTlgaxYb58Fw18jmXagaoFGFFm8k8n+695t8gy6toxKryP6nNP50kpPVS+YW5AudbP
-	3EePA87I4/BGyZTNr/ddT+jLJEaUVkkzub8Lja0fiOr3vITSUkQLw6OHT9Co9k8Rchzj8Vi9gzn
-	eNqGfgjakvt5beKXH0AlodXaaxoS92FjSvFTPhB1fUXCu9Va4q5/+EHWqUOSeg7hLmjPvaOUMY3
-	QX7fbH/KBwrbTj5vakA2F3yIORWM+icJZeL4bqW5lItCd1+kFu9CCWAMD/DNGEktgJaQoBmsvxz
-	gVP6xTSBn+4OrtRPEql72kcFlYJTmyLhgRVQ+JTHc0qPo3sWOaClk7uxR871MuqyWeJbrptM0O8
-	lIL3GrSwDD+lvCjburMkCyA7uP+1Tku/nk7ro6DuFcStbzKrQ36shCk5YBD5y3aNMuElC0q1MyO
-	+YZjY4uXpO0g02fXP6Ke4aUB2jazblKzlRj3mOJ0xCIsQKiF406YT73LqatGvndNYCTCCIJzRw3
-	3KKCYoHtw5dSi3HmEhZzdn2wKy43bTLHY3QYud3kos3r9S73/VXrVI5HAaI0t2WE
-X-Received: by 2002:a05:7300:80d6:b0:386:a816:ca16 with SMTP id 5a478bee46e88-389fc93a7d3mr12824772eec.15.1797332709171;
-        Tue, 15 Dec 2026 03:05:09 -0800 (PST)
+        bh=JZ5lirBehlH2Q4R1ZUFCTgwVmbvQZlhUfNyVaXsSnlg=;
+        b=h0RI4j/au856RMs6RPi982nMnpBdNEk1qqc3v1KtHzQ1eS95+5g6vTGJyRAoySzgW4
+         FCeaqKiGERMx4fMFvahEvoMZC1TWNm7D8g8/Zcxg+ZNr7zmlS247s7gow28GP2R624FP
+         Pyzbl2go9XsvtccLFqyYokJYx+DncP/muwH8C/BhpIKjRiRv17RDNw99DY/8u8pZel31
+         KU3GJ7UKRZGiY9if0vpO9cP3qUXA9fzOoRqARiNcGCllwwOhIfBtTrFWLZGV0ISy5Moz
+         rbMtu2xaBbhCOtclB7t73dP71QN6YG6DfGBn5Pc8xFm3sdws6PodAYaa8g9K78hwZi80
+         Od6Q==
+X-Gm-Message-State: APuU4Z+wZUmhzfUkF/fK7nWDXyfCmcbaZWC+oJ1ijLyLxkZ5bEeeMKlo
+	ImpRU+yoT6D9rQyLkdZatTHwxNDebs2++hlk1kBrVc/tC9KeLlz7NMVg
+X-Gm-Gg: AZFdTZcJtTA9rca1un0Elec6J5YV0S9eMWPL6MYJShp875gpyAmth2nq8FTjhHDA8q5
+	6r64T+rVtkMgWnVUJgkjkHa/Y8jaerTwRopk5ya6WPLkPJij2ieTpocUJLN+O7sMr7V1L32xG7u
+	QAeN6XCHn95iW85ZvOoWLYjLlTFwT3+bwUKN/OUEOHUwHvktmX1cSGLZQfJF5ia8BzDzQvtsI7A
+	dTOUn6EtQi+E7dO6sOh8tlcBtu4kNTyoPFl5KzExIJjxV5ulhPAagvu91deOmil8kl3jdppERBq
+	MQpmRyhEQsdplbDSU0TddN2cwC8+SsyzPJvitXCv+npsaNR5oBl1jFBNnsVADMuG0wH8fTLSZ8g
+	f9iHsEvXsAyyXxAoVO5eaDdIhzFT1tCDO8SlHyu7d/v/XKalqMAbZCjfYJghs6Z4QLuXIKwjA14
+	OHDz45/HKO2XEhSEJFsxSHNweoFtzhrkxAuJ3HGbXFr4HY/GjibrKPMn4/bSEp8wLUABPtlMh8r
+	MFsfZz6jZHPIGbdqc5Fz6zIcyBvY6XwEzQOqKERpBPDD7ViAWeUAS70IpRS9VNkCAG5flCBalEH
+	6Qx0l6YDugQV/hcSOVun7KZ1ZOHHdZt0glALAwRjhRiHcenVOktcrDzA1JbCB9xW
+X-Received: by 2002:a05:701a:cc95:20b0:1b7:5dfe:be32 with SMTP id a92af1059eb24-1b75dfec007mr5572593c88.9.1797332712746;
+        Tue, 15 Dec 2026 03:05:12 -0800 (PST)
 Received: from [127.0.1.1] ([108.181.4.107])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm3394741c88.2.2026.12.15.03.05.05
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm3394741c88.2.2026.12.15.03.05.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 03:05:08 -0800 (PST)
+        Tue, 15 Dec 2026 03:05:12 -0800 (PST)
 From: Zixin Wang <w1355457260@gmail.com>
-Date: Tue, 15 Dec 2026 03:03:57 -0800
-Subject: [RFC PATCH 2/3] io_uring/net: allow filtering on SENDMSG
- destination
+Date: Tue, 15 Dec 2026 03:03:58 -0800
+Subject: [RFC PATCH 3/3] io_uring/net: allow filtering on BIND address
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -93,7 +92,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-io-uring-sendmsg-bind-v1-2-cfc3b2e4a8c2@gmail.com>
+Message-Id: <20261215-b4-io-uring-sendmsg-bind-v1-3-cfc3b2e4a8c2@gmail.com>
 References: <20261215-b4-io-uring-sendmsg-bind-v1-0-cfc3b2e4a8c2@gmail.com>
 In-Reply-To: <20261215-b4-io-uring-sendmsg-bind-v1-0-cfc3b2e4a8c2@gmail.com>
 To: io-uring@vger.kernel.org
@@ -102,112 +101,85 @@ Cc: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>,
  bpf@vger.kernel.org, Shouvik Kar <auxcorelabs@gmail.com>
 X-Mailer: b4 0.15.2
 
-SENDMSG and SENDMSG_ZC can pass a destination address in msg_name, which
-means a filter that only constrains CONNECT destinations can be bypassed
-by sending through an unconnected socket. Expose the destination in the
-BPF filter context using the shared sockaddr layout.
-
-If no msg_name is supplied, the context is left zeroed, as the request
-targets whatever the socket is already connected to.
+BIND can bind a socket to an arbitrary local address, which is invisible
+to the BPF filter context today. Expose the bound address using the
+shared sockaddr layout, matching CONNECT.
 
 Signed-off-by: Zixin Wang <w1355457260@gmail.com>
 ---
- include/uapi/linux/io_uring/bpf_filter.h |  6 ++++++
- io_uring/net.c                           | 15 +++++++++++++++
- io_uring/net.h                           |  6 ++++++
- io_uring/opdef.c                         |  4 ++++
- 4 files changed, 31 insertions(+)
+ include/uapi/linux/io_uring/bpf_filter.h | 2 ++
+ io_uring/net.c                           | 8 ++++++++
+ io_uring/net.h                           | 6 ++++++
+ io_uring/opdef.c                         | 2 ++
+ 4 files changed, 18 insertions(+)
 
 diff --git a/include/uapi/linux/io_uring/bpf_filter.h b/include/uapi/linux/io_uring/bpf_filter.h
-index 913c3bd9b..875ae1c36 100644
+index 875ae1c36..a9920071c 100644
 --- a/include/uapi/linux/io_uring/bpf_filter.h
 +++ b/include/uapi/linux/io_uring/bpf_filter.h
-@@ -48,6 +48,12 @@ struct io_uring_bpf_ctx {
- 		} open;
- 		/* CONNECT destination address */
- 		struct io_uring_bpf_sockaddr connect;
-+		/*
-+		 * SENDMSG/SENDMSG_ZC destination address. If no msg_name was
-+		 * supplied, the context is zeroed and the destination is the
-+		 * socket's already connected peer.
-+		 */
-+		struct io_uring_bpf_sockaddr sendmsg;
+@@ -54,6 +54,8 @@ struct io_uring_bpf_ctx {
+ 		 * socket's already connected peer.
+ 		 */
+ 		struct io_uring_bpf_sockaddr sendmsg;
++		/* BIND local address */
++		struct io_uring_bpf_sockaddr bind;
  	};
  };
  
 diff --git a/io_uring/net.c b/io_uring/net.c
-index a567ae42e..2c027708c 100644
+index 2c027708c..1c59c7435 100644
 --- a/io_uring/net.c
 +++ b/io_uring/net.c
-@@ -1803,6 +1803,21 @@ void io_connect_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req
- 	io_populate_sockaddr_bpf_ctx(&bctx->connect, ss, conn->addr_len);
+@@ -1818,6 +1818,14 @@ void io_sendmsg_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req
+ 				     iomsg->msg.msg_namelen);
  }
  
-+void io_sendmsg_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req)
++void io_bind_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req)
 +{
-+	struct io_async_msghdr *iomsg = req->async_data;
++	struct io_bind *bind = io_kiocb_to_cmd(req, struct io_bind);
++	struct sockaddr_storage *ss = req->async_data;
 +
-+	/*
-+	 * No msg_name means the destination is whatever the socket is
-+	 * already connected to, which is not part of this request.
-+	 */
-+	if (!iomsg->msg.msg_name)
-+		return;
-+
-+	io_populate_sockaddr_bpf_ctx(&bctx->sendmsg, &iomsg->addr,
-+				     iomsg->msg.msg_namelen);
++	io_populate_sockaddr_bpf_ctx(&bctx->bind, ss, bind->addr_len);
 +}
 +
  int io_socket_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
  {
  	struct io_socket *sock = io_kiocb_to_cmd(req, struct io_socket);
 diff --git a/io_uring/net.h b/io_uring/net.h
-index 51fda715d..7a002cda2 100644
+index 7a002cda2..c754d19fd 100644
 --- a/io_uring/net.h
 +++ b/io_uring/net.h
-@@ -47,6 +47,7 @@ int io_socket_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
- int io_socket(struct io_kiocb *req, unsigned int issue_flags);
+@@ -48,6 +48,7 @@ int io_socket(struct io_kiocb *req, unsigned int issue_flags);
  void io_socket_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req);
  void io_connect_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req);
-+void io_sendmsg_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req);
+ void io_sendmsg_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req);
++void io_bind_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req);
  
  int io_connect_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
  int io_connect(struct io_kiocb *req, unsigned int issue_flags);
-@@ -76,4 +77,9 @@ static inline void io_connect_bpf_populate(struct io_uring_bpf_ctx *bctx,
+@@ -82,4 +83,9 @@ static inline void io_sendmsg_bpf_populate(struct io_uring_bpf_ctx *bctx,
  {
  }
  
-+static inline void io_sendmsg_bpf_populate(struct io_uring_bpf_ctx *bctx,
-+					   struct io_kiocb *req)
++static inline void io_bind_bpf_populate(struct io_uring_bpf_ctx *bctx,
++					struct io_kiocb *req)
 +{
 +}
 +
  #endif
 diff --git a/io_uring/opdef.c b/io_uring/opdef.c
-index cf3aa2242..ec91ce716 100644
+index ec91ce716..e9d84fc82 100644
 --- a/io_uring/opdef.c
 +++ b/io_uring/opdef.c
-@@ -141,9 +141,11 @@ const struct io_issue_def io_issue_defs[] = {
- 		.pollout		= 1,
- 		.ioprio			= 1,
+@@ -507,9 +507,11 @@ const struct io_issue_def io_issue_defs[] = {
+ 	[IORING_OP_BIND] = {
  #if defined(CONFIG_NET)
-+		.filter_pdu_size	= sizeof_field(struct io_uring_bpf_ctx, sendmsg),
- 		.async_size		= sizeof(struct io_async_msghdr),
- 		.prep			= io_sendmsg_prep,
- 		.issue			= io_sendmsg,
-+		.filter_populate	= io_sendmsg_bpf_populate,
- #else
- 		.prep			= io_eopnotsupp_prep,
- #endif
-@@ -443,9 +445,11 @@ const struct io_issue_def io_issue_defs[] = {
- 		.pollout		= 1,
- 		.ioprio			= 1,
- #if defined(CONFIG_NET)
-+		.filter_pdu_size	= sizeof_field(struct io_uring_bpf_ctx, sendmsg),
- 		.async_size		= sizeof(struct io_async_msghdr),
- 		.prep			= io_send_zc_prep,
- 		.issue			= io_sendmsg_zc,
-+		.filter_populate	= io_sendmsg_bpf_populate,
+ 		.needs_file		= 1,
++		.filter_pdu_size	= sizeof_field(struct io_uring_bpf_ctx, bind),
+ 		.prep			= io_bind_prep,
+ 		.issue			= io_bind,
+ 		.async_size		= sizeof(struct sockaddr_storage),
++		.filter_populate	= io_bind_bpf_populate,
  #else
  		.prep			= io_eopnotsupp_prep,
  #endif
