@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355619;
-	b=z/jlhD1mBf2VmRwMOVPYh25LbQR9DXGHIz1DhjoLKi4L2UTH07mBHykdbR/V1nGxWDpe
-	 1zw2Ig4nocU09TMXCud0tagSl81f+oZv2dl9HORO4QeYLBVkU3qDYiwSKpzaUC2PiQsz2
-	 JQCbM9khjfbUJZNB6ZixZqhDP/becQwOP43xv+5rISFw+xfZP3FxV1mO24ul+TG4BdiyH
-	 IWjFzFtHW18JxzhKm9AWjio5ibfMzoX5haNVHEN3I9/5Ou9WHj0J8dAXNI7wUjBxw/gf0
-	 RBmsutXVFZj4YC4HD4o8oFZ7qIgOg53Nns4tCVDibJO9lHOf4Y7etag570lJwim5+Yw==
+	t=1797357888;
+	b=yq81bDRDAinb3Dl5a3+hkiE7Bp1a5mwmE5hSG+hp+dDyzRq90XpzxGEe5lsRy7C9MDlp
+	 ttg3BLqNHfCuEbpbs7B+qheYlvdaD5cuLxgdHoMAj5E4LjremQ7/kyAq6HLa1fjnprrTc
+	 TIp+BiUuHqlAGFaZqq5+7J6FUjPMDJK78aC6T3kWdVG2w0RENQdNcHCi7cyu8s5MCDCF/
+	 WhqshUFhB1c2fhYhPaLCP3n9tEkEg3a1ETsm/tV8pvLddbbZB1a3Hk32LXi5u0dI+Xnif
+	 28AFGbXUsvy4GvqvY5H1VInA+LF7Tw7h1zwA4Vvc+o3B/jD6xYfWAp/Jm5rackoClDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355619;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iUcJ3gGqHSpkgJURXD4jaE6c3rX3d/ET0zuVw7VsjjY=;
-	b=l5igkeVFYrdCC0X9UcDEDlwVachycSCTy0LzMVBQDLbvbfNf4ID1mvyG7j5IoebWHLDi
-	 LbYX2ncimbvSDBQAOsRMTQBRGFaGo6HgI6LfsyxMR6k8Yn6Lb0h1+s+s3USmvyThdDF6D
-	 S4wYxD/NRHsd+XEQ4+h/19Alm1OrD0eo/hzlShtbFa8alAd7n+pJm2/30qD1N3jY4A8sD
-	 WB3Pqu3alJTec3GPUYDPBAjCVtYIFgGtYYcidBXqaK7kIo92PXDFbdquJ9Xdo0Dc9PMXL
-	 7xygfGcimc2bTiITnepNRdEsIkyoIGWf9G1skk6fILBV2WFGvH0/jA6m/hEgQx/DY/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357888;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=b7cx8iDcSG3bICWjQ/18JufyzjA2iRNZb9LYsk6BKyo=;
+	b=3457Arq4daXshsCkGxtVtRkL7DdH1pz1DIC6OYL6F2Ea2rcd8gxwUCkXMyIcFJHhmRr2
+	 +ZVHpvSvAcSPsjRwYixOmcB48CI1Keu+ADx+9TbqutfjbOTzs0thYbbK3fHhStw6siJS/
+	 t2TEH2MHHo7/m6KDXTfqExYBHayOgyiFVVDkqgl6bGGssw6s/3IbJsyfemlCIifnGqK6L
+	 Z8pBrE1cKpDq3pWhhml6xahBkNqjxiXWASKnXO+AbO3F9SdzpdqtsbHQg2WqPzNSwp8ce
+	 uti7YqvNszKHc335OQQJGpU8xSZb52qQPGvYsBJfmb9CBJQus3qcfNZSfPleILh2mSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf3m3QBp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=hxu0zeUU;
+	arc=none smtp.remote-ip=79.135.106.116
+Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD807606A32F
-	for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 17:26:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48689606A31D
+	for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 18:04:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48689606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf3m3QBp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 700DA1F01572
-	for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 17:26:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355619;
-	bh=iUcJ3gGqHSpkgJURXD4jaE6c3rX3d/ET0zuVw7VsjjY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Mf3m3QBpw33T3QRVbml0aHrA7pq99e0QtvcJMzAk+XCNtAKXMJaQplDTNXLpAFzWS
-	 4Qm3VPb9SVyrssMa1FNtH0EefvmXn/9TTOHghAS2SRfL71iLgkLhgJiDntj6j7EfjN
-	 4LI0IOt/tw9jR6OoMzkwNKp4treQsw21mWGxuHC73z4HVi+NI4m3o7qxdH//M/48b5
-	 Xg9qe2v4TbrSIvEv9FNK5PPUK/z1orIMSnCQDrDXvCXMuYO++ua2Aad8LWLVhaWX/0
-	 JlrbE3ZFCdnIyh4n1I1jC/KtF3lIQbbd/RhdULkFWNs/0Lq2JLq8E6hYLMbmQotcK0
-	 S3eX70sGF2LQg==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so632095e87.2
-        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 09:26:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEIigbAycowzTu7kQKLpn9tsQNN08QyDZZu8qfPIUC9Qa1KGybVUW5TT2tdEV8vRWs0vSwKcYr/lQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzfhWSUnerdRUot4kXjOG6Kcl5/1sNytCJAKRmuTY4POsaDKbB
-	EcxOHUVl6MPQzLUb/xO4v+HwbjSegLznHxjyvEjK5rKpRQLiUoGHcBQQR7qZCPlMD1+SQjYDi7x
-	jlD683hPPK01zUqgTSWAkuw8m/VxB/z2fgFnqkPZj
-X-Received: by 2002:a05:6512:61a1:b0:5c3:a7c8:7bd2 with SMTP id
- 2adb3069b0e04-5c5189d8e8amr2809715e87.55.1797355617507; Tue, 15 Dec 2026
- 09:26:57 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=hxu0zeUU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1797357874; x=1797617074;
+	bh=b7cx8iDcSG3bICWjQ/18JufyzjA2iRNZb9LYsk6BKyo=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=hxu0zeUUqzKb33c7Zp263LmRdYcevt7fHF2Yr9wp5cAUHyVxppe2LxoWXu6tYQxZu
+	 FMiK7sTFFqQbS6Lx3FkWNbqnwq9ldVf2USqs2raPuFAZXdo717gcqeIkjJSKDxmqfQ
+	 nE9lGQeGqZt2zH+3womiOxp8umHq9apDAy/Esej2oMaJQyWZ8soTHDgNZZsL9W2hKq
+	 Pu95qPqkkwKKeQ3GLV29Au0OKyibEroUbOqIzKoSvVS+t7AzOpPq+eYON1Q0XzXmru
+	 VzDCMsywtr+A1RD/bifDthSWuob/hORHyW0UsV7ui+YPH9MCRT8zySXXsR+kJlM206
+	 CQaQ92o2+xfVQ==
+Date: Tue, 15 Dec 2026 18:04:27 +0000
+To: Jens Axboe <axboe@kernel.dk>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, Hao Xu <haoxu@linux.alibaba.com>, Anuj Gupta <anuj20.g@samsung.com>, Mengmeng Zhao <mengmeng.zhao@linux.dev>, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] io_uring/rw: bound the -EAGAIN/-EOPNOTSUPP reissue
+Message-ID: <20261215180229.100214-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 8e9fcc0699669946ce746142b7b8bd0571e2d0c6
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -59,98 +61,100 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Tue, 15 Dec 2026 09:26:46 -0800
-X-Gmail-Original-Message-ID: <CALCETrWJRV3PZOphC-5ovKwzVN6=ddKQEQd+T3-XnFBmYjLDDg@mail.gmail.com>
-X-Gm-Features: Aa3M54o-4-SI8klXLpTIqKiHU_N40YwJ1OOJLfq9QtACG-64LktPKLW4GUqRflE
-Message-ID: <CALCETrWJRV3PZOphC-5ovKwzVN6=ddKQEQd+T3-XnFBmYjLDDg@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Jens Axboe <axboe@kernel.dk>, Eric Dumazet <edumazet@kernel.org>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
-	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 11:37=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote=
-:
->
-> Hello,
->
-> If you pass an fd to another task, it can do a lot more with it than you
-> might want.  It can open the file again through /proc/self/fd with a
-> different mode, do any ioctl, fchmod() it, connect a socket to something
-> else, or leave a directory with "..".  There's no way to tell it "this is=
- a
-> handle, use it, but don't change what it is".
->
-> I want this for cells [1], which get their files from whoever creates the=
-m,
-> but I think it's useful for everybody who passes fds to something that th=
-ey
-> don't trust.  So this adds seals to struct file, a bit like those of a
-> memfd.  Each of them takes something away from everybody who has the file=
-,
-> and nobody can remove it:
->
->     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
->     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
->     F_OFD_SEAL_META      changing its inode, like with fchmod()
->     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
->     F_OFD_SEAL_BENEATH   leaving the directory
->     F_OFD_SEAL_ADDR      binding or connecting the socket
->     F_OFD_SEAL_SOCKOPT   changing the options of the socket
->     F_OFD_SEAL_SEAL      adding more seals
->
-> There's also F_OFD_SEAL_ALL, which is all of them, and any that we add
-> later.
->
-> Landlock and seccomp are for tasks, so you'd have to set them up in every
-> task that gets the file, and they can't tell it from the other files that
-> the task has.
->
-> FreeBSD has Capsicum and FD_RESOLVE_BENEATH for this, which are on the fd=
-.
+A read or write that completes with -EAGAIN or -EOPNOTSUPP from a
+nonblocking attempt is reissued from io-wq. This series fixes two cases
+where that reissue has no bound.
 
-I've actually thought about this quite a lot, and I like the concept.
-Sadly I think the formulation you gave has a big hole in it that will
-either make it have quite limited utility with normal software or will
-make it unsound: non-OFD paths.  The big obvious ones are cwd and
-root.  If you have an F_OFD_SEAL_WRITE OFD to a directory (did you
-really mean to omit that from the list?) and you fchdir to it, then
-you have just exposed the struct path without the associated struct
-file.  Less insurmountably, there are whole lot of code paths that use
-struct path and forget the association with the struct file
-internally.  And there is even code that never has a struct file to
-begin with, including basically every *at API that doesn't actually
-open the result.
+I found this while testing the ext4 dma-buf series [1] for bugs. A
+direct read into a dma-buf registered buffer that covers [mapped | hole]
+of a sparse file fails with -EOPNOTSUPP at the hole every time. The
+completion runs outside io-wq, so io_rw_should_reissue() lets the
+request be reissued again and again, and the CQE is never posted. An
+8 KiB read of 4 KiB of data followed by a hole took 348 device reads
+instead of 2 before it returned. A read of 2 MiB of data followed by a
+hole had not returned after 5 seconds and had read 15.6 GiB (15932 MiB)
+from the device by then. Only exiting the ring stops it.
 
-So the way I've imagined doing this is to have a concept of the
-capability set associated with a path, to carry it in struct file, but
-also to have the same capability set as a sibling to struct path in
-all the relevant places.  The latter would specifically mean that
-fs_struct gains two of them, one for cwd and one for root.
+The loop is not specific to dma-buf or ext4. It happens whenever the
+completion of a blocking attempt keeps returning -EAGAIN or -EOPNOTSUPP
+and does not run in the io-wq worker that issued it. It can be
+reproduced on a raw NVMe namespace with fault injection (see patch 1),
+or with a FUSE server that uses FUSE_ASYNC_DIO and FOPEN_DIRECT_IO. The
+loop exists since v6.14. Before that, these completions were not
+reissued at all.
 
-I have a big brain dump here:
-https://lore.kernel.org/all/CALCETrXLBw0DxtYa_ipaSQRbkptphEonsq3CojFv7NJk9p=
-FOzA@mail.gmail.com/
+Patch 1 makes io_rw_should_reissue() look at IOCB_NOWAIT in the kiocb
+instead of at the current thread. A request is still reissued once after
+a nonblocking attempt, so the nvme multipath case from commit
+b08e02045002 and the LVM snapshot case from commit 927069c4ac2c keep
+working.
 
-If all this works, one should be able to open a read-only, beneath
-only fd to a directory, fchdir to it, and then be able to read but not
-write through relative paths.  And there would be no need to create a
-namespace.
+Patch 2 clears REQ_F_FORCE_ASYNC on reissue. Without it, an IOSQE_ASYNC
+request on a pollable file (FUSE) is issued nonblocking again from
+io-wq, and patch 1 alone does not stop the loop. Both patches are
+needed to fix the loop for every case.
 
---Andy
+Testing, on for-7.5/io_uring (2340fc21310a):
+- NVMe fault injection in QEMU, raw device and ext4: without the series
+  a single 4 KiB read uses up every injected failure and then succeeds.
+  With it, the read fails with -EOPNOTSUPP after two attempts, or one
+  with IOSQE_ASYNC.
+- FUSE reproducer, default and IOSQE_ASYNC, with -EAGAIN and
+  -EOPNOTSUPP: without the series the request is reissued until the
+  reproducer's server gives up after 20 failures (21 READs). With it,
+  the server sees 2 READs. Also run with KASAN and lockdep: no reports.
+v1 was also tested on a KIOXIA BG5 with NVMe fault injection, and with
+the ext4 dma-buf series, where the sparse-file read above returns after
+two device reads. The changes since v1 do not affect either case: those
+completions do not run in an io-wq worker.
+
+The series is based on for-7.5/io_uring. For stable, patch 2 will need
+the v2 version, as older trees do not have io_req_clear_flags().
+
+Changes in v3:
+- Rebase onto for-7.5/io_uring, as requested by Jens. Patch 2 now uses
+  io_req_clear_flags() in io_free_batch_req(). No functional change.
+- Patch 1: add Anuj's Reviewed-by.
+v2: https://lore.kernel.org/all/20261207112821.1026630-1-arsenova@a7snv.com=
+/
+
+Changes in v2:
+- Patch 1: drop the io_wq_current_is_worker() check. IOCB_NOWAIT alone
+  tells whether the previous attempt was blocking (Anuj Gupta).
+- Patch 2: add Anuj's Reviewed-by.
+- Drop v1 patch 3 (no -EOPNOTSUPP retry for dma-buf requests). It is
+  not worth a dma-buf special case in the core read/write paths while
+  dma-buf I/O is still evolving (Anuj Gupta). I'll revisit it with the
+  ext4 dma-buf series.
+- Rebase onto io_uring-7.4.
+v1: https://lore.kernel.org/all/20261129183214.3303492-1-arsenova@a7snv.com=
+/
+
+On tool use: Gemini (gemini-4-neon-high) found the IOSQE_ASYNC path that
+my first version of patch 1 missed, which patch 2 fixes. The patches,
+the changelogs and this cover letter were written with AI assistance
+(Claude, claude-opus-5-5). Claude was also used to build the tests that
+do not depend on the ext4 series (NVMe fault injection, FUSE), to check
+that the problem is not caused by that series. I reviewed the patches
+and the test results.
+
+[1] https://lore.kernel.org/all/20261113070621.273953-1-mengmeng.zhao@linux=
+.dev/
+
+Yun Wang (2):
+  io_uring/rw: don't reissue requests that were issued blocking
+  io_uring: clear REQ_F_FORCE_ASYNC when reissuing a request
+
+ io_uring/io_uring.c | 2 +-
+ io_uring/rw.c       | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+
+base-commit: 2340fc21310ab1507fb660a2b5b7eedb64527573
+--=20
+2.56.1
+
+
