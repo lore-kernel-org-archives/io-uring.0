@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376723;
-	b=WLfgH2Dfst2YSSc4xttsnJCprSBYg/l+aG0CdtFp6CfsBWe3WqEMDupc+L/x75NLTSli
-	 8rjyGW0dY8Qo3VyAqehj1+BTxZBbHHj6v4/jPRQ63E61mOnSEx20Y48eRuRCuIobCQCwD
-	 bUa9ajD2u89Gw86QjOGN36CAg+Qu2woECeHHvOBZf9ATdwUFNakGEKYQq2IyjiYLYmcG/
-	 tvPGGDis6Dg2xUYwOwLgDMCza1rDCaYobEjwVa7upPsxkUH4dsafpozrOEGn6FiRn49x7
-	 QU4sCPARhyvSzevyrcmgtfL8AMWHWAM7UPsQlU8yLsBDY2xN6ZyBKElSnYMz3+tMDVQ==
+	t=1797376854;
+	b=Oi0RKW2Ak67keFo/YI+cuCbaAotJudxfrA8DMCN2prRlVauFH6A6xzO0G4g7teNNKglP
+	 kr1SmnnWuXNKDe1bqth3UZTbHdetV5dlD0JkV1LEmisMQVmWMBUDXBrpcD0tmmr259LcN
+	 rHQlhF+n7rsW33szfYNGgLzWKWvmr5fpcCK7zYumZcY2CalcN+tVqNR2SdNMTTjkXqsqW
+	 cIzjMDZoH/JyPhu3A7fSVd9df3wLl5uAvP5uTs/t+IMmS0u50NmSidpA0vbwMmUx1lZ9J
+	 6V1kEaGpvPbUszCLNVT2NIo55eil40YZ2IIkzYx/KRQ4i7dZqu3+oVWCwbFP3bcCaqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376854;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=bHTdPaVeP6GgSIsavDI/jcqWW1aJN1Vgczmjt0X6ZcA=;
-	b=aRSWIPFwYaqpztgBFtMEA6RTnrwXyXlKUbLfUDilIcLPPO31/4CNbAWqVI+6O3BMKHpD
-	 6jYwNuIZmotIDe0FrxGd3wMNw1TKfBe9jYiBkOsJLzsoKq0vCaHgFwB48uDUlT/v54fFe
-	 kk5j9JGvxyYWEQS/jIyJLS2bQc774PIhaR0RKSVGLh3e4Kz4EWSUkiY02oH2bHKyxH4F8
-	 Atk/8rqOUpedWtdsBL/nD9kT9j8vEGbW8EsWAm0Ak6mzBAngWnApU0qY5L2hgt1n6MHQ7
-	 CiqOkh5S+2G7zhHwrh3UYNmUoblIMwK2ejl4nGnd97bdel6c01mx0VGnwBiA4XA/d3w==
+	bh=eqWh7odDfP7E027AhHAqPhJOb8QIiitlp9p5VxhHopU=;
+	b=cwfFsD4rKYNqJ2m/OviK7r/rcjjLl9Lhoq6CPLtuMomXo/ik64MgYkqt3upIuLokxlb6
+	 hSqaZ5Ysu9XXk7PQ1dVfBD78fryaAd/Juta9xKeMpkq5M5pg5dbhyvF/ugeDmb299XSSJ
+	 VRDx8y01hJUyQKJnI5hFZse3CKQAqq9CTVe5q9xtWmfE3VCqJ3j66mQpsmFm0hQmVFAsk
+	 K2/HdPtfAwcaSTzQ5j4IJOu7LewC6JxRZmgwvJo+fpVz85Ow45IEXIlNzs9usxJE4WD+Q
+	 BKTUudntz+mYVQeSpqZjPR0fYlNu18Dnk92Sx96s+L2FgqD5Am1GwHHRPP6EEcGX0Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=TrquMFMV;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=eGBniYXR;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23123606A31D
-	for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 23:18:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23123606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E464606A31F
+	for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 23:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E464606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=TrquMFMV
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so691478a12.3
-        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 15:18:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=eGBniYXR
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so638182a91.0
+        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 15:20:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797376721; x=1797981521; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1797376854; x=1797981654; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:subject:references:cc:to:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bHTdPaVeP6GgSIsavDI/jcqWW1aJN1Vgczmjt0X6ZcA=;
-        b=TrquMFMV2lUCh5mibK8hmOW0OjbuJUEFuw4pJQuAl1mLninqC1JFsmT12IrZhwcP1y
-         eBpnNWjnwcqbGBJN2KeijhjkDstbVLM+nqggWLJkyi8cO858hLnE1pHX8CNo7MTYdDy6
-         AZu5fJWg0gzoVc74n5FdGsyvGiINmSnuLWHsB3IsrO1m8X9FiV8PV1PtmMjoU1C4LD9H
-         syTXNQxIeXPcRBc01vDu3xGRwFPgdkgAOFeqsaz/Ks48lPR2uVCi4XUgcflcUt2iiYRe
-         FEpD0hdmtnJjsGuD6dKbG6YqASxisw/6ZtAns3U/WaI6aYj9TQjDs2uE4Z5E9w2DkY+5
-         e/lg==
+        bh=eqWh7odDfP7E027AhHAqPhJOb8QIiitlp9p5VxhHopU=;
+        b=eGBniYXRiMfXmLEdUFihfr7CsiOSrmjo/lR2N5MVrPkOudzbLMi6htq3D8SV+xc+Qk
+         y42ZRKQM0kZObUnhBRzJ+1r8nVwaR2iw2kHv4kVhX8JTIHNmjJ61jSXQ7/TuINm5jF5L
+         rwJRs//Hn1fYbRN4rqXnUa7KiQbN2nJy97cRzzKETw/4II+EIElg8vGSsDACoAgQY2ht
+         ngETdV6KK9WorgM1MS+JH1kgvvhATeRqzTefhJUc2MvlJ0R6wr3bK06Nvl97shCSPZ+c
+         9W7hRSKqdUGlHUWJWnHLBfx264mHtrffK4Tm55NCvkOkF4bGHQjP6F3mgdQrcAIbqm0E
+         qUGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797376721; x=1797981521;
+        d=1e100.net; s=20260707; t=1797376854; x=1797981654;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:subject:references:cc:to:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bHTdPaVeP6GgSIsavDI/jcqWW1aJN1Vgczmjt0X6ZcA=;
-        b=ZFjl+ezCb4hdnctiKBv/K4Fi6gX804t5cfvwK9ViIOd+itOQOem9/Vj652IHHLWiy1
-         2NSHFXQmWnZESEfXfHLkWTvMvqrrCnx32KYuQntEnx/P24MDZF1nazuRynfSevwv5nIb
-         tfgNyGr6wWK8WS21z1VOT5fVLM4z4HKyChIYSoNMLjhOLM2aJFuseEcby7YePQal+HG1
-         SSy4GMBrQyGJSbYaoOedoAZ4y1mR87YoyMjsBlNU/hj7pcCbs+8IHq+6lhNG9y4E/zR8
-         OjXL4T8hZWZ/WDslTjC8obrlAFuUEU7AgiKSpfqbmi9ziSjyqchwZCfcV04qDfoCiX+A
-         e5RA==
-X-Forwarded-Encrypted: i=1; AL+hErFoH4adf5YiNBCymw1vPn4k1JwovlZ+gon9bc79YgEZajlg5Yq4xJN0oo+0eXu3G7oRLIV3QLwrIA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHKYyustckvpWn9WlHyWSYu8uvJJ6OXjP387v57SvrR5w7eO/f
-	ELkX8k2HlogOhNbG3XzcW0Kpn8MwGtpcBsWhQamzTXXoUdJbP8yP9e5i+B77ZEZDIAZmYQ4+Lnx
-	WnWc3jPI=
-X-Gm-Gg: AZFdTZegCLy68KQSjInbGfFONvEnc6stjnaYvwsrkZZOR99WV+mevYIdpeymKEQUgdB
-	RZkSkSEIVQ11ZFaifyeI9fKG8oG9QHoJj07hUYF1livK1R3PsziLq1T7tmOZPaIxGR6kkPCQ6rn
-	+p+M/u8h+7XhFLQ130m10lSVRDKNa9BmduhErfiKiMbwXBvFY5zvLL/IFGqeAGzo0c6NOyPEqgH
-	RE0b+it4MQp6irnMBoFPo0UhZi23PFZU3LRr1lK5xTrupoEUo3Ik9tR8XCDryDpi1z5LWJ+QZ+J
-	5K5LIwlwRyfaSCTPWjAz4En/cOdEZ0g8V1D5foMnMXWtfH6raDMBGPGUjNRSku5HNx11qEHJvOd
-	12FF6q+M3Lk2Jp0DzZw2wL1D9mvXSAqmypE5PfhcUse7Y9H+/s08WIr5iUQFD/YwMzfI5Ffl3YN
-	xrFwhchZyIMT6s92/PhWa9xRZVtLd4EhWrB4l3W/eiGjrl021oQZm11WZhxns8RfJ0dfOQd2Jk3
-	1Qs8G1weHD5hNP2zZUDY7w22FQMXsXhgUYx8USOkt1VvBEvqNXCtpwOkxDasU2lxXXiAc2uFsrp
-	6YLihVVydnHVCyLVZy0oQdOOtrysVy0jSaU6LxCa7HxpMsKSvxoMhXMPo0R577xGSVD0ko2kB2h
-	S87zw4o31zA1UO9re12XYB1rpKyrMQa4dk3e1jwpFlBi8K44B
-X-Received: by 2002:a17:90a:c106:b0:3b9:48e7:ddb8 with SMTP id 98e67ed59e1d1-3b948e7de9bmr512277a91.65.1797376720777;
-        Tue, 15 Dec 2026 15:18:40 -0800 (PST)
+        bh=eqWh7odDfP7E027AhHAqPhJOb8QIiitlp9p5VxhHopU=;
+        b=Ab6XguX2pG3YbQLKNDV+iR03jOo8UwIsKH9lFCGz52wcUWb1/Wpwy0nHGEpNG24zKt
+         litwXdepbcyOkXi5p/QSimFVWBJ8B0zoL3gRPWu7GcViYD6BluYcSLjNb4t8vuqiBsZO
+         p946vH5qGj2O8pY8AcQ/siILuGY4DJxNAnjwR6/1q7nlsrS3DXlyKt6Z1LBCMwd7c03N
+         mn+A+TYgEMRsRLeZq6MWu6KAQiixvwf09LXGlP8I2P6F3CQO8+upwvynVHAO/fE+TOD/
+         Zokf00h4fTZHEZTi2E47dJJGLU3jTbB66NAh7/m1OsjMJQgaHEy+07fIgev3psfnrgNZ
+         5uaw==
+X-Forwarded-Encrypted: i=1; AL+hErHL2W4y0rYo1He/97fNTJgNAtISJF56x6sREuDbDzNoYwuM1wTizSzkcw3J/hRf+eIHf3s8blAeMw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG72H0vMhSkSWdb8wx6M1K8MsxQlDQNaM1mSrRHb0ElmdnrrwH0
+	BCjkPmhNZgVcPlZRQR32DpUzH72tKUOYHuHJBAcpbpEA06XgURUuz0W6ef3MfBf5wc0=
+X-Gm-Gg: AZFdTZfZ9kQ2uPTvD92yUsDOP7cfGcNYrvK4jaRdjMBPvJ/zRoSh3IdpMZxdy6OBwrd
+	XF++sXig3O3nrrh3t/UB/XMJRFFJnjEBZALxSCRNtDQ+Zgq8/3W+jlpnOD8Z68O2AXPzJDuNHR5
+	u2ER507PKmVe2KxDfgSdQZg8TUVGgrRLQld9A5BdCVqBK1MAEMoucgIoA0rnPrKplqY0znKk+U7
+	8kPD5KZ9xNfgcAxIM1u7b/+zfOdhAAOA2B+HjoMEbiF/H33mVoKfV1oeKCpkoDZwhwGpB2mw2gW
+	ewEnQmdBjgsYQAc0cubvYLkf3UM7DyK+XjftH4rjlY4tY533p+ACwK1BC1BDknmHIkyjLJgyiOi
+	/4TYz0T8oOd8CWgF93l4XV4WUedkM71TE9OPLFCsXtFVZuUjxW3LPgXn4yHCgPXOxBbZN8aaOMc
+	PrpjGjZuArS7VYcxUG0wXmKuHbYDS/mmQuAnpq0LRdglTy14QfUHUu46Uz45L3cHXN9oibaB66B
+	IpieCN3Y3iJmkrrP1Y73Ef3Be1WEZoUl2mg9eIoRFntpCECJ9TPeAlyHN1JvPyYnULG2i6CM+ka
+	UoJxxEI9TWXkxKkvribatlbX7VV2poQxnmE2EwlcdKucZdvrElSzIrDBQTFC7kbClKW3kdhfANf
+	FZvSGUlI8LikujBMtj1vsJwVCJUYs89iB2NY0Iv5xsHqHKPMp
+X-Received: by 2002:a17:90a:1596:b0:3b9:461a:788a with SMTP id 98e67ed59e1d1-3b9461a7c4fmr621403a91.41.1797376853653;
+        Tue, 15 Dec 2026 15:20:53 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4ccbsm6309487a91.8.2026.12.15.15.18.39
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970567fsm3186466b3a.12.2026.12.15.15.20.52
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 15:18:40 -0800 (PST)
-Message-ID: <f137f783-a338-4f14-97c8-410adac44b79@kernel.dk>
-Date: Tue, 15 Dec 2026 16:18:39 -0700
+        Tue, 15 Dec 2026 15:20:52 -0800 (PST)
+Message-ID: <abc43736-7d14-4f9f-8463-e388ff4a5aba@kernel.dk>
+Date: Tue, 15 Dec 2026 16:20:52 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -96,117 +95,154 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 To: miolini@gmail.com
-Cc: asml.silence@gmail.com, io-uring@vger.kernel.org
-References: <20261127202501.14163-2-miolini@gmail.com>
-Subject: Re: [RFC PATCH] io_uring/loop: add timeout support for BPF event
- loops
+Cc: asml.silence@gmail.com, io-uring@vger.kernel.org,
+ linux-api@vger.kernel.org
+References: <20261127212001.18516-4-miolini@gmail.com>
+Subject: Re: [RFC PATCH 0/2] io_uring: add CLOCK_TAI support for waits and
+ timeouts
 Content-Language: en-US
 From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261127202501.14163-2-miolini@gmail.com>
+In-Reply-To: <20261127212001.18516-4-miolini@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 What follows below is an LLM review of the patch.
 
-Applied on axboe/for-next (e00ba7334fc2). io_uring/ builds clean with
-W=1 (BPF_OPS=y via DEBUG_INFO_BTF, PROVE_LOCKING, DEBUG_ATOMIC_SLEEP),
-and so does a full bzImage. Verdict: has issues - one semantic problem
-with absolute timeouts in a time namespace, otherwise the code looks
-correct.
+Applies to the base named in the cover letter (linus/master at
+822ba3a89c78) and to axboe/for-next (e00ba7334fc2) as well. io_uring/
+builds clean after each patch on both, no warnings. Has issues: one
+real one in 2/2, in how a ring registered with CLOCK_TAI treats
+relative waits. No other problems found.
 
-I ran it in a VM with a small struct_ops test (attached:
-attach/test/tmo.c, attach/test/tmo.bpf.c, attach/test/tmo_ro.bpf.c,
-output in attach/results/tmo.txt).
-Relative, absolute, already-expired absolute, early CQE wakeup,
-timeout_ns = ~0ULL, unknown flag (-EINVAL) and a write to wait_res
-(verifier rejects with -EACCES) all behave as the commit message says.
-No lockdep or atomic-sleep splats.
+I also booted for-next + the series under KVM (PROVE_LOCKING) and ran
+a small test, attached as test/tai-test.c, output attached as
+results/tai-test.log. The basic function works as the changelog says:
+register CLOCK_TAI, absolute waits in the future and in the past,
+IORING_OP_TIMEOUT with IORING_TIMEOUT_TAI absolute and relative, and
+-EINVAL for TAI|BOOTTIME and TAI|REALTIME. No splats in dmesg.
 
-[RFC PATCH 1/1] io_uring/loop: add timeout support for BPF event loops
+[RFC PATCH 1/2] io_uring: snapshot clockid per wait and drop clock_offset
 
-commit e8285e52b8f119e13a1209195816cbf04aa19646
-Author: Artem Andreenko <miolini@gmail.com>
+Looks fine. The race it describes is there: io_get_time() read
+ctx->clockid and ctx->clock_offset separately, and
+__io_cqring_wait_schedule() read ctx->clockid again for the hrtimer,
+all without uring_lock. ktime_get_boottime() is the same thing as
+ktime_get_with_offset(TK_OFFS_BOOT), and there are no other users of
+clock_offset or io_get_time().
 
-io_uring/loop: add timeout support for BPF event loops
+Today the worst case is a wait racing with IORING_REGISTER_CLOCK
+getting a deadline that is off by the time spent suspended, so I
+would not ask for a Fixes: tag. If one is wanted it is 2b8e976b9842
+("io_uring: user registered clockid for wait timeouts").
 
-Adds flags, timeout_ns and a read-only wait_res to struct
-iou_loop_params, and makes io_loop_wait() sleep with
-schedule_hrtimeout_range_clock() when a timeout is set.
+[RFC PATCH 2/2] io_uring: add CLOCK_TAI support for waits and timeouts
 
-> diff --git a/io_uring/loop.c b/io_uring/loop.c
-> index 234045916..a5de19dda 100644
-> --- a/io_uring/loop.c
-> +++ b/io_uring/loop.c
+> diff --git a/io_uring/register.c b/io_uring/register.c
+> index 802cfd6a9..38495369f 100644
+> --- a/io_uring/register.c
+> +++ b/io_uring/register.c
+> @@ -453,6 +453,7 @@ static int io_register_clock(struct io_ring_ctx *ctx,
+>  	switch (reg.clockid) {
+>  	case CLOCK_MONOTONIC:
+>  	case CLOCK_BOOTTIME:
+> +	case CLOCK_TAI:
+>  		break;
 
-[ ... ]
+CLOCK_TAI is the first clock allowed here that can be set, and the
+wait path turns every relative timeout into an absolute deadline on
+the registered clock:
 
-> @@ -28,10 +37,31 @@ static void io_loop_wait(struct io_ring_ctx *ctx, struct iou_loop_params *lp,
->  		return;
->  	}
->  
-> +	has_timeout = lp->timeout_ns || (lp->flags & IOU_LOOP_F_TIMEOUT_ABS);
-> +	if (has_timeout) {
-> +		expires = ns_to_ktime(min_t(u64, lp->timeout_ns, KTIME_MAX));
-> +		if (lp->flags & IOU_LOOP_F_TIMEOUT_ABS) {
-> +			expires = timens_ktime_to_host(clockid, expires);
+io_cqring_wait() {
+	...
+	start_time = io_get_time(iowq.clockid);
 
-Is the time namespace conversion right for a value that comes from the
-BPF program?
+	if (ext_arg->ts_set) {
+		iowq.timeout = timespec64_to_ktime(ext_arg->ts);
+		if (flags & IORING_ENTER_ABS_TIMER)
+			iowq.timeout = timens_ktime_to_host(...);
+		else
+			iowq.timeout = ktime_add(iowq.timeout, start_time);
+	}
+	...
+}
 
-In io_cqring_wait() the absolute time is supplied by userspace, which
-reads its clock inside the namespace, so converting to host time is
-needed there. A loop_step program has bpf_ktime_get_ns() and
-bpf_ktime_get_boot_ns(), and both return host time. The natural way to
-build a deadline in the program is then off by the namespace offset:
+io_cqring_schedule_timeout() then arms that with HRTIMER_MODE_ABS on
+the TAI base, and the min_wait timer is start_time + min_timeout on
+the same base.
 
-	lp->flags = IOU_LOOP_F_TIMEOUT_ABS;
-	lp->timeout_ns = bpf_ktime_get_ns() + 100 * NSEC_PER_MSEC;
+Does this make a relative wait depend on steps of the wall clock?
+CLOCK_TAI moves with clock_settime(CLOCK_REALTIME), with an NTP or
+phc2sys step, and with ADJ_TAI. Once a ring has registered CLOCK_TAI,
+that applies to all of its waits, not only the IORING_ENTER_ABS_TIMER
+ones the series is after.
 
-Confirmed in the VM: with the task in a time namespace that has a
-monotonic offset of +1000s, this returns -ETIME right away instead of
-after 100ms (last section of attach/results/tmo.txt). With a negative
-offset the wait would instead be too long by the offset.
+Confirmed in the VM. The clock is stepped 100 msec into the wait,
+times are CLOCK_MONOTONIC:
 
-The conversion is only right if the deadline is computed by userspace
-and handed to the program, e.g. through the parameter region. Should
-the absolute time be defined as host time, with no conversion here, or
-does the program need a way to say which of the two it is passing?
+  stepped back 3 sec:
+    ring clock MONOTONIC, rel wait 500 msec:        -ETIME at  500 msec
+    ring clock TAI, rel wait 500 msec:              -ETIME at 3500 msec
+    ring clock TAI, rel 2000 msec, min_wait 500:    -ETIME at 5000 msec
+  stepped forward 3 sec:
+    ring clock TAI, rel wait 2000 msec:             -ETIME at  100 msec
 
-> +			if (ktime_compare(io_get_time(ctx), expires) >= 0) {
-> +				io_loop_wait_finish(ctx);
-> +				lp->wait_res = -ETIME;
-> +				return;
-> +			}
-> +			mode = HRTIMER_MODE_ABS;
-> +		}
-> +	}
-> +
->  	mutex_unlock(&ctx->uring_lock);
-> -	schedule();
-> +	if (has_timeout)
-> +		ret = schedule_hrtimeout_range_clock(&expires, 0, mode,
-> +						     clockid);
+A larger step back keeps the waiter asleep for that much longer. PTP
+setups step the clock when they first sync, which is the use case in
+the changelog.
 
-This isn't a bug, but a relative timeout_ns is re-armed in full on
-every pass through here, and early wakeups with wait_res == 0 are
-common (cq_wait_idx is only a hint, any local work or task_work ends
-the wait). In the test a 100ms relative wait with one early wakeup
-took 104ms, and the program can't tell how much was left unless it
-keeps its own clock.
+Since 1/2 now has a clockid per wait, could a relative wait simply
+use CLOCK_MONOTONIC when the ring clock is CLOCK_TAI, the way
+hrtimers move relative CLOCK_REALTIME timers to CLOCK_MONOTONIC? An
+absolute TAI wait combined with min_wait would still have its
+min_wait part on the TAI base.
 
-That bears on the first open question in the posting (persist vs
-reset): as it stands a relative value only gives an idle timeout, and
-a program that wants a real deadline has to use the absolute form.
-Would it be simpler to support only absolute time, like min_wait and
-the timeout are handled internally in io_cqring_wait()?
+> diff --git a/io_uring/timeout.c b/io_uring/timeout.c
+> index db78059cf..43a6afd6d 100644
+> --- a/io_uring/timeout.c
+> +++ b/io_uring/timeout.c
+> @@ -43,6 +43,8 @@ static clockid_t io_flags_to_clock(unsigned flags)
+>  		return CLOCK_BOOTTIME;
+>  	case IORING_TIMEOUT_REALTIME:
+>  		return CLOCK_REALTIME;
+> +	case IORING_TIMEOUT_TAI:
+> +		return CLOCK_TAI;
 
-The rest looks fine. The write window in bpf_io_btf_struct_access()
-ends at timeout_ns, so wait_res is read-only as documented, and
-wait_res is cleared before each wait.
+Related, and less clear cut: a relative IORING_OP_TIMEOUT or
+IORING_OP_LINK_TIMEOUT with IORING_TIMEOUT_TAI, and each rearm of a
+multishot one, is also moved by a clock step. The same request with
+IORING_TIMEOUT_REALTIME is not, because __hrtimer_setup() has
 
-Jens, do you want loop timeouts in this shape at all (fields in
-iou_loop_params), or would you rather steer this towards something
-else, e.g. a kfunc? I reviewed it as posted and didn't weigh that.
+	if (clock_id == CLOCK_REALTIME && mode & HRTIMER_MODE_REL)
+		clock_id = CLOCK_MONOTONIC;
+
+and nothing equivalent for CLOCK_TAI. From the same test:
+
+  stepped back 3 sec:
+    OP_TIMEOUT rel REALTIME 500 msec:               -ETIME at  500 msec
+    OP_TIMEOUT rel TAI 500 msec:                    -ETIME at 3500 msec
+  stepped forward 3 sec:
+    OP_TIMEOUT rel REALTIME 2000 msec:              -ETIME at 2000 msec
+    OP_TIMEOUT rel TAI 2000 msec:                   -ETIME at  100 msec
+
+That is what a relative clock_nanosleep(CLOCK_TAI) does too, so it is
+consistent with the rest of the kernel, but it differs from the
+REALTIME flag next to it. It should either be made to match or be
+documented, since this is new ABI.
+
+The rest of 2/2 checks out. Bit 8 is free and timeout_flags and the
+stored flags are 32 bits wide, both prep paths reject more than one
+clock through IORING_TIMEOUT_CLOCK_MASK, timens_ktime_to_host() leaves
+CLOCK_TAI alone as it does CLOCK_REALTIME, and hrtimers have a TAI
+base. Older kernels return -EINVAL for the new flag and the new
+clockid, so userspace can probe for it.
+
+On the question in the cover letter: I would split 2/2. The
+IORING_REGISTER_CLOCK part and the IORING_TIMEOUT_TAI part are two
+separate ABI additions, and only the first one has the problem above.
+
+Is a clock step moving relative waits acceptable to you for a ring
+that opted in to CLOCK_TAI, or should the author be asked to keep
+relative waits on CLOCK_MONOTONIC?
 
 -- 
 Jens Axboe
