@@ -1,89 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353093;
-	b=DIJowKxXBbBF3eXW50SYImcjZ87lEJzdp87B08lU2UONhcLRgmuXLdOT7SIG9vKnHCgL
-	 3CcJ1TQ5YgfTLlZYtTFYDgz779yrZNBKQlb3Shjic857ZuNtnqxzucCABCnDf0h5hytsw
-	 7Fp0GITn6/SqT0NdfQYnhC6n6K7nIov1pDtaQGDZlqwAv5NAJs+T9yMZEdGbBhcNzOfvH
-	 DbjEkk+gbX1s0+RDPBsqT61AhsW5iEEd9N8xa6C24b0Ah+HIiae6Tloq4LT3FeMSYiFsX
-	 R+NVOYUVwkyF2HiXpvxINJwM3taWv3/826k3jUGe7uoNxaOBuCTsf7gU9179xFet4tQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353093;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797354488;
+	b=u7B1AUqJVv6jB124huDKMl+uEwpoaPlWypE0VibRZ3KNh/eWLh3Uq8CYXe4uPc5KqyB3
+	 dqNhkkv2OPGvu9e1tBhYEk2LJrwFBhjGdUYIOXFRREef0g/Q8m1WFwZyAEF7wQ6sooiJq
+	 +u+vAVNDm7drPfpNZataA5gwvD1j5/j7h8L8bPFjS+LWvFWMomBdcgM/kevyQIkdSTA6V
+	 J6aXLYnAKRnpJVTGyI9yLYcq5fmQiHecCN4QiYmbmV1jy0AHtsCzL3Fhyii7lnSddip+R
+	 XUkztFla5xieCo/phst5ykajjlRKC4wFLLL/2Hu/rG+dfYANfX+hoXmpd7bJL6qA06w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354488;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To;
-	bh=lCeP0rUygXCOKb94X891TvAJ/rQlEHiUTcOYHuLIoso=;
-	b=ypc3lqc4pFCyQY6k9soOCvvUeK6iCAAkFoEz/7x7NFuZXoqLcdMkRBsYKcyP01QUTahf
-	 Ftpy9QO+3DXW5UB9C+VtY00IaJ7oXEWZUogM2PkXBXmo1BI7r1EPb/L7LoE90iWxMZzjJ
-	 serEw0OT9q6A+0U47numk11Q5s+F6EKVC14++vvUtseIF1JRw6RfyYXihJLd8+WjJIAW1
-	 rM0TrCfuFKJMJd7uM0bxN1NiOD9wrJY8jdnOn76MqqFlpnbQC0+e9ocPzPlTERa61MWXZ
-	 q9RM0Sat6DOKrrSubkBzi+mhwZWmSfcZmKDBuCgy4IxVK+z4MFD9m7aoiYQOCeLT8yw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Rz91dlCf;
-	arc=none smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=HKYsCeZeVfV4BUrxLL1+YljhNrA00sCzs+vygXOqbjA=;
+	b=b+nCpL8ySqyPw/M+ISOv/+i16uQrpj5KjP33a3kQbDnaAGKlTmva7bIz1YmIi6sLo8wB
+	 3HYk6IF2f+CFbKpAMO/J8X6h+sXxrhTs7C+GlTGynyGAJdcvNBXvyY4LOsCA88f7Epbva
+	 Jzn1NJeTPbVwddvUNRN8+d2ATSjd14HOcgdkrnJayAeARI8eVxtQAiy7m6tshb36Zcc3f
+	 2ERP59oyOohWJ9EQAW70ZzXtrv09p1PubH5Okmqk34F3AqM2TyfgHKmDfisCBgP7umGpT
+	 /DUCzwhtiGoEsmq1QhB7QTDANIran7b2pOFonrhW2rJaXg+rPlmNXRth8wWihY0Prxw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=dFOvDioW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 747FA606A31D
-	for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 16:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 747FA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B792606A324
+	for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 17:08:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B792606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Rz91dlCf
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-864b9327831so520874a34.3
-        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 08:44:51 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=dFOvDioW
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-6ddea4b8ec9so28756eaf.0
+        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 09:08:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797354486; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Qq5feys6VTkT6VK65oe4YJ0xPnx+xUKyApAzetqn6R7uIZoixhG8kjc06kNENffvV3
+         fRXjiKIh0MdOSqGrwGmwwWOUX2Z2e6fLrERvl72wbiR626e1ECep3XTdT5S+CF2QDAUa
+         WfrPUG80DDZyDggjDA1h5i2irmWDSE+7Er7PkyaY8yB/JUyIMuSr6sdNHU2CjWi8YzH9
+         lDb+qRZpuXd2nBcBasOcIP3nanGiMk8kYRi3+zEttLSWzMpFcp5uW8uR3LpSBuHPP3Jr
+         hS4Mj1KD/3agOnxQ4v4LJ8jzjYC1YuECHbovm8FP9G73uOk45YcnI4E2L19xzgiiBEen
+         mC2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=HKYsCeZeVfV4BUrxLL1+YljhNrA00sCzs+vygXOqbjA=;
+        fh=uVf5YuuU/F+B1YHA8skKqx1mQhSL53yKZ8/hH98wKNM=;
+        b=SlMSFxFMPgRe+9+NbKr8Eutbvd0AiRS+qSfdEdGfAE/fWSUWloEqbs4gse/HMR1uNp
+         EY1w7VlcN2eBuQGtwsVzruQI+fJzLEfdtW00iNPtKOP+ek+ErYXFvqKkvzOnlPT4Q7Zc
+         am9ZBcnu9mHEtiNFLeJTeei8VSTwHlX2M+TXi8qxcAWapmGKP9pCbAu38cXSEg2qFV+J
+         31qcmvhVGVGfbf4ShYHbU4wtEkZ5QBAYnUHod8Ew4LUbGgQ5duEXk06L4oiHDwMAJl6h
+         ah4+upqxZkHarkcv1Jl0eGuPYzYXW77LwwHHXuHZ95OgJGBZvIZ5w6qu2LDztEb1+Rfb
+         cVQQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797353091; x=1797957891; darn=vger.kernel.org;
-        h=in-reply-to:from:content-language:references:cc:to:subject
-         :user-agent:mime-version:date:message-id:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=lCeP0rUygXCOKb94X891TvAJ/rQlEHiUTcOYHuLIoso=;
-        b=Rz91dlCf84laJm8vIb+EHmi8RKzY2Ni0cLFKGp4ecvGTa3ZHEcl1AAyQIaAcF43VXa
-         otmoywAb0+CMlLBuCuCeHvG8Il6fc/KZ5Vpl5w4q8heAG4G0/qdRXqdMyn7dtRynkhIQ
-         cg2o6nwJe1QKenQ4DtZ50iBKvPWR/e37x4H7/mXsnqOevxkH9QtLV/wg50po8ToqHpjD
-         PpskBF0VXF7SEMXPbrbUNP87wJklQtxgfFTZWDs4ak41CojMN+lo0zSw5gOp2qX8A6NA
-         hIMLNbDnooy0MUK+YRuvGAjvYFkvU6msvBnI/6OTDFujscF/uvJI9uSRZhoD8rlkigtV
-         7sJg==
+        d=purestorage.com; s=google2022; t=1797354486; x=1797959286; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HKYsCeZeVfV4BUrxLL1+YljhNrA00sCzs+vygXOqbjA=;
+        b=dFOvDioWrfc0Lbn2dktoSGD8DXva8FlaDFS+bPp0/4tk+q0kOShUCyFBfVoG6NC6O9
+         izpBsLzeQzk+i5lVW0vWgkqOuN9eY92MWBWQfrX3zNUzEGwYPHm/3rO10tAktdbWHD8f
+         kplxmyK7fs5zdIQhnqcpCuY45q1hr+dd3PU3VD9IOiQGrZoW+hls43u41Nt9oF89JLL3
+         YsnHHrcGmmOVT6U7v+ZYR0lT2dqgX1stf6fU6zl6W1shdyUCf3r87n/r82JpEmxIK6mB
+         cCHcAubby4+GMZxZKbZx7QrsG4ZHlZgqRCZZ0dfK7rKZt3BKDm1qcnuJZbgxpFPbhxII
+         wX1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797353091; x=1797957891;
-        h=in-reply-to:from:content-language:references:cc:to:subject
-         :user-agent:mime-version:date:message-id:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1797354486; x=1797959286;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lCeP0rUygXCOKb94X891TvAJ/rQlEHiUTcOYHuLIoso=;
-        b=HwIsSY9Fr7o1tdo/22fw24YOGZy5wWedwKlfWtNdPj2CiV8Dopg3G+cGUtwc4/kub+
-         Lpc/7xtAoGyjRDrIRR19RBNNrPn5ECArp3gmC1NUYlfQwxR1nPor0C6JtafRY82jTDHj
-         w8Q5heEfq8CunHbYr9LKBriWLTCTnA8+xM2lg9ytwtRNhtbTP4rCby1yZzdgy+kCkmVi
-         frClhs+cGcdxQIIB5VRJBTAubwBapM26PjM4Wx3uDBNHB5AHe3rP85hIWjrXQfH/EEtJ
-         lu8F2MEjbQv7y2XB8YSGYRmBGx6TyIw27QCHoUT9XgOZDUJfznpEinq8oW13k10Ns8L0
-         Xlcw==
-X-Forwarded-Encrypted: i=1; AL+hErEqQTbonH6VxHDhigkz0hOzgnKaSbaGcaLe25IN7yLUjT7e9gR3HUmeEYOg7Xvm5yDFLTvxdhuwhw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwcmebz7+9BrrXmz/F1+ysY6r45cV/vGizENjI4NHj37qDosVe
-	Omxc5/T7OIjljslnLD927riHqh0aNCf4xx6Nqo/TIJru/8hlKvZk0rvRoviI64NMJOGotyYP6jV
-	00tqrP1c=
-X-Gm-Gg: AZFdTZeuYdcxZFxz0TPFVpcA+Q16HgXxnXH2WjIMXK11HflqyWX8u1d3UE/BCHxCs5o
-	NH4aF3MNRK3KXKWoIrqbO2E9kt0dtD5PUUFwL3CKcKWcZNTzOurimnQOFlF1tQ+CnL7+M9LayqH
-	xJ4c9TdDQ/1f2V6WljJnmcV4HhrPUe2/EbeVbH1B/KG8nCcEnD06cgo+Rc6ULdPpDdSCN3Hn9aX
-	K2q+SWY9jA3wDUG4d6OfasIfz9/i+wWl0WsN63eIXtPoY/vWrEg/kFcRLM6Llu2QtQtElj53kC+
-	qpXpqXW6VFvAoHtQ76nWjrqhBi+wNtFCTCJWRTUcwYBhziQx33tLXLENlPdHFJL6ix0TfzwS0dI
-	iWAo0fafPoGvnMOJ/52+vXoXMgi+nYARK1IH0w/b7r8yz3M+45OKfWc0IJ+RwOaE8aemSqvzUT4
-	Y9P+8cgc4YHcQ7IQVMZj8Iu1eZpI3DoPCd2oYPDZmnYta2i8nbZS3c1w/cQAXARWSRzwCTRI5tZ
-	3kh6FQJxmhUNaP8enf8du2FoP8STLa7vHEivqaCV4fAxFzKd8n1YR6IXrMY+bRADXM9940IQNJJ
-	Ujlig013aQamqOkx4pvR04MV/+rfAVZn6G/6Sb3/sPdtOCfZTZ/76XbluEM1Br+KDIOKHGqFOKv
-	fpF1MErGHnreXeUu0Ex/NTW8QnGxTUHMIayVyfvKe1mXIs7w=
-X-Received: by 2002:a05:6820:81ce:b0:71b:8345:c243 with SMTP id 006d021491bc7-71c62387329mr8419393eaf.41.1797353090973;
-        Tue, 15 Dec 2026 08:44:50 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506baa1730bsm1951987fac.3.2026.12.15.08.44.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 08:44:49 -0800 (PST)
-Content-Type: multipart/mixed; boundary="------------YTrdUtcDJVGTBiz0RbfVITuD"
-Message-ID: <eac2ff00-e2be-46e0-8506-a630e58e077d@kernel.dk>
-Date: Tue, 15 Dec 2026 09:44:48 -0700
+        bh=HKYsCeZeVfV4BUrxLL1+YljhNrA00sCzs+vygXOqbjA=;
+        b=SCErm1ZqIW5a+hhpDS7L59Fc1KRulLHqBWFWRx5gg022PNgEJqd7GI8Hp76AzLZemr
+         TSBaHekwjc8YIiE+3DXUfxWaWiCxB/jRlNxK/LaJL0UYJAsw0UAYyK37eMMy8NU3zEQ9
+         ql/LpVUjqS7Uj3OGVqxRgw03UKWXVhgti+a71byEh8BNoSyD2jyzzoJZ+pIjCogqMB9O
+         0LycKlv5Lq8pU7Zwkryj8QNhhFznILGjkzujHqpfoc2apQ2qpZMtV10uwfhcZ6W2EZKI
+         WfkWe9b4IL8bCvDJAmfZynR41INPXiKPz3F/ClQkVr2eZknGftGj4L1FpJFwjlmjuaKb
+         /R5w==
+X-Gm-Message-State: AB4q+uEFY2hZAi9K/UNl29+enzc66ERPE4tEmuEgq9KV/x7FxbHEJlO6
+	9B3RozpctXD468JXl+tSYvL+un3UjC2VqHritj1CK8gLX/h3V/It+SUGwBoWf4Nq7xoEMKA8p/f
+	kp3ClFn/JqtTWHsktAukE+1SQImEs7m0654XgiWpKLtNMuA4aYifrH9A=
+X-Gm-Gg: AZFdTZfLozJyb1agOihg/zm+w97aqExQkTCF2wTPyQ5T6SFYxXwmRlV4fqCYqxfdKpU
+	ORJktGynXcjpkCpxsgrtC7rhCTYCk5rYpuPg46ZqdAGNjmmMnIeNMJiFNJ2LdeirGVloSLSFD9E
+	CJuhtsLRJzwbVzb6DkyjDWvdtEtlkBMuBoECgxuR65U/OyxOaW1YX4mjps0xMexQN6R4iuP75EU
+	9rb4V5vFxLeBx9tmlvUT7P6vqqJvjUSXmyq5HyA5n0E3tZC1Cymgm0Firy3k/gp/ppD+rlV+LYF
+	B6eMRMEUc44AAXCZAHjxaSxQjxLrNhT7XvFnmRtyN4kq3JQFagtJ1o8AFbzKtSRrITlPBKqVey8
+	g5Ds457trBUN3UNtzwVod7h6ggToQZrZWsTmDzKrzhyyE/TB49pf1N4fRRYY=
+X-Received: by 2002:a05:6820:c2cd:20b0:71a:ed80:f0 with SMTP id
+ 006d021491bc7-71dfa12f405mr2352542eaf.2.1797354486250; Tue, 15 Dec 2026
+ 09:08:06 -0800 (PST)
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -93,336 +103,114 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] io_uring: continue bundle sends with incremental buffers
-To: foresthhys@163.com
-Cc: asml.silence@gmail.com, io-uring@vger.kernel.org
-References: <20261215160224.4102197-1-foresthhys@163.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261215160224.4102197-1-foresthhys@163.com>
+References: <20261215032705.1249856-1-axboe@kernel.dk> <20261215032705.1249856-3-axboe@kernel.dk>
+In-Reply-To: <20261215032705.1249856-3-axboe@kernel.dk>
+From: Caleb Sander Mateos <csander@purestorage.com>
+Date: Tue, 15 Dec 2026 09:07:54 -0800
+X-Gm-Features: Aa3M54oCr7IvkDe6zuv2N5BoH0OADaZtgT0pENQAGh4pGyakw2_taJVt-11xcZE
+Message-ID: <CADUfDZqEd4S6YDyqFdqJz4HLoBO5p562PD_zpkmF415gUx6mfg@mail.gmail.com>
+Subject: Re: [PATCH 2/3] io_uring/waitid: pass destination pointer to io_waitid_copy_si()
+To: Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This is a multi-part message in MIME format.
---------------YTrdUtcDJVGTBiz0RbfVITuD
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+On Mon, Dec 14, 2026 at 7:27=E2=80=AFPM Jens Axboe <axboe@kernel.dk> wrote:
+>
+> Pass the destination user siginfo pointer explicitly to
+> io_waitid_copy_si() and io_waitid_compat_copy_si() instead of reading
+> iw->infop directly. This prepares for multishot waitid, which writes
+> siginfo_t into a provided buffer rather than a single sqe->addr2
+> pointer.
 
-What follows below is an LLM review of the patch.
+Missing Signed-off-by?
 
-Applied to axboe/for-next (de8bc37b3b3c). io_uring/ and bzImage build
-clean, no warnings. Verdict: has issues. The net.c hunk is the right
-fix and is enough on its own. The kbuf.c hunk is not needed, and the
-Fixes: tag names the wrong commit.
+Best,
+Caleb
 
-Runtime, in a vng guest, test results/*.txt attached. AF_UNIX stream
-send, bundle, one 4096-byte incremental buffer, len 1024:
-
-  for-next:               1024 bytes, one CQE without MORE (the bug)
-  for-next + patch:       4096 bytes, 2 CQEs
-  for-next + net.c only:  4096 bytes, 2 CQEs
-  for-next, 8742f4b5a472
-  reverted, no patch:     4096 bytes, 2 CQEs
-
-Non-incremental and unbounded (len 0) sends gave the same result on
-all four kernels. No lockdep or WARN output.
-
-[PATCH] io_uring: continue bundle sends with incremental buffers
-
-> diff --git a/io_uring/kbuf.c b/io_uring/kbuf.c
-> --- a/io_uring/kbuf.c
-> +++ b/io_uring/kbuf.c
-> @@ -71,9 +73,24 @@ bool io_kbuf_commit(struct io_kiocb *req,
-[ ... ]
-> +	if (bl->flags & IOBL_BUF_RING) {
-> +		/*
-> +		 * Keep the selection hint in sync with the committed ring
-> +		 * state; a partial incremental commit can leave it stale,
-> +		 * and sel.buf_list may be dropped once the ring is unlocked.
-> +		 */
-> +		/* Paired with the producer's release-store of the tail. */
-> +		if (bl->head == smp_load_acquire(&bl->buf_ring->tail))
-> +			req->flags |= REQ_F_BL_EMPTY;
-> +		else
-> +			req->flags &= ~REQ_F_BL_EMPTY;
-> +	}
-> +	return ret;
-
-Is this hunk needed? io_send_finish() has sel->buf_list on the locked
-path. io_kbuf_is_empty() already does this same head == tail check
-when the hint is set. Only io_kbuf_is_empty() reads REQ_F_BL_EMPTY.
-With only the net.c hunk applied, the bug is gone (results/netonly.txt).
-
-The comment's other case, sel->buf_list dropped after an unlocked
-commit, can't reach the bundle continuation. A bundle send sets
-REQ_F_MULTISHOT in prep, so io_wq_submit_work() never issues it
-inline. It arms poll instead (or fails it), and the retry then has
-REQ_F_POLLED set, which ends the bundle in io_send_finish() anyway.
-
-So the hunk only adds cost. Every ring commit on every opcode (read,
-recv, uring_cmd, send) does an extra acquire load of the shared tail
-and a flags write. The lazy check in io_kbuf_is_empty() runs only when
-the hint is set.
-
-It also brings back raw req->flags |= / &= ~, which 33e97a6c6080
-("io_uring: use io_req_{set,clear,switch}_flags()") removed from
-io_uring on for-next. Dropping the hunk solves that too.
-
-> diff --git a/io_uring/net.c b/io_uring/net.c
-> --- a/io_uring/net.c
-> +++ b/io_uring/net.c
-> @@ -524,7 +524,8 @@ static inline bool io_send_finish(struct io_kiocb *req,
-> -	if (bundle_finished || req->flags & (REQ_F_BL_EMPTY | REQ_F_POLLED))
-> +	if (bundle_finished || io_kbuf_is_empty(req, sel->buf_list) ||
-> +	    req->flags & REQ_F_POLLED)
->  		goto finish;
-
-This hunk looks right. It does for sends what 493c20769696 did for
-io_recv_finish(). For sends, a stale hint is only possible with
-IOBL_INC: non-incremental sends commit every peeked entry at
-selection, so head == tail is real.
-
-> Fixes: ae98dbf43d75 ("io_uring/kbuf: add support for incremental buffer consumption")
-
-Should this be:
-
-  Fixes: 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties the buffer ring")
-
-Before 8742f4b5a472, a peek that stopped at max_len inside the last
-buffer did not advance head, so REQ_F_BL_EMPTY stayed clear. The send
-then went on. With only that head++ reverted on for-next, the
-unpatched test sends all 4096 bytes
-(results/base-revert-8742f4b5a472.txt). So this is a v7.4-rc1
-regression, like the recv side in 493c20769696.
-
-8742f4b5a472 is also in 6.12.y, 6.18.y and 7.3.y, so this needs to go
-to stable. The fix depends on io_kbuf_is_empty() from 493c20769696.
-
-The subject could then be io_uring/net:, since only net.c changes.
-
-The "prepared with assistance from DeepSeek" note is below the ---
-line, so it is lost when the patch is applied.
-Documentation/process/coding-assistants.rst wants an Assisted-by:
-trailer in the commit itself.
-
-I attached the trimmed version as
-patches/0001-io_uring-net-recheck-buffer-exhaustion-before-contin.patch.
-It has only the net.c hunk, the 8742f4b5a472 Fixes: tag and a
-rewritten commit message. It keeps Forest's authorship and sign-off,
-plus an "[axboe: ...]" note you may want to edit. It builds clean on
-for-next. Its code is what I tested as "net.c only".
-
-This is against for-next. Since it fixes a 7.4-rc1 regression and
-493c20769696 is already in io_uring-7.4 and master, it could go to
-io_uring-7.4 rather than for-7.5. The trimmed patch applies cleanly
-to io_uring-7.4, but I only built and tested it on for-next.
-
-Attachments:
-  patches/0001-io_uring-net-recheck-buffer-exhaustion-before-contin.patch
-  test/send-bundle-inc.c, test/run.sh
-  results/base.txt, results/patched.txt, results/netonly.txt,
-  results/base-revert-8742f4b5a472.txt
-
--- 
-Jens Axboe
-
---------------YTrdUtcDJVGTBiz0RbfVITuD
-Content-Type: text/x-patch; charset=UTF-8;
- name="0001-io_uring-net-recheck-buffer-exhaustion-before-contin.patch"
-Content-Disposition: attachment;
- filename*0="0001-io_uring-net-recheck-buffer-exhaustion-before-contin.pa";
- filename*1="tch"
-Content-Transfer-Encoding: base64
-
-RnJvbSAzODU0NWE0NTJlM2QwMmM3NzlkOGI3YzNhY2FmY2VmMDFkZjg5MjM5IE1vbiBTZXAg
-MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBGb3Jlc3QgSHVhbmcgPGZvcmVzdGhoeXNAMTYzLmNv
-bT4KRGF0ZTogVHVlLCAxNSBEZWMgMjAyNiAxNjoxNTowNyArMDAwMApTdWJqZWN0OiBbUEFU
-Q0hdIGlvX3VyaW5nL25ldDogcmVjaGVjayBidWZmZXIgZXhoYXVzdGlvbiBiZWZvcmUgY29u
-dGludWluZwogYnVuZGxlZCBzZW5kcwoKQSBidW5kbGUgc2VuZCB0aGF0IHN0b3BzIGF0IHNy
-LT5sZW4gaW4gdGhlIG1pZGRsZSBvZiBhbiBpbmNyZW1lbnRhbApidWZmZXIgaGFzIFJFUV9G
-X0JMX0VNUFRZIHNldCBieSBpb19yaW5nX2J1ZmZlcnNfcGVlaygpLCBldmVuIHRob3VnaAp0
-aGUgY29tbWl0IGxlYXZlcyB0aGF0IGJ1ZmZlciBhdCB0aGUgaGVhZCBvZiB0aGUgcmluZyB3
-aXRoIGJ5dGVzIGxlZnQuCmlvX3NlbmRfZmluaXNoKCkgdHJ1c3RzIHRoZSBoaW50IGFuZCBl
-bmRzIHRoZSBidW5kbGUgYWZ0ZXIgdGhlIGZpcnN0CmNodW5rLCB3aXRob3V0IElPUklOR19D
-UUVfRl9NT1JFLgoKVmFsaWRhdGUgdGhlIGhpbnQgYWdhaW5zdCB0aGUgY29tbWl0dGVkIGhl
-YWQgd2l0aCBpb19rYnVmX2lzX2VtcHR5KCksCmFzIGlvX3JlY3ZfZmluaXNoKCkgYWxyZWFk
-eSBkb2VzLgoKW2F4Ym9lOiB0cmltbWVkIHZlcnNpb24gb2YgdGhlIHBvc3RlZCBwYXRjaCwg
-a2J1Zi5jIGh1bmsgZHJvcHBlZF0KCkZpeGVzOiA4NzQyZjRiNWE0NzIgKCJpb191cmluZy9r
-YnVmOiBhZHZhbmNlIGhlYWQgd2hlbiBhIHBpY2t1cCBlbXB0aWVzIHRoZSBidWZmZXIgcmlu
-ZyIpClNpZ25lZC1vZmYtYnk6IEZvcmVzdCBIdWFuZyA8Zm9yZXN0aGh5c0AxNjMuY29tPgot
-LS0KIGlvX3VyaW5nL25ldC5jIHwgMyArKy0KIDEgZmlsZSBjaGFuZ2VkLCAyIGluc2VydGlv
-bnMoKyksIDEgZGVsZXRpb24oLSkKCmRpZmYgLS1naXQgYS9pb191cmluZy9uZXQuYyBiL2lv
-X3VyaW5nL25ldC5jCmluZGV4IDIwNjZhODBkZmI4Ni4uYWE2YTg0ZmZiZmMxIDEwMDY0NAot
-LS0gYS9pb191cmluZy9uZXQuYworKysgYi9pb191cmluZy9uZXQuYwpAQCAtNTU4LDcgKzU1
-OCw4IEBAIHN0YXRpYyBpbmxpbmUgYm9vbCBpb19zZW5kX2ZpbmlzaChzdHJ1Y3QgaW9fa2lv
-Y2IgKnJlcSwKIAkgKiBEb24ndCBzdGFydCBuZXcgYnVuZGxlcyBpZiB0aGUgYnVmZmVyIGxp
-c3QgaXMgZW1wdHksIG9yIGlmIHRoZQogCSAqIGN1cnJlbnQgb3BlcmF0aW9uIG5lZWRlZCB0
-byBnbyB0aHJvdWdoIHBvbGxpbmcgdG8gY29tcGxldGUuCiAJICovCi0JaWYgKGJ1bmRsZV9m
-aW5pc2hlZCB8fCByZXEtPmZsYWdzICYgKFJFUV9GX0JMX0VNUFRZIHwgUkVRX0ZfUE9MTEVE
-KSkKKwlpZiAoYnVuZGxlX2ZpbmlzaGVkIHx8IGlvX2tidWZfaXNfZW1wdHkocmVxLCBzZWwt
-PmJ1Zl9saXN0KSB8fAorCSAgICByZXEtPmZsYWdzICYgUkVRX0ZfUE9MTEVEKQogCQlnb3Rv
-IGZpbmlzaDsKIAogCS8qCi0tIAoyLjU1LjAKCgo=
---------------YTrdUtcDJVGTBiz0RbfVITuD
-Content-Type: text/x-csrc; charset=UTF-8; name="send-bundle-inc.c"
-Content-Disposition: attachment; filename="send-bundle-inc.c"
-Content-Transfer-Encoding: base64
-
-Ly8gU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IE1JVAovKgogKiBCdW5kbGUgc2VuZCBmcm9t
-IGEgcHJvdmlkZWQgYnVmZmVyIHJpbmcsIHdpdGggYW5kIHdpdGhvdXQKICogSU9VX1BCVUZf
-UklOR19JTkMuICBQcmludHMgZWFjaCBDUUUgYW5kIHRoZSB0b3RhbCBieXRlcyBzZW50Lgog
-KiB1c2FnZTogc2VuZC1idW5kbGUtaW5jIDxpbmMgMHwxPiA8bmJ1ZnM+IDxidWZfc2l6ZT4g
-PHNlbmRfbGVuPgogKi8KI2luY2x1ZGUgPHN0ZGlvLmg+CiNpbmNsdWRlIDxzdGRsaWIuaD4K
-I2luY2x1ZGUgPHN0cmluZy5oPgojaW5jbHVkZSA8dW5pc3RkLmg+CiNpbmNsdWRlIDxzeXMv
-c29ja2V0Lmg+CiNpbmNsdWRlIDxsaWJ1cmluZy5oPgoKaW50IG1haW4oaW50IGFyZ2MsIGNo
-YXIgKmFyZ3ZbXSkKewoJc3RydWN0IGlvX3VyaW5nIHJpbmc7CglzdHJ1Y3QgaW9fdXJpbmdf
-YnVmX3JpbmcgKmJyOwoJc3RydWN0IGlvX3VyaW5nX3NxZSAqc3FlOwoJc3RydWN0IGlvX3Vy
-aW5nX2NxZSAqY3FlOwoJaW50IGluYywgbmJ1ZnMsIGJzaXplLCBzbGVuLCByZXQsIGksIGZk
-c1syXSwgdG90YWwgPSAwLCBuY3FlID0gMDsKCWNoYXIgKmJ1ZnMsIHJidWZbNjU1MzZdOwoK
-CWlmIChhcmdjICE9IDUpCgkJcmV0dXJuIDI7CglpbmMgPSBhdG9pKGFyZ3ZbMV0pOyBuYnVm
-cyA9IGF0b2koYXJndlsyXSk7Cglic2l6ZSA9IGF0b2koYXJndlszXSk7IHNsZW4gPSBhdG9p
-KGFyZ3ZbNF0pOwoKCWlmIChzb2NrZXRwYWlyKEFGX1VOSVgsIFNPQ0tfU1RSRUFNLCAwLCBm
-ZHMpKQoJCXJldHVybiAxOwoJcmV0ID0gaW9fdXJpbmdfcXVldWVfaW5pdCg4LCAmcmluZywg
-SU9SSU5HX1NFVFVQX1NJTkdMRV9JU1NVRVIgfAoJCQkJICBJT1JJTkdfU0VUVVBfREVGRVJf
-VEFTS1JVTik7CglpZiAocmV0KQoJCXJldHVybiAxOwoJYnIgPSBpb191cmluZ19zZXR1cF9i
-dWZfcmluZygmcmluZywgOCwgMSwgaW5jID8gSU9VX1BCVUZfUklOR19JTkMgOiAwLCAmcmV0
-KTsKCWlmICghYnIpIHsKCQlmcHJpbnRmKHN0ZGVyciwgImJ1ZiByaW5nOiAlZFxuIiwgcmV0
-KTsKCQlyZXR1cm4gMTsKCX0KCWJ1ZnMgPSBtYWxsb2MobmJ1ZnMgKiBic2l6ZSk7CgltZW1z
-ZXQoYnVmcywgJ3gnLCBuYnVmcyAqIGJzaXplKTsKCWZvciAoaSA9IDA7IGkgPCBuYnVmczsg
-aSsrKQoJCWlvX3VyaW5nX2J1Zl9yaW5nX2FkZChiciwgYnVmcyArIGkgKiBic2l6ZSwgYnNp
-emUsIGksCgkJCQkgICAgICBpb191cmluZ19idWZfcmluZ19tYXNrKDgpLCBpKTsKCWlvX3Vy
-aW5nX2J1Zl9yaW5nX2FkdmFuY2UoYnIsIG5idWZzKTsKCglzcWUgPSBpb191cmluZ19nZXRf
-c3FlKCZyaW5nKTsKCWlvX3VyaW5nX3ByZXBfc2VuZChzcWUsIGZkc1swXSwgTlVMTCwgc2xl
-biwgMCk7CglzcWUtPmZsYWdzIHw9IElPU1FFX0JVRkZFUl9TRUxFQ1Q7CglzcWUtPmJ1Zl9n
-cm91cCA9IDE7CglzcWUtPmlvcHJpbyA9IElPUklOR19SRUNWU0VORF9CVU5ETEU7Cglpb191
-cmluZ19zdWJtaXQoJnJpbmcpOwoKCWZvciAoOzspIHsKCQlyZXQgPSBpb191cmluZ193YWl0
-X2NxZSgmcmluZywgJmNxZSk7CgkJaWYgKHJldCkKCQkJcmV0dXJuIDE7CgkJcHJpbnRmKCJj
-cWUgJWQ6IHJlcz0lZCBtb3JlPSVkIGJ1Zl9tb3JlPSVkIGJpZD0lZFxuIiwgbmNxZSsrLAoJ
-CSAgICAgICBjcWUtPnJlcywgISEoY3FlLT5mbGFncyAmIElPUklOR19DUUVfRl9NT1JFKSwK
-CQkgICAgICAgISEoY3FlLT5mbGFncyAmIElPUklOR19DUUVfRl9CVUZfTU9SRSksCgkJICAg
-ICAgIGNxZS0+ZmxhZ3MgPj4gSU9SSU5HX0NRRV9CVUZGRVJfU0hJRlQpOwoJCWlmIChjcWUt
-PnJlcyA+IDApCgkJCXRvdGFsICs9IGNxZS0+cmVzOwoJCWlmICghKGNxZS0+ZmxhZ3MgJiBJ
-T1JJTkdfQ1FFX0ZfTU9SRSkpIHsKCQkJaW9fdXJpbmdfY3FlX3NlZW4oJnJpbmcsIGNxZSk7
-CgkJCWJyZWFrOwoJCX0KCQlpb191cmluZ19jcWVfc2VlbigmcmluZywgY3FlKTsKCX0KCXJl
-dCA9IHJlY3YoZmRzWzFdLCByYnVmLCBzaXplb2YocmJ1ZiksIE1TR19ET05UV0FJVCk7Cglw
-cmludGYoImluYz0lZCBuYnVmcz0lZCBic2l6ZT0lZCBsZW49JWQ6IHNlbnQgJWQgYnl0ZXMg
-aW4gJWQgY3FlcywgcGVlciByZWFkICVkXG4iLAoJICAgICAgIGluYywgbmJ1ZnMsIGJzaXpl
-LCBzbGVuLCB0b3RhbCwgbmNxZSwgcmV0KTsKCXJldHVybiAwOwp9Cgo=
---------------YTrdUtcDJVGTBiz0RbfVITuD
-Content-Type: application/x-sh; name="run.sh"
-Content-Disposition: attachment; filename="run.sh"
-Content-Transfer-Encoding: 7bit
-
-#!/bin/sh
-# usage: run.sh <label>; runs inside the vng guest
-T=/claude/home/axboeag1/rounds/20261215-091002-review/test/send-bundle-inc
-O=/claude/home/axboeag1/rounds/20261215-091002-review/results/$1.txt
-{
-	uname -r
-	$T 1 1 4096 1024
-	$T 1 2 4096 1024
-	$T 1 1 4096 0
-	$T 0 4 1024 1024
-	$T 0 4 1024 0
-	dmesg | grep -iE "warn|bug|lockdep|circular" || echo "dmesg: clean"
-} > $O 2>&1
---------------YTrdUtcDJVGTBiz0RbfVITuD
-Content-Type: text/plain; charset=UTF-8; name="base.txt"
-Content-Disposition: attachment; filename="base.txt"
-Content-Transfer-Encoding: base64
-
-Ny40LjAtcmM2KwpjcWUgMDogcmVzPTEwMjQgbW9yZT0wIGJ1Zl9tb3JlPTEgYmlkPTAKaW5j
-PTEgbmJ1ZnM9MSBic2l6ZT00MDk2IGxlbj0xMDI0OiBzZW50IDEwMjQgYnl0ZXMgaW4gMSBj
-cWVzLCBwZWVyIHJlYWQgMTAyNApjcWUgMDogcmVzPTEwMjQgbW9yZT0xIGJ1Zl9tb3JlPTEg
-YmlkPTAKY3FlIDE6IHJlcz03MTY4IG1vcmU9MCBidWZfbW9yZT0wIGJpZD0wCmluYz0xIG5i
-dWZzPTIgYnNpemU9NDA5NiBsZW49MTAyNDogc2VudCA4MTkyIGJ5dGVzIGluIDIgY3Flcywg
-cGVlciByZWFkIDgxOTIKY3FlIDA6IHJlcz00MDk2IG1vcmU9MCBidWZfbW9yZT0wIGJpZD0w
-CmluYz0xIG5idWZzPTEgYnNpemU9NDA5NiBsZW49MDogc2VudCA0MDk2IGJ5dGVzIGluIDEg
-Y3FlcywgcGVlciByZWFkIDQwOTYKY3FlIDA6IHJlcz0xMDI0IG1vcmU9MSBidWZfbW9yZT0w
-IGJpZD0wCmNxZSAxOiByZXM9MzA3MiBtb3JlPTAgYnVmX21vcmU9MCBiaWQ9MQppbmM9MCBu
-YnVmcz00IGJzaXplPTEwMjQgbGVuPTEwMjQ6IHNlbnQgNDA5NiBieXRlcyBpbiAyIGNxZXMs
-IHBlZXIgcmVhZCA0MDk2CmNxZSAwOiByZXM9NDA5NiBtb3JlPTAgYnVmX21vcmU9MCBiaWQ9
-MAppbmM9MCBuYnVmcz00IGJzaXplPTEwMjQgbGVuPTA6IHNlbnQgNDA5NiBieXRlcyBpbiAx
-IGNxZXMsIHBlZXIgcmVhZCA0MDk2ClsgICAgMC4wOTY4NzBdIHJjdTogCVJDVSBsb2NrZGVw
-IGNoZWNraW5nIGlzIGVuYWJsZWQuClsgICAgMC4xMDU0NzBdIC4uLiBNQVhfTE9DS0RFUF9T
-VUJDTEFTU0VTOiAgOApbICAgIDAuMTA1NDcxXSAuLi4gTUFYX0xPQ0tERVBfS0VZUzogICAg
-ICAgIDgxOTIKWyAgICAwLjEwNTQ3M10gLi4uIE1BWF9MT0NLREVQX0VOVFJJRVM6ICAgICAz
-Mjc2OApbICAgIDAuMTA1NDczXSAuLi4gTUFYX0xPQ0tERVBfQ0hBSU5TOiAgICAgIDY1NTM2
-ClsgICAgMC4xNTU3MzRdIFBDSTogVXNpbmcgaG9zdCBicmlkZ2Ugd2luZG93cyBmcm9tIEFD
-UEk7IGlmIG5lY2Vzc2FyeSwgdXNlICJwY2k9bm9jcnMiIGFuZCByZXBvcnQgYSBidWcKCg==
-
---------------YTrdUtcDJVGTBiz0RbfVITuD
-Content-Type: text/plain; charset=UTF-8; name="patched.txt"
-Content-Disposition: attachment; filename="patched.txt"
-Content-Transfer-Encoding: base64
-
-Ny40LjAtcmM2KwpjcWUgMDogcmVzPTEwMjQgbW9yZT0xIGJ1Zl9tb3JlPTEgYmlkPTAKY3Fl
-IDE6IHJlcz0zMDcyIG1vcmU9MCBidWZfbW9yZT0wIGJpZD0wCmluYz0xIG5idWZzPTEgYnNp
-emU9NDA5NiBsZW49MTAyNDogc2VudCA0MDk2IGJ5dGVzIGluIDIgY3FlcywgcGVlciByZWFk
-IDQwOTYKY3FlIDA6IHJlcz0xMDI0IG1vcmU9MSBidWZfbW9yZT0xIGJpZD0wCmNxZSAxOiBy
-ZXM9NzE2OCBtb3JlPTAgYnVmX21vcmU9MCBiaWQ9MAppbmM9MSBuYnVmcz0yIGJzaXplPTQw
-OTYgbGVuPTEwMjQ6IHNlbnQgODE5MiBieXRlcyBpbiAyIGNxZXMsIHBlZXIgcmVhZCA4MTky
-CmNxZSAwOiByZXM9NDA5NiBtb3JlPTAgYnVmX21vcmU9MCBiaWQ9MAppbmM9MSBuYnVmcz0x
-IGJzaXplPTQwOTYgbGVuPTA6IHNlbnQgNDA5NiBieXRlcyBpbiAxIGNxZXMsIHBlZXIgcmVh
-ZCA0MDk2CmNxZSAwOiByZXM9MTAyNCBtb3JlPTEgYnVmX21vcmU9MCBiaWQ9MApjcWUgMTog
-cmVzPTMwNzIgbW9yZT0wIGJ1Zl9tb3JlPTAgYmlkPTEKaW5jPTAgbmJ1ZnM9NCBic2l6ZT0x
-MDI0IGxlbj0xMDI0OiBzZW50IDQwOTYgYnl0ZXMgaW4gMiBjcWVzLCBwZWVyIHJlYWQgNDA5
-NgpjcWUgMDogcmVzPTQwOTYgbW9yZT0wIGJ1Zl9tb3JlPTAgYmlkPTAKaW5jPTAgbmJ1ZnM9
-NCBic2l6ZT0xMDI0IGxlbj0wOiBzZW50IDQwOTYgYnl0ZXMgaW4gMSBjcWVzLCBwZWVyIHJl
-YWQgNDA5NgpbICAgIDAuMDk1OTUwXSByY3U6IAlSQ1UgbG9ja2RlcCBjaGVja2luZyBpcyBl
-bmFibGVkLgpbICAgIDAuMTA0NDAzXSAuLi4gTUFYX0xPQ0tERVBfU1VCQ0xBU1NFUzogIDgK
-WyAgICAwLjEwNDQwNV0gLi4uIE1BWF9MT0NLREVQX0tFWVM6ICAgICAgICA4MTkyClsgICAg
-MC4xMDQ0MDZdIC4uLiBNQVhfTE9DS0RFUF9FTlRSSUVTOiAgICAgMzI3NjgKWyAgICAwLjEw
-NDQwN10gLi4uIE1BWF9MT0NLREVQX0NIQUlOUzogICAgICA2NTUzNgpbICAgIDAuMTU0Nzkx
-XSBQQ0k6IFVzaW5nIGhvc3QgYnJpZGdlIHdpbmRvd3MgZnJvbSBBQ1BJOyBpZiBuZWNlc3Nh
-cnksIHVzZSAicGNpPW5vY3JzIiBhbmQgcmVwb3J0IGEgYnVnCgo=
---------------YTrdUtcDJVGTBiz0RbfVITuD
-Content-Type: text/plain; charset=UTF-8; name="netonly.txt"
-Content-Disposition: attachment; filename="netonly.txt"
-Content-Transfer-Encoding: base64
-
-Ny40LjAtcmM2KwpjcWUgMDogcmVzPTEwMjQgbW9yZT0xIGJ1Zl9tb3JlPTEgYmlkPTAKY3Fl
-IDE6IHJlcz0zMDcyIG1vcmU9MCBidWZfbW9yZT0wIGJpZD0wCmluYz0xIG5idWZzPTEgYnNp
-emU9NDA5NiBsZW49MTAyNDogc2VudCA0MDk2IGJ5dGVzIGluIDIgY3FlcywgcGVlciByZWFk
-IDQwOTYKY3FlIDA6IHJlcz0xMDI0IG1vcmU9MSBidWZfbW9yZT0xIGJpZD0wCmNxZSAxOiBy
-ZXM9NzE2OCBtb3JlPTAgYnVmX21vcmU9MCBiaWQ9MAppbmM9MSBuYnVmcz0yIGJzaXplPTQw
-OTYgbGVuPTEwMjQ6IHNlbnQgODE5MiBieXRlcyBpbiAyIGNxZXMsIHBlZXIgcmVhZCA4MTky
-CmNxZSAwOiByZXM9NDA5NiBtb3JlPTAgYnVmX21vcmU9MCBiaWQ9MAppbmM9MSBuYnVmcz0x
-IGJzaXplPTQwOTYgbGVuPTA6IHNlbnQgNDA5NiBieXRlcyBpbiAxIGNxZXMsIHBlZXIgcmVh
-ZCA0MDk2CmNxZSAwOiByZXM9MTAyNCBtb3JlPTEgYnVmX21vcmU9MCBiaWQ9MApjcWUgMTog
-cmVzPTMwNzIgbW9yZT0wIGJ1Zl9tb3JlPTAgYmlkPTEKaW5jPTAgbmJ1ZnM9NCBic2l6ZT0x
-MDI0IGxlbj0xMDI0OiBzZW50IDQwOTYgYnl0ZXMgaW4gMiBjcWVzLCBwZWVyIHJlYWQgNDA5
-NgpjcWUgMDogcmVzPTQwOTYgbW9yZT0wIGJ1Zl9tb3JlPTAgYmlkPTAKaW5jPTAgbmJ1ZnM9
-NCBic2l6ZT0xMDI0IGxlbj0wOiBzZW50IDQwOTYgYnl0ZXMgaW4gMSBjcWVzLCBwZWVyIHJl
-YWQgNDA5NgpbICAgIDAuMDk1OTk4XSByY3U6IAlSQ1UgbG9ja2RlcCBjaGVja2luZyBpcyBl
-bmFibGVkLgpbICAgIDAuMTA0NDk2XSAuLi4gTUFYX0xPQ0tERVBfU1VCQ0xBU1NFUzogIDgK
-WyAgICAwLjEwNDQ5N10gLi4uIE1BWF9MT0NLREVQX0tFWVM6ICAgICAgICA4MTkyClsgICAg
-MC4xMDQ0OTldIC4uLiBNQVhfTE9DS0RFUF9FTlRSSUVTOiAgICAgMzI3NjgKWyAgICAwLjEw
-NDQ5OV0gLi4uIE1BWF9MT0NLREVQX0NIQUlOUzogICAgICA2NTUzNgpbICAgIDAuMTQ4MzE2
-XSBQQ0k6IFVzaW5nIGhvc3QgYnJpZGdlIHdpbmRvd3MgZnJvbSBBQ1BJOyBpZiBuZWNlc3Nh
-cnksIHVzZSAicGNpPW5vY3JzIiBhbmQgcmVwb3J0IGEgYnVnCgo=
---------------YTrdUtcDJVGTBiz0RbfVITuD
-Content-Type: text/plain; charset=UTF-8; name="base-revert-8742f4b5a472.txt"
-Content-Disposition: attachment; filename="base-revert-8742f4b5a472.txt"
-Content-Transfer-Encoding: base64
-
-Ny40LjAtcmM2KwpjcWUgMDogcmVzPTEwMjQgbW9yZT0xIGJ1Zl9tb3JlPTEgYmlkPTAKY3Fl
-IDE6IHJlcz0zMDcyIG1vcmU9MCBidWZfbW9yZT0wIGJpZD0wCmluYz0xIG5idWZzPTEgYnNp
-emU9NDA5NiBsZW49MTAyNDogc2VudCA0MDk2IGJ5dGVzIGluIDIgY3FlcywgcGVlciByZWFk
-IDQwOTYKY3FlIDA6IHJlcz0xMDI0IG1vcmU9MSBidWZfbW9yZT0xIGJpZD0wCmNxZSAxOiBy
-ZXM9NzE2OCBtb3JlPTAgYnVmX21vcmU9MCBiaWQ9MAppbmM9MSBuYnVmcz0yIGJzaXplPTQw
-OTYgbGVuPTEwMjQ6IHNlbnQgODE5MiBieXRlcyBpbiAyIGNxZXMsIHBlZXIgcmVhZCA4MTky
-CmNxZSAwOiByZXM9NDA5NiBtb3JlPTAgYnVmX21vcmU9MCBiaWQ9MAppbmM9MSBuYnVmcz0x
-IGJzaXplPTQwOTYgbGVuPTA6IHNlbnQgNDA5NiBieXRlcyBpbiAxIGNxZXMsIHBlZXIgcmVh
-ZCA0MDk2CmNxZSAwOiByZXM9MTAyNCBtb3JlPTEgYnVmX21vcmU9MCBiaWQ9MApjcWUgMTog
-cmVzPTMwNzIgbW9yZT0wIGJ1Zl9tb3JlPTAgYmlkPTEKaW5jPTAgbmJ1ZnM9NCBic2l6ZT0x
-MDI0IGxlbj0xMDI0OiBzZW50IDQwOTYgYnl0ZXMgaW4gMiBjcWVzLCBwZWVyIHJlYWQgNDA5
-NgpjcWUgMDogcmVzPTQwOTYgbW9yZT0wIGJ1Zl9tb3JlPTAgYmlkPTAKaW5jPTAgbmJ1ZnM9
-NCBic2l6ZT0xMDI0IGxlbj0wOiBzZW50IDQwOTYgYnl0ZXMgaW4gMSBjcWVzLCBwZWVyIHJl
-YWQgNDA5NgpbICAgIDAuMDk2MTYyXSByY3U6IAlSQ1UgbG9ja2RlcCBjaGVja2luZyBpcyBl
-bmFibGVkLgpbICAgIDAuMTA0NjIyXSAuLi4gTUFYX0xPQ0tERVBfU1VCQ0xBU1NFUzogIDgK
-WyAgICAwLjEwNDYyM10gLi4uIE1BWF9MT0NLREVQX0tFWVM6ICAgICAgICA4MTkyClsgICAg
-MC4xMDQ2MjVdIC4uLiBNQVhfTE9DS0RFUF9FTlRSSUVTOiAgICAgMzI3NjgKWyAgICAwLjEw
-NDYyNV0gLi4uIE1BWF9MT0NLREVQX0NIQUlOUzogICAgICA2NTUzNgpbICAgIDAuMjUyNjE5
-XSBQQ0k6IFVzaW5nIGhvc3QgYnJpZGdlIHdpbmRvd3MgZnJvbSBBQ1BJOyBpZiBuZWNlc3Nh
-cnksIHVzZSAicGNpPW5vY3JzIiBhbmQgcmVwb3J0IGEgYnVnCgo=
-
---------------YTrdUtcDJVGTBiz0RbfVITuD--
+> ---
+>  io_uring/waitid.c | 31 ++++++++++++++++---------------
+>  1 file changed, 16 insertions(+), 15 deletions(-)
+>
+> diff --git a/io_uring/waitid.c b/io_uring/waitid.c
+> index 562825282f1e..883384e64df3 100644
+> --- a/io_uring/waitid.c
+> +++ b/io_uring/waitid.c
+> @@ -222,13 +222,12 @@ static void io_waitid_arm(struct io_kiocb *req)
+>         spin_unlock_irq(&iw->head->lock);
+>  }
+>
+> -static bool io_waitid_compat_copy_si(struct io_waitid *iw, int signo)
+> +static bool io_waitid_compat_copy_si(struct io_waitid *iw, void __user *=
+uinfo,
+> +                                    int signo)
+>  {
+> -       struct compat_siginfo __user *infop;
+> +       struct compat_siginfo __user *infop =3D uinfo;
+>         bool ret;
+>
+> -       infop =3D (struct compat_siginfo __user *) iw->infop;
+> -
+>         if (!user_write_access_begin(infop, sizeof(*infop)))
+>                 return false;
+>
+> @@ -247,26 +246,27 @@ Efault:
+>         goto done;
+>  }
+>
+> -static bool io_waitid_copy_si(struct io_kiocb *req, int signo)
+> +static bool io_waitid_copy_si(struct io_kiocb *req,
+> +                             struct siginfo __user *infop, int signo)
+>  {
+>         struct io_waitid *iw =3D io_kiocb_to_cmd(req, struct io_waitid);
+>         bool ret;
+>
+> -       if (!iw->infop)
+> +       if (!infop)
+>                 return true;
+>
+>         if (io_is_compat(req->ctx))
+> -               return io_waitid_compat_copy_si(iw, signo);
+> +               return io_waitid_compat_copy_si(iw, infop, signo);
+>
+> -       if (!user_write_access_begin(iw->infop, sizeof(*iw->infop)))
+> +       if (!user_write_access_begin(infop, sizeof(*infop)))
+>                 return false;
+>
+> -       unsafe_put_user(signo, &iw->infop->si_signo, Efault);
+> -       unsafe_put_user(0, &iw->infop->si_errno, Efault);
+> -       unsafe_put_user(iw->info.cause, &iw->infop->si_code, Efault);
+> -       unsafe_put_user(iw->info.pid, &iw->infop->si_pid, Efault);
+> -       unsafe_put_user(iw->info.uid, &iw->infop->si_uid, Efault);
+> -       unsafe_put_user(iw->info.status, &iw->infop->si_status, Efault);
+> +       unsafe_put_user(signo, &infop->si_signo, Efault);
+> +       unsafe_put_user(0, &infop->si_errno, Efault);
+> +       unsafe_put_user(iw->info.cause, &infop->si_code, Efault);
+> +       unsafe_put_user(iw->info.pid, &infop->si_pid, Efault);
+> +       unsafe_put_user(iw->info.uid, &infop->si_uid, Efault);
+> +       unsafe_put_user(iw->info.status, &infop->si_status, Efault);
+>         ret =3D true;
+>  done:
+>         user_write_access_end();
+> @@ -278,6 +278,7 @@ Efault:
+>
+>  static int io_waitid_finish(struct io_kiocb *req, int ret)
+>  {
+> +       struct io_waitid *iw =3D io_kiocb_to_cmd(req, struct io_waitid);
+>         int signo =3D 0;
+>
+>         if (ret > 0) {
+> @@ -285,7 +286,7 @@ static int io_waitid_finish(struct io_kiocb *req, int=
+ ret)
+>                 ret =3D 0;
+>         }
+>
+> -       if (!io_waitid_copy_si(req, signo))
+> +       if (!io_waitid_copy_si(req, iw->infop, signo))
+>                 ret =3D -EFAULT;
+>         io_waitid_free(req);
+>         return ret;
+> --
+> 2.55.0
+>
+>
