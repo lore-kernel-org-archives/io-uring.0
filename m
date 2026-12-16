@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.135.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797462055;
-	b=XeG1G+mWfZMZEI+T239KZ+EwHr/3kNHFptLZWCqo9Eiof3kXtdPa8OlNha5UZ9MLkqJL
-	 cZ7zGgrCQV+Mgy66f62vFH6nrbDWrT1S8yBPvvoTJ01vt9X39U8JYvij6Ne94xVu20um7
-	 hiC+3WRR7UnbCAAoyePYibReWaDEw6O7sArBXnljv1aE10eZvJBJrlbeN93HqXhAMKgIa
-	 jiqDwMTHekNKMQWkM8cTt0R+cAa8GvE7pJ72z1f7QrKiMFsbSAWbayqKhuD3zUxMdwnxa
-	 0fVCRMlUIPXOV6q34Bdmuu/7DEb0ncdECaXwrc+I393lFXt9dFTiyQHXNxopv1NJtag==
+	t=1797462054;
+	b=Z4RRNkiGp6UhE7X6C4Xe4ZZ2GcwORBzxgpsXaRbQ1UXGksCeskVx67tC1iAXaycEMynh
+	 nYBI/QN1AQ1fK13wPPej+p2Er6eH3+ryTO+GA88jObxqm1o5EGXHhgn1ZPnYz7KQb8Nfa
+	 wdoq45wli18k/FYBqMQCG1cn8b86V/+X1R3RYZoRixvez133ZCKI7cmFm9GYC/0wTQxZY
+	 W2J8Pk04NaQ80G1nYaA6baPuGtE4sOFucYLoDwl3QqjZXYFdAHosiVDgGUmlV6SmUU2VX
+	 joMGChegIvN5yodqYEXUNpMUl4Lr1AgjZpccWbbM/7Cjx4GPVp0/4kd/aNIryM6GHXw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797462055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462054;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-Talos-CUID:X-Talos-MUID:Received:Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -27,50 +27,49 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=IOSYSuCWIW6QfbYkTGrua2c0V3s2/OI8hluzf+mwcn4=;
-	b=Cj01Ltml4qCJsk5fTKL8dUhlFnlhK6ZabUxQ/h6eOrlHQmbFTqd9NFMS+BQheRY4T0Yq
-	 l/uOpXJwuWLu9+0ogCYUeWtHnMy6wjbsl7PHfmzoTSwnaS7CL177xH55AaNZ0E+5ZHMv5
-	 WHw42Jl0ffJUOsfRZU1Lhzk6XSVIJDru3/jSbOR57Tl5iquAOPLIzpTxD9vjzsf37t/QZ
-	 4Tsx69X0a0qvyOoNQJfVPqeUekfmpVzQCRntAwcubyFhuE4bb2GuAoaFNLpPTSntcpDCk
-	 tmLQwRO+gJUq8Hz7g+bk6BBe1uvkCqajETho6oiy8ijFTDKBa0OYVPLoOSS3Glj1TVA==
+	bh=xEn1Q8RlMZz22p2ly1Fm84f+tuPatLOM7VxPPlLsH7w=;
+	b=ORRYksNW3E4SrzLgbRpSLmKY27StooFvPFsE+F/+zcLQckTiKnco+QEO+WJwh2yH0A2N
+	 jVQ0TLPRiWVo+0N+Bq6G7F+iM4WMY5eFbN3I5a7F8rLSRpF0J7sMaKjr8qEypIE9Ik3wb
+	 4lxMbINEKyQjC7j5bxj5wPTi19O+GUcSXaOrdCMWDh+WLxzRnLU0p+mIEbRvfpZbcv956
+	 bdS0G4iO/T1gmo1brEMh7OCgxdX9MFakSIgbY/q/A+u0LLGZzozejFuzcaj0zt9hOQaQ+
+	 StQgiKaKKEcr0B9l43XgIvQWmuosm94XTDXTZTHmo3TuJQuaER23uStfU397M/Kl3uQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=uwaterloo.ca;
 	spf=pass smtp.mailfrom=uwaterloo.ca;
-	dkim=pass header.d=uwaterloo.ca header.i=@uwaterloo.ca header.a=rsa-sha256 header.s=ces2 header.b=PN7SAQY8;
+	dkim=pass header.d=uwaterloo.ca header.i=@uwaterloo.ca header.a=rsa-sha256 header.s=ces2 header.b="qJx/ogqC";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.135.51
 Received: from esa.hc503-62.ca.iphmx.com (esa.hc503-62.ca.iphmx.com [216.71.135.51])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4684606A32A;
-	Wed, 16 Dec 2026 23:00:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4684606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0901606A31D;
+	Wed, 16 Dec 2026 23:00:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0901606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=uwaterloo.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uwaterloo.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uwaterloo.ca header.i=@uwaterloo.ca header.a=rsa-sha256 header.s=ces2 header.b=PN7SAQY8
+	dkim=pass (1024-bit key, unprotected) header.d=uwaterloo.ca header.i=@uwaterloo.ca header.a=rsa-sha256 header.s=ces2 header.b=qJx/ogqC
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=uwaterloo.ca; i=@uwaterloo.ca; q=dns/txt; s=ces2;
-  t=1797462055; x=1828998055;
+  t=1797462053; x=1828998053;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:content-transfer-encoding:mime-version;
-  bh=wo49dJRAEFr3on37yf3cG+JaQZYfTx8o7vLLUE4JKF4=;
-  b=PN7SAQY8E6VvmoGmD5XS7y/tQW0NKaC4iSWwWFMW+VP4aIj4zplTB+r+
-   5giCwX7EgDySGRmNihN6p2pX7M6kU+LOeZo9XPa8CLdsvH4TIX56FoSM0
-   HXN02PAlBypyIkxEekc1yCLPzip0lJjoOfYJbDQTDw3Qbdxc7XUSytTQ5
-   U=;
-X-CSE-ConnectionGUID: O4lj+fH7QkieQutME3FKFw==
-X-CSE-MsgGUID: IuZcLkPrSAyvZyApyxeEJQ==
-X-Talos-CUID: =?us-ascii?q?9a23=3Ai78kfWqGT27pdczPCSZ7evHmUed5dn+ewlePGky?=
- =?us-ascii?q?5BF90VJi4EnGz1rwxxg=3D=3D?=
-X-Talos-MUID: =?us-ascii?q?9a23=3AOssoZQ4aGXFeAunsbEaPS4HcxoxJ/palLEM1i64?=
- =?us-ascii?q?vqte2JAVoKieQoRaOF9o=3D?=
-Received: from mail-canadacentralazon11021134.outbound.protection.outlook.com (HELO YT5PR01CU002.outbound.protection.outlook.com) ([40.107.192.134])
-  by ob1.hc503-62.ca.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 18:00:48 -0500
+  bh=P0Z+55WfDZvt2r1myAHKeRaa22qx0dwBc3k1iUgiHH8=;
+  b=qJx/ogqCy303rB3r6fdHtcid7SFR08+MrqqtX0DVzOx0MiXFCrH6jdMY
+   Rtg5hXXUZsmZlo2uOmk5EG2I1jJ0Saz4Rv5uiD4SboTmuZ1SyQ5hyjBpS
+   m4bWAQS7t5yyosBEwYUjJ8Q0U/O8viovVZ5e7vf7eGNHpBFu1y5kXIW1R
+   I=;
+X-CSE-ConnectionGUID: tTjdB65rQF2GaZiFxXYGsw==
+X-CSE-MsgGUID: TgcQHJ4wRgSjUYd7tLKAFg==
+X-Talos-CUID: =?us-ascii?q?9a23=3AAAEffWn8PGgpkXOI+VsHe7CCKxjXOWHhznv6fRK?=
+ =?us-ascii?q?iMEgzZ7SnSHGAyJJLiNU7zg=3D=3D?=
+X-Talos-MUID: 9a23:5IPQhAbERKK0HuBTizDnvRFAaNhS7J+sNXEBzokimOCqOnkl
+Received: from mail-canadaeastazon11020115.outbound.protection.outlook.com (HELO YQZPR01CU011.outbound.protection.outlook.com) ([52.101.191.115])
+  by ob1.hc503-62.ca.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 18:00:45 -0500
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AjvqQbTCp6petMIwrKgIPFdk8hgC2sRx8bkUzqOggLsStb0+Zug1KXNjDJxQzMKx8PbTJvXCIj99RvC0qMENv3ZW9rnSfYu1gi88uDdFQV0fJszwj3PUenZvlCo/myz0JskEVh+PEKQMxoAz3nHbb70VgF822xc2YMhn8jMabILUxAgEQ0NwIB2uTMEgc25328GxM6fn+W8n68m5+uWAPwPNNgb8Cj1IsOsGg/C74k8nOQQf6Rt+3C4dHzEtc0memOvuk4cO1Vds1/hq4XUqhZHYmMWxx6VqSfdYQmNiftEPhjxEaBsuqWYpSWvDbfXH3qyl5bXondBBtlcCCpE4LA==
+ b=krCqAL1ntpglgFCSi/dXI8s5+21e+FhABQ+QQAjHLJX8OCeBr22CUGw6A/xb0VZ8POabURWg5rlpFdVkBBjmPiPsB+VcPaMgRE1fbjDTIt7pSD3UpnXWabLJSCLkuZWSkde0PO1H7CNxXm1Fr5LvvpD+Muc3He8OeeI+2Dw2u1C1uahqP+5etbVAODGF+UOsA61ue2/HhuAeRpK+8J15SDAlBg7O9AWJPhcwwb0cJf5ncqqdU7QlXJQvXvYQg2Uy2XcltYn8pAuskLbMgrkuIOIbO/V14xsH+WFNJqYdHcEmYVAjZB5dOWCC+9/t9rOwsxeN0sI5VyBwahwsJW8Spw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IOSYSuCWIW6QfbYkTGrua2c0V3s2/OI8hluzf+mwcn4=;
- b=G3MTyqlPctL4BQrS4QJzSWm35YDLvC+9V/jqHI55BWNjCuGvBqCDGqcPYUMGNwHy3e1V595OrjVE8md0Kaz/VTbraCZGoCEQkN8fdahalgTEEOMvyOS0qhF/1AHiV18tL5eQkzh7/Kfr2d01VVPYfSS4HNxAgudZHryDapkqYvVjg0IqesnAIMIUjIzbWeyIAFghP4P55QpR0lMTn37SNllxBnu6bfTldmBWkMY2fQiCeWOaJn12RFdvvPfZQPsUvV4m/L4KlsKskJzDOrgvuo0ao9FDH6Lom/oM+ixCzoe+5nh1iTNs2AHz3/T3qvFq+ZAg3wZK/zB9TsdZmkzzxg==
+ bh=xEn1Q8RlMZz22p2ly1Fm84f+tuPatLOM7VxPPlLsH7w=;
+ b=wSbgv5tscZ25r889abAi4cgyvR1Ccce9vDko3VSVMkMiLcQQ97zHA04KUcHjqfo6JD3SyH593gBCS3zZWq0xXLUggyRreIVQZL06uMfsa8GY33TDxHpl9JWvkwCzkByu69D4B5SmeOrWRxtwYk+jkOaD0U25K7pdAuox5Fjlt3wVqJpfcO7ydTnDetkaXSAZyyY6SewiY9phIepKPqqZnzRV9JuVYBw9SlErqizkFveyjbVLFGnwcLSiKhX4I1rURDY0pAJX437RMYKSNPRUSsVgFfwqNh+3K2iVbEJknfiniUN7fZWK25PEW0LYV72iun1CsJAQJV8lKZV2fd8A+A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=uwaterloo.ca; dmarc=pass action=none header.from=uwaterloo.ca;
  dkim=pass header.d=uwaterloo.ca; arc=none
@@ -80,11 +79,11 @@ Received: from YT5PR01MB11875.CANPRD01.PROD.OUTLOOK.COM
  (2603:10b6:b01:17c::24) by YT2PR01MB526277.CANPRD01.PROD.OUTLOOK.COM
  (2603:10b6:b01:1ca::18) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 23:00:47 +0000
+ 2026 23:00:44 +0000
 Received: from YT5PR01MB11875.CANPRD01.PROD.OUTLOOK.COM
  ([fe80::b6d9:6c24:ae98:688]) by YT5PR01MB11875.CANPRD01.PROD.OUTLOOK.COM
  ([fe80::b6d9:6c24:ae98:688%5]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
- 23:00:47 +0000
+ 23:00:44 +0000
 From: Martin Karsten <mkarsten@uwaterloo.ca>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: Alireza Salamat <alireza.salamat@uwaterloo.ca>,
@@ -92,9 +91,9 @@ Cc: Alireza Salamat <alireza.salamat@uwaterloo.ca>,
 	Martin Karsten <mkarsten@uwaterloo.ca>,
 	io-uring@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] io_uring/napi: add IRQ suspension support
-Date: Wed, 16 Dec 2026 17:59:58 -0500
-Message-ID: <20261216230003.65545-3-mkarsten@uwaterloo.ca>
+Subject: [PATCH 1/2] io_uring/napi: configure per-ring busy-poll budgets
+Date: Wed, 16 Dec 2026 17:59:57 -0500
+Message-ID: <20261216230003.65545-2-mkarsten@uwaterloo.ca>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216230003.65545-1-mkarsten@uwaterloo.ca>
 References: <20261216230003.65545-1-mkarsten@uwaterloo.ca>
@@ -114,364 +113,213 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: YT5PR01MB11875:EE_|YT2PR01MB526277:EE_
-X-MS-Office365-Filtering-Correlation-Id: a3ea6b09-8aca-429c-db15-08df5bc86be7
+X-MS-Office365-Filtering-Correlation-Id: 9c031934-8f66-42e8-c2c2-08df5bc86a76
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|786006|56012099006|11063799006|261009223327099003|261009220027099003|261009221727099003|261009221227099003|261009223027099003|22082099003|18002099003|261102123227099003|261021123027099003|261026140227099003|261022105027099003|261021121427099003|261026121527099003|261022075727099003|261028144727099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|786006|56012099006|11063799006|5023799004|261009223327099003|261009220027099003|261009221727099003|261009221227099003|261009223027099003|22082099003|18002099003|261102123227099003|261021123027099003|261026140227099003|261022105027099003|261021121427099003|261026121527099003|261022075727099003|261028144727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	65m9e18vR812BSXJj5yX9qdVU9i82fqRo31lvWSIES21vpCW4HoFwoxHElwYE0pG9J0j3SQyiBA9n18kdlFlVw4w6tgFOsX5pqdHyVogob7CyqNKXPlt6EMqV4Ehi6Npfz7jEqrbxegTOQ3QW19CWIR9ha8ysaqJbpm6RxMyJnUIcO6gOdzGzefJ8fmkHLMEaGdQ4cQH3lrlW3lNcm6gsGjWezBIqoUiJz3A75Y0SsSkjbtBMb+bRjguZjnHlq2l8HA86Vzs81bEFaIhBGgDi2+k6BHEa408sHQV++pWJwfyRe7f1c5NJ7M24CMlkhwu0xSdnG5zLgiwuvVQU5YpQk/2LvMmu/PX4msmpUrvasQ8Etw8bsUTvfZ6EZ7nhZ38Lsd/BsP3ALbHazC1jG7zTGd/Pl5qL/Hia8PFt200pIx2BLMUMwO69C78vrY7RwiC8pK6ZuBqyz3VSq2+vUIUbGtp3EE3BJBaHkDBW+C8woEh4Hh/vemGmGyBKqQLfBc6Bq6/OC23MmDZ4uud4hBTyCyFjYOdQZ3HPoaVxxL/86nX4KglydxMe+PxEr4z6Dp78WnkahgEwc+cfsM48bzUakKIlY35mZAWTF6UPdMGZLMC0k5MvjqyV8n/B26mL15uWrG0BAymxF8OHzzSAaq7lcK8AwBfrj8vtWI1bE2LLeQ=
+	civCEtQ4nao0SQKDjtVCBkQhsMhHdpCJfMB0p4NWV5dyT2Z6m99hzKwCbbAYXdvLKMIhE8C+ztSF3O4VimN3KetxiC5fN1C8wtXqaJrsZFxQTVdc9xeIXpMIu2AmxL9Sea5WxM6nsK/w9bnhq+zzRn6DLyuwndb4FfNoCv1e7SdcYRFsSPSHbkxGb7eszTAD6Pt81UGnbEjAnj1+PnWjZPXazARxkWhHQcaW+I+YyS8K5vJB/gidSfRKTu73gYEbyhJG1BYi+AApgV7hYQ8dBjGrarabQIJZn7SAvvDhk8oYOLZ/MmK0uLC48vt2UrHpr8wTg6pYUnqzu0xaRSLO1MBfPZD0sfQQevJdVpJQIsY/Kx5EJ4563pttUmrvkqrrg2sE8U92vz9A6/SN/NGlQx1xWWVurDkXSkgblI6AgpSL37n4qdYP4n6a1L2M+YmSfclkympwwJTQx8gsmF9Tk1DCNg/qDObcCAD1JWl/kA9VpweH1ncd9BbZ+eNNPl3LDxreIfAOdIERkOl1JBupD6WNiTgcM159iE8YnN6fO3eAd59O1UCVJ6GpbkvFCFldceEH3xtXv81pKzYkraV/gSuPdWQMbQvr09QejunNgZlMhy7AQav3t/nF1JpA+b7KFxJcEYEP6mUM7uKjM0HEuTvBTJKoXMY3z+Aw0Qz9sYc=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT5PR01MB11875.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(786006)(56012099006)(11063799006)(261009223327099003)(261009220027099003)(261009221727099003)(261009221227099003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(261021123027099003)(261026140227099003)(261022105027099003)(261021121427099003)(261026121527099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT5PR01MB11875.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(786006)(56012099006)(11063799006)(5023799004)(261009223327099003)(261009220027099003)(261009221727099003)(261009221227099003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(261021123027099003)(261026140227099003)(261022105027099003)(261021121427099003)(261026121527099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?6KBlsKlxNS9vYAcm3Cd8CzuDDmnGfzcThj/okeISRwcTb4KVjM+muS/4m8k4?=
- =?us-ascii?Q?nWcj9rTWcjWOPya2Knark6QdKYc/SEu2Nx7SZ8coKt69oMZ2ylPJxCinFQRo?=
- =?us-ascii?Q?TIbh8ULRuEyGRSD87WWEyIO/1qD/38ekmD/yYmhvDbORq6itKFU0RnS7vrt1?=
- =?us-ascii?Q?qAvYNd50kXFyMZIdinhaXmaZPPB1DmIhIm8dhoCjZHmvXh1W9nnGRlPriryk?=
- =?us-ascii?Q?otqDB66k0FleXwHOb5orEwsP8+xIvQ6NrK6JBM/IEJg1H6WaUiiHYqgGaEGA?=
- =?us-ascii?Q?VODc+C03yYj7Nsn0znou1KYNiDaF3PQik0DF/zsgXZYMarzpV+goWNS2s6Rh?=
- =?us-ascii?Q?HsAKmhThcVc+PCrEmLIeC5wvKTmf0wKc1zsQ7KlU/MCKdZX9liwxaYHcXKzG?=
- =?us-ascii?Q?gi4QIZTcWkocu9OVjK9ZcMknqBrCSCH9stdXyWuZ9ov4uzJwZrHZC8veWORM?=
- =?us-ascii?Q?jmIB4c6Q+RgkRkK8FZebeEj8wJG9r951oBFxAPNSiH4iwQweVRf1dP0AE92x?=
- =?us-ascii?Q?cr7VuwNxYmc5AIc/MxoaxvFfHEUdQ+ZyEZn2idItQSu52omk8sd/FnwRzLMl?=
- =?us-ascii?Q?fSLFVVDPHEYiiCdO9kKRt5MUJkrmFFudo3/wq8HRizMmEcRI8yPilK3eg/GE?=
- =?us-ascii?Q?RrxILhBRCYG+VQf6vmcOwpEJaMG+XczVGYXQXOkjMa+/9KJ0I/wdthkicEYM?=
- =?us-ascii?Q?JQ74tRHmmRxMvZw3l9bjPrfyMdxRAViH5kC1WFQybNvyKBaX2+itPMzAhuTt?=
- =?us-ascii?Q?8GjS0ACi24bc9ql6jbHK/xuqccbMplN/RyJIgSerKRTv8OW/69swAkcNULDp?=
- =?us-ascii?Q?w47d8CM7SNbIk7234OLm9pEMyh2AH01BFnTBbRClS5fx63CDYKffcbrKIoTc?=
- =?us-ascii?Q?WJqNnOfFyJvexERcF0RjRJtmOOcTE8XNHzhKJqtb/6F4ZuZLdBZn5GYWOcBE?=
- =?us-ascii?Q?Gf6GVIb5vfzlxy++fUAEFoANo1Cc08gwQ2amGfPqilTFIQlKSPsOMhIA420h?=
- =?us-ascii?Q?DMke6E2Z5MTzkHyY3ExqbrTgUp/ZIqRHR8fPKSS+iFdpe9oVIR7gHoAHwbPb?=
- =?us-ascii?Q?U/1+6TtnZX7XoTjbH/BT7HhV9v5BEbBxFDQpA4rfUAQt2aHyp+amF9/O1b25?=
- =?us-ascii?Q?SXUGygdzWYwN+CMIjZFiqkHPB3EEzzyZYT7OcOt+w1gcn0lj5jvlRgM7eurr?=
- =?us-ascii?Q?rgKgW63i7UCDEhDjtEn/ps8wPZn4QBV7uz92pmROW3m/+jQj2KBmxGEHg5RW?=
- =?us-ascii?Q?CEktSCijdgMBQHLrjk6WPq3qNQ3xGBvHIb6oW32fPlXfU9cUHYboKDx2q6mR?=
- =?us-ascii?Q?CgWwP5PZ4JPpEPlQEJL//PdCpJ3cTuZWUjqTW4cWDkJTc7Mi2gljiKRXoACl?=
- =?us-ascii?Q?2WXeIPm2BCe2RjwmTDaLJbgiWt3kT3MhQ2qsnYeqdko1Y/H0U71lplV5eS1+?=
- =?us-ascii?Q?BHy0Oalh2mgXejcvsfAhQPDhRm6xmss/5qc+D8X+l97+mCdVoj3i+S0f9Jsr?=
- =?us-ascii?Q?gJn9/Sk5JyYOQXBQnOPfVkm8/ybquH7tPED2R1cRigW/gaZkLgwZud1Ik87u?=
- =?us-ascii?Q?lVRwTzTjZMQ/296UAchYOJ7duvyEAAr8xR/5VwuhKtSzgcTXh/FfdED93vBK?=
- =?us-ascii?Q?LVVkOah7F/YHG1JG8e1KXA3ZEzO6jmYE4UTSx4Q4n9Ht4rt5Sd88VQ4rQnan?=
- =?us-ascii?Q?eQGAUC2ldKrPVvM8ZQri7h+E6tDtUa8ncW5T3sT+ogXVOHhfZsaTuTqHoZtV?=
- =?us-ascii?Q?aW7SGCCOiA=3D=3D?=
+	=?us-ascii?Q?NxlMiwo7eGF1AvQ5o1v94F0k596Q/W3hg9w2DOky0Q5F50CAwnzZNlkUpp/B?=
+ =?us-ascii?Q?DnZjvBN0/8apkF+1UeBxmyjz0SQfe5rJPDg0O9ec3y5DFfQe5QkP+bYmlZut?=
+ =?us-ascii?Q?QKgBVsOrtwtOjW6d4BubXrvzasn1NrjuDrHlqCSUDCNWlQbvhAEklX7RL55H?=
+ =?us-ascii?Q?QODuCciO2JLQjNW2lhILLqE80HRC+N8xeJgaalwDU1Ogdjt7mk2TPoqfDZFk?=
+ =?us-ascii?Q?BhGU8fWd8kZeNU3qAj0p/vxoCkVAjXnYzksFM/eXDHwNVFOc/E+rNxt/oUNQ?=
+ =?us-ascii?Q?0O5W4RIZb7VimFbHWHYcbS1vIZoXbxTx2rhGUU7qvRaBnBxfXJ+0OnGl2j/Q?=
+ =?us-ascii?Q?Xv+wXFX6cnJUcLpSJBSNpAKs56Px6qqnCaRotDvgXPLSlpVYnJnZyAdrihRT?=
+ =?us-ascii?Q?A/eDiyE9CDeUhqj04HhN/q6GTWa6j6rgQw+0/dxOgR/X14D45gpsocbbkVyg?=
+ =?us-ascii?Q?a0MSq/H0zfyWw8+j/jr34TTi2E/8gyVAdSwx3VOg+G1kxRjR4kU9P7cLWAcY?=
+ =?us-ascii?Q?I3dyp5pM26GgO8oA19PqaG2CoVhKurrlsz4SGwlV71FphgcpRGqy3WnKxzwc?=
+ =?us-ascii?Q?a09VLMI2ISETyYmP8UMwr0meieuA8FDl2AwbdZDS3z0blGmZKgjOGVeBlXmO?=
+ =?us-ascii?Q?e2R6Qycww5i+5c0xUXT4ltSmaX1y/GvUQtQ/uVkyqcOQ54tmkAb/iDUib1Aw?=
+ =?us-ascii?Q?2FhgNqwavvZTGr/UYwugsKXGQU0ASbi5woStZn16a4uJ2OoKGZtmgyBcvNBf?=
+ =?us-ascii?Q?ofXgbpeswI0iS546/pZooCjMZmddWV2RyQO4vDK2SBxWRO3toc5/lkkj3wEj?=
+ =?us-ascii?Q?gAdEM1qDRlbyWw+I0hTF2+5eq2z5tW2oXdov+feC70vM6lneDWhdQcHs95YW?=
+ =?us-ascii?Q?OW/D78bKB8z8E1+XA6wDL16AvgfluG2sPyJ0a3QFIEsAQi8x9qWVuMNhuKcH?=
+ =?us-ascii?Q?rOyP2rdfvFDaTeGzMea2cDvvHRXmtISe6NFEciD2sPD9pB/sOnkb1YWNLW6f?=
+ =?us-ascii?Q?sMhsxvITMPr+PTHV2FC3THBXUV3fRK5slArlKdX1i34mTI9M9P7ZLO2p0AD6?=
+ =?us-ascii?Q?dUN9KzfQFpA1D6PR+KY4pjHjIsKQpO820xrDCV7PTvVwtJc6RdEPxL3HTPDM?=
+ =?us-ascii?Q?fsZ9kaaJU3TQfSr77qB36T0Bccc2lpkoCCKZ6eKZ9awmb40umZgeJmBcTVar?=
+ =?us-ascii?Q?g+8WKXfhDcm9U6GvmX6ZoOcnSf4QTEk3aKRgRh3aYMlYVA4/3MCGCZd1Kxsz?=
+ =?us-ascii?Q?GYzz1zaqaQLcDkMTsYOUHnjYc1qlThfJMPuA10ENujRa+qX0Zo7FKE47vhVG?=
+ =?us-ascii?Q?CJTX2z9h5eOlR8fXHhJwvmNIa7aQm2LLZZnRZw/xgvcOyQNfBL/7qpuDh7HC?=
+ =?us-ascii?Q?lmkWqh7mY2qGnUMy6PGXVyvL2CCUqFwoT1oV6oJSHGj0JZAud9rAFFO9xzoe?=
+ =?us-ascii?Q?1aS/SGZdu14jof6h7kFA6Xceb3fiinFIEnRQlxlWEymX3Fm0S1AcfDbpZHqU?=
+ =?us-ascii?Q?x/IiAtdjl7ig2KYqBrE/INglsHLi+39PNJOiBKvj3ibfauXuKQT3Xb9ONeW9?=
+ =?us-ascii?Q?sNIYFkf6EIGrSXxkBUc5isHHj1qVZaXf535mu6puYZfBsndbLFisWmuRQC6t?=
+ =?us-ascii?Q?uC/hQVsqJUi5kuOQMYD+U25qvT0JdioNDoiLkPukOy466tYqvYm10vPzRA0F?=
+ =?us-ascii?Q?y1Caxpqd0tvAAq0Qs8+fzBnxvzIrNRASxK/OvaqYMRYMfov33K4P3nirWP2k?=
+ =?us-ascii?Q?+KkpzTWdNA=3D=3D?=
 X-Exchange-RoutingPolicyChecked:
-	mqrVeu2FS3ygDaTX6k+9BVsLkDMl8lpk8mv7yPhxKHnJuZJfY9cpjohs7Ciy8OfeuCwfwqjppXH3W3WsJdJSVmo1zcLLjTmSj2s30gPHY4/TUlBIVZwkLoHcfqG4wwaGcRv4KI7riUkAyRwTbj51slzlmiUgYa3MK+y3xkPcP5RXVNy1L4DHZt8w/JrIluFJEbqK+MuAahfETUQD2gWWAAhLU0/PsrtwGm4lDVyeZQ72zinEB+VN8F/mSzjCRDB3Gzq6WecCXCofGzbILdT7EJqL2Pqv4BaTfTU4hhVJaRQW+NtgecnM0lFh3hTbF06ZIRXarq+6dfoLrzPIc2zpnw==
+	hMMmtvJ28eVaFuCQeNRuzVDwjepcDl8XUoC/MrkwyytOHHeH2ufUSiHXX1jKudw40XRABMhtts/UWQRBNgmzLvHbJx+rUKS4BjVB2f8sAG3c2bMtlL4t5g4GDNiw0lT2F5HWj8DXpKDl5ta9JAxEk5svN0n5KFY4Xu3VNvQqKwwVK9pGUI+YAQBsXZccrv3iv/tALzUHhRRx0Uf0DDjZxX7VVKHfwtT0a0acQhMHiG4HDEV8XNoolcK2qiO1FQxYSvRiMLrQYXiXhtRMXDEXJ21GCOb4YQGaSIAOXcGm1QjeTwXxlm6J7GSlI80xnzn1ManfQBdb9Z1lDOKkl7AXMQ==
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	rsUwBHBIxQ/A22GksDS8E2GQi9rYcG7X4bvMlMFGjsdW4Q81mnvjoE+IlzikwC2trMxrHtIqyaJZDqC5UQ8Ye8vck+Nwv9P6erpqbsEyN5KWD98Y3dSlMikADk5W62bXogcFUS/pw83fvX9q7whe3TNDB210/+X0SGPAVIGuO5TaU1M6ln1PAZqoez/NnqtLgZtv4N9uxDxiohcZ2BUcBH7MUHasg0pQcVldKDvFADTk4w/XOMgJGV77XLyZ1wxoouW25CH5TWbNQ64VmhSVvOl5rF4JRD+lbrNUOKQtxP7SbLmgZs8Mh8gVRpEe8Gs+TaC+uhrEoAMFFiisGgaVSfvhlRMDrInawYDEOV9ocKCU0vcZSEQeiArX+OwzTy2oCGgY0L2HKknesjVebLu26l8TsErwnXYPJSpeV108qayW/MkTeNfzqNNO6FlLXwzC1OwDtOvqC9p7Nsdh9xLqKmEK2x15dEluxN8/6Cmaxs0s6yJEya0mnKKewjw6XUfk4kmG/QUFnmoZbRODRfqUfb6M0Qb158oxlwt0x7DXtGXq6zPdRjFEue2Vd1Sqsy7Iv9OJk8RlTC+6h4ywZRAHiIhaz24Vv3XoHSCj8ViOcw0Jhs4cSGgUVluBImDNRaP9
+	VXkrrhlzdFd3n3BJdfJ/tSSmv00adjdTkENaW44Z4feSRLGGIqe+rfW3s2NxxBURgrnzsjmeA9m99AAu2jWL77wIxdsrJsx94aZVyq7Bk7eGV5x33Q1bXIWpJm2/B/q56qQaDTkZ98UrS6+XW6YRuMFAeaj/A8aEECcxEy6UjxPH0+HjTS6JbTBLQUT/zhOxudGcma3Dw2M/qB9HvaWUc+pZmvrQQhoPZmN+Rx6xfOEYiqxEYAMUcd7/6XKb+5W2SmYtlkCE1DaYPfU8zDBmVe+9GBrcRj6bH5LUGNaRBRgnr4hCANeNa+cSVXc8wwS/fQJngdCVAm6blaPv62O2ssi4fwpOW/1Mbch07pQ4AS3R8TEP3ugJTO/oIJj+FRJTaFqoaovKQ2oWp+hI3I523Cb6OZ6RDX9gU7OJM6D9AV8VLYl5HXlgRJ/hpPUngzyhq8nkQPH7FdIAFKAjqi4FbxQv/jWn6FuFwoGTXqX0lhVerdf1kE7TZgXM0jLorZgWkV0/md+zcfFNQn655eKqvtuEAellODMknHyagdu7DoJzFfBf0BW4W0YBUxcJ/ejJxBQ29cdTq7nW3Y1kgvUyQYwi/Wqyncv89ghi67VWMpY04D5RMwQFlptJghUTPs43
 X-OriginatorOrg: uwaterloo.ca
-X-MS-Exchange-CrossTenant-Network-Message-Id: a3ea6b09-8aca-429c-db15-08df5bc86be7
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9c031934-8f66-42e8-c2c2-08df5bc86a76
 X-MS-Exchange-CrossTenant-AuthSource: YT5PR01MB11875.CANPRD01.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 23:00:47.2752
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 23:00:44.8498
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 723a5a87-f39a-4a22-9247-3fc240c01396
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 541O9E2H8d9ZjWpJDca6pJlApm6FfnJ+rfM3T2o6pnjR7nHZOj2g0DHIcj6Rgb/ZQ9/+eRQUwZnHoMzlNjxXtg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5Pl26901nbD4AoyvzZ0pzD6At00Jn0e1mcawfp2a/yNck3X7NYr8OPFkE1LObFWiL8g1pbSlUULJHpmsG+dmLA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT2PR01MB526277
 
 From: Alireza Salamat <alireza.salamat@uwaterloo.ca>
 
-When a CQ wait returns with completions, refresh the IRQ-suspension timer
-for the ring's tracked NAPI instances.
+Add a per-ring busy_poll_budget to IORING_REGISTER_NAPI so
+applications can tune how many packets one poll can process.
 
-Resume NAPI processing before sleeping and when tracked entries are
-deleted or freed. On unregister, resume before clearing prefer_busy_poll.
-Leave SQPOLL rings unchanged. For those rings, the SQ thread does the
-NAPI busy polling, not the task waiting on the CQ.
+Use two previously reserved bytes in struct io_uring_napi without
+changing its size. Zero keeps the default, BUSY_POLL_BUDGET. As with
+epoll, values above 64 require CAP_NET_ADMIN.
 
-Resume NAPI before checking for signals. Resuming can run NET_RX_SOFTIRQ
-and queue task work without waking the submitter. If NAPI was resumed,
-retry the wait loop so that queued task work is processed before sleeping
-or returning due to a signal. Track whether NAPI has been resumed to avoid
-resuming it repeatedly during the same wait.
-
-Resume IRQs in io_napi_free() before taking ctx->napi_lock. This also
-covers re-registration: the old NAPI IDs and busy-poll preference
-are still available even though tracking is already marked inactive.
+In a loaded system that uses full application-based busy-looping, the
+busy-poll budget determines the batching of incoming requests. The
+default budget setting of 8 inhibits performance by limiting batching.
 
 Co-developed-by: Martin Karsten <mkarsten@uwaterloo.ca>
 Signed-off-by: Martin Karsten <mkarsten@uwaterloo.ca>
 Signed-off-by: Alireza Salamat <alireza.salamat@uwaterloo.ca>
 ---
- io_uring/io_uring.h |  1 +
- io_uring/napi.c     | 53 ++++++++++++++++++++++++++++++++++++++++++---
- io_uring/napi.h     | 43 ++++++++++++++++++++++++++++++++++++
- io_uring/wait.c     | 30 ++++++++++++++++++++-----
- 4 files changed, 119 insertions(+), 8 deletions(-)
+ include/linux/io_uring_types.h |  1 +
+ include/uapi/linux/io_uring.h  |  3 ++-
+ io_uring/napi.c                | 25 ++++++++++++++++++++-----
+ 3 files changed, 23 insertions(+), 6 deletions(-)
 
-diff --git a/io_uring/io_uring.h b/io_uring/io_uring.h
-index d5a9534a4bb0..fabe1566f0ca 100644
---- a/io_uring/io_uring.h
-+++ b/io_uring/io_uring.h
-@@ -142,6 +142,7 @@ struct io_wait_queue {
- 	ktime_t napi_busy_poll_dt;
- 	ktime_t napi_busy_poll_end;
- 	bool napi_prefer_busy_poll;
-+	bool napi_resumed;
- #endif
- };
+diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
+index 1f8d41c291db..95abdbefc2fa 100644
+--- a/include/linux/io_uring_types.h
++++ b/include/linux/io_uring_types.h
+@@ -545,6 +545,7 @@ struct io_ring_ctx {
+ 	ktime_t			napi_busy_poll_dt;
+ 	bool			napi_prefer_busy_poll;
+ 	u8			napi_track_mode;
++	u16			napi_busy_poll_budget;
  
+ 	DECLARE_HASHTABLE(napi_ht, 4);
+ #endif
+diff --git a/include/uapi/linux/io_uring.h b/include/uapi/linux/io_uring.h
+index 401b33422f7b..e232fa264e82 100644
+--- a/include/uapi/linux/io_uring.h
++++ b/include/uapi/linux/io_uring.h
+@@ -1006,7 +1006,8 @@ struct io_uring_napi {
+ 
+ 	/* a io_uring_napi_op value */
+ 	__u8	opcode;
+-	__u8	pad[2];
++	/* Zero selects the default busy-poll budget. */
++	__u16	busy_poll_budget;
+ 
+ 	/*
+ 	 * for IO_URING_NAPI_REGISTER_OP, it is a
 diff --git a/io_uring/napi.c b/io_uring/napi.c
-index 40dbb8f62dd6..d2abd24a3338 100644
+index 0d6877a4d924..40dbb8f62dd6 100644
 --- a/io_uring/napi.c
 +++ b/io_uring/napi.c
-@@ -19,6 +19,39 @@ struct io_napi_entry {
- 	struct rcu_head		rcu;
- };
+@@ -2,6 +2,7 @@
  
-+void __io_napi_suspend_irqs(struct io_ring_ctx *ctx)
-+{
-+	u8 mode = READ_ONCE(ctx->napi_track_mode);
-+	struct io_napi_entry *entry;
-+
-+	if (ctx->flags & IORING_SETUP_SQPOLL)
-+		return;
-+	if (mode == IO_URING_NAPI_TRACKING_INACTIVE ||
-+	    !READ_ONCE(ctx->napi_prefer_busy_poll))
-+		return;
-+
-+	scoped_guard(rcu) {
-+		list_for_each_entry_rcu(entry, &ctx->napi_list, list)
-+			napi_suspend_irqs(entry->napi_id);
-+	}
-+}
-+
-+bool __io_napi_resume_irqs(struct io_ring_ctx *ctx)
-+{
-+	struct io_napi_entry *entry;
-+
-+	if (ctx->flags & IORING_SETUP_SQPOLL)
-+		return false;
-+	if (!READ_ONCE(ctx->napi_prefer_busy_poll))
-+		return false;
-+
-+	scoped_guard(rcu) {
-+		list_for_each_entry_rcu(entry, &ctx->napi_list, list)
-+			napi_resume_irqs(entry->napi_id);
-+	}
-+	return true;
-+}
-+
- static struct io_napi_entry *io_napi_hash_find(struct hlist_head *hash_list,
- 					       unsigned int napi_id)
+ #include "io_uring.h"
+ #include "napi.h"
++#include <linux/capability.h>
+ 
+ #ifdef CONFIG_NET_RX_BUSY_POLL
+ 
+@@ -152,11 +153,12 @@ static bool static_tracking_do_busy_loop(struct io_ring_ctx *ctx,
+ 					 bool (*loop_end)(void *, unsigned long),
+ 					 void *loop_end_arg)
  {
-@@ -107,11 +140,18 @@ static void __io_napi_remove_stale(struct io_ring_ctx *ctx)
++	u16 budget = READ_ONCE(ctx->napi_busy_poll_budget) ?: BUSY_POLL_BUDGET;
+ 	struct io_napi_entry *e;
+ 
+ 	list_for_each_entry_rcu(e, &ctx->napi_list, list)
+ 		napi_busy_loop_rcu(e->napi_id, loop_end, loop_end_arg,
+-				   ctx->napi_prefer_busy_poll, BUSY_POLL_BUDGET);
++				   ctx->napi_prefer_busy_poll, budget);
+ 	return false;
+ }
+ 
+@@ -165,12 +167,13 @@ dynamic_tracking_do_busy_loop(struct io_ring_ctx *ctx,
+ 			      bool (*loop_end)(void *, unsigned long),
+ 			      void *loop_end_arg)
  {
- 	struct io_napi_entry *e, *next;
++	u16 budget = READ_ONCE(ctx->napi_busy_poll_budget) ?: BUSY_POLL_BUDGET;
+ 	struct io_napi_entry *e;
+ 	bool is_stale = false;
  
--	guard(spinlock)(&ctx->napi_lock);
-+	/*
-+	 * Keep BHs disabled so napi_resume_irqs() cannot run softirqs
-+	 * until napi_lock is released.
-+	 */
-+	guard(spinlock_bh)(&ctx->napi_lock);
- 	list_for_each_entry_safe(e, next, &ctx->napi_list, list) {
- 		if (time_after(jiffies, READ_ONCE(e->timeout))) {
- 			list_del_rcu(&e->list);
- 			hash_del_rcu(&e->node);
-+			if (!(ctx->flags & IORING_SETUP_SQPOLL) &&
-+			    READ_ONCE(ctx->napi_prefer_busy_poll))
-+				napi_resume_irqs(e->napi_id);
- 			kfree_rcu(e, rcu);
- 		}
- 	}
-@@ -254,6 +294,8 @@ void io_napi_free(struct io_ring_ctx *ctx)
- {
- 	struct io_napi_entry *e, *next;
+ 	list_for_each_entry_rcu(e, &ctx->napi_list, list) {
+ 		napi_busy_loop_rcu(e->napi_id, loop_end, loop_end_arg,
+-				   ctx->napi_prefer_busy_poll, BUSY_POLL_BUDGET);
++				   ctx->napi_prefer_busy_poll, budget);
  
-+	io_napi_resume_irqs(ctx);
-+
- 	guard(spinlock)(&ctx->napi_lock);
- 	list_for_each_entry_safe(e, next, &ctx->napi_list, list) {
- 		hash_del_rcu(&e->node);
-@@ -299,6 +341,7 @@ int io_register_napi(struct io_ring_ctx *ctx, void __user *arg)
- 		.busy_poll_budget = ctx->napi_busy_poll_budget,
- 	};
- 	struct io_uring_napi napi;
-+	int ret;
- 
- 	if (ctx->flags & IORING_SETUP_IOPOLL)
- 		return -EINVAL;
-@@ -328,7 +371,11 @@ int io_register_napi(struct io_ring_ctx *ctx, void __user *arg)
- 	case IO_URING_NAPI_STATIC_DEL_ID:
- 		if (curr.op_param != IO_URING_NAPI_TRACKING_STATIC)
- 			return -EINVAL;
--		return __io_napi_del_id(ctx, napi.op_param);
-+		ret = __io_napi_del_id(ctx, napi.op_param);
-+		if (!ret && !(ctx->flags & IORING_SETUP_SQPOLL) &&
-+		    READ_ONCE(ctx->napi_prefer_busy_poll))
-+			napi_resume_irqs(napi.op_param);
-+		return ret;
- 	default:
- 		return -EINVAL;
- 	}
-@@ -354,10 +401,10 @@ int io_unregister_napi(struct io_ring_ctx *ctx, void __user *arg)
- 		return -EFAULT;
- 
- 	WRITE_ONCE(ctx->napi_track_mode, IO_URING_NAPI_TRACKING_INACTIVE);
-+	io_napi_free(ctx);
- 	WRITE_ONCE(ctx->napi_busy_poll_dt, 0);
- 	WRITE_ONCE(ctx->napi_prefer_busy_poll, false);
- 	WRITE_ONCE(ctx->napi_busy_poll_budget, 0);
--	io_napi_free(ctx);
+ 		if (time_after(jiffies, READ_ONCE(e->timeout)))
+ 			is_stale = true;
+@@ -236,6 +239,7 @@ void io_napi_init(struct io_ring_ctx *ctx)
+ 	INIT_LIST_HEAD(&ctx->napi_list);
+ 	spin_lock_init(&ctx->napi_lock);
+ 	ctx->napi_prefer_busy_poll = false;
++	ctx->napi_busy_poll_budget = 0;
+ 	ctx->napi_busy_poll_dt = ns_to_ktime(sys_dt);
+ 	ctx->napi_track_mode = IO_URING_NAPI_TRACKING_INACTIVE;
+ }
+@@ -274,6 +278,7 @@ static int io_napi_register_napi(struct io_ring_ctx *ctx,
+ 	napi->busy_poll_to = min(10000, napi->busy_poll_to);
+ 	WRITE_ONCE(ctx->napi_busy_poll_dt, napi->busy_poll_to * NSEC_PER_USEC);
+ 	WRITE_ONCE(ctx->napi_prefer_busy_poll, !!napi->prefer_busy_poll);
++	WRITE_ONCE(ctx->napi_busy_poll_budget, napi->busy_poll_budget);
+ 	WRITE_ONCE(ctx->napi_track_mode, napi->op_param);
  	return 0;
  }
+@@ -290,7 +295,8 @@ int io_register_napi(struct io_ring_ctx *ctx, void __user *arg)
+ 	const struct io_uring_napi curr = {
+ 		.busy_poll_to 	  = ktime_to_us(ctx->napi_busy_poll_dt),
+ 		.prefer_busy_poll = ctx->napi_prefer_busy_poll,
+-		.op_param	  = ctx->napi_track_mode
++		.op_param	  = ctx->napi_track_mode,
++		.busy_poll_budget = ctx->napi_busy_poll_budget,
+ 	};
+ 	struct io_uring_napi napi;
  
-diff --git a/io_uring/napi.h b/io_uring/napi.h
-index e0aecccc5065..a562ab6ccb51 100644
---- a/io_uring/napi.h
-+++ b/io_uring/napi.h
-@@ -18,6 +18,9 @@ int io_unregister_napi(struct io_ring_ctx *ctx, void __user *arg);
- int __io_napi_add_id(struct io_ring_ctx *ctx, unsigned int napi_id,
- 		     unsigned int mode);
- 
-+void __io_napi_suspend_irqs(struct io_ring_ctx *ctx);
-+bool __io_napi_resume_irqs(struct io_ring_ctx *ctx);
-+
- void __io_napi_busy_loop(struct io_ring_ctx *ctx, struct io_wait_queue *iowq);
- int io_napi_sqpoll_busy_poll(struct io_ring_ctx *ctx);
- 
-@@ -29,11 +32,35 @@ static inline bool io_napi(struct io_ring_ctx *ctx)
- static inline void io_napi_busy_loop(struct io_ring_ctx *ctx,
- 				     struct io_wait_queue *iowq)
- {
-+	iowq->napi_resumed = false;
- 	if (!io_napi(ctx))
- 		return;
- 	__io_napi_busy_loop(ctx, iowq);
- }
- 
-+static inline void io_napi_suspend_irqs(struct io_ring_ctx *ctx)
-+{
-+	if (!io_napi(ctx))
-+		return;
-+	__io_napi_suspend_irqs(ctx);
-+}
-+
-+static inline bool io_napi_resume_irqs(struct io_ring_ctx *ctx)
-+{
-+	if (!io_napi(ctx))
-+		return false;
-+	return __io_napi_resume_irqs(ctx);
-+}
-+
-+static inline bool io_napi_resume_irqs_wait(struct io_ring_ctx *ctx,
-+					     struct io_wait_queue *iowq)
-+{
-+	if (!io_napi(ctx) || iowq->napi_resumed)
-+		return false;
-+	iowq->napi_resumed = __io_napi_resume_irqs(ctx);
-+	return iowq->napi_resumed;
-+}
-+
- /*
-  * io_napi_add() - Add napi id to the busy poll list
-  * @req: pointer to io_kiocb request
-@@ -62,6 +89,22 @@ static inline void io_napi_init(struct io_ring_ctx *ctx)
- static inline void io_napi_free(struct io_ring_ctx *ctx)
- {
- }
-+
-+static inline void io_napi_suspend_irqs(struct io_ring_ctx *ctx)
-+{
-+}
-+
-+static inline bool io_napi_resume_irqs(struct io_ring_ctx *ctx)
-+{
-+	return false;
-+}
-+
-+static inline bool io_napi_resume_irqs_wait(struct io_ring_ctx *ctx,
-+					     struct io_wait_queue *iowq)
-+{
-+	return false;
-+}
-+
- static inline int io_register_napi(struct io_ring_ctx *ctx, void __user *arg)
- {
- 	return -EOPNOTSUPP;
-diff --git a/io_uring/wait.c b/io_uring/wait.c
-index b4ed1ddfeca1..841af92f6abf 100644
---- a/io_uring/wait.c
-+++ b/io_uring/wait.c
-@@ -200,11 +200,18 @@ static inline int io_cqring_wait_schedule(struct io_ring_ctx *ctx,
- 		return 1;
- 	if (unlikely(task_work_pending(current)))
- 		return 1;
--	if (unlikely(task_sigpending(current)))
--		return -EINTR;
- 	if (unlikely(io_should_wake(iowq)))
- 		return 0;
- 
-+	/*
-+	 * Only resume NAPI when we're really going to sleep. That can run
-+	 * softirqs and queue task_work without a wakeup, so go around again.
-+	 */
-+	if (io_napi_resume_irqs_wait(ctx, iowq))
-+		return 1;
-+	if (unlikely(task_sigpending(current)))
-+		return -EINTR;
-+
- 	return __io_cqring_wait_schedule(ctx, iowq, ext_arg, start_time);
- }
- 
-@@ -215,14 +222,19 @@ static noinline int __io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
- 	struct ext_arg ext_arg = { .argsz = argsz };
- 	struct io_rings *rings = ctx->rings;
- 	struct io_wait_queue iowq;
-+	unsigned int events;
- 	ktime_t start_time;
- 	int ret, nr_wait;
- 
- 	ret = io_get_ext_arg(ctx, flags, argp, &ext_arg);
- 	if (unlikely(ret))
- 		return ret;
--	if (READ_ONCE(rings->cq.tail) - READ_ONCE(rings->cq.head) >= min_events)
-+	events = READ_ONCE(rings->cq.tail) - READ_ONCE(rings->cq.head);
-+	if (events >= min_events) {
-+		if (events)
-+			io_napi_suspend_irqs(ctx);
- 		return 0;
+@@ -298,8 +304,15 @@ int io_register_napi(struct io_ring_ctx *ctx, void __user *arg)
+ 		return -EINVAL;
+ 	if (copy_from_user(&napi, arg, sizeof(napi)))
+ 		return -EFAULT;
+-	if (napi.pad[0] || napi.pad[1] || napi.resv)
++	if (napi.resv)
+ 		return -EINVAL;
++	if (napi.busy_poll_budget) {
++		if (napi.opcode != IO_URING_NAPI_REGISTER_OP)
++			return -EINVAL;
++		if (napi.busy_poll_budget > NAPI_POLL_WEIGHT &&
++		    !capable(CAP_NET_ADMIN))
++			return -EPERM;
 +	}
  
- 	init_waitqueue_func_entry(&iowq.wq, io_wake_function);
- 	iowq.wq.private = current;
-@@ -334,7 +346,10 @@ static noinline int __io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
- 		finish_wait(&ctx->cq_wait, &iowq.wq);
- 	restore_saved_sigmask_unless(ret == -EINTR);
- 
--	return READ_ONCE(rings->cq.head) == READ_ONCE(rings->cq.tail) ? ret : 0;
-+	if (READ_ONCE(rings->cq.head) == READ_ONCE(rings->cq.tail))
-+		return ret;
-+	io_napi_suspend_irqs(ctx);
-+	return 0;
- }
- 
- /*
-@@ -349,6 +364,7 @@ int io_cqring_wait(struct io_ring_ctx *ctx, unsigned int min_events, u32 flags,
- 		   const void __user *argp, size_t argsz, bool tw_ran)
+ 	if (copy_to_user(arg, &curr, sizeof(curr)))
+ 		return -EFAULT;
+@@ -333,7 +346,8 @@ int io_unregister_napi(struct io_ring_ctx *ctx, void __user *arg)
  {
- 	struct io_rings *rings;
-+	unsigned int events;
+ 	const struct io_uring_napi curr = {
+ 		.busy_poll_to 	  = ktime_to_us(ctx->napi_busy_poll_dt),
+-		.prefer_busy_poll = ctx->napi_prefer_busy_poll
++		.prefer_busy_poll = ctx->napi_prefer_busy_poll,
++		.busy_poll_budget = ctx->napi_busy_poll_budget,
+ 	};
  
- 	min_events = min(min_events, ctx->cq_entries);
- 
-@@ -368,8 +384,12 @@ int io_cqring_wait(struct io_ring_ctx *ctx, unsigned int min_events, u32 flags,
- 
- 	/* Common for submit-and-wait: don't set up wait state if we're done */
- 	rings = ctx->rings;
--	if (READ_ONCE(rings->cq.tail) - READ_ONCE(rings->cq.head) >= min_events)
-+	events = READ_ONCE(rings->cq.tail) - READ_ONCE(rings->cq.head);
-+	if (events >= min_events) {
-+		if (events)
-+			io_napi_suspend_irqs(ctx);
- 		return 0;
-+	}
- 
- 	return __io_cqring_wait(ctx, min_events, flags, argp, argsz);
+ 	if (arg && copy_to_user(arg, &curr, sizeof(curr)))
+@@ -342,6 +356,7 @@ int io_unregister_napi(struct io_ring_ctx *ctx, void __user *arg)
+ 	WRITE_ONCE(ctx->napi_track_mode, IO_URING_NAPI_TRACKING_INACTIVE);
+ 	WRITE_ONCE(ctx->napi_busy_poll_dt, 0);
+ 	WRITE_ONCE(ctx->napi_prefer_busy_poll, false);
++	WRITE_ONCE(ctx->napi_busy_poll_budget, 0);
+ 	io_napi_free(ctx);
+ 	return 0;
  }
 -- 
 2.56.1
