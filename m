@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393420;
-	b=yS1vBUjRgTpivRpOKx+X2XrEuAaaXWQknK7PJT3E3UjrsEbL/v80+RF6QOe4Rtx1q/5+
-	 0WsfqSzkm3M/67QAYgI6zcS8And8HWwJHh+nz3L6RNq+kENHbZRlD1pT3RwbWlkzf9y/I
-	 JhOD2+UyWx4wVcL25JeamxvzYwoSLbkTtJZ+klTDnST5CX18fjOr8gRDWGY4ISMwrKWpo
-	 BzDH12An+X5FkWbcU+ylmtW4kEBJjOixvnu+K0+t6Q24yLVpd2RiKVxiLrzTHrV9r+qZ8
-	 6ywFT0+tgpvW6xfejsGrtdPQ8yIeAnzvMpxj2W4EYgf+12DMFEu+YZUkG0UWF++zvfw==
+	t=1797395315;
+	b=e02WBUtLTfaVG/AUBvIDGRkgg8suXsucgW02ScKTx3DWZySoePK7a8dzizQD2JgGUjzF
+	 hwrlbsZqHFOzlRZIHHPnq3/R4xzEeBkT64nKYh/9y65ar3kKxDOmavxdQsqXMGw/LPQhE
+	 fdjGiK2UEHWnZ2hOR1FDxGxDlI16cZ9v7gr0UFeTy4o96nKK+ta0gMvAEeulcp0yFMNFu
+	 0ceroNj3q7mnrx4KNSBml6Ej6Z3zj/dEETpvmfkHLL+FzVQI57YmwTDxwmxHhDsomXRXD
+	 CfDksrMxF6+11j0qXVYRDeGTj1L5hZzp+9X9iUwpiZxVyirMBZLiBxrgL2yDjKIuqyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393420;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=9DGJqYXotL9GmGfjcCzskL0W3syMQinlV+3e4BXpOWI=;
-	b=vm7XoRJkgn7ejDYEfg0unb1Od6rbV30C8H5UH/QY3lR9G7z1hLF3P5C4YPRGovJyb0xv
-	 56c+aT5y3fb3k/smjnomL0W0HiXYVR5sIjBq5cFvg0IuY9XOQxiX9e/Rb3dKkQDPQUy5o
-	 6pkxlJrlDd6/6Fkq4KbdEoJETpREvt5ehGzV+INS5F+1M/BNLZkJTUNf732cT2gHW7tc4
-	 qujXMhsFV2mhgrNd6/cgYRm4ixCftiTzXAKkbC7nbr0Ea6Dc97Ysp9IA+iOmGqD0x8i7b
-	 mgekZ8k4PGGqX+iUg2W/1UL9lEJGlT/jyQ42YSs/wBQQYg1XlRXCPg+Y3NVl3rFbhxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395315;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=aq0qMElxksJTtzNEGddLqUTmMAHdQaSWUcPVYx9apjA=;
+	b=rw3JJDZwsVWg2CQoaav44M/GDlMGy+tR5PmjOwwcIBHHd7ehYwhW923JCO94cC3fepvW
+	 KrmKUgFs3AxbA5kiOj1JXJViqb+kSE4lCbWVLLXIj+OQs4k9smgxZcWokaHfo+VjRj1Nv
+	 DBFID0HsimH5GEWpLQ7wQR8pzIgOuRxdJL8nm8AdVvlDYnrRn6cQIX2P5PIasiVUcwWqM
+	 utQtWQ50PTy9C1MVFj3x7oJ+32I5fy4sAeig4FKiBwWrvSQ7sXjVrgtA72fin9R4V+TRz
+	 H1fc+2ONTM8+BoTjreE4zAWWXRf+yZz3yTjekcBbNBDidzV8VH0Xm/JeZawRpRyVJGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Vn5F85qF;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax7JTVRX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A73606A321
-	for <io-uring@vger.kernel.org>; Wed, 16 Dec 2026 03:57:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39A73606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB80606A321
+	for <io-uring@vger.kernel.org>; Wed, 16 Dec 2026 04:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Vn5F85qF
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1445928c88.0
-        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 19:57:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797393419; x=1797998219; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9DGJqYXotL9GmGfjcCzskL0W3syMQinlV+3e4BXpOWI=;
-        b=Vn5F85qFYuRIxPcr1SAjjbHd5EHbPt4n4IA+fNozT9doJo/tLjFqo+mpJtNbihDvuj
-         yp8jBU6pbHUNt1YpFM18S80CZG5T9ZMwTKvcVaArIsCIwruF42QuYhKG1K9Ll+vGar/2
-         MwJczsoWOi89mSld4dDQSlknmURQI9TcTP+x7eE8EAPwk932cOkKsI7c/JRF660kunM/
-         NU/ZHAD/i1hJ1+HTH2mFyr7E/8zoolYy7CCW+Sg0i4x5xnKBydKR0/TywcdZrwRKmFG9
-         fE2tBT3roYg4vyZ8WSP7+FHm1cNizM3oSRV9U+0llW8o8Hx5CeaiiQ7TtjHFAkZGoKyo
-         TIQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797393419; x=1797998219;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9DGJqYXotL9GmGfjcCzskL0W3syMQinlV+3e4BXpOWI=;
-        b=kRb6pIkF8x2vRACodNp5+YGZvxGIwysRFoAMOnpc7caFAnvW06ElMAfjxQiPWHMJZY
-         cwRyCgEyNjLrJY6IxA/5tqiIksZtlq0b0Ud0FbKQtAik3958ZC1qZKkh0LnnrSRuYLL2
-         cZEwdIAia2NJcsBB11EmXbJIs7jc02HnLzfo6BN2ixMPXWdj9wX/JY9LWXBi1zS/xh7T
-         5WiVdxYIlRZXPFi0eItVAHRosIt/goG+crgIfITcghmu+LoIfKFGihji2XpXTPNIcoTY
-         gD/Xvf+ijsohBRxtsz6Rz46TBJ1vDCojG0WZ3TgMPHOD3TmMYf6oewbeSWuepGk8Q9mR
-         AJxQ==
-X-Gm-Message-State: AB4q+uF3ZCa0q0EXZlaWGBxc4ra1bRdJLUcA3mwoICmC4KNhwIWBtL7y
-	GIw9YbzcfP3Csp04Aw6MEBvSXfaeJyPMk9ymVgrWtbLgjPNTJOL/1ffKcxKisLmhF5IAcR+MlHL
-	oMPM54Qg=
-X-Gm-Gg: AZFdTZfRiJTY2pfKLKBWDuQDy1PzpvPtCXdO7GaOgcjlo4jrqqJCrWFK0rGR6N7bxpu
-	lU4dUheYx7XOj0voCHcjg0nsWyH3+B44k8wfUIJr9g3F29yKl8DNF0j6R9gbre0+Q0/rcTl89d6
-	6npz4FP7RAqEFTF9RK1ZNbXPKlseusaaU01/ZihB/vPhwGYlKs3L9ZOHQ521pchEHS2BxYaAhDH
-	ftoy6uqS2FgyKAGEcKVc2NjSp+9TLpr67Ptv/RkgHxBi5fN6R0tKZyXEvpAxHHWGZPwyiF0DbAa
-	wtclGhYU5NBhaZq24etASgK7VqPJ08VuD3hwjrxZ9MO0J+DIoxtWTPFwWOgXYC1R705CsTTfV7T
-	fX/jXwpohBS3T7g99UOuMQ+umXfZE0KZpsCeSCxlhw5selwBxQbGIhxhVD0gOC8GqBr2gPPAs+3
-	mjMOLx/4Nb/qnNEcGBv5qJ91oTQv3YPhYNj8cV8HaakPuCD1gErOunL0ZdzcFRvDG6ZPSUVE/fl
-	KkO+HpyRE5eY7mkFcaYQ2eWo8sSlaGXHMUoEJ1UvtHo8CN/XskViR/dZR7KSVXYb5YB2e+pzwOY
-	WDvJotjiglY2JrxckB/lDtD+XuKGbDtJcnQiVUEuMbf4UwYVTGxPPxf1LkIJBEosURRLBWwiIqV
-	LJDhGxshoN7IF1DAsCEtX45wydyzGOWK88VeXzOFUPHUrDQbIe2Q8jVJQB65fJlIrKK5yWg==
-X-Received: by 2002:a05:7022:282:10b0:1b6:aa23:a37c with SMTP id a92af1059eb24-1b852b056e4mr1702767c88.3.1797393419189;
-        Tue, 15 Dec 2026 19:56:59 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841f8cb3sm8017152c88.15.2026.12.15.19.56.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:56:58 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Pavel Begunkov <asml.silence@gmail.com>, 
- Pavee Zheng <pavee.zheng@gmail.com>
-Cc: io-uring@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261216-patch-fix-vfs2-iouring-bpf-ops-unreg-v2-1-13ef7153bbec@gmail.com>
-References: <20261216-patch-fix-vfs2-iouring-bpf-ops-unreg-v2-1-13ef7153bbec@gmail.com>
-Subject: Re: [PATCH v2] io_uring/bpf-ops: serialize bpf_io_unreg() with
- ring teardown
-Message-Id: <179739341829.284843.14721890123179309056.b4-ty@b4>
-Date: Tue, 15 Dec 2026 20:56:58 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax7JTVRX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BAC51F0156F
+	for <io-uring@vger.kernel.org>; Wed, 16 Dec 2026 04:28:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797395315;
+	bh=aq0qMElxksJTtzNEGddLqUTmMAHdQaSWUcPVYx9apjA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ax7JTVRX3jzfiM8+s8WqiuofRP2zTqRttT5dLVAPNhL3752XAIy8ib05SYppxg08o
+	 drV/oBBOLnBhQrkMZia4RnqPJxMuJ54Ar62sLGKU4Qfw0q6zE5RtrH5BwF3O3rPnwc
+	 BtJkr8jV8TdawnS6az5yc8yxtpPlGDqRhoewuxsGf560FlIxC3mkuUuNZLf9f+GFA6
+	 G0h2cnW4+JPILKh2hRj5+1s8rn1D8Kb8A7z0WxFZjvs8QZWb31LxE8gR/m5MCHpERI
+	 B81t+FXfVhzY8Jaoyst2TYOdzA4tggXjB2BoVRPhfDUFkLypapZMr7JK6plouREyhb
+	 K4AFZtR9JNigA==
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so15115671fa.0
+        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 20:28:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHVlnIc75mt2tMQBmGfXOpR5BjxisbQQgCT64AoaluvX4+0q6NxVu42cSuV76U12XmmxXJ+IkiP2A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4439juQrfPYdLtKyCt+7Hi6RIOXwoeSk9oOLs8zp6/4Vr9m9B
+	FEgaGeYveUVBF1O6SeTOcOgMpv54gRP4kLzVbKhPWfMU3F8yqiIa3JyDfzkROxNJYXDNHFYzpTo
+	FjY2ciB4YSZYOU9hLr9xOiYBNpsZ/AJImcSyydZ93
+X-Received: by 2002:a2e:b888:0:b0:3a9:7f37:9bbc with SMTP id
+ 38308e7fff4ca-3ba09750040mr1856281fa.11.1797395313773; Tue, 15 Dec 2026
+ 20:28:33 -0800 (PST)
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -100,36 +59,125 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+From: Andy Lutomirski <luto@kernel.org>
+Date: Tue, 15 Dec 2026 20:28:22 -0800
+X-Gmail-Original-Message-ID: <CALCETrXDLtm-0ce=knphMN=-S_yGMrbbNTH457U_+4vsdC6GVA@mail.gmail.com>
+X-Gm-Features: Aa3M54psWdrdMYKRVkWyGX7OVHgVnBWTYRwoUdWapufuyfbcmtDtpZ2mgGjfWjM
+Message-ID: <CALCETrXDLtm-0ce=knphMN=-S_yGMrbbNTH457U_+4vsdC6GVA@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
+To: Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
+	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Jens Axboe <axboe@kernel.dk>, Eric Dumazet <edumazet@kernel.org>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
+	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 16 Dec 2026 11:35:51 +0800, Pavee Zheng wrote:
-> On !PREEMPT_RT, bpf_io_unreg() can race with io_ring_ctx_free() and hit
-> a use-after-free on ctx->uring_lock during mutex_unlock().
-> 
-> A mutex must remain allocated until mutex_unlock() returns.
-> bpf_io_unreg() holds no reference on the ring and relies on
-> io_unregister_bpf_ops() to serialize against teardown, unlocking
-> ctx->uring_lock while still holding io_bpf_ctrl_mutex. However,
-> io_unregister_bpf_ops() first takes ctx->uring_lock without
-> io_bpf_ctrl_mutex and returns early when ctx->bpf_ops is NULL. If
-> io_unregister_bpf_ops() contends on ctx->uring_lock while bpf_io_unreg()
-> holds it, it can acquire the lock as soon as __mutex_unlock_slowpath()
-> clears lock->owner, observe the cleared ctx->bpf_ops, skip
-> io_bpf_ctrl_mutex, and free ctx before __mutex_unlock_slowpath()
-> acquires lock->wait_lock:
-> 
-> [...]
+On Mon, Dec 14, 2026 at 11:37=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote=
+:
+>
+> Hello,
+>
+> If you pass an fd to another task, it can do a lot more with it than you
+> might want.  It can open the file again through /proc/self/fd with a
+> different mode, do any ioctl, fchmod() it, connect a socket to something
+> else, or leave a directory with "..".  There's no way to tell it "this is=
+ a
+> handle, use it, but don't change what it is".
+>
+> I want this for cells [1], which get their files from whoever creates the=
+m,
+> but I think it's useful for everybody who passes fds to something that th=
+ey
+> don't trust.  So this adds seals to struct file, a bit like those of a
+> memfd.  Each of them takes something away from everybody who has the file=
+,
+> and nobody can remove it:
 
-Applied to io_uring-7.4, thanks!
+Contemplating more concretely:
 
-[1/1] io_uring/bpf-ops: serialize bpf_io_unreg() with ring teardown
-      commit: 639dff83d8375d57a5cb0b1fd462101638433da3
+>
+>     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
 
-Best regards,
--- 
-Jens Axboe
+I'm wondering whether this one should be implicit.  If an OFD has
+seals at all, then don't you kind of have to set this to avoid
+bypassing them all?  Maybe the rule should be that the kernel will not
+allow reopening a sealed OFD until such time as someone adds support
+to the kernel to propagate the seals to the reopened OFD.  (Or just do
+that as part of this patchset.)
+
+Otherwise we may end up in the awkward state where programs want to
+seal REOPEN but only on kernels that aren't smart enough to not need
+it.
+
+>     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
+
+On the one hand, this is kind of critical to making read-only stick.
+On the other hand, I think it's somewhat gross to express no-writes by
+setting the readonly flag and then sealing flags.  I have mixed
+opinions here.
+
+>     F_OFD_SEAL_META      changing its inode, like with fchmod()
+>     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
+>     F_OFD_SEAL_BENEATH   leaving the directory
+
+>     F_OFD_SEAL_ADDR      binding or connecting the socket
+>     F_OFD_SEAL_SOCKOPT   changing the options of the socket
+
+This is kind of cool.  I guess you could use it to give something a
+socket that is bound to a particular address / interface without
+allowing the holder to change those settings.
+
+>     F_OFD_SEAL_SEAL      adding more seals
+
+Can you give an example of what this one is for?
+
+>
+> I'd like to know what you think about the whole idea, and also about:
+>
+> - F_ADD_SEALS.  Bit 31 says that it's not about a memfd.  fcntl.h reserve=
+s
+>   that for signed error codes, but it's never returned.  F_GET_SEALS has =
+no
+>   argument, so adding 0 seals is how you read them.  I can also add new
+>   fcntl commands instead.
+
+I think these OFD seals are sufficiently different from memfd (inode)
+seals that it doesn't make sense to try to combine them at all.
+
+>
+> - F_OFD_SEAL_ALL.  A newer kernel can have more seals, so a program that
+>   uses this may break there.  Without it, you'd have to change all progra=
+ms
+>   for each new seal.
+
+Can you give an example of how one could usefully use this?
+
+>
+> - Who can add seals.  That's the user who opened the file, or CAP_SYS_ADM=
+IN
+>   in that user's namespace.
+
+You're getting into the space of fine-grained capabilities, and I
+don't think that using f_cred really works well here.  Users of this
+thing are going to want to have more and less privileged tasks that
+have identical cred.
+
+My brain dump completely solves this problem by making the act of
+*opening* an OFD set the restrictions.  I admit that it doesn't cover
+the socket case.
 
 
-
+I'll keep contemplating.
