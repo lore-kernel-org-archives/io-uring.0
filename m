@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797392178;
-	b=Q1qdUEbR1PJbJo0DuNX65IS0y8mmFbXf8b52sEpoSqEfd+6cYA+zjZ1tScpZ9ZGUi7pS
-	 /TSYOxpwKHYyyeP5Vzlv5mJmZwX0PsYFh92dVIqM5NwYlgtn6kEdNSaV8q4U4xq8hC4Bc
-	 peIwN3hojSTyMjsFJnI49A2/tbUU8xWOfSwZOkpKMI8ZvSK8tSPLC571K+A6z2p4XqyYS
-	 +nISeBdc0pBpZm4dfqLoleOMSXA+1Wkc7Spb3I6lid2i6hr5gkfxATZNg+ZIuxCpZ5KeI
-	 /FVjyGpYv7q+jUBXQIctCE6NGXYCQtEx/quCDhvSl7PNv/ODST4UfMK+lBGxWsLFIdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392178;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Iy3BXzjgpaSnx8yFEBjQJHa3fZaCHy2C+u9EM2y/kCw=;
-	b=gGDMU6JOX6yt2E9KS4+zP840cvIuliBlO6kx8Ywl5Wgno6/femungTwPlHwSj0foXttX
-	 8wKyG3IokC5YUwNIyarUXQblTXlcAl7j+ZwFgSvPNEQAJAJkYu1Hl6Z2MPnoNujjTqvlS
-	 q6NtZNyI6z8QrOa0rDkXdbjC7LbYdS5o3FjE2FI2xqGK8ebYTgplzNQBdBHc2bCm4rlVl
-	 VyVxDww5mQzmKthk7qby5Tccivwwfz/dwurWI4vFNBLeF8NAFilxXiGRkLQ7gvN8UXZIG
-	 yoBSnFRMVmCnTVWa4A/kPCffyzuYE8hP2gRgXuZf98v8vNTuUBGgWRF+K3grhmbjNCA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWw6x+S2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C84606A31D;
-	Wed, 16 Dec 2026 03:36:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWw6x+S2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797392177;
-	b=wOJs6TeBzA0mLfBEWL1LCgOTy/eLsj+cS1HjHcpDMPURnKHlJ/08jMrOYd3Iv02CVa+b
-	 N1jWoNgFxv4OK//rDA4/jKlXEz/mmHjUvVrK8za0EgDd78aPazE7on7krX4hhg9wALOzp
-	 DP1+ItzIKJJysZ1K4jyGY3JduuU9sstkebVw3KPnFqDWbxrlfFZTqVtj7aXfYa8EWcMTM
-	 971E5CL4mT/+S/Q3KwmOkARXm2kiLxqfVQzykGIpK+XO15zqRmRjTj0c25VmTHJnFY7w0
-	 nf+LfSLfKh2IeR0mIvlDmbUdLmGsTpCRh4IVoI2IiuPo1TWJnP4Kun4C19pO3fR/jDQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797392177;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Iy3BXzjgpaSnx8yFEBjQJHa3fZaCHy2C+u9EM2y/kCw=;
-	b=anUKPWYrJwP6cK8olhSP+yXEDBDrL/bmzO4hVDlTm3VuZmG62mTQW+DAYso7s5A80/It
-	 qbyXyv21NFRWPvAuMTZ2q/tOKEXZscTPHLlc/K3NwTg23D3gWlx2GPH+Dxq/czITqIUym
-	 Y9gRav9mpftZKETnRIb+ELJkT3mXH8B5tR+AKOItNcx1NSKCrBjG270MblED3yPebGqMk
-	 kE0ur2qfF/6bclaYxlOEwwZ4OOH9lX2G5w4aSFV1FKiN8lMsmDT4O0uohQ0Pm+GKUUAbj
-	 PQl8aIlid5MIW0armqdRY73g4X+qE7rkQFqgwxdcvEDocEys5FR4VZneHo5+LVEsxXQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797393036;
+	b=qM/dQ+bNLMeyihlelsycMkDIFKIpTIeKCE8A1Vx17IGQgZRDiJdK96xsn5ssXKUi6N6E
+	 sVIZGQtwLSljsQNhDhNhAAeEQF7b0TTMajFBYpZtFF+tQdUPC/2J1Ayl7QtWVJ0uW1xgb
+	 ewfuJo1yGxX8ZTpeRgwTUyagAUencC649tJEpG7RE63V6gUuy/6szL65nJu+KwfHJUtdg
+	 QM0ofonhnEwnMRtq4dR+oR6DKygDDO+edRq7V1O8RKdjjbQCs0wXTrr0qVKtT5hlI7L9i
+	 0FO0JWrh5Ae2LCvPwkmgWUtKWpTUkOuDryUIJDF5HYa446cYus337hNHdEzAxrR9C9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393036;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To;
+	bh=bjLonl3I16cI+zMkXks/SQBXjxPNCX1rzCaqMvMpHMU=;
+	b=gFpPGjYqmTrT8GjKMTqJtg2ju6rSbYzVMfwSkQnh6EqP/ABUDTzC9oz41lFr+9Botvd1
+	 LDwtBFsz1Aiyt/aGDqfBjHIiIfYTodKXjbyv49izk9/tnzZWidx5ZmX5jzAveN1PE/Xxo
+	 Ak2nbPvVU+pi3g1Q/rD8KME83LM1VFWjw9oUl+jOZ0T9qiBgmlQFY9rmX35Ukvft7Rx/Z
+	 imEZaUV04IuBwlcznAd9oeN95FIniTpfswVKx50rcOKviTVSgF+AM9wWIsAB0d8PZVFcq
+	 anXcaxOlOdgha87bwNOjhI5gB429qegvjFMzms8fLK9yvX0+L0pMsIHGoSDI9nJNriw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=xAqCka7m;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D9D001F00936;
-	Wed, 16 Dec 2026 03:36:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797392177;
-	bh=Iy3BXzjgpaSnx8yFEBjQJHa3fZaCHy2C+u9EM2y/kCw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UWw6x+S2cOrorJW6Li6uCvQQtbdd/jof6bxj65EU3TTOH105H+/kNTPfPl6W1HB8G
-	 3czBWqJDHDdfCL1qdOZJxI8rqFxQzAmgnYBnHwZB1UHfs65R5NyF01PvfhHY/WGKKy
-	 Nux+s7fIivmaauB/q4DwXXIjGyRZmGTQOoK9eexe2EdMk0+3O8WYhoheGDKVx+7mVJ
-	 fjbooV0C7DZ4bPDFwXMSBnwS7FsLtaJgWjCdyuthd7V9KKZb/BksUZkps3e7um799e
-	 R6/SgTJEJLhyya0FAllTWME8TLJR5Zr4xAIM2Sx9jlaZ7cWr2IrETV8luKndmHFR7U
-	 yQ99W0sKy6MMw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3EC7A544A4;
-	Wed, 16 Dec 2026 03:36:16 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 11:35:51 +0800
-Subject: [PATCH v2] io_uring/bpf-ops: serialize bpf_io_unreg() with ring
- teardown
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC9B606A31D
+	for <io-uring@vger.kernel.org>; Wed, 16 Dec 2026 03:50:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCC9B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=xAqCka7m
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5df1f13so1269590c88.0
+        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 19:50:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797393035; x=1797997835; darn=vger.kernel.org;
+        h=in-reply-to:from:content-language:references:cc:to:subject
+         :user-agent:mime-version:date:message-id:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bjLonl3I16cI+zMkXks/SQBXjxPNCX1rzCaqMvMpHMU=;
+        b=xAqCka7mG587W9tKn85FrAyORCfT+TfuuEglEjYvCa3F3hhqqBwAdQGkQEEDT1UGOJ
+         jO7jstACagyaWbFXbEk0mZdhsno2e/qqo56Xn3fO122aiElgL62dWRa5z7jana20V9hn
+         U4GZK5lu5lae1kc3UISUrpz0AXzcxn0HchGtOQnYMJb+ZHHiHtZ1XPWazhXoBdIARG1O
+         CNH4cSSMyykHrMU9zvigryQwMlkU+N0ChP6JwKnDeSaBvHekfja5sliwS6t9ZOsJvmEl
+         AuFNvB8rTQvoOe4QQI6iFuOJXZWOILVMVgMH63engaAz2+P7V23JxJH0M7smBPigipd2
+         76wQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797393035; x=1797997835;
+        h=in-reply-to:from:content-language:references:cc:to:subject
+         :user-agent:mime-version:date:message-id:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bjLonl3I16cI+zMkXks/SQBXjxPNCX1rzCaqMvMpHMU=;
+        b=iYPYvvsEnNmvQaUdpFu3dg35YsxXocPOkAeP3Gv/jBWoMAqlVRsLucZVLmlk3tJQ7e
+         fM48wLMMaIUw1u/MZfLkKH280KCbUN6iZjBrm2dTtS7t8i6y6g2tmZ1EePAIG/i4lS7A
+         NPEI3aFaWE2gSJW3I5n4jzj3ZofYfyBM/zrZOlpg4ZYzf7MvLthT1CL8PJI9Fa7PNt39
+         mgMxJnvhJE43oFSdr62RZ4VRFKXHAFYwRv5a0p32HUanYsTi5Sl/TsGAlu180vNPnUk0
+         USJX0MKaMd2UWMGKrbyqc5gq8rrjdXiHkoLenIgpxs/fMnmnAaMeCk8sCc3HZTVK87PW
+         LkDQ==
+X-Gm-Message-State: AB4q+uHV3xucD/ayRquAO8Evdf41/S/brmh1wKi5MW3HOURQG9QeRjmj
+	qZCYC0aGu89cUTwlYkbkU9/H6Wm2PeWpItEuCn+9xxCJYuTwRjlqS4wZyLXUUbAV0FVvTPxNREM
+	bgz+WDA4=
+X-Gm-Gg: AZFdTZcGVvodginBdwboS34rEjs3f6eOVQO7I/8o2KK/M/zSjOSwISwpvHhz+cMAWUQ
+	bOV0lt2HXiLYqoboj/2WRCQgDzE4JmhD9+z2Cd1ZFHy67KyXBGlIWqNACzJQF3nelOk4ZGaj0db
+	+pzFcQwbZnUGZHevgaOCtk98N/Py/vo29+YEDebsiTwV2//c67OOGqY4511rA0btqzxAPcRfTm2
+	04lLLsmXesYTokx0D4JFv4nNirde1gZzBFUMwRIkS9hFavr4DpCTrWIEgs3/TR7XRt9b+dGIlpv
+	EO/YFLciYaLi/tjhvVe6zMmnnGqrLziSRlnfNlCxcKnismmuZoALV+3A0TThDfEZDoaWAptxKeH
+	dy6JNgFFzsvBKoNNMFdQbZ3UdcFWjUJV9G9SQAwWf2wOz0fNQkzrJHObdY5zoRCzvR8VNOmI1Bi
+	MMoR49tiujXNC+/u5qiV8ALNlmhZ8if8FbSz3dkWEgP+tFD2dBWtVKGIo+YEEA68uMrgfv+JBP1
+	AKvZGGmxxXsnLU5/OYTJd9bf4OgHJALT3503PAMb0uPB8YxKzTBiVhzsWGJNUJfW6FRnZXSGZIb
+	oRm5FpqCvPIKXA8vo4siICojjI3gHCEOSJtX7SuaUNPkrpLaLOdifQX0pcdFB5mIyClIGSLFBi8
+	NIV+KmbqAnm6x+vyoknfIAkMI6R7jbcxeJG5Ppq9atDoK00EhJJgWujXL8ouy3nue9BwbHw==
+X-Received: by 2002:a05:701a:cc44:10b0:1ae:b906:7733 with SMTP id a92af1059eb24-1b85922fd61mr1566210c88.23.1797393034707;
+        Tue, 15 Dec 2026 19:50:34 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a6739sm8023430c88.6.2026.12.15.19.50.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 19:50:33 -0800 (PST)
+Content-Type: multipart/mixed; boundary="------------VNx4WIXH5U3QqrQCzrIdOhjN"
+Message-ID: <52db61b0-1319-46de-ba76-ca7bd41a4b6b@kernel.dk>
+Date: Tue, 15 Dec 2026 20:50:32 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -83,232 +92,124 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-patch-fix-vfs2-iouring-bpf-ops-unreg-v2-1-13ef7153bbec@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOQQ6DIBREr2JY9zeCLZqueo/GBeIHf1OFgJI2x
- rsX7Qm6fMnMm1lZxEAY2a1YWcBEkdyUQZwKpgc1WQTqMzNRCskFF+DVrAcw9IZkogByS6DJQuc
- NOB9hmQJakKjklWuBVVOzrPIBc+OYebQ/jkv3RD3v7j0xUJxd+Bw/Et9zf04mDhz6utK8keYiu
- /JuR0Wvs3Yja7dt+wLUI/zF6gAAAA==
-X-Change-ID: 20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-6ea651c2e387
-To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797392175; l=8790;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=leCAjx6ATjmNnR+u7IrroSoW0rJiwkuUCbmxuMKNOlk=;
- b=JKjbKewqBXTrv7TmggA1c9XSlwym+c8wuvG4WtpSS4pexRJbH2xqbdYmoAEcMHXwwlp26EMaG
- 6e4AfNbdFMzD3Ms1E2vjUqFlWapVM0YMScPiSHPEJRaQbCR1aINwDN8
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH liburing 0/2] Add recvmsg bundle test and man
+ documentation
+To: cleger@meta.com
+Cc: io-uring@vger.kernel.org, jlhe0197@meta.com
+References: <20261123214924.921732-1-cleger@meta.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261123214924.921732-1-cleger@meta.com>
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+This is a multi-part message in MIME format.
+--------------VNx4WIXH5U3QqrQCzrIdOhjN
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On !PREEMPT_RT, bpf_io_unreg() can race with io_ring_ctx_free() and hit
-a use-after-free on ctx->uring_lock during mutex_unlock().
+What follows below is an LLM review of the patch.
 
-A mutex must remain allocated until mutex_unlock() returns.
-bpf_io_unreg() holds no reference on the ring and relies on
-io_unregister_bpf_ops() to serialize against teardown, unlocking
-ctx->uring_lock while still holding io_bpf_ctrl_mutex. However,
-io_unregister_bpf_ops() first takes ctx->uring_lock without
-io_bpf_ctrl_mutex and returns early when ctx->bpf_ops is NULL. If
-io_unregister_bpf_ops() contends on ctx->uring_lock while bpf_io_unreg()
-holds it, it can acquire the lock as soon as __mutex_unlock_slowpath()
-clears lock->owner, observe the cleared ctx->bpf_ops, skip
-io_bpf_ctrl_mutex, and free ctx before __mutex_unlock_slowpath()
-acquires lock->wait_lock:
+Series:  [PATCH liburing 0/2] Add recvmsg bundle test and man
+         documentation
+From:    Clément Léger <cleger@meta.com>
+Applied: cleanly on liburing master 26a29cecc4fe
+Build:   clean, no warnings (1/2 builds on its own; 2/2 is man only)
+Tests:   full suite on 7.4.0-rc6+ (for-next 6bb041dd7aee) in vng:
+         same as the master baseline, 8 failed (cbpf_filter iowait
+         read-mshot read-mshot-fuse ringbuf-read send-zerocopy
+         timestamp vec-regbuf), napi-test timed out; no regressions.
+         recvmsg-bundle.t skips (no kernel support).
+Kernel:  no matching kernel series. axboe/for-next (6bb041dd7aee)
+         still rejects IORING_RECVSEND_BUNDLE for IORING_OP_RECVMSG
+         in io_recvmsg_prep() with -EINVAL. No kernel series from
+         this author has been reviewed here, and I couldn't search
+         lore (403 from this host).
+Verdict: has issues. Hold it until the kernel side is merged.
 
-    bpf_io_unreg()                    io_ring_ctx_free()
-    ==============                    ==================
-    mutex_lock(io_bpf_ctrl_mutex)
-    mutex_lock(ctx->uring_lock)
-    io_eject_bpf(ctx)
-                                      io_unregister_bpf_ops(ctx)
-                                        mutex_lock(ctx->uring_lock)
-                                          lock wait_lock
-                                          set MUTEX_FLAG_WAITERS
-    mutex_unlock(ctx->uring_lock)
-      clear owner
-                                          __mutex_trylock() succeeds
-                                          unlock wait_lock
-                                        ctx->bpf_ops is NULL -> return
-                                      ...
-                                      kfree(ctx)
-      lock wait_lock  <-- UAF
+The cover letter says "the kernel is gaining support" for recvmsg
+bundles, but the kernel side isn't in for-next and I don't have it.
+On for-next the new test skips cleanly. That is the only result I
+have: 5/5 runs exit 77 (attached: results/new-test-for-next.txt).
+None of the expected values in the test, and none of the behaviour
+the man page describes, could be checked against a kernel.
 
-Since commit a905ff43362e ("io_uring: free the ring from an RCU work"),
-the RCU grace period runs before io_ring_ctx_free() and the final free
-is a plain kfree(ctx), matching the original layout when
-io_unregister_bpf_ops() was introduced.
+Was the kernel series posted, and is it queued anywhere? If it is,
+send me the Message-ID and I'll re-run the test on for-next plus
+that series.
 
-Narrow the ctx->uring_lock critical section in io_eject_bpf() to only
-clearing ctx->loop_step, remove the ctx->uring_lock guards from
-bpf_io_unreg() and io_unregister_bpf_ops(), and clear ctx->bpf_ops last
-with smp_store_release() after mutex_unlock(&ctx->uring_lock) has
-returned. In io_unregister_bpf_ops(), check ctx->bpf_ops locklessly
-with smp_load_acquire() before taking io_bpf_ctrl_mutex. Because
-bpf_io_reg() holds a file reference across io_install_bpf() (which
-publishes ctx->bpf_ops via WRITE_ONCE()), io_unregister_bpf_ops() cannot
-race with registration. When the fast path observes NULL, the
-release-acquire pair orders the completed mutex_unlock(&ctx->uring_lock)
-in io_eject_bpf() before subsequent ring teardown and kfree(ctx), and
-bpf_io_unreg() makes no further accesses to ctx; otherwise,
-io_unregister_bpf_ops() serializes through io_bpf_ctrl_mutex.
+[PATCH 1/2] test: add recvmsg bundle test
 
-Fixes: 98f37634b12b ("io_uring/bpf-ops: implement bpf ops registration")
-Cc: stable@vger.kernel.org
-Suggested-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
-This issue was investigated and the patch drafted with the assistance of
-an AI coding assistant, and the change has been reviewed and verified by
-the submitter.
+The test is written against one particular kernel implementation.
+It checks exact bids, envelope offsets, how msg_inq sizes the next
+selection, that a stale msg_inq in a recycled async msghdr is
+ignored, -ENOBUFS on an empty ring and -EFAULT when the envelope
+overflows. If the kernel patches change during review, this test
+has to change with them. It should go in together with, or after,
+the kernel series, not before.
 
-Testing:
-- Built arm64 out-of-tree W=1 checks: io_uring/bpf-ops.o and
-  io_uring/io_uring.o under CONFIG_IO_URING_BPF_OPS=y, and
-  io_uring/io_uring.o under CONFIG_IO_URING_BPF_OPS=n (0 warnings).
-- Built arm64 kernel with CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
-  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_DEBUG_MUTEXES=y,
-  CONFIG_IO_URING_BPF_OPS=y, and CONFIG_PREEMPT_RT disabled, booted
-  under QEMU (4 vCPUs, TCG):
-  - Functional checks: 64 non-BPF rings, link-based and map-based BPF
-    ops attach, io_uring_enter() executing loop_step, error checks
-    (-EOPNOTSUPP/-EBUSY), detach, re-attach on the same ring, and
-    ring-first teardown all passed.
-  - Concurrent race stress (bpf_io_unreg() vs io_ring_ctx_free()):
-    4x500 link-based and 4x250 map-based iterations across a 0-120ms
-    teardown sweep (default RCU), plus 4x500 link-based and 4x200
-    map-based iterations under both default RCU (0-12ms) and
-    rcupdate.rcu_expedited=1 (0-8ms), all passed with zero KASAN or
-    lockdep warnings (tainted=0).
-- Delay-widened race contrast (temporary debug delays in
-  kernel/locking/mutex.c on a separate copy):
-  - Unpatched (b24e8943f901): reproduced BUG: KASAN: slab-use-after-free
-    in _raw_spin_lock_irqsave() <- __mutex_unlock_slowpath() <-
-    mutex_unlock() <- bpf_io_unreg() after io_ring_ctx_free_work()
-    freed ctx.
-  - Patched v2: functional checks plus 4x150 link-based and 4x150
-    map-based race iterations (0-120ms sweep) passed with zero KASAN or
-    lockdep warnings (tainted=0).
-- Built separate arm64 kernel with CONFIG_KCSAN=y (default non-strict
-  mode, boot selftest 3/3 passed), CONFIG_PROVE_LOCKING=y,
-  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_IO_URING_BPF_OPS=y, and
-  CONFIG_PREEMPT_RT disabled, booted under QEMU (4 vCPUs, TCG):
-  functional checks plus 4x250 link-based and 4x250 map-based race
-  iterations (0-120ms sweep) passed with zero KCSAN data-race or
-  lockdep reports (tainted=0).
-- Scope note: build and runtime testing were performed on arm64 QEMU
-  only; x86_64 build/runtime, CONFIG_PREEMPT_RT=y, CONFIG_KCSAN_STRICT=y,
-  the liburing test suite, and kernel BPF selftests were not run.
----
-Changes in v2:
-- Drop the extra bpf_ops_used field from struct io_ring_ctx and keep the
-  fix contained in io_uring/bpf-ops.c, as suggested by Jens Axboe.
-- Narrow ctx->uring_lock in io_eject_bpf() to clearing ctx->loop_step,
-  drop ctx->uring_lock from bpf_io_unreg() and io_unregister_bpf_ops(),
-  and add lockdep_assert_held(&io_bpf_ctrl_mutex) in io_eject_bpf().
-- Publish ctx->bpf_ops with WRITE_ONCE() in io_install_bpf() and pair
-  smp_store_release(&ctx->bpf_ops, NULL) in io_eject_bpf() with a
-  lockless smp_load_acquire(&ctx->bpf_ops) check in
-  io_unregister_bpf_ops().
-- Link to v1: https://lore.kernel.org/all/20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-v1-1-d73c186f46b0@gmail.com/
----
- io_uring/bpf-ops.c | 36 ++++++++++++++++++++++--------------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+> +	if (allow_unsupported && (*cqe)->res == -EINVAL) {
+> +		io_uring_cqe_seen(&ctx->ring, *cqe);
+> +		return T_EXIT_SKIP;
+> +	}
 
-diff --git a/io_uring/bpf-ops.c b/io_uring/bpf-ops.c
-index 419a515a3a0d..dc20c7b45e66 100644
---- a/io_uring/bpf-ops.c
-+++ b/io_uring/bpf-ops.c
-@@ -197,7 +197,7 @@ static int io_install_bpf(struct io_ring_ctx *ctx, struct io_uring_bpf_ops *ops,
- 
- 	ops->priv = ctx;
- 	ops->link = link;
--	ctx->bpf_ops = ops;
-+	WRITE_ONCE(ctx->bpf_ops, ops);
- 	ctx->loop_step = ops->loop_step;
- 	return 0;
- }
-@@ -227,15 +227,25 @@ static void io_eject_bpf(struct io_ring_ctx *ctx)
- {
- 	struct io_uring_bpf_ops *ops = ctx->bpf_ops;
- 
-+	lockdep_assert_held(&io_bpf_ctrl_mutex);
-+
- 	if (WARN_ON_ONCE(!ops))
- 		return;
- 	if (WARN_ON_ONCE(ops->priv != ctx))
- 		return;
- 
-+	scoped_guard(mutex, &ctx->uring_lock)
-+		ctx->loop_step = NULL;
-+
- 	ops->priv = NULL;
- 	ops->link = NULL;
--	ctx->bpf_ops = NULL;
--	ctx->loop_step = NULL;
-+	/*
-+	 * Pairs with smp_load_acquire() in io_unregister_bpf_ops() so that once
-+	 * ring teardown observes NULL without taking io_bpf_ctrl_mutex, the
-+	 * mutex_unlock(&ctx->uring_lock) above has completed and no further
-+	 * accesses to ctx remain.
-+	 */
-+	smp_store_release(&ctx->bpf_ops, NULL);
- }
- 
- static void bpf_io_unreg(void *kdata, struct bpf_link *link)
-@@ -248,7 +258,6 @@ static void bpf_io_unreg(void *kdata, struct bpf_link *link)
- 		return;
- 	ctx = ops->priv;
- 	if (ctx) {
--		guard(mutex)(&ctx->uring_lock);
- 		if (WARN_ON_ONCE(ctx->bpf_ops != ops))
- 			return;
- 
-@@ -256,20 +265,19 @@ static void bpf_io_unreg(void *kdata, struct bpf_link *link)
- 	}
- }
- 
-+/*
-+ * ->bpf_ops is write-protected by io_bpf_ctrl_mutex. Check it locklessly first
-+ * to avoid taking the global mutex when no bpf ops are attached; observing NULL
-+ * orders the completed mutex_unlock(&ctx->uring_lock) in io_eject_bpf() before
-+ * subsequent ring teardown and kfree(ctx).
-+ */
- void io_unregister_bpf_ops(struct io_ring_ctx *ctx)
- {
--	/*
--	 * ->bpf_ops is write protected by io_bpf_ctrl_mutex and uring_lock,
--	 * and read protected by either. Try to avoid taking the global lock
--	 * for rings that never had any bpf installed.
--	 */
--	scoped_guard(mutex, &ctx->uring_lock) {
--		if (!ctx->bpf_ops)
--			return;
--	}
-+	/* Pairs with smp_store_release() in io_eject_bpf() */
-+	if (!smp_load_acquire(&ctx->bpf_ops))
-+		return;
- 
- 	guard(mutex)(&io_bpf_ctrl_mutex);
--	guard(mutex)(&ctx->uring_lock);
- 	if (ctx->bpf_ops)
- 		io_eject_bpf(ctx);
- }
+The test decides that the feature is missing from an -EINVAL on the
+first CQE of the first sub-test (udp unsized), and main() then
+returns SKIP for the whole test. On for-next this works as intended.
+But if a kernel that does support the feature wrongly fails that
+first request with -EINVAL, the test reports a skip instead of a
+failure. A prep-time probe would avoid that: submit a bundle recvmsg
+on a socket with no data and IORING_RECVSEND_POLL_FIRST, then cancel
+it. That is optional, since -EINVAL is also how the recv bundle
+tests detect support.
 
----
-base-commit: b24e8943f90105a06677ab3c187ee8f93a4f2183
-change-id: 20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-6ea651c2e387
+The test lays all the buffers out contiguously, in ring order, and
+verify_data() walks from first_bid upwards. It therefore never
+checks the case an application really has to handle: a payload that
+spills into the next ring entry when that entry's buffer is not
+adjacent in memory, or when the ring wraps. A kernel that got the
+spill wrong in those cases would still pass. I'd like one case with
+permuted buffer addresses or a wrapped ring head.
 
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
+[PATCH 2/2] man/io_uring_prep_recvmsg.3: document recvmsg bundles
 
+> +With the multishot variant, a single
+> +.I struct io_uring_recvmsg_out
+> +header is placed at the start of the first buffer of the bundle, and the
+...
+> +and the payload starts at the beginning of the first buffer.
 
+This is not true for incremental buffer rings, and the series' own
+test says so. test_incremental() expects the envelope at offset
+head_used in buffer 0, and test_oneshot_inc() expects the oneshot
+payload at offset SMALL_PAYLOAD. Something like "at the current
+offset of the first buffer (its start, unless IOU_PBUF_RING_INC is
+used)" would be accurate.
+
+The page doesn't name a kernel version, while the other flags on
+this page do ("available since 5.19"). Add one once the kernel
+side is merged.
+
+io_uring_recvmsg_out(3) isn't updated. With bundles, the
+payloadlen/io_uring_recvmsg_payload_length() result covers data
+that continues in the following buffers, which need not be adjacent
+in memory. Passing cqe->res as buf_len to io_uring_recvmsg_validate()
+is then larger than the buffer the envelope sits in. That page
+should say the payload may span buffers and is only contiguous up to
+the end of the first one.
+
+-- 
+Jens Axboe
+
+--------------VNx4WIXH5U3QqrQCzrIdOhjN
+Content-Type: text/plain; charset=UTF-8; name="new-test-for-next.txt"
+Content-Disposition: attachment; filename="new-test-for-next.txt"
+Content-Transfer-Encoding: base64
+
+V0FSTklORzogc3RkaW4vc3Rkb3V0L3N0ZGVyciBub3QgYWNjZXNzaWJsZSB2aWEgL3Byb2Mv
+c2VsZi9mZCwgZmFsbGluZyBiYWNrIHRvIGxpbWl0ZWQgcmVkaXJlY3Rpb24gKHN0ZGVyciBt
+YXkgYmUgbG9zdCkuCklmIGZ1bGwgcmVkaXJlY3Rpb24gaXMgbmVlZGVkLCBydW4gdm5nIHdp
+dGg6IApzY3JpcHQgLXEgLWMgJ3ZuZyAtLSA8Y29tbWFuZD4nCihvciB1c2UgdG11eC9zY3Jl
+ZW4pCjcuNC4wLXJjNisKcnVuIDEgcmM9NzcKcnVuIDIgcmM9NzcKcnVuIDMgcmM9NzcKcnVu
+IDQgcmM9NzcKcnVuIDUgcmM9NzcKCg==
+
+--------------VNx4WIXH5U3QqrQCzrIdOhjN--
