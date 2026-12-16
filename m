@@ -1,99 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379273;
-	b=dDBsAcxpJo9rwpMZ9FdZVuvyPDo85MgP9MAOnBCBjEWHoQOXAyJzTNxbffW8IB6WDBSP
-	 XZyBzM/dmgI0CJjs1SNUQ6E9ak95OJ+H5qglsjwmDax2hikMB3jO7qMOGUH/FWP3n0Syl
-	 ai46lSKZplot+cAwvN5Dpi0P4oUGukzh+/x7dPheFJdfhFlhktN/iluhTKhoCSPUn849F
-	 Nm1tBOMFF1ruRRJgeH+ek6rrB/VZaqqLgbaSxPlkBUd/nO3MN1DNykCn2GcdcDBS0qtwT
-	 ZCtfRkgFJrfep/XGJJwSsNgnyIoHXA5N2RuNf1unAy3PsQfrZj7vcEZSkkwnCBsX9Ww==
+	t=1797379276;
+	b=fwp3NaF6FqMPF5pS+VspnL6oeNvIeNA04bxVLfg9YjlSF1vcVIDtvAzz1+Guz5JQd13h
+	 5o9f4UgdaUV1XhJudb6OaM9YXVC7sexEcrmbmY149Dm0U/09XxtcfF0oCeReu48T22nl+
+	 gYrUDBRVAIAnsGcX5KUbV84AbyER/aCCXXk+pLa8WfNR3TB/lvldZnIoEcTzexNQCHrNd
+	 O2HuBaBJPdmYICxb6tnwDxkHwC4tui9aBn2n+IgzHPJvNvvXupPqzHMpBp50AMfqWINRQ
+	 E60RMlPf7AmsvKptJ3bUsu9MSw4Z4PWBA4mEdhjZla9yrXvyd2+BE/67nOGl6Pa+sCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379276;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=VJ0uJG7u+sCae3y9pahZDcvwtVxgYT1N9s1sEX1Cz1o=;
-	b=RZmLIOctt4+kfz1B1AAJUxE8xe6nZG1th/UNWw2Iv3QVJ6ezydWfFFexbV8QrF02wz2G
-	 i9rDsypy+gmZejwu5KKbMAT8EwUOg3P2TWDAM+s5aTn3rH4fZ6T74owBIyqqVFEmfrt1c
-	 3s16nQFbyCDqgZehOORDt+gLcjEKD0LaJ26XXMbp66ANJz5K/8scfiAr4cjOFE8DsUoH7
-	 gtdf5l5FY5OnlboSyTZEQiIsVGctpCHesA+dTP0HLYQV0Cur+hFoxM6eF5oG5F8RhkF9e
-	 Pepmcxj3WxoHWg2StBZlo35FUTtH5NxDVDxsXf5kLJAbbpUX2r+q7KUCsUlMR6udBgQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=KaL2RdO7DdHmfh+L2YwTakzkpN7Oo64Irs9rELZ5V3s=;
+	b=a1EpvhWQcZMWklbj/Zg5/AhwVZJnfsE3M25Ikdn35/xQtDZEVDRQU1Kp5fAQFNGIH2UU
+	 mIzKKJ7zEsLobmdQiTwJPVf7rZfs68lpmH2esoaP6R77x+AgVxmedVSRDIf7jT0zd8Vgk
+	 MCEav9uA7j0HRvBR9i5enuctJNPDNL+N6i6O9mPKFnK7xRkK6Y/8X0cBS59xVhTfIlxLe
+	 tvit2LQVdUnvf5mxCgTHu7uYRAIOkKHW3IJnVPraFPkb2ZLQLvKPVP7YyqCpmSFLWzE0E
+	 gWFK7FfvlHk/kPU4MiMqLzdhCu5S1f7tsoh0qQQAoI+HoSPkFYzrnIkw34I9tSqGVgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v2y4xO4L;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=dh6Ufxwz;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30A4606A321
-	for <io-uring@vger.kernel.org>; Wed, 16 Dec 2026 00:01:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C30A4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D65A606A321
+	for <io-uring@vger.kernel.org>; Wed, 16 Dec 2026 00:01:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D65A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v2y4xO4L
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387609bc451so1636612eec.1
-        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 16:01:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=dh6Ufxwz
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a4e434818so711146eec.0
+        for <io-uring@vger.kernel.org>; Tue, 15 Dec 2026 16:01:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797379272; x=1797984072; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=kernel.dk; s=google; t=1797379275; x=1797984075; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VJ0uJG7u+sCae3y9pahZDcvwtVxgYT1N9s1sEX1Cz1o=;
-        b=v2y4xO4LNcKD1w/0bmx6elYejg0WYMiao2ifC+FkeYRTFsSVOgTfctoQJ31djWEEsl
-         b72ohxysuv3Sa1B7bLTFx42SmGT4xkGsWurgrRd7H3cSThu/LCJdsSSFg/iaxV5PT05J
-         bVUbDojFjQml9EjzRHmQRYQl0FX2Svjhqus+Tobb5+KPfDsSmNuRclKz5DoEUeADDNzX
-         AFrqOaT4z+jhazliqd7JeUPBZcnnObRfQkQTr/Ne4JdHLhE0JS7xAp3D3bwbuIbE4E7/
-         nheemacDea5iIMG0NLPSp98gIXN9S/IribF0PPzSdBYd4AkJnBJIMAFaWFKtSS+bmUQD
-         QkYQ==
+        bh=KaL2RdO7DdHmfh+L2YwTakzkpN7Oo64Irs9rELZ5V3s=;
+        b=dh6UfxwzhH5csqPZcZnpXVimpHJzNAtXnJWHZnApj+fhBZ9ljBtmiGbISHN1QKDHxx
+         1JwcgmOkrqhsNCBV47Xg9KLSqKc+Stj1+efAHbGgGaVcLw6RDGACLAzUO6BonbS2IvMU
+         zny2GNsDO+kxxk1IknrfPicnUQhFYtBF0yAEDfJj+uMrgN2EZ4fbhmGyXUzIQkEU28X6
+         dVx2B6CgV+mpHp8+HUa2RcqzTYL0EnjOzo7t3rwsZBIII3guMCyFERCZ/a6yuqVLYOz8
+         2UwlTPMvDUo790QJTQ5L2SNQYI35IxMZG9Jyq6odqvzgZkeGvXGOuMXies0klcco72Mg
+         LGJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797379272; x=1797984072;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VJ0uJG7u+sCae3y9pahZDcvwtVxgYT1N9s1sEX1Cz1o=;
-        b=M6OFdKnVUfou5gGkq/Lnh0mhj4Nt7I6aIEczwSyRbz8JPn8LkhFEEg0jtbVsRpKRD5
-         aA2I9b6XdBdjKQSyNPmpGy1aXUmTW6qz38jPPnNu3hYXrCW2+fcqhcTYbThApMfS87e3
-         MUJ8acQnxOTs4PS8YgicoeKdU84FQbWBv6xsVnWm0W+IXjahCLUifVIZnRg/EByXLtWt
-         w1BIkJgcJ7ThAL9P753vfMn+XHp2v2B/rn4mMOr/zEANBDKQFxQaY6gm83moyArgAiet
-         SX85uu1WvIDf20ZKzruiZ020LKzA20uUsJ1gnrRWs6G0Fw9I8ZPXb/Mmd+7ucYPM++7M
-         4E7g==
-X-Forwarded-Encrypted: i=1; AL+hErELV1q60+chhCNxLuLT5OF/Vxq5vKe4cK/7kCCVrWPBNc9wUk9g59xn08eHIgkqWGPlOZtuWEi5bQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXROYgFJQWVeTo6Kh6mcKz/7Of27CnjEwHhDr2AOq1X51Qdc0g
-	wbVsrfokJNZvmf3XYGsKdRFEe1+wfw8x0INTik/VqUl3t66RIciQv9MDR0lA1nQa
-X-Gm-Gg: AZFdTZcaB+KYHgwBLURIQTSK4RAGccaUc9cjS0gXPz3Re+jCUG83Hr5/3xafgsl4z5Q
-	gulfg4vnwdwfcZyjoMzYoaFY+zkwdTx6t4frOmo8hP4y8NkO8R5eIIOGQPz8D+P3zJaj8ER0yOq
-	CPKLSV3U5MphsNiHm/uVHI90G+QWmaDd8kl2zLfwhVF8JA/ogtgjXvUr0gDFawETY3uWu0QmLP0
-	NV8SwtvBz6FSjHedVLI+F3EGmwO6Mkf7IQjFZa1rJyPM65ji66KiK9TfKutiNhFlLYX7VNc2GQ3
-	VePO3ilrPTtDcwzsvqWwYX9kh3EAWievs/BC3MAf3fJ1a0ZjRCwbD8/YwWtyDN9DUKtIHYDI1BV
-	u4G0xKy+DvQqOMz95SLBNlBzgoU7l5tYFljN0Zg/9H9OVZ8y5dpojEM/DtmeNhJSlY5pKHwpRpA
-	9IHnL2xjv7+CgG+xk6S5467tMH1NAW4DyFirTIO1gzowlOtGm/QWTOnX41GiI/xUUHzGV2dgGyD
-	QBmRBeSXuomDmomA76bphEtYp5W0NrvHvNrdvV+1IiYdh6Xcl1wIfT8Ic+DEsxnF+i4KaKgVOSY
-	/X/0SLDUZTAYPfCr4VICIlptfogAOaet2I7mUe/fot5vnQBC/TAcssRB+uTYs5hytNkeB4y+3A+
-	IrFf3ywdCYvE6WDwvOrMvMPy1zHZLHA3+aZmdK/o5N9JiHSA6K7rUa8JLcbix4unfZntuAMLR/C
-	4rAF8lekEUVsnZO7lkLCMWIDlg4/DuT/uj9+tJJpQZI2wvXg6ayDVkNbJjj85ldcCm8XYVRaXeO
-	cLQwA6q6pTg6iRZdsRqy9tIDbMaIVUmHO37OrGPMOF4TV24lYS+jBAgKIXeRWSuQc3ShXNqoNbI
-	p2VLO45Xj3GxHauO3K6cavjNy5alQg==
-X-Received: by 2002:a05:693c:2291:b0:389:f4b7:eb47 with SMTP id 5a478bee46e88-38a5792fa11mr255387eec.16.1797379271661;
-        Tue, 15 Dec 2026 16:01:11 -0800 (PST)
-Received: from localhost.localdomain (ip70-179-39-84.sd.sd.cox.net. [70.179.39.84])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a3cf81sm7540397eec.20.2026.12.15.16.01.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 16:01:10 -0800 (PST)
-From: Artem Andreenko <miolini@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Pavel Begunkov <asml.silence@gmail.com>,
-	io-uring@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	Artem Andreenko <miolini@gmail.com>
-Subject: Re: [RFC PATCH 0/2] io_uring: add CLOCK_TAI support for waits and timeouts
-Date: Tue, 15 Dec 2026 16:01:08 -0800
-Message-ID: <20261216000108.77473-1-miolini@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <abc43736-7d14-4f9f-8463-e388ff4a5aba@kernel.dk>
-References: <20261127212001.18516-4-miolini@gmail.com> <abc43736-7d14-4f9f-8463-e388ff4a5aba@kernel.dk>
+        d=1e100.net; s=20260707; t=1797379275; x=1797984075;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KaL2RdO7DdHmfh+L2YwTakzkpN7Oo64Irs9rELZ5V3s=;
+        b=rHmZo+MdalTj3z4q2tmhBglbYn1a6y79RYTlvyBFnddZYAuXkf9zMMWzWpiwfrJ8nr
+         74O5vHWkeWSan4g/OjZWE4KwEuvvLLAE4Puj4wQx5C4VIZViYoOXML81waLYzX01SFGe
+         qI0PmaMos5t+T0ZvPY5lqarsAVCplfgOxclzTPTuTAVewYvWRlyrKeuJeUrf3uA6nw31
+         K2e31Zj8FnaizOUX2AGde7Xvf/M1qNHJxnLEoNmAcJ3gHs94IC8Jt+amK9GBVneuzQ9v
+         sRBb3Wg6hqkXJOv0oOF7y/ZbmkzUoKVk/lvMdvArUFCgceaecLoOkUS1aRSOFfwfBiI4
+         asAg==
+X-Gm-Message-State: AB4q+uHel5R+Kp3VkgpjFh5QMnr2jTi53lIwYLOd7gbIycO6jMtcgrhk
+	OohCpSs+5yIhLYTb6XygQOuWHMy1vIAH1i1IiCVak3T0onZobs9O8oFqQ8sLJxkgIdc=
+X-Gm-Gg: AZFdTZdFJ44G9bilFPLi+o4oZiFtGdE0YJmkru4OJLopTa9kDw6dahqWMkttaRFOEk2
+	TKc0jOSfKeLyL3BYkmHQRE0VS96Vr5Vz9+jZ4LAYHCWct8qG5MYGydaXDSLtrmqTYpynx4JKLde
+	blE3NWtkmtZ57sWlB8P45u65seQT2b8W42ZTI9108gMmNWZf7jHmIGSp7vtoR2G3ir9EXuG8sHE
+	HGM0kSXSVDsviU4N3mKGnV4VTKRickClvAv1RhAR+7P+mAdJU2V8syucWqHoKJAfbdT9Ld0jUup
+	VjInM9PYLHJevhovth2C2gBIa3aVt9ltBbrs/u+7WsDFuJYYLVwKl5tg55nWUP8VtKHM37OhT0N
+	UldkV73xhXhd3z7Qw+XKgZO15QvMVxcWTaaVNDNZe9kkQRfbSvizVHY/UiHOkEa6ii/1u+3HdM3
+	fpUDM0/0ymgAzarJitczNwWLQ9vKCeYv2dwc287PZh3CUxq0xtOvEkSW4XSMxzN1YfXu6sY2Cl+
+	bOAv+z7wAQOE/LdWCTjSh/3xE8Vwubkq7zFvjcKvs9euAoT/P/k/8GC0eNkxtPQ1KqG6AwZVO9X
+	WktbqhZykD7jfbnzGAqdH/HpaUvw9ffR+ehIA38vH9pf4VvCYNwP1oql2BPORC2ybObZx71d0r0
+	hs8l1NJwJzMxn7hz4KTXGXhPOQGl3Qe4x75wz9bqcTPf+DP3a
+X-Received: by 2002:a05:7301:2926:b0:387:632e:ab64 with SMTP id 5a478bee46e88-38a57b33065mr325389eec.13.1797379274453;
+        Tue, 15 Dec 2026 16:01:14 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1343sm7587007eec.3.2026.12.15.16.01.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 16:01:13 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Pavel Begunkov <asml.silence@gmail.com>, 
+ Artem Andreenko <miolini@gmail.com>
+Cc: io-uring@vger.kernel.org
+In-Reply-To: <20261215234658.46299-2-miolini@gmail.com>
+References: <20261215234658.46299-2-miolini@gmail.com>
+Subject: Re: [RFC PATCH v2] io_uring/loop: add timeout support for BPF
+ event loops
+Message-Id: <179737927372.184562.16446953923492467686.b4-ty@b4>
+Date: Tue, 15 Dec 2026 17:01:13 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -103,19 +98,36 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-> Since 1/2 now has a clockid per wait, could a relative wait simply
-> use CLOCK_MONOTONIC when the ring clock is CLOCK_TAI, the way
-> hrtimers move relative CLOCK_REALTIME timers to CLOCK_MONOTONIC? An
-> absolute TAI wait combined with min_wait would still have its
-> min_wait part on the TAI base.
+On Tue, 15 Dec 2026 15:46:59 -0800, Artem Andreenko wrote:
+> Currently io_loop_wait() sleeps unconditionally until lp->cq_wait_idx is
+> reached, local work arrives, or a signal is pending. This makes it awkward
+> for BPF loop_step programs to implement adaptive min_wait, batching
+> deadlines, or periodic ticks without allocating and canceling
+> IORING_OP_TIMEOUT requests (which also pollute the CQ ring on expiry).
+> 
+> Extend struct iou_loop_params with:
+> - @flags: reserved wait control flags (must be 0; non-zero fails with
+>   -EINVAL).
+> - @timeout_ns: optional absolute wait deadline in nanoseconds on the
+>   ring's clock (host time, matching bpf_ktime_get_*(); 0 disables the
+>   timeout).
+> - @wait_res: read-only output status populated by the kernel (0 on event
+>   wakeup or no sleep, -ETIME when the wait expired due to @timeout_ns).
+> 
+> [...]
 
-Yes, falling back to CLOCK_MONOTONIC for relative waits when the ring
-clock is CLOCK_TAI avoids wall-clock step sensitivity while keeping
-IORING_ENTER_ABS_TIMER waits (and their min_wait) on CLOCK_TAI.
+Applied to for-7.5/io_uring, thanks!
 
-Sent v2 with that change in 2/2 and the Fixes: tag in 1/2.
+[1/1] io_uring/loop: add timeout support for BPF event loops
+      commit: c4d70ebc3d91fd8e0ab50bcb5cfdcfd06c50215c
 
-Thanks,
-Artem
+Best regards,
+-- 
+Jens Axboe
+
+
+
