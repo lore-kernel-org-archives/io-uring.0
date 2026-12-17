@@ -1,99 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797534733;
-	b=WNt8jdS6h6CLLIUZHp7gbPrqQpMedG5eayjExD0bywuHLSNYbKh7OHQnWpoFHrq2Q++l
-	 SgSwLIfya6yph2vBrOfm944aAFvcnw6nMwme//nzxmDpSCHaXCoOyB9VNEmiboqgpmyE7
-	 G0i4SQaKfF0Sxuj80mDeDfHnapc+tAd2Zn9LpVw9hM1Y/nxH/ScT5VI7Oi4T1V6rLAXbx
-	 TJ3zyGFc0W0zti6V3FXEBXpR0FZAdui63fvq9+lxo99DE0X9GP1U1+DqFmBjOoZOy05hk
-	 eXSYTqn7MCbrVSEeoHYF1kPRDWQcI2tofkyaHIriGor9KkGAu3EnJoKlRLPeEjLngrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534733;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797534845;
+	b=pwCAlR24SLoCnS3RA07pk+paAm4Prbt+T9b/5EcoXMgXYRMBPzXxcNETbfJHRh17SH6t
+	 ABfTjhbrrMfltI3Xv1SLvYUdEQKbNswPugH662m1gQklGpoGs64oTx7XHOd9lfhnj/Tss
+	 Y+bohdwl6n6cOMLhl8heWSsn+HR5ejnZOn2TbN8hjrdrc2IEYZ+WLJEuEiSdS4FrNzf3v
+	 1A16cWwf1Z4IFbsWslPHW8IV0azTluyZz8sQnVqXA4wteSxAb1VwOP33MiRlcF/fZeoC+
+	 xThi1rsu9sLoGlK4f/w/Bg6qzVx760FOcaL9rK3s/+kLSm/W5OzHSrqI7jonZB3ZLIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534845;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+7hrE1w4viAN4tyzJHQZKHx/iyZWYDnYjfLaACvIFck=;
-	b=iwGVOssEExt0LTuDiQwITElEX+rrl49meUIrtbi3McsIfzrngVJ87qsCtGhPNsoKxLry
-	 /UfiCdqxwOajN3FycwLDrQAhATYHfhtWLF6yq1araWmv9Uga8MBnpgsIy3i7MtyoFYD8c
-	 YKh20DnaJems3OHSWVKUcNyweA2H+vzU5Dh7Qb2H1rtHTmKTMbEjRHoYmr5V5N4KZ0ZAW
-	 S8be9unZfNboN3Q8gIf9/IRG0zpYcCDEdOKc/CUxSGLYSw13j4m0E2kF2dnZ17ZBJpTYC
-	 JUd08j8gsuTFKrkRIgJ0VYPS+sTcsFgQc1ePMqJzwvk2x6G9OKiHnxEXbWfwh5/l91g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mZenqBwC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oOlH8C3NCQAJhSs70sdFekniQledxzGFTH7Ot7j6u98=;
+	b=Ji+oTpn4smsnN4+4B4+DxVhsn2KdXtAnQvlgfCt2Ro0zuYilJKRuycRFDUvnHcyFdE7w
+	 3yEe5zUkb8eZFfqsMpV5CBPw9xMW5yJzm7Yw6Q81UpPIsJtJz1YOS1ToiIY2kYkHNdLbt
+	 r9Gb6Oeojm3rDQjtk6nxIRJKSPkJvk3GizQl4GfXcpuNtK7rbNXKQ9ZvOSvoGv8VQUfaj
+	 Gv1xLa+4XCQt4HoEFzUgdymHSysrF/J39fpJN0vfq8l4abpmmUT9+MzfcfL+sWszwoN9/
+	 BbqseubJ7VM4xrfMgFRvTEm//RYvcDhKkX7lSwra4MHxKxG7lF1FBqm6mGUJZuSo+FA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=wb7hpjii;
+	arc=none smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071E5606A31D
-	for <io-uring@vger.kernel.org>; Thu, 17 Dec 2026 19:12:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 071E5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C8E606A33D
+	for <io-uring@vger.kernel.org>; Thu, 17 Dec 2026 19:14:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C8E606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mZenqBwC
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c930481f2cso1625312a12.0
-        for <io-uring@vger.kernel.org>; Thu, 17 Dec 2026 11:12:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797534731; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JLddfyKX5AjZ8GmN+x09JJq8DjUM3fwUjRTD9d4H5P4RqLqKlW2gCLwGtv+/j1Awy6
-         UbbBAdq7nlbBE4EQZNPttcSkWzg+t/h63T0DqzBTRYRbf6NPMSTGANZGa0kNoLJQfNSB
-         /y4G9gF2fGPX+90GtKe/TY6laIKLlKyW2Jejkyyq4vE2COW/EDE7vZ59ZIKVX8NMAwqR
-         18uWU4DsrY8NqSRnBH+V1COsOhpV6N57HlZ8o7HG0+efC6nAfBzxo+WP8nGSe4yn9vOP
-         R534RcOIBnhH8MXgoxtcBmwfUzKNYZePFfKBp3yqCVO9mV5iV2cgNZYYkdnnR1Ii1P3l
-         9EPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=+7hrE1w4viAN4tyzJHQZKHx/iyZWYDnYjfLaACvIFck=;
-        fh=TpDUZgqRQehtXjW5UX2PCi9UqMMWgPR2d2I5xSefKWU=;
-        b=PK/V6IrqABx4PVWsK8E/vr4Y2vgH+W0YopTxV+z+x9KJLrVJ0o/XpbQ6e+oz9lJEol
-         xgzL86/HFI6+i71ISziTFvCXimQbchgLN12NxcXVHfVWp7T6/5UXbKIDz+R2lr+/zEpm
-         h7OQSmaIlwQd/sz+Y5gh5WsvFtZ2KvkavyTNpUiqjzY+b4x4P0zi5kJ+PoJTBi2fUKDF
-         xiLcdCiJfVDY1d7Tfv5adNAgccef5g8B2SWhMKwq4aljglLVFlaLSWcgp3F5YW9Wr0im
-         a/keKeLe0EtFNFRhhAPBourNN6cS0NhRJLjcqMJDTT+YgcLLX4B6cT5aOANDUO5SE+a0
-         hxHQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=wb7hpjii
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-702fd86d674so958994eaf.2
+        for <io-uring@vger.kernel.org>; Thu, 17 Dec 2026 11:14:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797534731; x=1798139531; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=kernel.dk; s=google; t=1797534843; x=1798139643; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+7hrE1w4viAN4tyzJHQZKHx/iyZWYDnYjfLaACvIFck=;
-        b=mZenqBwC745PtbD4fhTXSRoqXtA6Jqu1L1i0bJ6z7TfgZpz4+RZNPgajzh8YzDyRbL
-         fTuz2ChuBY2gOEaKkAwClH6Sd4CnPrWcgwjeC940aYoQKWDK9MGF1eAaSiiS2epiChxr
-         FIJ/PbMQzaGTH6kifnGBwu5RtULYPqHFvThQR7BA9tvV/mTn0HmntbIJjnpM9+vZ5fVL
-         KVVPHwRBeKSLo2oRH6Kw8G27ehROlYY2SOm4yZPaEirz71gO/NgrdAzjAFET0OCs4hGs
-         X2SvHNxptooDUqh6jAUnz4eHuy6TSc2EKXuXg59qIGxqfJJ5ELDTBwSdkEo4yFdSFM0y
-         BenA==
+        bh=oOlH8C3NCQAJhSs70sdFekniQledxzGFTH7Ot7j6u98=;
+        b=wb7hpjiiVDvkgfqZhP2gEvtGnLI+aUBaxqSE122Mp2vokVe4K7c44gBjBpJd2E8oBk
+         URnzIY8wLo+CutizLnW8RtUthA8Odz6qRcTO6gNlI+LHpzhzk8WN29w82MU8cY7Z3rWb
+         Qbyeq+FUVrQA0s5iniMZxL5bbv7q1IiwDT4lr/xmS67nbw8R4FAEUb+4OqAYlB1P8QGB
+         ZpE74gjfy9kgTaoetDmxQbl2p1t7N/lOiCMMh8CqSdfPNcybySwzMK992X2gBwvpbvev
+         gDTCBw+AVtzDzzfIC5O7lFo0ptOqHTCmJT1jQgVF/0s8OMe7ZD8hg/cNMjEfrlmOev9H
+         I9Vg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797534731; x=1798139531;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+7hrE1w4viAN4tyzJHQZKHx/iyZWYDnYjfLaACvIFck=;
-        b=RkDxrQl4CeQan/THNAXjz76s0Pj3vfEfPkP9TdOThC2c997JbcySmcT7PKxjtwPH77
-         ksCgRlC8Tuz/GC8+MhazXelWl+29mXanyc1HMT08yx+Kj+fdj5GcRsMG/HOzz70EPhTV
-         C9ZWIZh2uYKaQvFfx90m5Z4RU5faqBuZ4UqOo4Q7rGfk/vRV8aTGSUFON+RJEl3kSs8u
-         WJyj/ahTzB4emcxL6kdIkfvns+xc3GCTV0lM/RRd4jsPrmKYp2SCNYoL74wSq8WuOQIY
-         ygq9FI2ZlcxpzypBdrHPecXpeKzgOyOXhZ9ZQ2JuvoWIEp/YuLo2uy89sEMVrB7jSphc
-         Ax9g==
-X-Forwarded-Encrypted: i=1; AL+hErHSLjBhhFi8OFqbLKtreu1iatnrBOc7jYXQNFMhSXsa24QFovl/zjg5wXEk8fI218wqYsGZ0UKxKg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOCrLmGxaPDP5X5lVK40OOf9tLRb92U6NMdFojFqEPjOMQa2GD
-	eJ33pPkXkJxeO9Pm7urZn92xSxUkgKCBg2PDiUY+O1SC67bYJovS2LIUsxLv1LtOxNIkEsZuaiE
-	M2mCqGF4aDUFgbQnr00HodPODR/OT1Xo=
-X-Gm-Gg: AZFdTZcBT9X84O3OMXctMcSiK7ws+HVbvqYUE4a592nPgbaRVXvR3aTSSjBBVtQx8jv
-	KeV2t/rutbwYecBl9AAYWmjaOm+zQm9eQn1OV9faT/q11d20b7TjMA4uSEClQU5ptmNvgYaAJ9F
-	J0648UlqA33Q81iAF5fVl0vlfViXsVGYkyczmTB8KpMq4kGtVgBpFSc6XGGVUoLW4i9ndhj7RK6
-	BPCC2cORmjh8WEFzDgCvgA2NjvlPiuuUiTh69oLSNm7VYgtkOC849bKPx+ZySEr6zwVKES6PzVA
-	lc/Php55+fAnZOH885/31kYQz+0gwBZ0Bb9L/6LSouy/Y3KlGmMG45FSgsgP1Xwx9kj/r2fcVuC
-	6SVv4KO7O45GmEKInSn+HnXRT5tIKVDZWuetpRLOmKxxuaSjBGEv04zfB
-X-Received: by 2002:a05:6402:1d4d:b0:6bb:3374:42c1 with SMTP id
- 4fb4d7f45d1cf-6cb345d6987mr1850926a12.19.1797534731278; Thu, 17 Dec 2026
- 11:12:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797534843; x=1798139643;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oOlH8C3NCQAJhSs70sdFekniQledxzGFTH7Ot7j6u98=;
+        b=ECpTKRMiJXuvqXQyhrwpYqVlwbWA8ZY03hnSyktxAjJnaADWzDI4MMiTqf9/nptsMJ
+         lqdulc8PGNk4tg1nd8dkEP5HBOKqYSlseIWDcAqXOZHmiXK9Sh3wDy+f934MRfNCrAqj
+         hbSPitBfJkFqS2pDvBDxHxGWloqDgM2x6jwKxqCpWh7ebG5Y3r9YYBHgQjr/mtSrRHgx
+         b4+wffVdnybUuFi1Ksxce3bAc13j/LWMkTL4YNIZGTqRQDSTObIqyswboo5i2MKkKt1c
+         v19l5vIm4zUuVvuq1bOrW/s9UjVnw5DwrkUilpSy1ZfPAu8E6TTsRHrmTzYYegjwM4Wa
+         kE0A==
+X-Forwarded-Encrypted: i=1; AL+hErHnq2FiYgbaszUGOCapzawiBWac3qYopKEVZardIBvvBxU7k+SLUpuw9eH1l2oxAZwG3T71Ks+/ZQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEygHYWH1bWsJOfzxPyQe8dgvUQnds8ejWWRUcf8yAQnI55JDTh
+	Roa8Yp/cv6eNpUMvUNOA4FOvKIRVFxkyEOTy9ILWnL/Ne8nwB39nzfFRZWfW1DxBu3Y=
+X-Gm-Gg: AZFdTZdlUwtAMufpWgojWgUa+nCHXA4SyqV2wBvtRuYkwERUMe6+fF8yCKppU7Gld23
+	VCQTtokj+dP2wQLNX8pjkhfMI8Q/8DUsr+vgWq+QoX16LUT688cXyCNnjzfRBZIQ0yDxxAMAxMo
+	vnqm6j728TA8X6z+dkiWvbCnooNoAeux244zvVjWdaZFl8i4PXkimJKuc2HcbGboYBmbP2n8WAm
+	xBzOE+wIgos4OkyJA059+FTJKVrobY3lMA2kwExeJiQMCdhCRg/d2+0DE0brW9/dB1ARxsJff7Q
+	OOJpibC3yXzNoztXPKwrrzRDdyIaaCgE9ZLMZ9kyJ0r8jubcPQFcbv5vz1zkiuPLH7Z0f9uFkg4
+	ygAXI/RbypA4YyYF2Fz1Cz10I0ERN80i9rN24+yrP+RE5JP0M3rqNQojPLlRtEgqPTpTET52pRz
+	uSglthgvoHPAupf00yBdb2ZqzYBJwCMHyvTX/F82KHHerPR4Ya0NNe+QZgHra9ZHDHtMya3W1he
+	rtkSWuZPy5DvsssJpcywh/x+gqWytykpzWLpMI3dUjLDduYGV4iVFsab7SYuYcVkjRsyUWRyLRq
+	cnxl0xYUdLif+BHexmBvxqo4ns1KOKu5fdu7YbxDykUTX338WUnzoiEPb0k3J4UkY/uwbVEycQh
+	Fzszu5IQNg0nMxQnAU5qWAlb8wxacUoi4mk3drnZ2kRbqeLJS/8nvmZPdweg9dGQvNyi4
+X-Received: by 2002:a4a:d4c2:0:b0:71d:354a:601b with SMTP id 006d021491bc7-725cec0641bmr1825020eaf.2.1797534842801;
+        Thu, 17 Dec 2026 11:14:02 -0800 (PST)
+Received: from [192.168.0.102] ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e0fadsm9806188a34.22.2026.12.17.11.14.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:14:02 -0800 (PST)
+Message-ID: <883e11a2-6634-4d0e-ba7e-e6e21cecc235@kernel.dk>
+Date: Thu, 17 Dec 2026 12:14:00 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -103,95 +93,102 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216165236.49641-1-technoboy85@gmail.com> <gulnztskwjkmdrupnmgaci45iie2nrhfy56qhwb2cxcmwidddt@png77tel5r5a>
- <07da5c7d-c883-4fc5-aa93-1c40842b3b2c@kernel.dk>
-In-Reply-To: <07da5c7d-c883-4fc5-aa93-1c40842b3b2c@kernel.dk>
-From: Matteo Croce <technoboy85@gmail.com>
-Date: Thu, 17 Dec 2026 20:11:34 +0100
-X-Gm-Features: Aa3M54rs_b4Sc8DL4z86g4qJahXIYjxbKJr57TZBtnRfYW0C6FGyemWd16_HjWk
-Message-ID: <CAFnufp2KAY00pL0p8p=rj2tgQHxB6TATonKoOtpCjmMWkLAw7w@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v3] fs: shorten I/O that would extend past the maximum
  file offset
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Ding Feng <dingf3ng@gmail.com>, Paul Eggert <eggert@cs.ucla.edu>, 
-	Benjamin LaHaise <bcrl@kvack.org>, linux-aio@kvack.org, io-uring@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>, Mateusz Guzik <mjguzik@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+To: Matteo Croce <technoboy85@gmail.com>
+Cc: Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org,
+ Christian Brauner <brauner@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Ding Feng <dingf3ng@gmail.com>,
+ Paul Eggert <eggert@cs.ucla.edu>, Benjamin LaHaise <bcrl@kvack.org>,
+ linux-aio@kvack.org, io-uring@vger.kernel.org,
+ LKML <linux-kernel@vger.kernel.org>, Mateusz Guzik <mjguzik@gmail.com>
+References: <20261216165236.49641-1-technoboy85@gmail.com>
+ <gulnztskwjkmdrupnmgaci45iie2nrhfy56qhwb2cxcmwidddt@png77tel5r5a>
+ <07da5c7d-c883-4fc5-aa93-1c40842b3b2c@kernel.dk>
+ <CAFnufp2KAY00pL0p8p=rj2tgQHxB6TATonKoOtpCjmMWkLAw7w@mail.gmail.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <CAFnufp2KAY00pL0p8p=rj2tgQHxB6TATonKoOtpCjmMWkLAw7w@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Il giorno gio 17 dic 2026 alle ore 17:55 Jens Axboe <axboe@kernel.dk>
-ha scritto:
->
-> On 12/17/26 9:49 AM, Jan Kara wrote:
-> > On Wed 16-12-26 17:52:36, Matteo Croce wrote:
-> >> rw_verify_area() fails with -EINVAL any read or write where
-> >> pos + count would exceed LLONG_MAX, even when pos itself is valid.
-> >> Such a request should not fail: a read should return the bytes that
-> >> are there up to the maximum offset, or 0 at end of file, and a write
-> >> should write what fits and return a short count.
-> >>
-> >> This breaks ordinary programs that read a file up to an end at or near
-> >> LLONG_MAX, even with ordinary buffer sizes. For example, dd fails on
-> >> the last block, where it should get a short read, and cat fails where
-> >> it should get end of file:
-> >>
-> >>   $ truncate -s $((2**63 - 1)) hugefile
-> >>   $ dd if=hugefile of=/dev/null bs=1M skip=$((2**43 - 2))
-> >>   dd: error reading 'hugefile': Invalid argument
-> >>   1+0 records in
-> >>   1+0 records out
-> >>   1048576 bytes (1,0 MB, 1,0 MiB) copied, 0,103536 s, 10,1 MB/s
-> >>
-> >>   $ (dd bs=1 skip=$((2**63 - 1)) count=0 status=none; cat) < hugefile
-> >>   cat: -: Invalid argument
-> >
-> > Err, guys, is there a *real* usecase for this? It's hard to imagine some
-> > application just for fun accesses a file close to 2^64 boundary, has larger
-> > length and expects things to work... I understand that theoretically things
-> > should be working like what you write but IMHO it complicates the code for
-> > no practical benefit and only opens avenue for bugs where the shortening
-> > will surprise some other code in the kernel.
->
-> Agree, I feel the same way. If we could fold it in with existing checks
-> it'd be a lot better too, if it needs to happen. Also not convinced
-> that's the case.
->
-> --
-> Jens Axboe
+On 12/17/26 12:11 PM, Matteo Croce wrote:
+> Il giorno gio 17 dic 2026 alle ore 17:55 Jens Axboe <axboe@kernel.dk>
+> ha scritto:
+>>
+>> On 12/17/26 9:49 AM, Jan Kara wrote:
+>>> On Wed 16-12-26 17:52:36, Matteo Croce wrote:
+>>>> rw_verify_area() fails with -EINVAL any read or write where
+>>>> pos + count would exceed LLONG_MAX, even when pos itself is valid.
+>>>> Such a request should not fail: a read should return the bytes that
+>>>> are there up to the maximum offset, or 0 at end of file, and a write
+>>>> should write what fits and return a short count.
+>>>>
+>>>> This breaks ordinary programs that read a file up to an end at or near
+>>>> LLONG_MAX, even with ordinary buffer sizes. For example, dd fails on
+>>>> the last block, where it should get a short read, and cat fails where
+>>>> it should get end of file:
+>>>>
+>>>>   $ truncate -s $((2**63 - 1)) hugefile
+>>>>   $ dd if=hugefile of=/dev/null bs=1M skip=$((2**43 - 2))
+>>>>   dd: error reading 'hugefile': Invalid argument
+>>>>   1+0 records in
+>>>>   1+0 records out
+>>>>   1048576 bytes (1,0 MB, 1,0 MiB) copied, 0,103536 s, 10,1 MB/s
+>>>>
+>>>>   $ (dd bs=1 skip=$((2**63 - 1)) count=0 status=none; cat) < hugefile
+>>>>   cat: -: Invalid argument
+>>>
+>>> Err, guys, is there a *real* usecase for this? It's hard to imagine some
+>>> application just for fun accesses a file close to 2^64 boundary, has larger
+>>> length and expects things to work... I understand that theoretically things
+>>> should be working like what you write but IMHO it complicates the code for
+>>> no practical benefit and only opens avenue for bugs where the shortening
+>>> will surprise some other code in the kernel.
+>>
+>> Agree, I feel the same way. If we could fold it in with existing checks
+>> it'd be a lot better too, if it needs to happen. Also not convinced
+>> that's the case.
+>>
+>> --
+>> Jens Axboe
+> 
+> Hi Jan, Jens,
+> 
+> Fair question. The 2^63 file is only the simplest reproducer, the real
+> problem is with large counts, and it shows up with ordinary file sizes.
+> 
+> I hit this while experimenting with splice() in cat [1]. Like the
+> existing copy_file_range() code in cat, it passes a count of SSIZE_MAX
+> rounded down to 1 GiB (0x7FFFFFFFC0000000) and loops until splice()
+> returns 0. With off_in == NULL, splice() fails with EINVAL as soon as
+> the file position reaches 1 GiB, because pos + count then exceeds
+> LLONG_MAX:
+> 
+>   lseek(fd, 1 << 30, SEEK_SET);
+>   splice(fd, NULL, pipefd[1], NULL, 0x7FFFFFFFC0000000, 0) = -1 EINVAL
+> 
+> So piping any file bigger than 1 GiB fails, no huge file needed.
+> 
+> copy_file_range() with the very same count works, because
+> generic_copy_file_checks() already shortens the range. And short
+> counts are nothing new for callers: the VFS already shortens every
+> read and write to MAX_RW_COUNT.
+> 
+> That said, I agree v3 touches too much. For v4 I'd keep only the paths
+> where userspace actually hits this, read/readv, splice and sendfile,
+> and leave aio, io_uring, the write side and FOP_UNSIGNED_OFFSET out.
 
-Hi Jan, Jens,
+Not sure what that means, why is userspace only hitting it on those
+paths?
 
-Fair question. The 2^63 file is only the simplest reproducer, the real
-problem is with large counts, and it shows up with ordinary file sizes.
+> Jens, I can also try to fold the clamp into rw_verify_area() itself
+> so the callers don't grow extra checks. Would that be acceptable?
+> 
+> [1] https://github.com/teknoraver/coreutils/commit/2f424e60d29df6ba0e654bf0354e238ee5ec90d6
 
-I hit this while experimenting with splice() in cat [1]. Like the
-existing copy_file_range() code in cat, it passes a count of SSIZE_MAX
-rounded down to 1 GiB (0x7FFFFFFFC0000000) and loops until splice()
-returns 0. With off_in == NULL, splice() fails with EINVAL as soon as
-the file position reaches 1 GiB, because pos + count then exceeds
-LLONG_MAX:
-
-  lseek(fd, 1 << 30, SEEK_SET);
-  splice(fd, NULL, pipefd[1], NULL, 0x7FFFFFFFC0000000, 0) = -1 EINVAL
-
-So piping any file bigger than 1 GiB fails, no huge file needed.
-
-copy_file_range() with the very same count works, because
-generic_copy_file_checks() already shortens the range. And short
-counts are nothing new for callers: the VFS already shortens every
-read and write to MAX_RW_COUNT.
-
-That said, I agree v3 touches too much. For v4 I'd keep only the paths
-where userspace actually hits this, read/readv, splice and sendfile,
-and leave aio, io_uring, the write side and FOP_UNSIGNED_OFFSET out.
-Jens, I can also try to fold the clamp into rw_verify_area() itself
-so the callers don't grow extra checks. Would that be acceptable?
-
-[1] https://github.com/teknoraver/coreutils/commit/2f424e60d29df6ba0e654bf0354e238ee5ec90d6
-
-Thanks,
-Matteo
+Yep I think that'd be much better honestly.
 
 -- 
-per aspera ad upstream
+Jens Axboe
