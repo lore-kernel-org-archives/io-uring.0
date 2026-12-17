@@ -1,88 +1,93 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510585;
-	b=xgdv/UKVNDhiFXkM/bhXAy3gmY9WOh5igk6uudeJRPhmNoFrEE1tpouj57efkCImXrKP
-	 kvwpTTGaAzi/3ZJ5h1q8WNqNR4uAlO+aLZtdL3RLRE/7s+zTBWEIuJkcyppdUs9aaQwnj
-	 zVRMi1lJpeu8/a5OhJrmP9/QFEyAWD5YLBewfvgdbqtzBJ+TF9dxAF0Z1lNfUa2ILTer4
-	 xDAavQRRVmygZV6hIUXn4X6cl9H/pUzHeNVQEPCVK+is820K1dm4icmqJ/uDcRBSu/lZ5
-	 yuAQr0TtwlgskbFUU/YawhoXBGz62ylcBFMtRxCibRbsNmFwe2F1m1Su7yf2clm1PyA==
+	t=1797510626;
+	b=lNES0NJ5Y+d3i8pBQYgoQfcF2BJw03XN/szhWoTa0wnUCWYjvrLFT4yL1hkBcYBqLBqY
+	 F4mP8lZHsA9Q0bdY7ThT1NQ7oLd9cCEMA0P43yRJ41CZSCT5XdI30ocLR9BJA4gkEDP++
+	 d0slmcUknmFDdK0Y2+LlxCLuXiwcBrYN02U36xn3p1lj0GM9hyRoxYLXpX1xLPV8LHO4E
+	 k5r9o8R6VbET+fzTIfZ1klR9nFsbxL/bXWZuezvyGQGR6jF3rQKtaA5kAUui92S6IaMRI
+	 psNTeMC5gahm0HO2nwC+k9d3Fp0f96wKDFEh3WQWO08evXJrKe4QK2ex5B/aVi2sKRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510626;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=3Se48WZNn1WdXCon4V8i0UTxuhpA1P6OsBuJpVT5L2w=;
-	b=Qq00t+to/v5H9awvezNdI4DfcZRMpNDZskqfRjqs9i4Dyzte5ImrG1L4Bm57qOsCbQPE
-	 fmdVSi14kNlLAzeBwbJVQWVXCB1jRC6oUbbG96gLefAm6piwhE+8UthAl4juoEAHjcZKF
-	 p2dJxEfqquozaJZqVvi0I9VAan8z56yO68MS55WP8Wc/R1tsopopAwX1IcftcuEvxlPnU
-	 eivTTVmsdjh8V2rMBQbxNhCUpozDofNRFkncZP73Cmnt3EK36/zPs26fqCP+hl4Kpcc3y
-	 W6xENb+89rNX1Rxu9u6/mKGdRYSvL1Ag/QE1w55cgVVdhZCHH2AIW4PRND2chiKdbtA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=1ksKhmhov4sBFAaDYQiNrIAvJw9VTUJ1jZ+7a03GwjI=;
+	b=pP71x5g8HT8vq1ezeZfycghhWbAtVf48XmB9Qg9Fl3Q6ifUPE4P4iIqT4SZn0bhZ38xB
+	 X40Esgx7uq9v8pBb6fEhXx/27cx0Y0zIaFP8WhplelaeDJJInDYK0sdzINEJexXm5lD5c
+	 lJHSI1pA4nWihU97ibnIpNpcsExLV8eXssNIENdYoVLDRDjGINMui5xUYFey6wjtOJFGv
+	 ejJqOVk4s0wwwd6fN4dhyO2hJz35xwLek3TNamBvLIGmYGrfDdMEhUdTrqU6LBdsmKJtb
+	 uHJ128HQQYVNO2ehwWvCHCxAQAT9oNmN0zmVoUJp32d1X+p1QLvZY34DrlYdwds4qrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=cPz7M8ON;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=RKOATlxm;
 	arc=none smtp.remote-ip=74.125.82.174
 Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B34F606A689
-	for <io-uring@vger.kernel.org>; Thu, 17 Dec 2026 12:29:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B34F606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6694E606A31D
+	for <io-uring@vger.kernel.org>; Thu, 17 Dec 2026 12:30:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6694E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=cPz7M8ON
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a3a7cb097so1076029eec.0
-        for <io-uring@vger.kernel.org>; Thu, 17 Dec 2026 04:29:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=RKOATlxm
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3282db206d3so1759539eec.0
+        for <io-uring@vger.kernel.org>; Thu, 17 Dec 2026 04:30:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797510583; x=1798115383; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3Se48WZNn1WdXCon4V8i0UTxuhpA1P6OsBuJpVT5L2w=;
-        b=cPz7M8ONcqQmtDX8yNDMH1N+N/owX1Jh1gvzt6TxmH4XkMyHLzy+xfMgjQ1qx/WdYe
-         ZqlwHG7sykPPmUocfB2EwKAC7B/No/WVj8NsWsNeQuItsp0hwosi5kcHEBjWNHHigFpl
-         PUuBA/UDXBkPBTmJiQ4aFvZ3rHYgFSsoRtTffhcUh7P/czzcxsb2JZxQk+pTeVB2ADJv
-         tCPXT/ESWp/kkP6hqdNmjVa5tJkEgZ4UEflJ/JsW4gVUDcZWBrnFzLOPY3AkqFr3q8WV
-         rPvfXI6KuFWtXNu5SDWWp1FSTVfWiFkMqCvujjDKQIjHWfnZCmah29unZiCdrf3EKtiA
-         gmyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797510583; x=1798115383;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=kernel.dk; s=google; t=1797510625; x=1798115425; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3Se48WZNn1WdXCon4V8i0UTxuhpA1P6OsBuJpVT5L2w=;
-        b=mW/KoNe2XqaNE1Pgu6B5bCs0hZGEQ+Bb6YxEFECuPjkmauWHbbosWZak0HBIkbJV5b
-         AXhQhJNiowZFYnHu+p5Vap+nwi7cEJlsaX8ZcsFOmIX8PY6qyID22acCZtHClI2jcAbK
-         D1yS12VD2IxFPra6HE26OmQoSVtgproo9ZV2OhskmYsDP9YJAaPNdm3wJs8AF/d20wmh
-         iec4e1ea+1E4/CT38bbEFnB7J7gjQQsPO/RnnkxSz4iYpeDLvnA8t7SufgXxIkG9i4+K
-         b29GB5yXrCui2CMz7Ychu6IzNac4zs0UYUWbx45Eo4ABciE5V6wWU1Fu5ofeR3ER42Mz
-         BrTQ==
-X-Gm-Message-State: AB4q+uER8MvYhPnyMlSTQB+ssAPTdfIMk1f5xnSq0eHIxh/TeeDrPE2N
-	z3KkEhPXaSOqcNT1UucVhd7iAtxi6cb0DLGspb/g3mGHMTmRRh11QGyhDnIlP1aYFzU=
-X-Gm-Gg: AZFdTZcM3T+RY+6yAvbxSYMzPe5ApVjTglGrxRx+m9Q25CGzuycRIVEjco/77Pjnn2t
-	LMd6mymatEtY3iBtQ5F442pJRA563ne+IiHdg+KAjgARzQrWtiyMLm0uBEn4hv+a+GSpPxmEkHy
-	e2hI/Mhuz4FmyfgzNF8xd3BtS+Y89EthJ55qfhdXDW/txhO7dVIs1FF+H5XUgwYWKiTUArhg8il
-	ypDQ/XlZXWJKCEPxkmnhw5SIJdrQhZ/JHH8GxJjx8L6TMUWrrM2eKXI85udRwN4/dQtd2frBs7y
-	QNhxSLRlpzyPi1BRb1gzb1C/gx8av+c/szz+zy37KhZJmgXa8V4lCRSWIMLvvQdLkM9RxJr6Yv9
-	QRlv3cB9VP6DVtGjknSc+nRrmVRXpx5we4Ff+vuY16YWFPYxWaaV6qggeJzoNQEgR/SNq8s/7nm
-	HpTZ0T79Wkl7E6iaP9Zmx+X2p3gQ0Cxxq71OPsWKd5TYnLI9HPZWB25mwlELzfwyP5R8MrWJi90
-	CcrV/4fJdjHklejgcE/RAhCOVtA7juv59SAYq93TfrSiM5+QXHwB9YSedipe1HK5B+OMvbdXsOa
-	yqmz3bgXQFVnP5VPFh3mzysAXfbDUT/IcphEWM38xb5+bdZfDQaIemf+WejopYz2EhgnD6TRnJu
-	4IFksajzfVPjIal5sFhQJdFa6Upnxw9bRTUKscSI6X2Pdn8KfMk68g2kidjHHPDQWq/PZfSBTLi
-	BsLrBcpmTtSvALLTM=
-X-Received: by 2002:a05:7300:2148:b0:389:c077:ce9 with SMTP id 5a478bee46e88-38a725f654emr2112260eec.10.1797510583352;
-        Thu, 17 Dec 2026 04:29:43 -0800 (PST)
+        bh=1ksKhmhov4sBFAaDYQiNrIAvJw9VTUJ1jZ+7a03GwjI=;
+        b=RKOATlxmvMmXYgzyiw5vSksq3gsPBq4XUMZW6jD2oqsL5hgUBIMfR+XxA3mpEjYFlS
+         gOFMmuyRyFNKp6ofMDl5LtEcrdUUAmRI9dnmQit0/InW83rdp+j4EP2jRc/8GO3ywG5O
+         djpEyoqmBD9LdP6uUPKdIeverzT3qFW1vWPUQZkZcMsxBDXNkzZ6wiwtrEfYsFWUQFny
+         TQUzKOmVFS3NEqiMfugEjB5y3tcYFtbEpNIGsxA0ViybiupVIJwPic1YCNkP8KqhVYcA
+         IQqmWr2QMC04yhkU8t3X5eh6zRmMMrsyrDL1Yd5ibKpLKvEmCCbpw4w+l38swpb9t4Go
+         aX+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797510625; x=1798115425;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1ksKhmhov4sBFAaDYQiNrIAvJw9VTUJ1jZ+7a03GwjI=;
+        b=0FewdfY8extWuMm90FDuRef3RhAoP8tMBVv2EhmUnuqcUvVlz4du/u3QRmgqf2Ab0K
+         PlQhRHmvAw3wv/my1slr9c/mpGxU1sfzbNOYZ36rAKs47s74ACOhSfyYxKZzP96sCo+C
+         jXpSYmoceu9nJiLOjSXv09IqWQD3Yf1AxE55GydSwpIVln9JQt129Xr/EEsgm98HoHPL
+         XQOQ23g/TOvfyzNzvCoOYcQBZC8+Y2xHy5S22ZvbxXkLO2vDwb/CzjR/wit1s0fp3mcL
+         cqGu1rB4kKEvpHXyHYPK/oQSaLlxoQZxXAryteJA1mmmK70bCmHqFBV7IGkLOYvLqPhB
+         XNFQ==
+X-Gm-Message-State: AB4q+uEsSwBeB35gKVyNaASVeII9YpQQjboqcupsZdfPSUz4p9wrku1J
+	QiIyua68413PkJWxrd6Ib85NYcZRfVkV8ym9jhcWsHHzNKjopC+bTQ+bvS8LNPHbLRs=
+X-Gm-Gg: AZFdTZdx/VHwqFCvLwkHjwNN62Hv3eJgn6wMM6xfYZb46Kyy1idiiiU19CrMopd4y4c
+	JPRFKOCsQ6sUQiueoIQrHod9lPheNi50xIfc0aYcCaUaAmIBHYhwARX+VwcOL/lzpl+vixYSvo+
+	oH2jPvOPYQwDYnC3Qc5+f7nlA3NLet8P466HB2w9AUdS8yduCkp/mSATVg3U5IaTmmmLWcYNQZF
+	bfIcdlxeekOVohqcbmo8t5fuw5bkGoIs2xXWDoncjfmLSBlK+YfXb/adsKL1VC6vjP0GWFrZBHa
+	BfrH0hZuy7xvlzVOTjm5fpu494RvPZ9JQuHilkgsn7vvohAiiAknHe1RQNcz4SQqbW6pJIsyG07
+	nb8Q2wmgW/j4nBwe6QaFBrqYpjDfXI+4FOwL7JmQybokC5CQlkIweLQPBX8TDigjaE5eIIHD4zT
+	JeDTsCmEdeFrVSuLYineulkGABlOaBiWgVG2uzBRDQfZIqF1iC167VyCWIKF3j/q/RSWuXW9fhT
+	B46lzgchvfLtse1f8O8wX6QIy8kt0pIFhgLZCwNcYEHO/YtCpNVTufokuuDxXF60E54+SfOVJYj
+	/INqPI/lhh8/kLUaFCqC+dJdSu6rIzG30YkdM9KTOi++8o2krrJHo2RXqJzEBMmVZx3lNB71jwt
+	SjZ3rXlAhZXKZ9mCm2P/8JrtQaH6xYrKfBKbSUfxp/wos6S5YVH7jccJ6armX/3XiY+mw39c=
+X-Received: by 2002:a05:7300:6c2b:b0:386:cf0c:8482 with SMTP id 5a478bee46e88-38a72622cc8mr2219037eec.24.1797510625165;
+        Thu, 17 Dec 2026 04:30:25 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm22123184eec.9.2026.12.17.04.29.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 04:29:42 -0800 (PST)
-Message-ID: <a9daa7cc-51fe-42fb-9219-5d54f159ab93@kernel.dk>
-Date: Thu, 17 Dec 2026 05:29:41 -0700
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a9308esm18966137eec.28.2026.12.17.04.30.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:30:24 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Pavel Begunkov <asml.silence@gmail.com>, 
+ Wahyu Febri Tamtomo <wahyuzeros@gmail.com>
+Cc: io-uring@vger.kernel.org
+In-Reply-To: <20261216113857.15841.0bfe6f01@gmail.com>
+References: <20261216113857.15841.0bfe6f01@gmail.com>
+Subject: Re: [PATCH] io_uring: pack struct io_kiocb to 248 bytes
+Message-Id: <179751062451.55154.6852585505420503775.b4-ty@b4>
+Date: Thu, 17 Dec 2026 05:30:24 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -92,19 +97,11 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] io_uring: pack struct io_kiocb to 248 bytes
-To: Wahyu Febri Tamtomo <wahyuzeros@gmail.com>,
- Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org
-References: <20261216113857.15841.0bfe6f01@gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261216113857.15841.0bfe6f01@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On 12/16/26 4:38 AM, Wahyu Febri Tamtomo wrote:
+On Wed, 16 Dec 2026 19:38:57 +0800, Wahyu Febri Tamtomo wrote:
 > Removing nr_tw in commit d46ab2c98aba ("io_uring: switch local
 > task_work to a mpscq") left a 4-byte hole after buf_index in
 > cacheline 1 of struct io_kiocb. Along with the 3-byte hole after
@@ -118,17 +115,16 @@ On 12/16/26 4:38 AM, Wahyu Febri Tamtomo wrote:
 > "linked requests" comment back directly above link, and shrinks
 > struct io_kiocb from 256 to 248 bytes (1 hole, 3 bytes):
 > 
->   Before: size 256, cachelines 4, sum members 245, holes 3 (11 bytes)
->   After:  size 248, cachelines 4, sum members 245, holes 1 (3 bytes)
-> 
-> req_cachep uses SLAB_HWCACHE_ALIGN, so the SLUB object size on
-> 64-byte cacheline architectures stays 256 bytes; this gives 8 bytes
-> of headroom before another field bumps it to 320 bytes (5 cachelines).
+> [...]
 
-I like this patch, but not necessarily for the space savings. io_kiocb
-is organized to be efficient in terms of cacheline usage and dirtying
-from different users, but commit f4a1254f2a07 ended up messing that up a
-bit.
+Applied to for-7.5/io_uring, thanks!
 
+[1/1] io_uring: pack struct io_kiocb to 248 bytes
+      commit: 8cd0a2c8e0dc92a2342eeaabf00d5281293ebc27
+
+Best regards,
 -- 
 Jens Axboe
+
+
+
