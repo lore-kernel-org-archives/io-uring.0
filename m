@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529463;
-	b=r9RprhO4HxL//uHiBRwjmgSaj41WWhzJahM7O5JqHPPnY/BMaUOzQy2yx5NUALSsUF5i
-	 3geml2YJuxqzm3Q4/55Do4FZn+aJVcIbRpFuoM7HLmkusDb9OutNUy8VeoF7SgplfR9h2
-	 eJJavmMG3mQ0u7Okrm19sSzC6H/6ojXcwm7AhzUKn/u71iRxF17wPyBMxdS2k5lW+hbgP
-	 i8gdMWpVyVjJFk5Rqt8CRQ8hDGj+p+jx7AzXq9ts/TXHQUaPkkzq8rkKoJifQVP4fTRdc
-	 BiDADP6v630jfIBQCIn6DRtZnOEHzi+bNRJF8/VRLFKaXo5EYmYXJsGPw5sGb0GvURA==
+	t=1797529823;
+	b=hsePte06eGM2+ZMd5FqGYCCmkWfD4XQ6p4VofSoxNuKaNL5DW4ci9VOzLkMyXjrcmDGp
+	 FA6YoHW09w01khm+Do4WaafzeELnY9321E6iZT3oUtnnbQzqaFiFshhcyE8J9koTAkrZM
+	 JFtspg7L9GdAXdJTx9/r42LoTFUKGFdpd6rITdodCO3H4h2hMVoftpf0nh5F1xY2zq/Ka
+	 laj1CkVoktokp+cLyogAKZ+vz8n3aIeg/ihia3I5klwO1xwp+4hRrbDfkC68nvYbdsObc
+	 x7FsCaZv7W95kUiD644qyU2VqJhhsDhUptOVgbu6gvPZsU7kf4EdWUbh19F/TKCFWTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529823;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Content-Language:To:From:Subject:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qICWNKi3bjEvU/gsEGsQYfwDfANsJht56jAKGsuyJtE=;
-	b=qIVdAloIS2M3ZnVVd0xpLzcRbzQW6LojaozbGGgJKVHCkiqEnkA+sLPVY/Ti4iCyEwrV
-	 2m6o6kEGL/F5wEMggumDUYlzJjCXBKWb5VnupJnk7RSbXSiovLFiSuoZXQBP6gzYLkHp+
-	 nTyLcGwmLhWIGO7d/Xc4fq7Fnvg97EGA9+uIjnXkwALKPX93yVhRfiKie0pRRYtCz4f0S
-	 zq2KaU8JrAWIYIsT7KLhCYcuDQZ2Zbu6vtYMjC929mByHE7s7K7mTjgsMrQ6pvuwbQpdQ
-	 T6OQGlLhSfe2/10+NF4FwvAAgWCN3hvRuCjbQN6el0FSojAaUyBrkLuumDrIdq7oXpg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=RrtLuZ6BDHVzQktfjatattjqPjngt+5bnyuCCfGGTXc=;
+	b=EPprHoLSVL7wfNvmrMlQ0gEBGdIBGGzPcD1/9wZd8bU7eBt8ngLWukXLKFntsmBlplOU
+	 HWF6nyuyCYNpnhmRRWmcojge28P5kUGclZ2uq69T14N6vT3FPlklYPLeZOiZmmo4hdz/j
+	 SYjtKWNJUdpariHM4yKxu2nbZ7Cum2VB65OjoOMDintrkbM4hE1DojcxroBh7RowiQWKy
+	 FB/62QNmp/qa13mwAq6Uafg+YIRTgXVMEOJMheoWG5X9c6iBx+27d/51cA1kZEwqbrXZ0
+	 4KDy1zplQzZt0ZT+LeYIzFYG+9RoK4AplICQ6jiMPLGRAJ63RBwbwLdKKVi7MybXZYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=RhBDbjBH;
-	arc=none smtp.remote-ip=209.85.167.169
-Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E4LPDWuI;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7BB606A31D
-	for <io-uring@vger.kernel.org>; Thu, 17 Dec 2026 17:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C7BB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2AF1606A32E
+	for <io-uring@vger.kernel.org>; Thu, 17 Dec 2026 17:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2AF1606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=RhBDbjBH
-Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-57297329b3eso539275b6e.0
-        for <io-uring@vger.kernel.org>; Thu, 17 Dec 2026 09:44:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E4LPDWuI
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso10089265e9.0
+        for <io-uring@vger.kernel.org>; Thu, 17 Dec 2026 09:50:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797529461; x=1798134261; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:subject:from:to
-         :content-language:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qICWNKi3bjEvU/gsEGsQYfwDfANsJht56jAKGsuyJtE=;
-        b=RhBDbjBHjxFiPrDPdLo82HkYOL8MziKr0dd0/uxQpuDo3JOURIsXdk1fEP4ph4Dsec
-         YrSAF5jT9s4PL+F/rvML+iTOQ6ScDX7LqWp4tn5kznXi+k8j24M4eEeMelAJBdJZlxIY
-         HRozUSArushuZb8WuIppyHkosGx+uEmdUWDgGNyDz4UMUPcVcH4W9ZiWgw0c/XKGxxPg
-         KHtdFwjUdG0xL1H84/h6q7/I+StSaQ8WwPx6nNyM2f3Is1aSbgLBjyONVQGiNReUjoHy
-         C2H4yZJUdMTfB2EojbT/dQcXsBN3JbaoAf3wcoq8BB89R9T5gRmScOR/JvdxX5M6RF+Q
-         n8tA==
+        d=gmail.com; s=20260707; t=1797529821; x=1798134621; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RrtLuZ6BDHVzQktfjatattjqPjngt+5bnyuCCfGGTXc=;
+        b=E4LPDWuIiCJ04udW/pCLDp+t2cr4PNd/BFSy+PZ5yo1E8kTJKx9yOLpLw8xA+ISWjr
+         PUmXK4+Earwj4O+RP4UXtz4U8sBcP1RCOc/W0Sw3bp6d83ikAE6Ue5uGapR+2clxv73m
+         jZpFwH2VaXbKS+ZbpC2ryuzx9vQdEjmNzx2yfMVea0aNx7sHsuVe17HoA0iNiOLdkRNo
+         FcqJ/9iBnbyvF/gczoNhFl8ZfYiCwuDNpizx6EZUkEiek68xxq24tVQfb+9ZPjDqOMUr
+         h5fVs4qNt7jSIbfDwkTfJh2ypm6go9AH+zSUPH0z+L/h7Vh4L3mD0v8Mvz56RtgU2NMa
+         bh6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797529461; x=1798134261;
-        h=content-transfer-encoding:content-type:cc:subject:from:to
-         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1797529821; x=1798134621;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qICWNKi3bjEvU/gsEGsQYfwDfANsJht56jAKGsuyJtE=;
-        b=R1iONr24+E9noKSLTDVbEUf9NI9NOfzTj7cjhgLF37ojHqBig3Ca8u+iDREx0VPntl
-         OT2f3nSlkA+L/HhUzPfxhevx4uGVJ5x0DPmYhvwn4bMW+nWUr1N9WBrCk9DEtPLt6COr
-         2kiGwFr9ur7zFrkd8ECNVSZS6mKrooSR1LWFtUPTDyH8IVkO8ZoK+k2TLlwMolk2GMvX
-         YZXMogl1LXXdxBLK/wVpkEdDSWoFyLlpdbxukwkjMFpQJVNpv0EbXp5gppSHlDUbKYtu
-         FDs8weVVS8NVQyjzNtOUagLhlQkjnCcfMQw7dahWII1xfv14WBkeCzNWSq6QRt8VGGrR
-         yYVA==
-X-Gm-Message-State: AB4q+uFCjqloO/Y1Ba/gyRLmk1StJ+BtiPkdn8fTSHQu0+yuCIY7+qyO
-	p0xyok5uEHvaZTGpJc/Qxm1/Zisj0Bnl4Seu8jkq//4CYq5OTWgaxmFjTrlPHJbm57wXG2EZL/2
-	lMukm/zc=
-X-Gm-Gg: AZFdTZeTgEev9JiXR8Swtv0N4RRWGR9glzw/BBXI55HuW+Uzohj5k7B5G+xUYHJmd9H
-	FIfMNMOnGt3oaQEQtUUaDb3ypGHR5NH2ZQtE8/bG4hVjSFDayauO3b9Gxazr9uebkreViGjGsTN
-	H+zlh9LLIDdyDIjIbpdn4ryICmm3F4n9V0U45dA3gWGdmzXVuJhNmc0ARdwHyYG/N8ZxSMaZDM8
-	CuQYePQIHFoVP39afABzuR5S5iIyI6NFZK4Z7C8xCYs1g07cw4utDtjN72+5Jlzx3Eqky54c4fY
-	Op5PyYMPEVt/iQUPh+VhNJbRsucH88M6s+8lhCeahBN8rUduHbq05PlvJKzo47IctwmUXydYKM3
-	J/mX892ZkoKz/Z10eT5A2yw2A/c3wCful/p12HzEAej0qQTGhqFkXs3tqYMVEBT2bMxJ/YtbYAg
-	IxcQ645shfC5ysyqwCBtBXJ1S5jqLvOjj5nlkqG8o0ETmE91z5fGaKmAVuvjVpd1xf1Jj6T384k
-	CVmgrdK6ks3roIhezPZaSM3URvL4qvlp/elO/3UYBkdfaSR3E0DpDugXTf+lnFlGdQ1SmVUpvC/
-	y69Efvj/G4Fkhv8GXhwBP3tpaQGcK1W5ObMmtdRFykb/LLk9bEmB4Bja8bhWXQ/eCF4or8gcdsn
-	QSVgLGMHAkUMnT5VMoGf4Ml3uDmRrmAoZ9UFf47ubKNpORc0dEneSNGKwUliD1E0mGsT0
-X-Received: by 2002:a05:6808:1b14:b0:579:2ebf:822b with SMTP id 5614622812f47-582732bbd91mr1983539b6e.40.1797529461407;
-        Thu, 17 Dec 2026 09:44:21 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043a1193csm7331733b6e.2.2026.12.17.09.44.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 09:44:18 -0800 (PST)
-Message-ID: <3fb0a62f-321e-4ca6-ab84-0287c6f8ffc7@kernel.dk>
-Date: Thu, 17 Dec 2026 10:44:17 -0700
+        bh=RrtLuZ6BDHVzQktfjatattjqPjngt+5bnyuCCfGGTXc=;
+        b=sZrBFXYmQYYzfiy1RiiUX4l8TkMK+q5pBQgR4CQSot/G5tORR84T1XXK7t42XU+nQX
+         UZqrJq0vlgexvD6ojQ05nztUYxb8Tu2pKM6aPkXvl/doa0Q5dUaCh9GK62wthU0Kgm4T
+         nWowV7NNOyMeK0oZhpDgjt/7X7tz+MrIrzGhLw6NZfYGQUuX9A2D3C1aopuBZQybXdb1
+         GoIJC1P5hSFs62kHtOYuS6H/ypcQIEfMNTJ2aOdiQnWHDC6p9u7Gdmy0Es0ukfgXMIu4
+         PKAXU40Xabh31x0aYijwJtBy/Gb/Qk4W3Y6V4xfK/bbtWqhYk2tLK3KxEHhQvyUlvr+C
+         UGcA==
+X-Forwarded-Encrypted: i=1; AL+hErEnul1SB+AGEwksDuRpT7XZyVkFTKwmP4/oCJGQqDClZKvyzyWAvrNPT/K1gs3JT60wbLhTtUjwew==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/fZbjI4jyRa7iSh0nj0LH6MINkACTrcJz8W/92k6AaBHF/gua
+	ULNasrOoG7MLqCp1+JHL2na5OpneV9zKrel7RkY1VjBaxt0MMdkYUy6P
+X-Gm-Gg: AZFdTZd+zvpyHpc5nrjdanO7nnGgQ4rTte8epuUIUsu875SnZIKwpUfzatyOoHt3bcy
+	CF5Wf7P2sh82W8j5iowE6u/hU4aZuj40Ow9sQUbYGRATJCz21t5LCR9u+4qkEXbB5dS1nnH1wFq
+	rvnHjG62FXC4/EJ7dpeRUnQkB2vrtm0mXwomaANzqul1LeTfH9e/PjaUXXTiul/bouz7r9iVFMv
+	QbhBr2dVMJ+jHmQqwhjjuZNtZiLsUNEGeXEbrguBVHlO/gyBhsC61swBGlKUc2rN50IAm4fIxKZ
+	Nz95tIhhU82PGgaAwEhsPrDz0RLH7WyFiMKAoE/SnpdhNwXy0+25vCqxr4GcHr86jgi7+Z+CxUp
+	WGhZG7KSikNmf2stXgzE+tZUAj1lpoh0xEmvIfvCmi4E6gSkNQ5ku+0FrZoSM9tMZPnrYv2KT9e
+	RQtHc2w9d7jnrzNcPD54hg11D/TNKa02bOm4RRgtstyDLMFS7vqzGnd37o4IYvNSYuPk2ZUkFwQ
+	K7RJ/2DD+ZYD4KYv6M03Snm/G7+eOEcPrC10EwZRkJBIN3HHcYVHXmToLBkSzd3wnoOyC0bZFtm
+	wN8xalgvCnHDDtS9bvXQwt+cDWryAQE4IQQUVBFPxanNhat4zZy1MtqXuhtEL9vPk8+gkegwmsp
+	XD7zmrIiAuhEQ6pg1rImH+1hJbTxh7Vf2YO6gti/rEkUlE4xB4tXPoUY=
+X-Received: by 2002:a05:600c:4410:b0:4bb:7f4a:63eb with SMTP id 5b1f17b1804b1-4bd99002897mr62655385e9.9.1797529820925;
+        Thu, 17 Dec 2026 09:50:20 -0800 (PST)
+Received: from f (cst-prg-93-56.cust.vodafone.cz. [46.135.93.56])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm9188024f8f.25.2026.12.17.09.50.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:50:20 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:50:11 +0100
+From: Mateusz Guzik <mjguzik@gmail.com>
+To: Jan Kara <jack@suse.cz>
+Cc: Matteo Croce <technoboy85@gmail.com>, linux-fsdevel@vger.kernel.org, 
+	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Ding Feng <dingf3ng@gmail.com>, Paul Eggert <eggert@cs.ucla.edu>, Jens Axboe <axboe@kernel.dk>, 
+	Benjamin LaHaise <bcrl@kvack.org>, linux-aio@kvack.org, io-uring@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3] fs: shorten I/O that would extend past the maximum
+ file offset
+Message-ID: <cqaoez6rlwqbt6emfcywzsclmpqker4a2l65b3c4ebpiklyov4@ibzosp5vg5ds>
+References: <20261216165236.49641-1-technoboy85@gmail.com>
+ <gulnztskwjkmdrupnmgaci45iie2nrhfy56qhwb2cxcmwidddt@png77tel5r5a>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -91,79 +102,47 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: io-uring <io-uring@vger.kernel.org>
-From: Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH] io_uring/cancel: let io-wq finish bounded work on process
- exit
-Cc: Josef Bacik <josef@bacik.io>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <gulnztskwjkmdrupnmgaci45iie2nrhfy56qhwb2cxcmwidddt@png77tel5r5a>
 
-When a whole thread group exits, all requests are now canceled, and that
-includes work that is queued with io-wq but hasn't been started yet.
-Before that change, io-wq workers would finish bounded work, like
-regular file writes, before they went away. A program that queued
-writes and then exited, or got killed, had them completed.
+On Thu, Dec 17, 2026 at 05:49:53PM +0100, Jan Kara wrote:
+> On Wed 16-12-26 17:52:36, Matteo Croce wrote:
+> > rw_verify_area() fails with -EINVAL any read or write where
+> > pos + count would exceed LLONG_MAX, even when pos itself is valid.
+> > Such a request should not fail: a read should return the bytes that
+> > are there up to the maximum offset, or 0 at end of file, and a write
+> > should write what fits and return a short count.
+> > 
+> > This breaks ordinary programs that read a file up to an end at or near
+> > LLONG_MAX, even with ordinary buffer sizes. For example, dd fails on
+> > the last block, where it should get a short read, and cat fails where
+> > it should get end of file:
+> > 
+> >   $ truncate -s $((2**63 - 1)) hugefile
+> >   $ dd if=hugefile of=/dev/null bs=1M skip=$((2**43 - 2))
+> >   dd: error reading 'hugefile': Invalid argument
+> >   1+0 records in
+> >   1+0 records out
+> >   1048576 bytes (1,0 MB, 1,0 MiB) copied, 0,103536 s, 10,1 MB/s
+> > 
+> >   $ (dd bs=1 skip=$((2**63 - 1)) count=0 status=none; cat) < hugefile
+> >   cat: -: Invalid argument
+> 
+> Err, guys, is there a *real* usecase for this? It's hard to imagine some
+> application just for fun accesses a file close to 2^64 boundary, has larger
+> length and expects things to work... I understand that theoretically things
+> should be working like what you write but IMHO it complicates the code for
+> no practical benefit and only opens avenue for bugs where the shortening
+> will surprise some other code in the kernel.
+> 
+> 								Honza
 
-Bring that back by having the workers exit before the rest of the
-requests are canceled. They finish bounded work and cancel unbound work
-on their way out, as they always have.
-
-Fixes: 044e5f30b3e0 ("io_uring/cancel: cancel and wait for all requests on process exit")
-Reported-by: Josef Bacik <josef@bacik.io>
-Link: https://lore.kernel.org/io-uring/1797523181.64276328b089fe67@bacik.io/
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-
----
-
-diff --git a/io_uring/cancel.c b/io_uring/cancel.c
-index bab7f9f8a5e8..ae74d80a84e6 100644
---- a/io_uring/cancel.c
-+++ b/io_uring/cancel.c
-@@ -667,6 +667,12 @@ __cold void io_uring_cancel_generic(bool cancel_all, struct io_sq_data *sqd)
- 	 * thread.
- 	 */
- 	group_exit = !cancel_all && io_task_group_exiting();
-+	/*
-+	 * Let io-wq finish bounded work first, like regular file writes that
-+	 * are queued. It's gone before anything it may arm gets canceled.
-+	 */
-+	if (group_exit && tctx->io_wq)
-+		io_wq_exit_workers(tctx->io_wq);
- 	if (cancel_all)
- 		flags = IO_CANCEL_ALL;
- 	else if (group_exit)
-diff --git a/io_uring/io-wq.c b/io_uring/io-wq.c
-index 9609ae50dbd7..eb2b13d6d4d4 100644
---- a/io_uring/io-wq.c
-+++ b/io_uring/io-wq.c
-@@ -1499,7 +1499,11 @@ static void io_wq_show_stuck_workers(struct io_wq *wq)
- 	rcu_read_unlock();
- }
+I think maintaing a list of things which are technically bugs but are
+not considered an actual problem would be prudent, but I'm not sure if
+anywhere in the repo specifically is the right place.
  
--static void io_wq_exit_workers(struct io_wq *wq)
-+/*
-+ * Workers finish the bounded work that is queued before they exit, and cancel
-+ * the rest. May be called more than once.
-+ */
-+void io_wq_exit_workers(struct io_wq *wq)
- {
- 	unsigned long timeout, warn_timeout;
- 
-diff --git a/io_uring/io-wq.h b/io_uring/io-wq.h
-index 42f00a47a9c9..4103c6b46565 100644
---- a/io_uring/io-wq.h
-+++ b/io_uring/io-wq.h
-@@ -41,6 +41,7 @@ struct io_wq_data {
- 
- struct io_wq *io_wq_create(unsigned bounded, struct io_wq_data *data);
- void io_wq_exit_start(struct io_wq *wq);
-+void io_wq_exit_workers(struct io_wq *wq);
- void io_wq_put_and_exit(struct io_wq *wq);
- void io_wq_set_exit_on_idle(struct io_wq *wq, bool enable);
- 
--- 
-Jens Axboe
+Perhaps somewhere under Documentation?
 
+One another thing which immediately comes to mind is the fact that stat
+et al can return an inconsistent result vs parallel chmod/chown etc.
