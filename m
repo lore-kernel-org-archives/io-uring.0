@@ -1,55 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609765;
-	b=qNXyIlmM9nPjqRM7KdYR22nKf/C6Yu5HCzBcRyWp2DdTvL+ghMQOJGaggW15l8LEaU3x
-	 /YO/hiHg5CbyKlmPJapwsu6BSj612b54lqpUfU6xfpzTcCMdvpocwmRE/0/MzZa5/87LP
-	 xe/7ZoVLe8fRI+8YEUYcOzCWrt8vLZdLLSi3LUoQu6yXAnBXgxe5NgSA9BokXMslWdL4O
-	 FPLEc3xq5750sYgkdoyQoTsFGP1lCH8niFE3OyNgDWoWvc+VRkpBPEMKwcXjbKB/kqbg/
-	 dmCVUXEe19VRGMY96F5YNnaaJzzsH2KfpUV4plw4mt9uPwg8ngeo4Uo7iSF8ECHTF+w==
+	t=1797610633;
+	b=ade4vj8yoh9+tSb8BGAJlH/ioN51d3W2qYiFIg9Qm8X0NizZPWvUQgrB3vsItZsdcqtt
+	 OFnekTl64VZQ4JQlU/kDjucnm0xNpgF2PJ7GLiU325hta0MiG7eSznHMxdxWtIG4KLXNq
+	 zRn2ACwpVsDpFTVM1+wWXyVR5maPHZJfpvNVLSSaNVx02isBeJtsbseFDOJ+6s5WCAe0/
+	 3MeHN1JzO4gymbEnQPIrQVUS4P9cvOulViHOGKOEmhkPDFb3otMl12YhZB8u+RJJ/AjJW
+	 TYRoMJdGFVb+ccU4WjJxuu8qH0J8P9OLqe5M2ZjHKpV3WdcvqKQFswDlIjmfzY3esIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609765;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TcfwScESjT+frH6edyx6dfDF5qdVnjaM5UXItpVlaVY=;
-	b=t4gGS0tAeJUVeAi68GrckJ+vkdKfrGhKo1bcRDKJgTx6FV01uipGG9+wejXJhbrK75hx
-	 i5zjHqK41Dn6YXTsSxfpWsrcCcTlVAA+HEuZYl1Li+RwPR07o4En6pQC6k3LfPjhqL24p
-	 T4ZYZQkSPXkwyU4//MFJobrvoWECPHJafQDRcWlSpWN4I3OUh5d7mrsCDH8rOd8HY+b0I
-	 BjPe3OQjIrXoWwB9CwecFvJ7Yqkoh1WPlMxD4zM8PbzRfxSHp6AimKe9nJkMr6oq+JGqF
-	 nA7f4YYUSHd0bpgibaYhz9kTjY8Xuwwt6IQMlCxHAuIOqyCrMJVRFwLTrjtqy/8OVIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610633;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Wjn/6p8JCoMrmgNmg1XScTclFLxy9usOjyZPpHQrcdY=;
+	b=x2QzzidqOmiHnoKAVUXcsQxJyThxUZJZT9rW5rNuCXFFqK6SyFtBRDtiDozR+y9iynEY
+	 D3F300UlJiwxyUGw7b7Cqx7guTRPg/VKPWC+MrVGl5OjXGINIgCpknrHmIYRuOOJ+aFJV
+	 2IX2emfw8rUaCCgVwUitHIOq06IkrIbU4mARO/AXiNegbqY4YU+EGIP1F8gLFLiirsO/9
+	 ikagKxEECx5Twd1n4BHFFNxG8UWELwDDi3NJznhgjNMLDtz4aDG9RgqQ3gGHK8gyEfOkM
+	 TAAjEDny5f6NGCCBV7hr+SGbo454fYmNNhD1FvOFhI2eZGXCBDC31o6D6+99/r7SxiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYiqEhuj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqfwc9nz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81D8606A688
-	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 16:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 882F3606A33C;
+	Fri, 18 Dec 2026 16:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYiqEhuj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C4821F00AE9
-	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 16:02:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqfwc9nz
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9BCDF1F000DE;
+	Fri, 18 Dec 2026 16:17:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609765;
-	bh=TcfwScESjT+frH6edyx6dfDF5qdVnjaM5UXItpVlaVY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BYiqEhujqBiKPKCe3Y8nuLPMcoE+sAbxx2nTZcgNWx5VotB7+9Gw0KGvZV11aYRaD
-	 x7uK8lAJUynyNSBRgubpwUmkYePaniAnPdOhnHCzin4Jzca8hURUBbcYcyeq99/A+V
-	 DNyHy6bLPiGGQpsaw+BtStCP/FR1M4JcsLQMkQGCfXsgUbwKyakVajIvSVpfWgQvhN
-	 VC6qx63JBlr6DxHR4LpepiGisBBOxhleFuHBjhtEUZajh0lcTEhg+hZLI9BQge6n40
-	 9QXHX76z7ey3OkyT0JsKz7qmfwSTWl5SsMXp1m9fG+iSFK+96aWdHlwkmsE0bPn4c2
-	 V7WsFTm+3yfDg==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c39d5028deso1469012e87.1
-        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 08:02:45 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHq2PVcyTrH6XrDvPtQYz2itjJ/K8swmApnGggGepxelOHIjq7d/djs0HtRaMc8uoMupZnDPqej7Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWlt/K0hFVhtczgoh0Wru3FHCAgX0ejdvth1YYWHml1I3I0TzE
-	zHf7Pfbpg4GYhehrN+15Wp7orlgccpOlse/O8Uki6b/hnwJx8LZKa+ZnynBGxA6lcXB7URutbm+
-	ktSpUQOQAzLEBwDXvwdvNtuCXvD1UEPO9iyBZoQ/f
-X-Received: by 2002:a05:6512:a8e:b0:5c5:6811:a1f6 with SMTP id
- 2adb3069b0e04-5c56811a6b6mr1008015e87.65.1797609763804; Fri, 18 Dec 2026
- 08:02:43 -0800 (PST)
+	s=k20260515; t=1797610633;
+	bh=Wjn/6p8JCoMrmgNmg1XScTclFLxy9usOjyZPpHQrcdY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Uqfwc9nz2EQWXiAMMt/s4g/H/paTmjPbvtR922HBGzaC1Ytl9PUWiqpeMRNbM+5df
+	 JnXfU/Zpk53nYrRCpMCqfCs7OCkUmOWcFedO08wpZuTJp50Nq2PK2K9yg+OtAFz8Tu
+	 K7IjEdFFNy2R6o1Ov+CJxGlXRgD+fCm3dBLlyPBxxUDuHX7S6Q85rz48Y5WUro4a6N
+	 K8LtKH1BbvxFlJoa+ZQheaDCdd6JRxGUcU00l0PGBBx0Ax67FzOM/Gn1qMEEb6aNvC
+	 8G8dzdjLz2hINZlnJPXjXEQPCDT4wcDY9Hazy0p8UFskIdN/c4DUWptadAk0VA7NlD
+	 2n/l5VLLbxt8A==
+Date: Fri, 18 Dec 2026 18:17:09 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Colin Walters <walters@verbum.org>,
+	Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
+	David Howells <dhowells@redhat.com>, Jens Axboe <axboe@kernel.dk>,
+	Eric Dumazet <eric.dumazet@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
+	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
+	netdev@vger.kernel.org, io-uring@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jiri Slaby <jirislaby@kernel.org>
+Subject: Re: [PATCH RFC v3 00/15] fs: add seals to open files
+Message-ID: <ayVcharBrDg9I2RI@kernel.org>
+References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -59,97 +79,56 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io> <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
-In-Reply-To: <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Fri, 18 Dec 2026 08:02:31 -0800
-X-Gmail-Original-Message-ID: <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
-X-Gm-Features: Aa3M54rW2m-GM60baJ9ZjOCP6U_UbPelvRgKeDzdq1zcK1RnGaJ7DuEECk-WvU4
-Message-ID: <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
-Subject: Re: [PATCH RFC v3 02/15] fs: add F_OFD_ADD_SEALS and F_OFD_GET_SEALS
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
 
-On Fri, Dec 18, 2026 at 7:13=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote:
->
-> A task that passes a file to another one can't say what it's for.  The
-> other task can open the file again with a different mode, change its
-> flags, do any ioctl, change the inode or connect a socket to something
-> else.
->
-> Add seals for this.  They're in struct file, so they apply to everybody
-> who has the file, and nothing removes them.  fcntl(fd, F_OFD_ADD_SEALS,
-> seals) adds seals to an open file, and F_OFD_GET_SEALS returns them.
->
-> The next patch lets openat2() open a file that has its seals from the
-> start.  That's the better way, because nobody else can be using the file
-> yet.  But some files have to be set up before you can seal them.  You hav=
-e
-> to bind a listening socket, and do TUNSETIFF on /dev/net/tun, and the
-> seals forbid both.  After that it's too late for openat2(), because you
-> can't open a socket again, and if you open /dev/net/tun again you get a
-> different one.
+On Fri, Dec 18, 2026 at 03:09:36PM +0000, Josef Bacik wrote:
+> Hello,
+> 
+> If you pass an fd to another task, it can do a lot more with it than you
+> might want.  It can open the file again through /proc/self/fd with a
+> different mode, do any ioctl, fchmod() it, connect a socket to something
+> else, or leave a directory with "..".  There's no way to tell it "this is a
+> handle, use it, but don't change what it is".
+> 
+> I want this for cells [1], which get their files from whoever creates them,
+> but I think it's useful for everybody who passes fds to something that they
+> don't trust.  So this adds seals to struct file, a bit like those of a
+> memfd.  Each of them takes something away from everybody who has the file,
+> and nobody can remove it:
+> 
+>     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
+>     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
+>     F_OFD_SEAL_META      changing its mode, owner, xattrs and so on
+>     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
+>     F_OFD_SEAL_BENEATH   leaving the directory
+>     F_OFD_SEAL_ADDR      binding or connecting the socket
+>     F_OFD_SEAL_SOCKOPT   changing the options of the socket
 
-I like this a lot better.
+I'll try this under a feature flag in my Landstrip sandbox project.
+Generally, I like the idea.
 
->
-> So fcntl() is only for those: sockets, character devices, and anonymous
-> files like an eventfd, which you can't open at all.  For all others it
-> fails with EOPNOTSUPP.
+One thing I noticed, which has turned handy with larger patch sets: in
+order to quickly stablize them is to make most out of Sashiko issues,
+and maintain "an errata test" throughout the process.
 
-Why are chardevs on this list?
+It does not have to be anything too complicate, see validate.sh:
 
->
-> Only the program that opened the file can add seals, or somebody who has
-> CAP_SYS_ADMIN in the user namespace that it was opened in.  Otherwise a
-> task could use them against the one that it got the file from.  And once
-> the program has dropped privileges it can't anymore, because a child that
-> still has them could be using the same file.  That's if it has another
-> euid or egid, or fewer capabilities than when it opened the file, much
-> like commit_creds() decides if a process stays dumpable.
+	https://lore.kernel.org/keyrings/20261217235106.2732079-39-jarkko@kernel.org
 
-I still find this to be rather strange set of rules.
+It would be also nice, especially if doable with bash, to check up
+things from it in the future versions, and it would be easier to 
+notify if a review comment is unaddressed.
 
-How close to something fully workable can we achieve by instead
-requiring FILE_REF_ONEREF?  That excludes io_uring using the file, and
-it excludes a task that does not share the file table using the file,
-but it does not exclude:
+Just an opinion/idea but something like this might make sense both with
+this and also Cells.
 
-- another task sharing the file table getting file after we check
-- another task using pidfd_getfd
+Landstrip has a concept of shields:
 
-But maybe those two don't matter -- conceptually, they approximately
-either observe the file seals before the operation or after, and in
-the latter case they could just as easily have observed an entirely
-new OFD.
+	https://github.com/landstrip/landstrip/README.md
 
-So I propose one of these three alternatives:
+What I'll do is to add an experimental "cells" shield for Linux, and
+see how all this behaves.
 
-1. Instead of the capability / cred check, require that there be only
-one reference to the file.
-
-2. Instead of sealing in place, remove the file from the file table,
-then confirm that there is only one reference, then seal it, then add
-it back (and return the new fd, since it might change).
-
-3. Reword the file ref mechanism to allow genuinely acquiring
-exclusive access.  Probably not worth the complication.
-
---Andy
+Br, Jarkko
