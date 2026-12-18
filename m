@@ -1,93 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612462;
-	b=i8p8G2RVgwN5zsMCumyAmJa0n7iWm0joOpwjJkXH66IMYI+pjiuTFoLxuNxz2rpcYz2r
-	 BU0F4PU/P68OSQWef29/aHLzonnFzFsV27F+Gu1PBcYW0ZRRev1d7lvTWTYadH3FcWTBt
-	 1ZDIPL/mEwCIIX5W9R7SbJEB8aDaqETbIdMoPMJ07u3zQ1JJ5k9ZTF4zz5eGt7k2g3kw6
-	 XRlmxRMN7uI4DCuy3zgiBOOkzl5YlXo4Prs1lKMz3J5g8VaOvMh/zy8wjdiSlIewB2XdU
-	 j0v1UfP91QCqnafBzppqg5JXfSkRckhqZ/dbSO+olL3Mf0aphQ+kPqDQ0iY0ZTf2oqQ==
+	t=1797612463;
+	b=X7ENQ5hTo4p/Pv/lOFYZE/fYbTQn3V09tlxWDlcNhjlAv3bNdLzp/xeFyaIthuQEDZ+E
+	 kwO1x2NdfCwvr1/6bKXKAY6JhXrPDZ+zzrQxoJO8pYeB1UhTLKEMUsW2lDH9thyul/wV9
+	 JlySsGhfjgCdguVp/DkwApC15vFlQ9JtadsYV7+4VPXH/4GHen8/Qe9BBJC7MXUIzJQvi
+	 qzgTB5DrSkCyhlL8mi1rGuzOQR/DMj17JL4KeWx0SpwOIoxUeosQpHbzVaDOlPUhkG3Jj
+	 6LS6mkOC6BgGAyF9IRbB4J/TYmqGGP/XuZe9ie00gaFH8o4esr6cfNUeN3YKWgSQwEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612463;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nto7UC4Us1JaN+qQRk4YlJcWodukQn1yp3THkz5PiUE=;
-	b=gL1lWJFfvO0i+ecxu70IDrml2MNbIxP9BZITgM6QNtfffL8Pdh90ymxNcon2/oHX+9/l
-	 ChTX1KLFLKJFm4DjmTZhziIwbPz+fwKB1Ee1lGndPwvwvTSBiALlq2hSNfaZQQ4bC+jW5
-	 1uLiOB/zHNsR+oZ9IALr2abT9OAiGlEGbTLcZ8JbBIyMOm6TTtoZAZLZJCY5384K7O7Ck
-	 QjCkoHvhrWzHFg1zhVvukeq7rzDvTRah4JDUAf8+mVJoMBX+6DEoMyxMP0AxuE+BYTxv6
-	 /Wk+kSXHTlAerJScA0HU5bmNTEuhFfk7mDfIcWHzZRyAUmxetspZ5skGffTIG23sjVQ==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Eg5tCZ+bzMBzI9nRSLiQPj05mf6Sglaa7gKeYaFjo/c=;
+	b=jR+pT0POSZMVUuxhE4AMIfJPmXN9A0rW7KpQEMB+bEaga+Nch7dAnwmRCDVvlztIkxx8
+	 xlAKG2B1sdYsCOnCGh3J0mMPBPv4GCIUT6mon+GbUmlumjSEIg1FHhMUSIHHFymeto6QM
+	 bviUSCMZ1G6tRD2C//Z4duy8ekWM6FuaCLVz2Eh1gkvA9wFdQSDaerIqdCiKMjcL2Iq1A
+	 zi0BCXXrwHqYe7olFimJAJdAEl8+MqkIzep/XXNbO5kw7TXjwZn9o/9OqCoGW6inysN8i
+	 clixJhjH32mNRY4ozJMADmRu6dxW0upFESNBAE1rhXnTC7f23uVIuk01SPQTgfqSyIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Q2CiFenk;
-	arc=none smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZWSkl0JS;
+	arc=none smtp.remote-ip=209.85.160.49
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8509606A6B3
-	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 16:47:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8509606A6B3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D81860A2605
+	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 16:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D81860A2605
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Q2CiFenk
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-4ed6d69bdfaso1283894b6e.3
-        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 08:47:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZWSkl0JS
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-510e2404096so174992fac.2
+        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 08:47:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797612459; x=1798217259; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nto7UC4Us1JaN+qQRk4YlJcWodukQn1yp3THkz5PiUE=;
-        b=Q2CiFenk25aER1i7fUIkuZtoWldHKoQtvWePLU3J7NDoR9OEw+sPYfKFv8uCi3Grou
-         21F+k3jA8vQ0yILQOP5VDUPepLLSTJBDcKTI46hmlBeFOeOpA0CSdDWUH7bOBVl87Fkk
-         MVQbLA+QVjis+UWu/gawhwrvwJRx88YX4+aZ0JlGeJhLf7w/lfhwJq7T7Tz4cvjT9DWw
-         x4AX+dp/hTsg1EYbDTGaajxM01c2sb/1shcRPdfMpCeRMnkyyKmVspxkLeO9bgftacff
-         4RsyPQLmb6NhOYY3Qn0isdPUc1QbWnTMhv4FOlJYMq5IiI3FUIlMh7SB7dWa7zHwLydq
-         cX2A==
+        d=kernel.dk; s=google; t=1797612457; x=1798217257; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Eg5tCZ+bzMBzI9nRSLiQPj05mf6Sglaa7gKeYaFjo/c=;
+        b=ZWSkl0JSQj4WR6cjRFzGwBgYPwY9oB5yMSQ2DdcOEdajnMODDtWU3t6DAmyV893ft2
+         i+x/mUUaVRZ/sO7jWhsPhFV3TD3R5Hgb7TQfIc7ZjkR5hMwk26RvjAqbni57npaXRtM+
+         R1seMyilop5lCL38Xxwpd3Z7ylMvxDnCt+zQ/vHxhZRV85s4Or7lijX9jdFQtxpCpSmD
+         HOaa2NdwwmX8jSoufB8W//cylv5q8xfC8XbFFS1tBlPXzR8Bz0eAQwPqprsjuQySSI0T
+         ugXDnNAJ9J9mwFDIOrXIPckRmZz5BbAuxSV88rt+5iFU9/IkCWkXpaGoS9IzacOC3tzR
+         SB1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612459; x=1798217259;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nto7UC4Us1JaN+qQRk4YlJcWodukQn1yp3THkz5PiUE=;
-        b=XmGlc3w6GZgsMBIHlCv3JMQ0YegCPCOjoO9vjWrGSLxbY0GvBQ1xPTK2Hwe0mCbu1G
-         eDSS4LtNhk7GTJZeRfgxB7AU+9SYSZI+n6dLNt9oI3d9/tT+bbIMyuo64oxNgQoGlswX
-         w7hD0NuoHgb7YS6hDBMnQ30510x1jnc+++YKta7t5JSh8rcF8JAvvV84oasuB8KCjT5H
-         0HHxUQ2OEToZz/kHdxbbeHq7ahEedA/uBhs9BWJjXM4DaX6tTYIAZO1otBGwKoarMKzd
-         QmEu/FaxpIibSIlIXXmFyF/VrZSEKiTLkNbkEQ5W5LOxBYgOlU9ha8YmhV6r+ZrAdbgX
-         culg==
-X-Gm-Message-State: AB4q+uFzQspFMuTSsS6UxjU5mo0tNrOQvfZiQ/dstlewvKdpx0F4sT1b
-	a5LMOtiuMsVhTt4YdUMpX4U/GmiFHjJTmaKX0U8SkhYkEbYC7HI5wS9BykqaePZRSL4=
-X-Gm-Gg: AZFdTZfR/sDOgqQigExbRcKbdyjmMbLPcnPEDvJAqQD8yTgTdOkv5ezJt4gmXCpEAG9
-	4gxkD0FEqaaiQfGqCLsOLjgW7Jfvrx68z7N1ZNUOKTOeaAn6Wanem31imrnyJhTZbfH9Hir2uf1
-	LFO3NkuCnd7GLiTb3DHE9/n26cYvUl2jMMtrrmA1a1DHap8QiKbLIzY7rWeuw9bm+Puv4emis4f
-	SqeuXmHLNHW5x6zbzbXM2H03q2o6J2vmCng0GhPhgK7xknvUbwanBQrFeIxjwGAQIPh162gYD10
-	+bKF/CS61IAm/0YThFJ5LJiv610mqe7C48YH3kV+oP0VRHngCoGC70metuF4IMBN24bQpSctWQz
-	uvfqv4BO7MlnQ/bIN0OPVk7i4LyAz7uHPOB4jHHQ0aPMOIJfBoRnU2MwZDaFZ+cLtLqCUI+0RGo
-	+EFnb+bv79zF7cYCYWo8A9G0I0vae3TJU0Jk2TbkaJ54p5SSm9RAIr2Ryt+PLmKBJLdkz+YVsQ4
-	3G99+ocVKsMfxZ4lyU87ezDoZoZzOZxdFzf4ZsKudCWReiLizEJmICqWZwZMjgqVtbqJ8vLSB9h
-	mYIEJPXGmRixUZGPPmf4sGD+HdkLzUpsGVqR0ERcN8+OcvbPJR6JM+TfnvXTSrciIn+bLNckN9p
-	0nMwdkGdUm4EBpYChshkPpT02fQFkm6w9iBoSd5F+L1y/wzku3lTROYUvOQ==
-X-Received: by 2002:a05:6808:13c4:b0:580:506f:9702 with SMTP id 5614622812f47-582730c4188mr4892480b6e.39.1797612458632;
-        Fri, 18 Dec 2026 08:47:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797612457; x=1798217257;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Eg5tCZ+bzMBzI9nRSLiQPj05mf6Sglaa7gKeYaFjo/c=;
+        b=j4zJFIBiwtFviE8RxiVudsAjxNdHbaFLo1jydRucFwzdxLgO+YVHKO+i5+AOC0dM/F
+         Ui2XSZK/bWxRhDqLfJXZFhgT0IlUkf7Bc/l78C4DjSbdSJl9ssn4BCP8huuB3P6XDl1f
+         x3+A8NXRTdJwl1YfG6SPFJsCq8ljI9YJ0xgAGNVNpmT9Jm1imlbIIckDXsCTHXvSlFek
+         fa447egWHiKPAnqBt+L3Ienu4jHczQG/oPNwlT/Z009RTvttDwl+m2SKhLQ0JWjBQzne
+         NHNyvp8a1iSiWij1n9IZBfMNBTS4dsVVz1zfBBE8chkNdovHZlE5faUd+eacME02cRsO
+         AcBw==
+X-Gm-Message-State: AB4q+uFMi+JTy0awu2bOkQdIwCkmp7Aik7RLxYVdgx7siPMtNqV63BAg
+	2cXBsXxfYqKuyF58tq74GJNjG7gxU1CED6u9JLWO3VdWw86gf5JNOMgtMt/y77o/cv0RtPSEyJ8
+	WvLv+OVk=
+X-Gm-Gg: AZFdTZfJBH+2so3Q9wYGnnsUSt/Byc45xaJm5g3s2L90c34VTntZ4yqGfB8gTtSdLYl
+	b3nADLR9IwscXFHnjtzm97qn9+1/y1nGqoOQc3VS6Upzj5fjOCNFDVSyyx2y36CXHWshqaOFf1o
+	NUfQvQqaFCU9UCRdBRccBEJSeFqvmYzQ6Uf5gnIVCYJh2JDCdPExhLHWo0GQLbR8Shb6kadNpsj
+	IOwkaMuT32+iD1p0EC3ZDkycf0OYA6Asla+uDIOtcTcfuQ8ogxBG2VhXRaHYKBSzPJnyXeZNvL8
+	zdnxh8/0MDlRF0NCT6xMuL87wn5sSR2C+G/kXcsEHsuXqf43zL0g7EfqguPQd87ovw3fmamCYr4
+	Os7oNyP2Kvlsj4BsXeOCwf8c3Fa9DhcfGJrLGmWxlN102BMaMHEYfcMj1MGY5Uheg0OOWNT0EBZ
+	So84l92/9OVjSOmypA684jl68+niFa8i8FJ/Uug75w5DVdwrjcSNzKf65n8fBAsIuxNUC+s27mg
+	FlP4xATXLbbw8PRrJAb3waXABX172xNHys5sWFLU0x9sU/ZWgra4TdmjtLefD7XjwxHQmfGib1Y
+	qsfyYmtn9kxFhYXMBACnvNIvEA7K2LmLoZsNLV5+OM30qu8D6ibU9leYEW6uc7Lh/GNLcLXYOBs
+	Zhi8xcx2ygGFPUpMv5w/p2eqQ95Qg0zvveQP9CTMP55XBmpdbJilyY1hvZg==
+X-Received: by 2002:a05:6809:22ca:10b0:583:6235:dafd with SMTP id 5614622812f47-5836235db94mr2201659b6e.28.1797612456990;
+        Fri, 18 Dec 2026 08:47:36 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58424b8a72bsm1122885b6e.6.2026.12.18.08.47.37
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58424b8a72bsm1122885b6e.6.2026.12.18.08.47.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:47:37 -0800 (PST)
+        Fri, 18 Dec 2026 08:47:36 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.12.y 1/1] io_uring/waitid: return -EAGAIN for a non-blocking pidfd
-Date: Fri, 18 Dec 2026 16:47:34 +0000
-Message-ID: <20261218164734.4152225-2-axboe@kernel.dk>
+Subject: [PATCH 6.12.y 0/1] io_uring fixes for 6.12-stable
+Date: Fri, 18 Dec 2026 16:47:33 +0000
+Message-ID: <20261218164734.4152225-1-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261218164734.4152225-1-axboe@kernel.dk>
-References: <20261218164734.4152225-1-axboe@kernel.dk>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -99,64 +96,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Hi Greg,
 
-Commit c82621eb2c9a00b514a459951609e04843d467bb upstream.
+Here is 1 io_uring fix for 6.12-stable. It went to Linus in
+for-7.4/io_uring-20261021, merge commit fa899d500a0e ("Merge tag
+'for-7.4/io_uring-20261021' of
+git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux"), and is in
+v7.4-rc1.
 
-IORING_OP_WAITID on a pidfd opened with PIDFD_NONBLOCK completes at
-once with res 0 and an all-zero siginfo when the child has not changed
-state, although WNOHANG was not requested. waitid(2) with the same
-arguments fails with -EAGAIN. An application that submits the same
-request it would pass to waitid(2) and treats res 0 as "the child
-changed state" sees si_signo 0 and si_pid 0 instead.
+The patch applies on top of v6.12.122 plus queue-6.12 at stable-queue
+commit 5a342d11117a. It also applies to v6.12.122 alone.
 
-kernel_waitid_prepare() turns an O_NONBLOCK pidfd into WNOHANG in
-wo->wo_flags. kernel_waitid() then maps the resulting 0 return to
--EAGAIN when the caller did not ask for WNOHANG itself, as added in
-commit ba7d25f3dff6 ("exit: support non-blocking pidfds").
-io_waitid() uses kernel_waitid_prepare() and __do_wait() directly and
-does not do that mapping.
+The patch needed no changes, it is the upstream commit as it is.
 
-Do the same check in io_waitid() before completing the request. Only
-the inline path needs it: with WNOHANG set, __do_wait() never returns
--ERESTARTSYS, so such a request is never armed on the wait queue.
+Testing: the liburing test suite (liburing-2.16-rc1-32-g7e11ed11) was
+run in KVM guests with PROVE_LOCKING on two kernels: v6.12.122, and
+v6.12.122 plus the io_uring patches in queue-6.12 and this one. The
+patched kernel fails only tests that v6.12.122 fails too (napi-test
+times out; buf-ring, io-wq-unused-exit, read-mshot, read-mshot-fuse,
+recv-msgall-seqpacket, ringbuf-read, send-zerocopy and timestamp fail),
+all from the test environment. v6.12.122 also fails sqpoll-exec and
+waitid; the patched kernel passes both, and the waitid case is the one
+this patch fixes. No WARNING, BUG, lockdep or KASAN report in dmesg on
+either kernel. io_uring/ builds without warnings on v6.12.122 plus
+queue-6.12 plus this patch.
 
-Reproduced on x86_64 under QEMU: with a PIDFD_NONBLOCK pidfd of a
-running child and options = WEXITED, waitid(2) fails with -EAGAIN and
-IORING_OP_WAITID completed with res 0 before the change; it completes
-with res -EAGAIN after it.
+CVE assessment, by the io_uring maintainer:
 
-Fixes: f31ecf671ddc ("io_uring: add IORING_OP_WAITID support")
-Assisted-by: LLM
-Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Link: https://patch.msgid.link/20261018025824.799245-1-nickolai@csail.mit.edu
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
+Should not get a CVE:
+  1/1 io_uring/waitid: return -EAGAIN for a non-blocking pidfd
+      Wrong result code for the caller's own request, 0 instead of
+      -EAGAIN. Nothing beyond that request is affected.
+
+Nickolai Zeldovich (1):
+  io_uring/waitid: return -EAGAIN for a non-blocking pidfd
+
  io_uring/waitid.c | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/io_uring/waitid.c b/io_uring/waitid.c
-index 197b831c5e79..f783ca1b4c19 100644
---- a/io_uring/waitid.c
-+++ b/io_uring/waitid.c
-@@ -10,6 +10,7 @@
- #include <linux/io_uring.h>
- 
- #include <uapi/linux/io_uring.h>
-+#include <uapi/linux/wait.h>
- 
- #include "io_uring.h"
- #include "cancel.h"
-@@ -399,6 +400,9 @@ int io_waitid(struct io_kiocb *req, unsigned int issue_flags)
- 
- 	hlist_del_init(&req->hash_node);
- 	io_waitid_remove_wq(req);
-+	/* a non-blocking pidfd implies WNOHANG, report it as waitid(2) does */
-+	if (!ret && !(iw->options & WNOHANG) && (iwa->wo.wo_flags & WNOHANG))
-+		ret = -EAGAIN;
- 	ret = io_waitid_finish(req, ret);
- 
- 	io_ring_submit_unlock(ctx, issue_flags);
 -- 
 2.55.0
 
