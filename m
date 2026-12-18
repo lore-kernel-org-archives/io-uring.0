@@ -1,92 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613092;
-	b=ENNcwM/WMa2ijGhtiLuOZ8U2myP2uzqJrhsEg34CIvJZoHoF0nCtoPGoIO/ufBWKF4H4
-	 zbzc8U11D2QZJ6if6HK7K0sXKLpbygxA2tGbVBrSZEhZG779llwDNg+xc2/LYJcFsjZxz
-	 EazI0XXgBf0FsxNdclzaqm0BkkVz446AStRR9NKrL8P5HkscIvD7nqGfrnV9cM/tJahc3
-	 y1MU6GVsO/ZxWhrfxvBJerMn9NVq4AMAA1yoBanb3oVCvDt1Oj7RQ7PSBwjBIKIDnGPLP
-	 mMCS0O/XZqt8HFpd+4qQRMhCeNjCymps0tR3r5vrlIOrtfMo5AM2/IvYEYoFENmRILw==
+	t=1797613093;
+	b=Wk4vukGIm/yS+HjRFBgUs+qN0rkLawpXayvdHWpquM+/BIkRAlDhaWArcj9yZIsnVywB
+	 bv00EI8Z54Py+ebsybcxv4RVUKzDtGJYYm3joOiGw/K2yJirsL1Pd8AVWeRl3EUijWbqQ
+	 l8c6AQxJEitu3H3amLUXFfqnxHkrgYSd//1B+TnAe5bEcAy4y8Kr4QeZxuRdb0ZTS+gWh
+	 ZWx4Pm7AVroosQTufbINLly9LcjCKPTBonQtkm9R3L/1sT3GERYfF0GyKUzA7AwIWcc6f
+	 sPnWvD8B7eXEI3FmIumnsk90fuohRy0V+YHxSfI+jGfR6iHU4KxpJgE8SZqGINlz1IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613093;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+plIulRKrZZ78jSXPG1Vpj5ChcWhwTRKSg/dhGcZOig=;
-	b=1Lxt6MwSfQzh8LctlNSz5JRDYMYhbqnpe50qgmYPFaSBOhWh8XsoDEO55FXSQmjeGTJ+
-	 lYUjm/i9mON3tv/AikYkzQv53EHd4vvboTDQumCFsUHq/LFaYHsaQciif7AiAK9XXchCd
-	 UsTZ5UVzwXecd2aY4/yv8wTPYJNWMMc3Qe5hlfPM1nJwWwmJo09Ut+HRQ2INy1sIFKMqP
-	 oy6B8ObQVzZVFZaM1mxKlJ0LWeXfdxFumaSdeSZVt+ZTS2IfBxLb4XEws9s1bmgjry8K6
-	 ClsUSlsrILn68BurV/O6ESp6dHDDBKH55dEhhTcI6dRE34yM754qjo7vz7FSPlEKwFQ==
+	bh=31ChB7P5OOkIpIIJjvGQ1txUdqy90FwGAhPJharm2/s=;
+	b=VAVwNVTNKQx5AX3tNEmbyWq0pqaUkl+/wSXbMIxkrws3HkK0IHgSVgjdXUdJElZwG3ez
+	 Hj1ly0DPjHwEETFLXP1pdn+GC/y5clQNfnN+WgBmKUXXP/maGU4v5zoO82fbuHuOHwqH/
+	 1m9Tq0pPge43AeBQWwrftxIuoKWcS+HBYBO5eMdRIHfreVvdlkZChdytXRlhRNkiJXjZc
+	 eXAEhBfR3a0yfB+6i9RTrw1BR111z11jepTH1mSi4G6bb/PIBmdprDM4cjvKB2i4E568T
+	 sNyAzuzahnqY+s1pYXUwLcOTunfd9yB4ZlPwfzEQt16AsXbL3O5vnnwMMASLTrtrjFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Wo6lavOZ;
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ftycZnbr;
+	arc=none smtp.remote-ip=209.85.161.42
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6472D606A33A
-	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 16:58:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6472D606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F78606A32D
+	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 16:58:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F78606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Wo6lavOZ
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71dff013abaso813061eaf.1
-        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 08:58:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ftycZnbr
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-717080a2d50so2170059eaf.0
+        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 08:58:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797613091; x=1798217891; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1797613092; x=1798217892; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+plIulRKrZZ78jSXPG1Vpj5ChcWhwTRKSg/dhGcZOig=;
-        b=Wo6lavOZ+2byGm6k2BU97UZvs/GzdXcl2xsCc6Ug0eXuWXe21LW/G9sv99oNL1TshN
-         U4DVS7lJMSJl4psZuQjXjPQUDbtOSVRNpD8Q45NAlui6RJ5TFDLzXUhpJS7Ak8rWesKq
-         IQcZPjJ0BYyslY0lxMWVTDoQEypyuJJH794bqjDU6RNGVVvgyLz5iCuDvRzl2Vn48hau
-         S2ikRuMt88TVu7WsAZerUiZTqtAzuacoxyz7PqA5B+YMlWK3oAmp1UqWPacBIrxxIuL8
-         F20bqNFJg5k6Q82Gp8ln19h99EcbEdE827Bi9uoGPRbG7QY7ziCEyNpqibCyekjBC7J3
-         tc4A==
+        bh=31ChB7P5OOkIpIIJjvGQ1txUdqy90FwGAhPJharm2/s=;
+        b=ftycZnbrqtAkzITRUsJgFk434/r3QwvMiYYl2Xzo9JbNUZSIjYNsRh2Tpbo3x54dVi
+         hH0wCRYrItuVlGlERYABzPgYWvWXUdPiXXIHajAwpbQkHFY+cum5hxbuLygS3pjx3v4p
+         PGtSV/m1LIC99/TpH0MM9elk10puQswqZ69rWAvvkY1yuoUHacA3wuYBFQvIWAOeMtPi
+         vtqaSpmDCYaOZeqqrvZrAFOpRIp9As/XJmH5lRcktWvmzu03OAiiFmGR68CpYZWTlZ/X
+         U98jUc02PBGx0enVZgLh0WtNyQCKS45zC7mZ1eONX7leV8bjy6Iz28kCFPgtR0UIENUn
+         7bmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613091; x=1798217891;
+        d=1e100.net; s=20260707; t=1797613092; x=1798217892;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+plIulRKrZZ78jSXPG1Vpj5ChcWhwTRKSg/dhGcZOig=;
-        b=aQP7O3MorTdJyVbV7p0Bck9y6YJw2lXr+C2O9JGst4BP6A+9kgf9EC66802oAtFQAo
-         MYTzEg7XtQfrO4CpZXlJKXMjPckNDKZHtpwALOynil226itNyh/MUDv1FNznE4QsO984
-         6RC9uFPnzcX5JhwfQsQ3+XYnjBjwZAlfmdp0iF7Wv/FX4Tw/LFgvc+s7GTSgpKj+e5Nv
-         ieTgMrS57iUdWNLvORDBTN+JB2eYo/HQZnjwAdQKXn0LNnunjfXEpkKKG5WUukmPjUtC
-         8N4xVa3L3fUKp7X5DJlGYnHDruxaPhUwDnSoiEl0dtPmxiOz1MzdmiE85VBBBSQaFqis
-         cmxg==
-X-Gm-Message-State: AB4q+uE3bmnPtfKlTVl41NUPh+2DDXLGbN+tVRX7SCAfWAiaBmrSqMtI
-	tqMDsPL4NXUxZ6YQ/klGAHwwbwRr1Z/CuRabUEUoU6pJ+ZC9iNxmPhncDDD/2P3yIDfRf5CBmtm
-	9h7ds/6w=
-X-Gm-Gg: AZFdTZfOYEKTswtLMLDWLHOmm6XNic7x+63y1qJargcutZVH1VknKTkU4GXSRtL27LA
-	xRYhfe521QTbepYBdoMAvbieLrkZwLix1RH1jJpAieAot7ERawffozCS9LVBva8kmEcLfA0ofIf
-	tNSSZcnyr4ApNVFuSKNS9gNttOeiZaUheaxJ5Mw+Sj8+T0Vm2KTPh0N6GF3yqdm7MWqJA8D3Lb5
-	zkoVdhbZyXVsQiji/pm5k1waFRlMILViA6/6V/yHvOEbb0POJifip6a5zu2CANsXU+7Hxw8Mkh5
-	63PGqwO18NqNWZZ8lGXF6uYqsngeipsJc2dLVoA8tyahqYkBn98+tlCtutC0L3GG3Amy41HLMP2
-	9aVFAU0y1iP5fA5QP4M3q3ImcGuRM1B174pOHjQcn0XtGW0i1vsAAiBNaBjjeAeBk/42FR2EmMX
-	hJlAO2lI/t34xW8Y2uslvUKeyeLgRqKzTZUX+MOaM4r/4y4ehwxgxrXDqkMt2urcz2qsAlNMi2y
-	d2Z4mrbA3rizYfL8ajet81ZN67prXv+Wrsy8xqqrWkLpSs0ffay/AmJ6sDNPGF3vpzRpAC/0Eg1
-	fPa+VwvG0vrlpWg5Qo7sh5bpaukMZhONu48GhcIlCTpiQ1iijxNxtvhZ0DETfPtdJP3ra6w/vRq
-	FSaYVbmgt4aHrAi+ZqN/g3N7AnRZdJ4Y690idWUXvUG080Rk3d/z3DKfxl0n+InXvES5uqIX0X9
-	WuEWA=
-X-Received: by 2002:a4a:e915:0:b0:71a:eef9:f9ce with SMTP id 006d021491bc7-725cd414aa9mr4360031eaf.8.1797613091374;
-        Fri, 18 Dec 2026 08:58:11 -0800 (PST)
+        bh=31ChB7P5OOkIpIIJjvGQ1txUdqy90FwGAhPJharm2/s=;
+        b=jOoPrC7JgBddcpcyWK8QREVrj099CK+pBEdjL4rRGtX68TkirfDTNdGsXFn2iWjyv8
+         oOVx9cwUo79krCzNBQx/6meYiSTUajXIk7Y4WFQr2L96LG6gDtqyFmWMgDTMfrEbBebH
+         0pMFLblExLDqqd5J7AAHzZa0QAbYzoYCa5ynFOdnb0+RLDt6oihkxgcSnZ4K0BvNSSCo
+         crA2x1+rSGDrzmdkplfNlUfn8+4zxfj+f+C3+t4O7yWvwtYcS/o1pNUyj/MzjIYqo/O7
+         oDi1zzB4TSPzghS81MIIWWUxl46zAfeu1Pdqs+/bIhMpmLQ6BfIel+yz9/H+wKpRhd9n
+         5yzw==
+X-Gm-Message-State: AB4q+uHmCq0uAA4Dl4Ty6OqylnPXmDNV4Zzr4zHhVLSghkSUd1QnQAo6
+	v8IfAD2voj+LNfxQi7d6vRdxXpzusjstzL8fSD3agFduar8V9HFsiOK7weGIkZsJ6JI=
+X-Gm-Gg: AZFdTZetpqpMLxKQgJfRJL0LjMFNXPD3RmS+I45VFmzt5xB/8kfHp3MX5/F1LsAs9Ef
+	nq8RiuYZCasXyZp3l4KWMbJpO1Acp7gppHfUnkTne9EbxR/eVUw7BKECbwEuHlYsRxpGtekkqFP
+	BSF4dgS5RPYZQ7iRBN5aktQ1Rx75+KMBVWYqjfIAHeUtgyhILnCfvPTB5jd82jCPfXprktM3eaP
+	xd+FKn5q7GaeRliPVB6+Gar2v8oXhhMBNy/sXk87f/p1In7wNEAQdiC30TLYw2iFGWdsbh6sJXP
+	EJI+w7/vzkOrvlByOgZMf56o5kpOmKluoZWUwELBguRQpzPJFO6R4ikoFgkI0L4mrbUpK/UQAcF
+	if6wPLs53zi0eO/gmIIM95I0YSi8emonbEJJS1tOipNnvcVIxA7eSnKpM9IXxGhsUIfFnnKzgqd
+	/jJNIn8CiGgAr6E2dm5dpVOREJINkPGLg30D/JUyZ5+Ges843T0k/VbcF1K51JpvUNbW+C3IHIL
+	pRtrCqk7ae44pKlttU7AG/fRDvsHYHx9f0h7oI4OCMHamdv+fC6cwQCJ8oq/uzWBiof5tDRvvHs
+	XJ1rsxJL8O2+NgbUXRv2P97LJTwDNwycDzCkc4BFW1BJkcFwObKtLQXhsAeFaap0LiJuC+4rooC
+	kqBIUWEdLQwZ92KEOgqtqcwrVYjkn1RDmfdm5wyg+r9d3xXZOiaiaL5Z+Fw==
+X-Received: by 2002:a05:6820:1992:b0:719:1803:3132 with SMTP id 006d021491bc7-725d7a8271cmr3949995eaf.36.1797613092421;
+        Fri, 18 Dec 2026 08:58:12 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa146602sm11042072eaf.1.2026.12.18.08.58.10
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa146602sm11042072eaf.1.2026.12.18.08.58.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:58:10 -0800 (PST)
+        Fri, 18 Dec 2026 08:58:11 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 3/4] io_uring/waitid: return -EAGAIN for a non-blocking pidfd
-Date: Fri, 18 Dec 2026 16:58:03 +0000
-Message-ID: <20261218165804.1625064-4-axboe@kernel.dk>
+Subject: [PATCH 7.3.y 4/4] io_uring/futex: return a wait's data to the cache when it fails to arm
+Date: Fri, 18 Dec 2026 16:58:04 +0000
+Message-ID: <20261218165804.1625064-5-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261218165804.1625064-1-axboe@kernel.dk>
 References: <20261218165804.1625064-1-axboe@kernel.dk>
@@ -101,64 +99,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Nickolai Zeldovich <nickolai@csail.mit.edu>
+From: Austin Schuh <austin.linux@gmail.com>
 
-Commit c82621eb2c9a00b514a459951609e04843d467bb upstream.
+Commit 02caa5922184e99da04b37fd3336066625ea8e2e upstream.
 
-IORING_OP_WAITID on a pidfd opened with PIDFD_NONBLOCK completes at
-once with res 0 and an all-zero siginfo when the child has not changed
-state, although WNOHANG was not requested. waitid(2) with the same
-arguments fails with -EAGAIN. An application that submits the same
-request it would pass to waitid(2) and treats res 0 as "the child
-changed state" sees si_signo 0 and si_pid 0 instead.
+io_futex_wait() takes its io_futex_data from ctx->futex_cache, and a
+completed wait gives it back in io_futex_complete().  A wait that fails
+to arm kfree()s it instead.
 
-kernel_waitid_prepare() turns an O_NONBLOCK pidfd into WNOHANG in
-wo->wo_flags. kernel_waitid() then maps the resulting 0 return to
--EAGAIN when the caller did not ask for WNOHANG itself, as added in
-commit ba7d25f3dff6 ("exit: support non-blocking pidfds").
-io_waitid() uses kernel_waitid_prepare() and __do_wait() directly and
-does not do that mapping.
+The usual failure is -EAGAIN from futex_wait_setup(): the futex word no
+longer holds the expected value.  That is routine for a waiter that
+re-arms with the value it last read, since the word changes whenever
+there is something to wake for.  Each such failure takes an object out
+of the cache for good, so the cache drains and from then on waits
+allocate.
 
-Do the same check in io_waitid() before completing the request. Only
-the inline path needs it: with WNOHANG set, __do_wait() never returns
--ERESTARTSYS, so such a request is never armed on the wait queue.
+The cache exists so that arming a wait doesn't have to go to the slab
+allocator, and that matters most to the waiters that re-arm the most:
+event loops, often real-time ones.  A kmalloc() or kfree() that misses
+the per-CPU slab takes the node's list_lock, shared with every other
+user of that kmalloc size on the system, and may go on to the page
+allocator.
 
-Reproduced on x86_64 under QEMU: with a PIDFD_NONBLOCK pidfd of a
-running child and options = WEXITED, waitid(2) fails with -EAGAIN and
-IORING_OP_WAITID completed with res 0 before the change; it completes
-with res -EAGAIN after it.
+On PREEMPT_RT list_lock is a sleeping lock.  A real-time task that
+finds it held waits for the holder, which may be any task on any CPU,
+to get to run and release it.  Priority inheritance boosts the holder
+only up to the waiter's priority, so the waiter still sits behind
+whatever outranks that on the holder's CPU, such as threaded interrupt
+handlers.  Re-arming a futex wait should not depend on any of that.
 
-Fixes: f31ecf671ddc ("io_uring: add IORING_OP_WAITID support")
+Put the data back in the cache on that path too, while the submit lock
+still protects it.
+
+In an event loop re-arming one IORING_OP_FUTEX_WAIT per message under
+load, 0.39 arms per message failed with -EAGAIN, and io_futex_wait() did
+0.39 kmalloc()s and kfree()s per message.  With this change, 100,000
+waits that all fail with -EAGAIN do one kmalloc() in total.
+
+Fixes: 194bb58c6090 ("io_uring: add support for futex wake and wait")
 Assisted-by: LLM
-Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Link: https://patch.msgid.link/20261018025824.799245-1-nickolai@csail.mit.edu
+Signed-off-by: Austin Schuh <austin.linux@gmail.com>
+Link: https://patch.msgid.link/20261019231243.802569-1-austin.linux@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/waitid.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ io_uring/futex.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/io_uring/waitid.c b/io_uring/waitid.c
-index 172cf770b29b..986fb46639e8 100644
---- a/io_uring/waitid.c
-+++ b/io_uring/waitid.c
-@@ -10,6 +10,7 @@
- #include <linux/io_uring.h>
+diff --git a/io_uring/futex.c b/io_uring/futex.c
+index 8a85ae20964b..615eaa9104b1 100644
+--- a/io_uring/futex.c
++++ b/io_uring/futex.c
+@@ -354,12 +354,16 @@ int io_futex_wait(struct io_kiocb *req, unsigned int issue_flags)
+ 	}
  
- #include <uapi/linux/io_uring.h>
-+#include <uapi/linux/wait.h>
- 
- #include "io_uring.h"
- #include "cancel.h"
-@@ -368,6 +369,9 @@ int io_waitid(struct io_kiocb *req, unsigned int issue_flags)
- 
- 	hlist_del_init(&req->hash_node);
- 	io_waitid_remove_wq(req);
-+	/* a non-blocking pidfd implies WNOHANG, report it as waitid(2) does */
-+	if (!ret && !(iw->options & WNOHANG) && (iwa->wo.wo_flags & WNOHANG))
-+		ret = -EAGAIN;
- 	ret = io_waitid_finish(req, ret);
- 
+ done_unlock:
++	if (ifd) {
++		/* As in io_futex_complete(), or failed arms would drain it. */
++		io_cache_free(&ctx->futex_cache, ifd);
++		io_req_async_data_clear(req, 0);
++	}
  	io_ring_submit_unlock(ctx, issue_flags);
+ done:
+ 	if (ret < 0)
+ 		req_set_fail(req);
+ 	io_req_set_res(req, ret, 0);
+-	io_req_async_data_free(req);
+ 	return IOU_COMPLETE;
+ }
+ 
 -- 
 2.55.0
 
