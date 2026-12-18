@@ -1,91 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613106;
-	b=lxBxATiz0OlucK70qQVMU8r3gPVRWMRNwzexMkX/e+wWhWkW1UxHaF4a6ugOPgDMDLGW
-	 jXcAZ99r3Feg4T37sW42Mdb6sfm/3dXcjyELG6xmw36mnYoQBS2yJCICfkwAHMTivsalM
-	 2wRVpzVGzA1MhUZEPADSj1w1t7RQsJ3aK+nNmwfpEAeCEzcUh7lJDUfZ9GLt4Vv5xT91l
-	 eQyO4eBjvrAGVccvwDpXuSc7AICfJ2iPQg70CFhMnZ6dsjlOqz1Hoxmrn9TnuF5Uod3BR
-	 JEG2Q+r/YO+9lRlOocR8oEtMIYuPUArG96FaM+JzfGA3akzAqiobpZuTxQAKLlb51mA==
+	t=1797613107;
+	b=ikIlOmdULVVfTerac0LpjhRlujdhngO5AxHFCQeArJ9KQaJfUkcrJesKDcaeHiJG+tvv
+	 nejr5ahrt5XJ7jqd8/7ePbWGcdPFwU6n+bAlNGfZWLYv/MTjJfjfYeSdHLFujB8CB5g2I
+	 yL6z5b1+Qwfg+7rNBgU/GUSnehB8kpoPw8j/Gm6N0uicgyjWWu4uYX6YwXX3m5TVe9Lu0
+	 qkR2VJ2uwleU2M6cFYETQLah4zAx3+M+xr9jCqe0Ylz5qBaUPXYtlm1SqqLI3GFoRXikI
+	 tIdbp2b+hvuDGjf/lsZVTA8mxdsSogWOrtuvGlavnPxfxmz99mCNBrP8vqypTjFVz2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613107;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DdD1MM+hqr/r4pg1WV883IVBNUxlz7IT0pa7mlNteAc=;
-	b=5LcQHsjAq6mcbDsTYm/Pvis5pE5Pg9DwmRcn9sqK5F4sKFHP/aNv1w6RnRgU8JuYvvH9
-	 /22fcfqdkMtu1Q/mol8coOCVnd49tdAmbUojkZmZAZZvvRuN78P9SGGtZgWLSiStSwXr3
-	 tb5qH7+EX1yNBxlZT8skzraur8R0CCzUW0yvgkUZ28NN/0jOz/rfIGrfAPezXMRb7nNBe
-	 DvA2oy8kcBnjNcyGXxo7qHARI+C3gEv5dp9uuE/Nz5XZMqVHjp2rnOtXb/NItwOQuZ2KM
-	 cV0oY/s2lpY95S/JEYwCASqM6QRhl56xfyLBirhFr+PWFFmamIWQDg/m+gS61INcTWw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wzUNVUk0JC4b6o+TdD7iKxt0XzJPftzCuZXz8WE5LZk=;
+	b=Pu2a3rsRJzdksiC5OZFhDG4NmNdq8dE8I42VnauU+75gWY2CxHqE/oQp0AjX7DkKKMU2
+	 69uHI334MsW2ITAJqZ3j+iNbxGvPQIBlNIiE4fBo2u6SUGLTohSCx4B0vbcNU/fjW4ydy
+	 NGkptlGg6OXqJUOjhik+3NN6Pas/g74sV3aCjpKgfWhrjGmfOTRhIcVP9dFbVetrKebYs
+	 7B7IBIaaitMt7oKMB3cRV4+qjRVYRvi1WForb/DLxTnYQHiJGwVSFzgE4AgA5ZBRL6uOs
+	 vHu8zumtQJFWGjrky4TovwU15L+FG72ECRL38m68OUUfeLHp4o5MPqIwFv3FenEvSJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Nv44ouja;
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=nayOF+nD;
+	arc=none smtp.remote-ip=209.85.167.181
+Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B677606A33A
-	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 16:58:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B677606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CEFA606A687
+	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 16:58:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CEFA606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Nv44ouja
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-865e37abe77so1416881a34.2
-        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 08:58:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=nayOF+nD
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-563a0462094so1127834b6e.1
+        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 08:58:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797613104; x=1798217904; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DdD1MM+hqr/r4pg1WV883IVBNUxlz7IT0pa7mlNteAc=;
-        b=Nv44ouja/yyRMOUeXZ1IGBVFsx1yH7zNsPThMOlTkSWio+ML5ICN9Qv+slst2njZvP
-         FS6g9HpVJU706FAP2lD1d7VJlSo80SjuHEXwc6CnaOEnL3NaxdISsH1Uu5EH2Xi1xHlA
-         Xj/8x6VAbgFyu+yFykinfprluZ/+tBuPD1aXiTz7fMfOSTvdcz6lumFZmZysumvxI8Gr
-         4M2U8vkie34I5uXgaz/WH97MFQu8CCp/0YMZceC6phmd8A+tvH/n7wOIDt3vqHEXKaq7
-         ZX2aLBH1qgbko/NvLn7hulkqrAsQK9kHNkgflJmW/FzavZ8kQdFdPoHBVVAkSn92lF8m
-         b6KQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613104; x=1798217904;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=kernel.dk; s=google; t=1797613105; x=1798217905; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DdD1MM+hqr/r4pg1WV883IVBNUxlz7IT0pa7mlNteAc=;
-        b=gwFv3rnNEFI6b99qwqRJpSfBt47JZdxyCFbzDyS6mDufb771YkZChtrxRbjhZfQEUV
-         4kO8tSgELNLaMJd8CIHe2kS01y7kE8LFK1AdaY8cix4U6zM6J5uM3tOhLKwHPIa0YS5n
-         d9xyQycoNOSGvdl1rQAKDNZpwSDO25eRCRI0OJScabi+TtLpjDHXCdmHbj7T05gZbKdp
-         jE7IqtlKPI+0O5yCDu+Z1sA7EEK2EdpQugltQs1Ex1SXFQBzTRKw7JaoyEgj3xrT7Q1J
-         UhKDr2YLS8l2RSTAfCWSEr3obtr/YIyrFChNAnI76XFKooqutABHf7cx9vbYxNyWbkjt
-         tm8A==
-X-Gm-Message-State: AB4q+uE1LWorRe2hFIzuZ9YLvbxFY49oOM/pfNOTLIDuHMz669Aq8ouD
-	ppsN5++LSHVdfgM7wOg4VBcv6qJ3MatkrU4pcgsFmsewg0YTMlMQLqRU/ZnMJ3dnNnAmpidEC0O
-	ZefQ0u8I=
-X-Gm-Gg: AZFdTZfj+q+lB9EXWUoaj6zjxsGfDHt2Yiw0EptUIz6+KZwnr8EivuOk98tyzN0FLro
-	nd5KGa4YzlJE47l3JY7uBlGNer4mh6QQZpTLD/JQUKNTIPgsGjs1jjqm4ntu3trSS/A2uwNp+Nf
-	hdx7d9Wji5coYPEUJjCj3rRACdgodLSye82C1Sx+EXqmwUEFmqMp5jluofR5LJ0DNV0y/FsMP5a
-	FYXdBLjfbdqD7ctW5zRsLM+nPr5o4ItMz44+auu5BooGbQOsSNX7pKWikiiFdWzvUURs7nhACT1
-	XXKzXM9mrPP1i48jx4+2kaLNZYbnenORX40j9eEgpSngJWJYFt+EWyyWRJvjhWxc5u5EXMm/y4S
-	OTCihMvcfb96Au9Cw8qA2dPwBHO5g78j1l6hYdi09enq3tjtBI6ooScRXUgqkjQnqR1vRiHJDTx
-	f49ysj8n7w5x+SPm8LfGmkWibxD5WrUVtlXxiON6Pq5nT7JZqIxl/Y2aKkRCCybRUXiGX/LT5Jg
-	tedoCfHc8kw5e61RuyYv+tMty27jxVIZ/1UaEFNrMdVFMotv+vN1L8ayugn5qx/H21XSr23smKO
-	y686KrWbvk1PdMk0uHQoVqVONXhSsG7rdUhKWdLTWpEmWmdoY9HRZUOeHfBRd0Lz0y4B1yJeF3x
-	56AWoxPwpag9HKdtP9LHx6piKUVq4D3rjyNlYU5Xb53TYzdpHNuPYOUgQBw5qh65JatK2w/kVrb
-	HmTD4=
-X-Received: by 2002:a05:6808:2389:b0:4f5:eaac:5173 with SMTP id 5614622812f47-58272349257mr4360241b6e.57.1797613104384;
-        Fri, 18 Dec 2026 08:58:24 -0800 (PST)
+        bh=wzUNVUk0JC4b6o+TdD7iKxt0XzJPftzCuZXz8WE5LZk=;
+        b=nayOF+nD1S1XSMeEVZ/udeZmDiikHsUrX3GUIaQoOY4pCozZmFTiP08pWqFOr9fuKg
+         V0kCJM//E1EiKWKG4/NxjZKafbU0hYt10HbSnk8E0YZFXdvwBeW1yh479P0cWk1w90HF
+         lYe73XxN4Qq4LzjjlKEdAIpGWvx+h04yMeE88109Ko+g3AH894qW+U5fUyB/yaeHv0l7
+         gvGBIBB429WWmFIRFRG4IEMgwOH5Zym2Js3fApK07pAf5AC4N75uNi538zo5q624klz3
+         26AHt8Ee+KLeOftASeYh1Ia70Tb1sKJg2HVr0fHnH3+mq8zNJbHEc3nyJd7T+PsmgqIt
+         vMCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797613105; x=1798217905;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wzUNVUk0JC4b6o+TdD7iKxt0XzJPftzCuZXz8WE5LZk=;
+        b=DqZ0Mgywg5hSauRDy3IxQiKskHgPMcRyiludpOei4zQTUuC30JNYO/YpDFA48POn/F
+         d80nUfSsFYp1WnVux7bBiKaddHHL96cXYYWh3oh48amB72V8KJsN+ZyHU0TpQz2JneD2
+         AKOwRvkMuNNFYaCXBezkfq76+bk+vAidmVB3YMGaDL6WRGgFTQZhHOtUyoGmqpg2Pewg
+         zyc94M5HBBhhBDD0g8oT7lPxKspmlxlErG6Is/LfplRi/4W3rD29iLrh7fyJyEz/fP9X
+         CcqjXX9i/U9ePk4VthejUj2Liw3DubAV8HZXz+oZ2wy8uMZCi4IA9GwoPUPCj7fo4xIR
+         NqbQ==
+X-Gm-Message-State: AB4q+uGFPiLLy4nPpojgDQFzkr8eQ/dwPXr6Z//Vo5/b2rrTZK9mjESv
+	HbexzB1qm1XHhf8rOHtDcU+MVrC/K3558RXjUYJZP7o0A3KzAS3xqg66tPQB464Jzw+fJUHPjW9
+	wCZI1hLI=
+X-Gm-Gg: AZFdTZetb2+lDV67+8ZgQDHhpynyyozj7QpJ82gsYsoQahNUG3F50mR9SPXH3jnpd2c
+	AsrPZE5p6TlQgrZU5caLmbELorcxqq3RLj77IOHmb3asyqKq0dTt9H8btuk+WNviw2U0A+6AgHZ
+	kE1dA04V/ZzzxjpoPDf/qwjtgOvWqNiyHLB5iz9wiwwuFJyYDizSdE23zmn5yRhTyufebabA2P6
+	k+AIgK7mvBPUjJFzrQWDZjkCSYcHs2ppC6iP6ie23ISg+Edb1ZjuKGb2Gnna7AZrrexQLhJsP0o
+	d06uSL1NqOcqwd+VsrnXMUUQnvAe65bWEW3b003ECaT3eA+YoYJ6zUkdNvUpLkNpNpSKVWE149u
+	fi6eFh8WC2FIabEX4KaW6eq3FM6CjA9RJ/xbflfzygs/FyvFwkn3pmBLlmIXKRD34PatYxGiHXn
+	aIG5tWOVxAz2/PRge+4g9FEVYJEhiIm6pA9gbYYA1FioOVshJ2VJw9xV6YS+LOymgrH71nHGCLl
+	t+EZh3iVeWk+zR+zEP4YqL0MMOzGl/o8Nd/qI0LveVhiqFwwZqJ9iDOf/b1a1TARgcsIAHAKoG5
+	jRseG4mvhRtL4CejBVT2vgF359eH2WU8v5qi5P5kqbUEUf0j5p+xaevYHcgFct/x9ehisqxUkQX
+	6m10UQquVIu48npWk9I9MSkxwehEFGeDWQ71awPt/xFzX/OzClElB6KYaUQ==
+X-Received: by 2002:a05:6808:3c47:b0:571:c073:74a1 with SMTP id 5614622812f47-5826ec94056mr4469936b6e.6.1797613105625;
+        Fri, 18 Dec 2026 08:58:25 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-5824b0dedbdsm5889443b6e.13.2026.12.18.08.58.22
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-5824b0dedbdsm5889443b6e.13.2026.12.18.08.58.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:58:23 -0800 (PST)
+        Fri, 18 Dec 2026 08:58:24 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.18.y 0/7] io_uring fixes for 6.18-stable
-Date: Fri, 18 Dec 2026 16:58:14 +0000
-Message-ID: <20261218165821.1683067-1-axboe@kernel.dk>
+Subject: [PATCH 6.18.y 1/7] io_uring: validate user-controlled cq.head in io_cqe_cache_refill()
+Date: Fri, 18 Dec 2026 16:58:15 +0000
+Message-ID: <20261218165821.1683067-2-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261218165821.1683067-1-axboe@kernel.dk>
+References: <20261218165821.1683067-1-axboe@kernel.dk>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -97,93 +100,110 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Greg,
+From: Zizhi Wo <wozizhi@huawei.com>
 
-Here are 7 io_uring patches for 6.18-stable, all older mainline commits
-that 6.18 is missing:
+Commit f44d38a31f1802b7222adaea9ee69f9d280f698a upstream.
 
-- Patch 1 went to Linus in io_uring-7.1-20260515, merge commit
-  ee7226b2ae3b ("Merge tag 'io_uring-7.1-20260515' of
-  git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux"), v7.1-rc4.
-- Patches 2-4 went in with io_uring-7.3-20261002, merge commit
-  3f1fe48a36b0 ("Merge tag 'io_uring-7.3-20261002' of
-  git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux").
-- Patches 5-7 went in with for-7.4/io_uring-20261021, merge commit
-  fa899d500a0e ("Merge tag 'for-7.4/io_uring-20261021' of
-  git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux"),
-  v7.4-rc1.
+A fuzzing run reproduced an unkillable io_uring task stuck at ~100% CPU:
 
-Patch 1 is here because patch 5 uses the io_cqring_queued() helper that
-it adds. The busy loop its commit message describes can't happen on
-6.18.y, which already has commit 34f5a664c34d ("io_uring/wait: don't
-spin on a stuck overflow list").
+[root@fedora io_uring_stress]# ps -ef | grep io_uring
+root  1240  1  99 13:36 ?  00:01:35 [io_uring_stress] <defunct>
 
-The series applies on top of v6.18.68 plus queue-6.18 at stable-queue
-commit 5a342d11117a. It also applies to v6.18.68 alone.
+The task loops inside io_cqring_wait() and never returns to userspace,
+and SIGKILL has no effect.
 
-No patch needed changes, all seven are the upstream commits as they
-are.
+This is caused by the CQ ring exposing rings->cq.head to userspace as
+writable, while the authoritative tail lives in kernel-private
+ctx->cached_cq_tail. io_cqe_cache_refill() computes free space as an
+unsigned subtraction:
 
-Please take patches 1-5 together, in this order: they all change
-io_cqe_cache_refill() and build on each other.
+    free = ctx->cq_entries - min(tail - head, ctx->cq_entries);
 
-Testing: the liburing test suite (liburing-2.16-rc1-32-g7e11ed11) was
-run in KVM guests with PROVE_LOCKING on two kernels: v6.18.68, and
-v6.18.68 plus the io_uring patches in queue-6.18 and these. The patched
-kernel fails only tests that v6.18.68 fails too (napi-test times out;
-buf-ring, read-mshot, read-mshot-fuse, recv-msgall-seqpacket,
-recv-mshot-fair, recv-mshot-limit, ringbuf-read, send-zerocopy,
-timestamp and vec-regbuf fail), all from the test environment. v6.18.68
-also fails waitid; the patched kernel passes it, that is patch 6. No
-WARNING, BUG, lockdep or KASAN report in dmesg on either kernel.
-io_uring/ builds without warnings on v6.18.68 plus queue-6.18 plus this
-series.
+If userspace keeps head within [0, tail], the subtraction is well
+defined and min() just acts as a defensive clamp. But if userspace
+advances head past tail, (tail - head) wraps to a huge value, free
+becomes 0, and io_cqe_cache_refill() fails. The CQE is pushed onto the
+overflow list and IO_CHECK_CQ_OVERFLOW_BIT is set.
 
-CVE assessment, by the io_uring maintainer:
+The wait loop in io_cqring_wait() relies on an invariant: refill() only
+fails when the CQ is *physically* full, in which case rings->cq.tail has
+been advanced to iowq->cq_tail and io_should_wake() returns true. The
+tampered head breaks this: refill() fails while the ring is not full, no
+OCQE is copied in, rings->cq.tail never catches up, io_should_wake()
+stays false, and io_cqring_wait_schedule() keeps returning early because
+IO_CHECK_CQ_OVERFLOW_BIT is still set. The result is a tight retry loop
+that never returns to userspace.
 
-Should not get a CVE:
-  1/7 io_uring: validate user-controlled cq.head in
-      io_cqe_cache_refill()
-      prep for 5/7
-  2/7 io_uring: only post the dummy skip CQE on CQE_MIXED rings
-      A misplaced dummy CQE inside the caller's own CQ ring. No
-      kernel memory is read or written outside of it.
-  3/7 io_uring: fix free entry check for 32b CQEs on CQE32 rings
-      A CQE goes to the overflow list one entry early, and is still
-      delivered.
-  4/7 io_uring: zero big_cqe for aux CQEs on CQE32 rings
-      The stale bytes are what the same CQ ring slot held before,
-      which the application could read anyway.
-  5/7 io_uring: check for room before posting the dummy skip CQE
-      One wasted CQ slot before a CQE overflows. Nothing is lost.
-  6/7 io_uring/waitid: return -EAGAIN for a non-blocking pidfd
-      Wrong result code for the caller's own request, 0 instead of
-      -EAGAIN. Nothing beyond that request is affected.
-  7/7 io_uring/futex: return a wait's data to the cache when it
-      fails to arm
-      Performance only: failed waits allocate from slab instead of
-      the ring's cache. Nothing leaks.
+Introduce io_cqring_queued() as the single point that converts the
+(tail, head) pair into a trustworthy queued count. Since the real
+head/tail distance is bounded by cq_entries (far below 2^31), a signed
+comparison reliably detects userspace moving head past tail; in that
+case treat the queue as empty so callers see the full cache as free and
+forward progress is preserved.
 
-Austin Schuh (1):
-  io_uring/futex: return a wait's data to the cache when it fails to arm
+Suggested-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
+Link: https://patch.msgid.link/20260514021847.4062782-1-wozizhi@huaweicloud.com
+[axboe: fixup commit message, kill 'queued' var, and keep it all in
+io_uring.c]
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+ io_uring/io_uring.c | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-Hui Peng (4):
-  io_uring: only post the dummy skip CQE on CQE_MIXED rings
-  io_uring: fix free entry check for 32b CQEs on CQE32 rings
-  io_uring: zero big_cqe for aux CQEs on CQE32 rings
-  io_uring: check for room before posting the dummy skip CQE
-
-Nickolai Zeldovich (1):
-  io_uring/waitid: return -EAGAIN for a non-blocking pidfd
-
-Zizhi Wo (1):
-  io_uring: validate user-controlled cq.head in io_cqe_cache_refill()
-
- io_uring/futex.c    |  6 +++++-
- io_uring/io_uring.c | 37 +++++++++++++++++++++++++++----------
- io_uring/waitid.c   |  4 ++++
- 3 files changed, 36 insertions(+), 11 deletions(-)
-
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index 2a8fb7a43c80..da1e0a241052 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -809,13 +809,27 @@ static struct io_overflow_cqe *io_alloc_ocqe(struct io_ring_ctx *ctx,
+ 	return ocqe;
+ }
+ 
++/*
++ * Compute queued CQEs for free-space calculation, clamped to cq_entries.
++ */
++static unsigned int io_cqring_queued(struct io_ring_ctx *ctx)
++{
++	struct io_rings *rings = io_get_rings(ctx);
++	int diff;
++
++	diff = (int)(ctx->cached_cq_tail - READ_ONCE(rings->cq.head));
++	if (diff >= 0)
++		return min((unsigned int)diff, ctx->cq_entries);
++	return 0;
++}
++
+ /*
+  * Fill an empty dummy CQE, in case alignment is off for posting a 32b CQE
+  * because the ring is a single 16b entry away from wrapping.
+  */
+ static bool io_fill_nop_cqe(struct io_ring_ctx *ctx, unsigned int off)
+ {
+-	if (__io_cqring_events(ctx) < ctx->cq_entries) {
++	if (io_cqring_queued(ctx) < ctx->cq_entries) {
+ 		struct io_uring_cqe *cqe = &ctx->rings->cqes[off];
+ 
+ 		cqe->user_data = 0;
+@@ -836,7 +850,7 @@ bool io_cqe_cache_refill(struct io_ring_ctx *ctx, bool overflow, bool cqe32)
+ {
+ 	struct io_rings *rings = ctx->rings;
+ 	unsigned int off = ctx->cached_cq_tail & (ctx->cq_entries - 1);
+-	unsigned int free, queued, len;
++	unsigned int free, len;
+ 
+ 	/*
+ 	 * Posting into the CQ when there are pending overflowed CQEs may break
+@@ -863,9 +877,7 @@ bool io_cqe_cache_refill(struct io_ring_ctx *ctx, bool overflow, bool cqe32)
+ 		off = 0;
+ 	}
+ 
+-	/* userspace may cheat modifying the tail, be safe and do min */
+-	queued = min(__io_cqring_events(ctx), ctx->cq_entries);
+-	free = ctx->cq_entries - queued;
++	free = ctx->cq_entries - io_cqring_queued(ctx);
+ 	/* we need a contiguous range, limit based on the current array offset */
+ 	len = min(free, ctx->cq_entries - off);
+ 	if (len < (cqe32 + 1))
 -- 
 2.55.0
 
