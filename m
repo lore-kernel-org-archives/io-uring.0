@@ -1,94 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600114;
-	b=CnJyxOYBbdBkVw2mavPOeced5REwGoQLiihJIw3zwv6ZFR6BBi2OriDhCmggvP5GP8KC
-	 ldw7utwc/o77Hb3nQAL/AoiH1cRt2ymggWlKKdYx7X0Sf8/P95No0Kbzj+DeoULVAog77
-	 i14Fyter2modrGFq0FimEWaYH4xVcwB0ZfASSEvLl3OmIz+PscfkpaiKTpXNuTzRyWWB6
-	 I2mE2ebwD8NyB55StNYJ5nMpyTuwaYpnPc1l4ogw0uZYnGg0kCDbPkrT4JHi1ptfvz7pF
-	 NXOP22P96dzeiRBZhQrTzhqvLRvv6hlZIoFHR6gL9VUUeAcj7PXbh+NjtxykMxzgFmw==
+	t=1797600116;
+	b=lJBBMwYHN1JSAvVkoyQKFID4NLURvUhkFwiQ2jz6/z2vhlz9XuTUh7Y88fezy6XP5Rjb
+	 wZXn4VymZdigBlPhbwO/IbUKHCS6B2TItT9AIbOwr1yP23ajl6rfCQltnvGdPIE8SaMJm
+	 fO8mMCQrrmzSCe6MoKaqeadc1aZr40LmOplMVCx+hJAtn/U5qljRbQKnD5IWDKkp0aT0E
+	 boAph4rSzakYsEIxXrqg63MfIB4fqi+53RN+ftwhUmhWNtHYLOBQmPtrdWxPECeNDWCgw
+	 sBP+EVCLcc+x7SxgizS+YKQejHmJZ8QM+cZP8Ea6vujoqJKrlilk3yXGkiaAA7e+NsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600116;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
 	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer;
-	bh=NmQQNiwDj/9kO0dI9MujM+h0pwNKUYrpP1ChPdbR1/A=;
-	b=qcvZzVlPu4HhGTDAvD9sLuwz0bGFS4XId7wt3f4AKx65sX+6ZIZfn35bVOEqtvXuz9aE
-	 ttsdLxfbTEaH/5xODUPlD7Lu6dcj/OWRPkgrZF01+DR9TgmgEi1ZwCODG3QKitVmSEss4
-	 RIdJXxuTv6IxgHswE8uMzUGS1TPHgoiVGD/JwsnBhQAk1OGVKg+/LFXVv7CQ4XWkd8BaM
-	 Ad+UAzQcGA5OTGgvOzfliVGfXzNxVonx45UkZE2z5VudOVTGGAkAeESvd0uVx3VlQAXsy
-	 DSKZz2A9cC3zaiMXGmmphym/n2m5HrvO3QhOVpUpWZEVxVSG9FwhATvWr2GaRRde6mQ==
+	bh=Xmdi2AApKBDA49uYVuE0kSqtB/mDK5PyUl99OYJUyYQ=;
+	b=h5836UG17sfHZ/dHyMoLP5SwS+pjoH2XGhjFYb1UVYnDluVjj0rvZ7LHxapUMUQeIMI6
+	 dzCEVwDLEOOl/guIDeFsi90w4+H0vVALKda6Jpv77Vxbmo0vRKyYBagzfmmamfgHSsnDi
+	 JHH7dSTF3lOFg3CwhD2mEOUwZ1V33BPSRlihAX4u2wGAykMlejPR5t2jsclFaz1Kgf0Au
+	 qpVjKycYaWObXUcAFhe+AwiRkqNxEcYdTYoHDSrvdyV+bBuGv9J83QGOU3r/hn7uhfBAQ
+	 nJ8PpvY5CLbUgLfZMp+ZjCQf13ZYlNjmNZYelqkC9g3K32wfF0RbjT+yucyoeQPaYig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UQeHdvKr;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="MWzBAU/o";
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE55606A336
-	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 13:21:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAE55606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECE54606A336
+	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 13:21:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECE54606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UQeHdvKr
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2519174c88.1
-        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 05:21:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MWzBAU/o
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-15ea896ddc8so2381882c88.0
+        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 05:21:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797600113; x=1798204913; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1797600115; x=1798204915; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NmQQNiwDj/9kO0dI9MujM+h0pwNKUYrpP1ChPdbR1/A=;
-        b=UQeHdvKrDq2Jq3RX0N+Dmx9w6VQDcNyiyg8pbqvYIzNgNdcq1oNUWSr7sKO5ZZ7zGX
-         kXZmgKo31wbXOFzh1OnV5KSHYGNayEfltmQfKeLZyRrHiK3wmwpfVFNE6vX7aetNGq6/
-         +D/up5FvspaESlIjPM/HfPV+molFMhd/WaLDDg/85hiGNIh3O4cbLQ4goHQ21+VafeI7
-         hhUYYcP9cRwI1PfZCTNQLSsgj0+VIG4zetz0BLZFlhN60UV9WNL0tGl9Sz40U8F3/X+9
-         WgiKCJGLY1uDR8FR1ZMqG3W2cT8CFSnB1vl9vNbw6SRBNkLdfGa4uYKFPnOklFzH/EQ8
-         58Ew==
+        bh=Xmdi2AApKBDA49uYVuE0kSqtB/mDK5PyUl99OYJUyYQ=;
+        b=MWzBAU/o4/icLb+ZZK7Gc60itAf62vHBxHgNwYHGWqgRFe7Duw22d7lBPwGjVtj2/o
+         4ptwHJ1xrv2c3CTzVZn1SfyZRk/GkTFVJ84XvopGRnKDEe5xIJKbpAnfAiA8ic88rskT
+         /zMU6kEeYblpEScCQ9JcnxaavQvwlVktBs+1ISMhkM+Q8/tNIeQboKfefsR1ASiSBwMI
+         /0V6vXbnrGQILyuti0NwYsPZ8dyv3sxeHEpnHBp2KE1SEE+CID5pGRxkHCEwVtB906y9
+         c/ffeX4rdP8EYvLsDYtvUfSIqBgbe6rPqjgCSxqoNqINwOCpIR0g0TI7poDouCD4csoS
+         BwTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600113; x=1798204913;
+        d=1e100.net; s=20260707; t=1797600115; x=1798204915;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NmQQNiwDj/9kO0dI9MujM+h0pwNKUYrpP1ChPdbR1/A=;
-        b=jNeW8NnxYNHLKsdYR5ejBVV57H6PjsTC7htqlkEM/aQJCO6I/z/qWPxYIIjS+XN0I9
-         mqHmLBJsQd0vXesGDDQV7GgQJ7upecI8d8PVx+GhmoxwBy6TWFXhNb2FmG7bbwFUi1nl
-         dUPbp3H4R8xQc0BaOrOjVc1Sst28T2f0tS2ZvHIQzOOAG+aeH3kjurM4UGCuJlM2Wkmw
-         XsN8BXikSC1Mi68zJT2rKUtsAgW0Ngz0dWyIgvlmjOtx+69kigkF2uksfwkU0ug0JrBg
-         7b8YLylFw2n0qt78fvdUZXj3GI2+Sic6S12wNkRHKQfzzUHhuJ3kGHXXw6/Zru0cEiQQ
-         ezfA==
-X-Gm-Message-State: AB4q+uGMx7AAfEEY17sxqZndagpF49WxUeCSJD032a3LTFvBCz9mN9iU
-	OL/d+mRFkTeWbZ5R/pt3rz/oy2YXtgBE5bO9S2qGvwewfcBCAl2oSFqz8eCVKcOkTLnrwGCHdmP
-	cGO7b4TY=
-X-Gm-Gg: AZFdTZcuHi5hoO6MvXAnxpHYus9uylInIQ5yqtTmX6FMArcUEPeKGiG21+T0yLjuZH2
-	a7TjfKNTyuAe1iTeMXM8yJxqMQv/rBkD7yc9p/osPX3mBk/yQBPZ682OSEpaGBf4rLus/gLR/C0
-	Z43oKRi3HwPJL6CzZEdTnVm76kfxOM/KEpYRAurwu4ypbL2lA4ljgh8N4UvT04B9KjAzoTfqBJY
-	PMkC3gJM1V1oI26ABlQSRfU3dZwFnr4k0oM1y9ymlT9oXjcapQuZAsfnlzb4aoHTLIqqvEGtaHt
-	3KNTsQV8BECYBtZBv1ByCOzGj16AGWxGiP4TszVHJC/LsULPg0XvWvwUBhYNd6HpWvnN1pkW+ju
-	hhRgt0CX3Rv/vhe4mfj+IQn8ZfdL1RynJh/0VrtTJefJo/qO6HeQJlKk4KqozE5AuyuUVCDvteB
-	j/hj1Mq0FBUmmYJpAq0DknroD1ibHBcDS+W0sJOmSOH5Jr3Gbs/QrMyaRQIF4IoQq//8wvfVtAx
-	KSCaTWexe4b/8/OKE8DYgoafm6y1gAYdJbaZidBCP/lDyee6oe04OvsoRTy9KLHPYjcMlGayP6N
-	7Xkq0vZkUyi4L/xF/Be1GjLlRQ3AvbUoxEGPqJINtiaJAlSvnR3CHXjdO0oI+7Aq9jEei+MnJXW
-	xkCddeMKSqWZyJ+vTbEcQA8dWUzaeO5Uz33VCImd+tlgGEbkwItr7gDsD3HhIrg4kMOBSOg==
-X-Received: by 2002:a05:701a:6987:10b0:1b7:7753:28a5 with SMTP id a92af1059eb24-1bc0788f36bmr5073489c88.7.1797600112605;
-        Fri, 18 Dec 2026 05:21:52 -0800 (PST)
+        bh=Xmdi2AApKBDA49uYVuE0kSqtB/mDK5PyUl99OYJUyYQ=;
+        b=XP4zaoeLGOeCof8aWx4qbikXXPqXD0vnatH4Lywn6Fa3cs20/S8H++ZK4zeaMjbpy5
+         jYlRKFHqv4Kwk8mj/QzWjUJf8pWZ51Rtvl0NNsjxn+qpoZ6pZAG2TS8TPPXQgWafGqOA
+         n1DiZ+zcfr0EegbwV7dBBIzS8djvp4cIn6TTKBtGMXEIXtMubj+O5LQhGipoip2iJl2v
+         h/Ip9ZMGbJlYd6RqzSOtAu70XEjKMMWK9wiuseJj+MppwFM+BZaOJkuG1NMuiivvPGyY
+         pNsT5CYpFCec/8zjp6Z3AYqHb5P00N2ugq78rQNzADUQa/gDdHM2/0jmzmgkvjMU1d7V
+         dIew==
+X-Gm-Message-State: AB4q+uEZOJPGJowWnH2yQcZVHU4uaRI4A+LQG8a4+hwnYdN4nRgd14nn
+	osTB2b2+KEXqz4A/srPWLsL8gE5sbapNUhX+1UaxupvS4Vyxsnxkro82EJ7Y0eIWM1g=
+X-Gm-Gg: AZFdTZeVe6dxxyCnWCPYhghWNr6UyWOd9NISyldbOSe82oKRuKNOliBnOsOcqHIWLvB
+	l6enxrCvmAWV1IrcGeikqR28YdBOzVHF9hGj5tlHrkBYPNl364nqcay19ES9gGAzxVDh0pOKnM/
+	o33lb53B6TtdQaVS6lI806lteQocgCMlTuNOZxLnySi4BuHqsQEsnDkksyJczRwFnfvMTJsfIdI
+	CatlSUWgASaKTAfj6k5fG9/L+0fR6R3Hz+JPqOyOrRlsRvt1HDyEXJiEhfNsJ02uyyX9qNuebgv
+	TArx+jAul9w9mWutvPEgHuDQ5ndfTV/cXsAEXwDKGQXN91jysWAuyNKR59KKSEIT1gNoryU+xP0
+	dZUoQCqeXQ2OauQxmLrRCzqbgo1JrsHn4Xbz2l3q+jlvOoT6FLcD0WXAojmChEsHIMWF8YwV3GW
+	EpmPDdC4oB1ybNGvLjtgRVJsZh7YbXU6KuNOtTf9CU+y3948hltqsTWBWTwp/HG/AlBXCLq0u/e
+	0uFmerwnAmdMEO/lfCPEul/jAd8TUJhZ7l3yZzoikE+o589A0pUCwdfn7+9OcxBKbr3K3C5+C/y
+	DvGfrf/Bh3jW/niB+MJezgMPupjosr3bkn4s8dz2HjBtkKDzgm6hmlTV2HYazUV4xooL0zvsxQy
+	jTBXdRP+vqe/sJroAPX6VuDJZ8ezYXjUIqTk2M+8dNp68GK0mWLTK7gLE4e4vcizzbuusXBJcA/
+	uO2GeDmAbqxpIJpPhN
+X-Received: by 2002:a05:7300:8191:b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-38a72681dbemr6797531eec.32.1797600114847;
+        Fri, 18 Dec 2026 05:21:54 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm27176184c88.11.2026.12.18.05.21.51
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb30dsm28506037eec.5.2026.12.18.05.21.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:21:52 -0800 (PST)
+        Fri, 18 Dec 2026 05:21:54 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-To: io-uring <io-uring@vger.kernel.org>, Jens Axboe <axboe@kernel.dk>
-Cc: Josef Bacik <josef@bacik.io>
-In-Reply-To: <3fb0a62f-321e-4ca6-ab84-0287c6f8ffc7@kernel.dk>
-References: <3fb0a62f-321e-4ca6-ab84-0287c6f8ffc7@kernel.dk>
-Subject: Re: [PATCH] io_uring/cancel: let io-wq finish bounded work on
- process exit
-Message-Id: <179760011182.623636.9060453829758680853.b4-ty@b4>
-Date: Fri, 18 Dec 2026 06:21:51 -0700
+To: Samridh <samridh@modal.com>
+Cc: io-uring@vger.kernel.org, Pavel Begunkov <asml.silence@gmail.com>, 
+ Gabriel Krisman Bertazi <krisman@suse.de>, 
+ Stefan Metzmacher <metze@samba.org>, stable@vger.kernel.org
+In-Reply-To: <20261217-samridh-seqpacket-waitall-v2-1-8b677b928ef8@modal.com>
+References: <20261217-samridh-seqpacket-waitall-v2-1-8b677b928ef8@modal.com>
+Subject: Re: [PATCH v2] io_uring/net: don't retry MSG_WAITALL receives on
+ SOCK_SEQPACKET
+Message-Id: <179760011393.623766.15526147910589860846.b4-ty@b4>
+Date: Fri, 18 Dec 2026 06:21:53 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -102,23 +104,26 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Thu, 17 Dec 2026 10:44:17 -0700, Jens Axboe wrote:
-> When a whole thread group exits, all requests are now canceled, and that
-> includes work that is queued with io-wq but hasn't been started yet.
-> Before that change, io-wq workers would finish bounded work, like
-> regular file writes, before they went away. A program that queued
-> writes and then exited, or got killed, had them completed.
+On Thu, 17 Dec 2026 23:37:05 -0500, Samridh wrote:
+> io_net_retry() lets io_recv() and io_recvmsg() retry a short MSG_WAITALL
+> receive on SOCK_SEQPACKET as well as SOCK_STREAM. On a SOCK_SEQPACKET
+> socket with records a short receive is a whole record, and recvmsg(2)
+> returns it even with MSG_WAITALL. The retry appends the next record to
+> the buffer instead.
 > 
-> Bring that back by having the workers exit before the rest of the
-> requests are canceled. They finish bounded work and cancel unbound work
-> on their way out, as they always have.
+> With records of 50 and 100 bytes queued on an AF_UNIX SOCK_SEQPACKET
+> socket and a 120 byte buffer, recvmsg(2) returns 50, while
+> IORING_OP_RECVMSG returns 120 and drops the last 30 bytes of the second
+> record. If the second record is 70 bytes it fills the buffer, and a
+> linked request runs although a short MSG_WAITALL receive fails links.
+> With one record queued, the request waits for another record or EOF.
 > 
 > [...]
 
 Applied to for-7.5/io_uring, thanks!
 
-[1/1] io_uring/cancel: let io-wq finish bounded work on process exit
-      commit: ecb0532fecca94ad6fc2ebdf786784918b101cfa
+[1/1] io_uring/net: don't retry MSG_WAITALL receives on SOCK_SEQPACKET
+      commit: 7f8ecf0eea7b8508bc0abe0d9460f9da9663ca2c
 
 Best regards,
 -- 
