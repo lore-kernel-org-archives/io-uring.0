@@ -1,87 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619759;
-	b=Oy6TQaF7aWsTxjNItzR7Q66dr7cmiK4nxHvIoKoBKaDMQWw0B0Kva2hX156glz2x9f4f
-	 TUDK7GU0OTqvmCHVGftkcRAso9oCO3X5IMKSzJ9Gv5x5qQ4VWr8hJtaILCINp2xKP9uN2
-	 fVBp7xpGPjrjpje9JygZ4+oHxPdmJl5Ekrex2nMxv1X3N1uCbY+Pw0+obgrRYAo+ASfKa
-	 ldDN7OcZmhaWkoQVkzhM2rL9yHVrTx0ijo4iT8RDMXevCqTV+wmuUoi+iXInPEO1StjDm
-	 GvP19leAojQ3+NLuGdQMjhz7dA/eql2zkeoQnx8x/tXzGWbdC/mMPyU+Q6cWPmuEiGA==
+	t=1797629843;
+	b=F9/2dxtRqeyGdaSjyd065MW30rSOTYiI8CNOWw+6SpNMVYHJqyHNwouzTEYjkttTLPqr
+	 e5jN0xnbLI/bNwn089rl1qX2j/y7eBsoKljuNE0W4DkBFfzHI7IueHqbc7VC63NRlhDw2
+	 0eNqDyX7UCrhk0xXDQfSktNRD4u/af8W6r6bKbaQD1MKRq5GWZ6QSU1uPJOlWfYcnZHpA
+	 CErt8HzVrnHgqROHUPDIWxbHVU3OefHsqdl5FdG4ALnLwVu7op8L+g3CCXs7oaegILHAf
+	 fHf3Ht7NYbp4wv31uAIaKp+1Qslnwg79s0yk6dUdkkVsrtl7FCXHu3JtazEQiLp4owQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619759;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nqssLI3/q3wWCBHNd6CMW+gLk7W79BRjtsPp099MLHk=;
-	b=RaMDQk1Fy90fOEqWiKQt7DAVBSf+gTDrfzpLYAbWPe2r7c8puZus9omECGki4e6CHXOG
-	 4YXq85oeOpQkSFy/u6odWdyC+AYhC4ie5fk81y5X1toZD1XTBGWeYkWyuKDaCiZPEicBd
-	 O/QRJXDyz9fMI2tITx/6iAYa5cU2gEVE2rTSW93dH0ruTv4TKqKpIJ7K09xcPWnf8uqiu
-	 snCgicxWwvsJMyq+wFRe2Xm0RpaIozkEXpBnRHpO9EQYoIOCTO70fsto9rD53Tg/FzCZU
-	 33LCr3xrlRcs+ZRpWrfLVHmGwmoNbzEVzhr6jmOq3aReJvbk4Ug/83RRe8YefJhkNJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629843;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=h2rfpdmQZLL07Pp6a2zE5yT63U6Np5RI6PMwQRK6ILg=;
+	b=oxFbTYuvN0D3CUAnpRuGsUjcqMt8476/df+x9RhRjkbXXTb65RRm7PbtamXRHcKvdGyh
+	 HQcjbmuG/c9eJR3Rk8sYdb9rp69IrwcpKC8F29JYTBDbRKUxN3ADUwX59POO6wJznaZf9
+	 33/IsFDMU8aTSi8E5H+9wNbbPe6Vh18QQQoFsX7AY+RPV9TAEPcNVcjut4PdxMEcAHrgy
+	 nXb+bdB8kM2BDd5vQIF9ZJhTzzjbP7VkK4u75vV0rw2rt6aocjGCqAh+GoqesNWef/Wp2
+	 hDKhWZivxQHLIEhWT2ZlnzUYBa9f8t70N+ug067HOqpBrmZh7yTXAJnsCDujgJVbpMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UgDdKL0F;
-	arc=none smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Btb7bYEB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SzX8p4gv;
+	arc=none smtp.remote-ip=103.168.172.141
+Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96CBC606A691
-	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 18:49:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96CBC606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC95B606A33F
+	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 21:37:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC95B606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UgDdKL0F
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-8654b652497so1417393a34.0
-        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 10:49:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797619752; x=1798224552; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nqssLI3/q3wWCBHNd6CMW+gLk7W79BRjtsPp099MLHk=;
-        b=UgDdKL0FFn3duJPKryNteIKBfvTS6e+zMIrm1uj3jmSmwywhT5MN0coMqlDl9IXOlQ
-         LOXuhO4G/QAI29WQwFuHZwHx6aEBw46FuxnKp8u5mUC9rcsoO+CQRMXNSLCq7HJ1qFXh
-         sa9dnCwFbG9NewR9pjuatlLT7Ho2X3jeHTXBvwvQDSDM2x701YgQuy3alPYkPOvdpbLT
-         gu8MY7FS7KeUFTvyGwRD6EiO9MA0SqCWisvsqMDTem/Re9s0jcZybJQGjBgVTrlobm9s
-         NUKf5zESJDXOWgApD1c88VsC05egOQ6B2Z2mpC6sJvHO/zn7qmHJSsk0891XZ6Mr0A1W
-         lI/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797619752; x=1798224552;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nqssLI3/q3wWCBHNd6CMW+gLk7W79BRjtsPp099MLHk=;
-        b=DYuKiGnSTm0yrxNsBq0WElEtubUx1ZUP2ulCIns6vuIkbdtyg6OctbqpDh+7CO2qgH
-         MFVl2SGNAsoXtPAGgiaTwmNS3FrtCJ/9a7C6hqk/QJTOUDrXMHkpKBoTkqomsVjqiJvH
-         oDlxen9k1KdboJ50x/2ts6CRQ5iE2LXeSVTX//9vJaF6lajVVCqCl0iRoturFMty45mC
-         F5TRZYw2DiLyCXEp4mVcTk3s7UZeNpg0ogf187fgfsrvwnr60uNn1s1c7TNSqajTzq+Z
-         ea/obrzM/a7tJa+H0I4NIHQgKjvxjUgsksh4qRcjzOHd5n96JvNruKCPfDuiJZqk0w86
-         v/+g==
-X-Gm-Message-State: AB4q+uFPO5iKLl2g8r6c1uFSX723VUkjg+7ixATserkI+k4fq5iO99PQ
-	L2XRUgbONMHZEK5Tw+dUukem14jd4lYtzWFx5SESPIHgIb8ku/eeDyBWWfZr+pBvI2Y=
-X-Gm-Gg: AZFdTZds80a4j4IxrEsoQagV5b+Krpmf8/b3J1v0VaCFZRyoxPJCEqza03nHDmIbK45
-	i8xdFZFiJ+INvBy1CqHUy3GUbikK/pzFMiR10ZyQ1Y2vPmez61ZCjXn8utPfRQtvctfsIJ2CigQ
-	gYG0mvh2UQs8uTZmuhX8PQwTMREG3IyZekqgxWqiXfthCEvcWktoqyDYTMiMDwCiOpRynIe3blB
-	pj9gdygxSEnCCEa7trrQNjoF0wxnecyMa9L+9UFb9P4eE5ZGutRfd2pQZ43qt8de7QDQqHlcjor
-	Vhpf7zqRKys0xakN5Z8XOgd4c+uaj8ciKVd7i4Ug5lW2SAXxDZ9lDAByRhADYHetYjHpFqUKktN
-	pFML80/K6kj4I8rbNC8nhbgC6qMVYGsN+1wtFyG5Bq+AbUKd/pZudY2/LzGePWyAFI1VJZKJlpz
-	emDTj/DOCq+765YpBO+bei0l2ry2lNAQtu2EJT6I8Ic2SUJGPqkZWxUd4reTUtGmQum5gkmJBzB
-	g+PkcTMdiLqtJa7xwvLciJSz4mMgpH+2/Od46zcQsGKuba/ZEyS9XKPIQBuiJTTpfp47HQktm1b
-	rOe42Ah2tRGdlhTMYiQjKhw2xergvMg6ZxotvkyzYuqfcWyPNxQntyExiTjUUHEG3fOuUeq2DjZ
-	YoU4BmkTSSHp/TLrk0CapcZ/JUpaUjlfGuMeDyy0WUL4rj96lW9CuC2lDYTKGvJaHFw4G
-X-Received: by 2002:a05:6830:a1cc:10b0:862:af88:e9bc with SMTP id 46e09a7af769-8663ebd422fmr1620300a34.7.1797619752537;
-        Fri, 18 Dec 2026 10:49:12 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961a3932sm12013481a34.15.2026.12.18.10.49.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 10:49:11 -0800 (PST)
-Message-ID: <2a3d026e-6c64-4195-a746-119306107040@kernel.dk>
-Date: Fri, 18 Dec 2026 11:49:11 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Btb7bYEB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SzX8p4gv
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailflow.phl.internal (Postfix) with ESMTP id BC0CD13806C6
+	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 16:37:20 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-07.internal (MEProxy); Fri, 18 Dec 2026 16:37:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797629839; x=1797633439; bh=h2rfpdmQZL
+	L07Pp6a2zE5yT63U6Np5RI6PMwQRK6ILg=; b=Btb7bYEBbrjV5i3BhtcQLm4Abe
+	lZVWU2q0by1qC9Vx/Q9UERrePoaZ8/qERg+noe1+O74BsOzx/HNX5q/mCxAcYgqU
+	+GOqd+hCslNawyRBo+wbJYITRpdM76A3sZRo4BjT6xvZWhbdw3JAwKpIN98PEhbq
+	SLoAZrfN7AvmTm6+njYs8l2+c6L8VUhFKvvACb89WDm2z2qHQmZ2eCvqUNquaF+X
+	qx8TdOpZ3LtpKBfGPZC5e5ET8yFc609vHk3B/zgF2+Iu/ClQ6CjYRtvvBm4CEkFo
+	e/SU2eXi0LSTHgMeUsx41aWQxW/CF15R7IYBjv84duVQGcKc+Tf3eN5rcz9A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797629839; x=1797633439; bh=h2rfpdmQZLL07Pp6a2zE5yT63U6Np5RI6PM
+	wQRK6ILg=; b=SzX8p4gv+OH1Y92+as5ArcT5eCytU3GCpRRj4ACjErdcOkIkO6B
+	EYDJYvJT2U6dbI7gztp/Wwm7abe0ZPrkFKWaW1n1qwUY71dJbIf5ps6g46YLI5YF
+	px0hxVQsv2Pr/6owj8H6img0m8GbKEl2Xi+JhppVHZs5B+v9aKCfbEsUjOEMHxh5
+	wR6c/E/4h0rxNM2RLO6367sifpPfqtNaAfHAC09j9ANQXvHG+4ZO0rZ9PokXTlbq
+	Cz+q1SdpbUlExj17f96FB6CItaeJyqRi6f2r+nhANAzW6RVMUQ+QRuzjC6rNGuT5
+	HSszY9AVMo3Goo1zDkL/4YhLFGkeqUahIfQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797629839; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGlvLXVyaW5nQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:HjM3478HnaUxZc4QExoYzO50tpuRA7zAbKbYLD8VKUb/JXV
+	WxRwiKf2L9EWc9ZIBq6bvLohnp+aoMBI/LplM2fQEeFziO9pe3fP4Rq/6euPI1Gd
+	CPwMK6KsL+1CspWU5c7vxO0buZwIxZZ/NYvYef3BpANa7Lkx0kUjPLSMVgfuhjgs
+	+Gn+UxI4tXmgaBzKKdLFDy/aK57rahaYeyA9nkpSHcVa+bRg1jxs1PBceKYreYrh
+	gLxkZPO0WoijnMLSUH45tLXEYxCFeEJuDReuXB6ZqgXHSsbUyXYMFjb85yexSD0c
+	XIgOB/+8e5kq4iSpZlccDvoP5VzszFpJGqbsg3w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:xXPcRKiLUfVQwY4pHWwSQJsF3LwUr9SMAZjSIvZ4K/Q=:8szDlNBQ9UpfwBF2Nbqpx6NkmmJ41a4KUh1gEzcIQpo=;
+X-ME-Sender: <xms:jacla4oGNvtF7r8pk4S6IaP0i34EAgRqZljNr3mfl1-cY4ysW64XrQ>
+    <xme:jaclawgtB5b8QVKZmhqsyYBLvL5N1rIrHccT_PBuzzHkRNBCFskWWAjbqnGeYPnH8
+    _aK_snQ5GTDF8NQRh-RHShKKMcTMEIIxRHupXI__M1sYMWJVxgRUwv7>
+X-ME-Received: <xmr:jaclax2Zo9FtI8FNeMMBt5Ty8EyF2VbGrSsTHApmvr19mh93llrw0JQCHYvG5rlX6PXodRuU>
+X-ME-Proxy-Cause: dmFkZTEcJ8y9bOm1Vw5dz5wpuABwgKUcP2EV0T6jB204bOXzZDR+yiKrJfLLz7Ug/TsIW9
+    lnyvCUOEEusWBqFGShvsG42EN1m5UIRMtoXQTVBBHG4hefoP3tdawgeladGue/PHfqVR2m
+    0nN64x1Z1W1KSH9X0902kKFpS4ldYMlKdNCi+uPRloKloeRWgXzzs5tHYAocaD7Ch3BQYs
+    UX8gIniJZ0kxXH/Qtqde9bc462Im7XElU5ZYIelEVnK/20sYi8OIllU/Qj8RKKRNUvZuDN
+    pa+trPYWn/KYG6HWKaYQ31gpW3LpQ4po6a5MRgG26IZRgzZOgyOGbIKDGwYiGVKyeqPPSH
+    PoFtVTErr1M0VWhZUwEm0MVaS8MAOKgvYueCrOOaVPLZUzxGakZOzaMJHqsOpz+duNfGLh
+    3VnF1464fgJ4StVoKbTLP0mfFwCU+UlnyUOX60avEBUY0CN8HLpAtDeKx/0iNSxKe0PqfV
+    oDhx9NTT3vAScfoGxYeBcLnyYNC4i/i6lz2YL0CDYVIUQguAgeB43YSSSQIB2dLJWGZZHL
+    xgcRNrxK9B5oSVUXYTqhIUX3+XjitqCvgUHLrlT1VV38PbtDxtrSYB49KLFS8iSBqjK0w3
+    9Wg8UUbtbxE7+rt1JpHLZEqJKDQQS/JhXd90gVJNU5qPipPZD7Ae/qZop4Cg
+X-ME-Proxy: <xmx:jacla-aHXR7q_XlfFF4PJztSANlJyPVgPGKpnvUytm6P3QCB5PbQqg>
+    <xmx:jqcla372f6O7INI23S9ni5cO97v9X28QW1HKSF97FqGF_hGKv2MtFQ>
+    <xmx:jqcla8LIFXQavLUnPztYuLwl8BSeiIa42zrAotRtwkfGDXb_olWE1A>
+    <xmx:jqcla6pb3YwHNlWZFNyoLKKGWGv0XM3Pf20pOrx4bQUNStUxAXZVCA>
+    <xmx:j6cla-zcbC5OMMQ6I2hpeZTLpDH5t2xzReOgLR6J7_ONrdqFNxXYuQp1>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 16:37:16 -0500 (EST)
+Date: Fri, 18 Dec 2026 16:37:15 -0500
+From: Josef Bacik <josef@bacik.io>
+To: Andy Lutomirski <luto@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
+	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
+	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Simon Horman <horms@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, linux-security-module@vger.kernel.org, 
+	keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC v3 02/15] fs: add F_OFD_ADD_SEALS and F_OFD_GET_SEALS
+Message-ID: <1797610187.fa46ae7cf9fdc326@bacik.io>
+References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
+ <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
+ <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -91,101 +137,26 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] io_uring: fix mmap offset collisions for large zcrx
- and pbuf ids
-To: Nikolai Dokutovich <ndokutovich@gmail.com>,
- Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261218181023.118-1-ndokutovich@gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261218181023.118-1-ndokutovich@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
 
-On 12/18/26 11:10 AM, Nikolai Dokutovich wrote:
-> The two patches fix mmap offset encoding and decoding for large zcrx ifq
-> IDs and provided-buffer bgids.  Both ID fields start at bit 16 and
-> overlap the region-type bits in IORING_OFF_MMAP_MASK: mmap() of the zcrx
-> offset returned by the kernel fails with -EINVAL (and some larger IDs
-> decode as another region type), while for pbuf some bgids fail mmap()
-> and others alias a lower ring.
-> 
-> Patch 1 preserves the existing zcrx offsets for IDs 0..2047 and moves
-> the upper bits above bit 31, leaving bit 31 free for PBUF_RING.  For
-> kernel-allocated refill regions on native 32-bit kernels, IDs are capped
-> to the legacy range because the mmap_offset handoff is unsigned long on
-> 32-bit; compat rings on 64-bit kernels are capped at 0x7fffff, the
-> largest ID whose encoded byte offset fits a 32-bit page offset in
-> mmap2(); user regions and imports keep the full ID range.  Patch 2
-> depends on patch 1 and decodes PBUF_RING directly from bit 31 plus 15
-> bgid bits, rejecting IOU_PBUF_RING_MMAP bgids that cannot be represented.
-> 
-> Compatibility:
-> - zcrx IDs 0..2047 keep their existing mmap offsets.
-> - pbuf bgids 2048..32767 now map instead of failing or aliasing a lower
->   ring; IOU_PBUF_RING_MMAP registrations with bgid > 32767 now fail with
->   -EINVAL instead of aliasing, while userspace-backed rings are not
->   restricted.
-> - On native 32-bit kernels, kernel-allocated zcrx refill-region IDs stop
->   at 2047; on compat rings on 64-bit kernels they stop at 0x7fffff.
->   Registration beyond those limits fails cleanly instead of handing out
->   a truncated offset.  User regions and imports keep the full ID range.
-> 
-> Tested on x86-64 under KASAN on the final series build with raw io_uring
-> probes; native 32-bit and compat ID caps were not runtime-tested and
-> follow from the unsigned long mmap_offset handoff and the 32-bit mmap2
-> page-offset bound:
-> - zcrx IDs 2048/2049 failed mmap() before the fix and map at
->   0x130000000/0x130010000 after it.
-> - pbuf bgid 2048/32767 failed mmap() and bgid 32768 aliased bgid 0
->   before the fix; after it 2048/32767 map and bgid 32768 registration is
->   rejected.
-> 
-> The series applies cleanly on the stated base and checkpatch --strict is
-> clean on both patches.
+On Fri, Dec 18, 2026 at 08:02:31AM -0800, Andy Lutomirski wrote:
+> > So fcntl() is only for those: sockets, character devices, and anonymous
+> > files like an eventfd, which you can't open at all.  For all others it
+> > fails with EOPNOTSUPP.
+>
+> Why are chardevs on this list?
 
-This to me seems like some LLM finding, because who on earth has > 2048
-queues? IOW, why not just do something ala the below rather than try and
-"architect" around it?
+Because of /dev/net/tun.  You have to do TUNSETIFF before you can seal
+it, and if you open it again you get a different device.
 
+> 1. Instead of the capability / cred check, require that there be only
+> one reference to the file.
 
-diff --git a/io_uring/memmap.h b/io_uring/memmap.h
-index 0714bb5a9616..afa3dd8f8e68 100644
---- a/io_uring/memmap.h
-+++ b/io_uring/memmap.h
-@@ -6,6 +6,9 @@
- #define IORING_MAP_OFF_ZCRX_REGION		0x30000000ULL
- 
- #define IORING_OFF_ZCRX_SHIFT		16
-+/* the id sits between IORING_OFF_ZCRX_SHIFT and IORING_OFF_MMAP_MASK */
-+#define IORING_ZCRX_MMAP_MAX_ID		\
-+	((~IORING_OFF_MMAP_MASK & U32_MAX) >> IORING_OFF_ZCRX_SHIFT)
- 
- struct page **io_pin_pages(unsigned long uaddr, unsigned long len, int *npages);
- 
-diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
-index 6b83a0c5e1a8..f539a0d1af70 100644
---- a/io_uring/zcrx.c
-+++ b/io_uring/zcrx.c
-@@ -1041,8 +1041,14 @@ int io_register_zcrx(struct io_ring_ctx *ctx,
- 	ifq->rq.nr_entries = reg.rq_entries;
- 
- 	scoped_guard(mutex, &ctx->mmap_lock) {
-+		struct xa_limit limit = xa_limit_31b;
-+
-+		/* the id of a kernel allocated region must fit the mmap offset */
-+		if (!(rd.flags & IORING_MEM_REGION_TYPE_USER))
-+			limit.max = IORING_ZCRX_MMAP_MAX_ID;
-+
- 		/* preallocate id */
--		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, xa_limit_31b, GFP_KERNEL);
-+		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, limit, GFP_KERNEL);
- 		if (ret)
- 			goto ifq_free;
- 	}
+I didn't want that because it fails randomly, if somebody looks at
+/proc/<pid>/fd or another thread forks.  However my bots told me that
+memfd has the same issue and has this janky 150ms retry loop, so fuck
+it, I'll do that too. Thanks,
 
--- 
-Jens Axboe
+Josef
