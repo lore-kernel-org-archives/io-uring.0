@@ -1,75 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610633;
-	b=ade4vj8yoh9+tSb8BGAJlH/ioN51d3W2qYiFIg9Qm8X0NizZPWvUQgrB3vsItZsdcqtt
-	 OFnekTl64VZQ4JQlU/kDjucnm0xNpgF2PJ7GLiU325hta0MiG7eSznHMxdxWtIG4KLXNq
-	 zRn2ACwpVsDpFTVM1+wWXyVR5maPHZJfpvNVLSSaNVx02isBeJtsbseFDOJ+6s5WCAe0/
-	 3MeHN1JzO4gymbEnQPIrQVUS4P9cvOulViHOGKOEmhkPDFb3otMl12YhZB8u+RJJ/AjJW
-	 TYRoMJdGFVb+ccU4WjJxuu8qH0J8P9OLqe5M2ZjHKpV3WdcvqKQFswDlIjmfzY3esIA==
+	t=1797612462;
+	b=i8p8G2RVgwN5zsMCumyAmJa0n7iWm0joOpwjJkXH66IMYI+pjiuTFoLxuNxz2rpcYz2r
+	 BU0F4PU/P68OSQWef29/aHLzonnFzFsV27F+Gu1PBcYW0ZRRev1d7lvTWTYadH3FcWTBt
+	 1ZDIPL/mEwCIIX5W9R7SbJEB8aDaqETbIdMoPMJ07u3zQ1JJ5k9ZTF4zz5eGt7k2g3kw6
+	 XRlmxRMN7uI4DCuy3zgiBOOkzl5YlXo4Prs1lKMz3J5g8VaOvMh/zy8wjdiSlIewB2XdU
+	 j0v1UfP91QCqnafBzppqg5JXfSkRckhqZ/dbSO+olL3Mf0aphQ+kPqDQ0iY0ZTf2oqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610633;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wjn/6p8JCoMrmgNmg1XScTclFLxy9usOjyZPpHQrcdY=;
-	b=x2QzzidqOmiHnoKAVUXcsQxJyThxUZJZT9rW5rNuCXFFqK6SyFtBRDtiDozR+y9iynEY
-	 D3F300UlJiwxyUGw7b7Cqx7guTRPg/VKPWC+MrVGl5OjXGINIgCpknrHmIYRuOOJ+aFJV
-	 2IX2emfw8rUaCCgVwUitHIOq06IkrIbU4mARO/AXiNegbqY4YU+EGIP1F8gLFLiirsO/9
-	 ikagKxEECx5Twd1n4BHFFNxG8UWELwDDi3NJznhgjNMLDtz4aDG9RgqQ3gGHK8gyEfOkM
-	 TAAjEDny5f6NGCCBV7hr+SGbo454fYmNNhD1FvOFhI2eZGXCBDC31o6D6+99/r7SxiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612462;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nto7UC4Us1JaN+qQRk4YlJcWodukQn1yp3THkz5PiUE=;
+	b=gL1lWJFfvO0i+ecxu70IDrml2MNbIxP9BZITgM6QNtfffL8Pdh90ymxNcon2/oHX+9/l
+	 ChTX1KLFLKJFm4DjmTZhziIwbPz+fwKB1Ee1lGndPwvwvTSBiALlq2hSNfaZQQ4bC+jW5
+	 1uLiOB/zHNsR+oZ9IALr2abT9OAiGlEGbTLcZ8JbBIyMOm6TTtoZAZLZJCY5384K7O7Ck
+	 QjCkoHvhrWzHFg1zhVvukeq7rzDvTRah4JDUAf8+mVJoMBX+6DEoMyxMP0AxuE+BYTxv6
+	 /Wk+kSXHTlAerJScA0HU5bmNTEuhFfk7mDfIcWHzZRyAUmxetspZ5skGffTIG23sjVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqfwc9nz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Q2CiFenk;
+	arc=none smtp.remote-ip=209.85.167.170
+Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 882F3606A33C;
-	Fri, 18 Dec 2026 16:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8509606A6B3
+	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 16:47:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8509606A6B3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqfwc9nz
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9BCDF1F000DE;
-	Fri, 18 Dec 2026 16:17:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797610633;
-	bh=Wjn/6p8JCoMrmgNmg1XScTclFLxy9usOjyZPpHQrcdY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Uqfwc9nz2EQWXiAMMt/s4g/H/paTmjPbvtR922HBGzaC1Ytl9PUWiqpeMRNbM+5df
-	 JnXfU/Zpk53nYrRCpMCqfCs7OCkUmOWcFedO08wpZuTJp50Nq2PK2K9yg+OtAFz8Tu
-	 K7IjEdFFNy2R6o1Ov+CJxGlXRgD+fCm3dBLlyPBxxUDuHX7S6Q85rz48Y5WUro4a6N
-	 K8LtKH1BbvxFlJoa+ZQheaDCdd6JRxGUcU00l0PGBBx0Ax67FzOM/Gn1qMEEb6aNvC
-	 8G8dzdjLz2hINZlnJPXjXEQPCDT4wcDY9Hazy0p8UFskIdN/c4DUWptadAk0VA7NlD
-	 2n/l5VLLbxt8A==
-Date: Fri, 18 Dec 2026 18:17:09 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Colin Walters <walters@verbum.org>,
-	Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
-	David Howells <dhowells@redhat.com>, Jens Axboe <axboe@kernel.dk>,
-	Eric Dumazet <eric.dumazet@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
-	netdev@vger.kernel.org, io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jiri Slaby <jirislaby@kernel.org>
-Subject: Re: [PATCH RFC v3 00/15] fs: add seals to open files
-Message-ID: <ayVcharBrDg9I2RI@kernel.org>
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Q2CiFenk
+Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-4ed6d69bdfaso1283894b6e.3
+        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 08:47:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797612459; x=1798217259; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nto7UC4Us1JaN+qQRk4YlJcWodukQn1yp3THkz5PiUE=;
+        b=Q2CiFenk25aER1i7fUIkuZtoWldHKoQtvWePLU3J7NDoR9OEw+sPYfKFv8uCi3Grou
+         21F+k3jA8vQ0yILQOP5VDUPepLLSTJBDcKTI46hmlBeFOeOpA0CSdDWUH7bOBVl87Fkk
+         MVQbLA+QVjis+UWu/gawhwrvwJRx88YX4+aZ0JlGeJhLf7w/lfhwJq7T7Tz4cvjT9DWw
+         x4AX+dp/hTsg1EYbDTGaajxM01c2sb/1shcRPdfMpCeRMnkyyKmVspxkLeO9bgftacff
+         4RsyPQLmb6NhOYY3Qn0isdPUc1QbWnTMhv4FOlJYMq5IiI3FUIlMh7SB7dWa7zHwLydq
+         cX2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797612459; x=1798217259;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nto7UC4Us1JaN+qQRk4YlJcWodukQn1yp3THkz5PiUE=;
+        b=XmGlc3w6GZgsMBIHlCv3JMQ0YegCPCOjoO9vjWrGSLxbY0GvBQ1xPTK2Hwe0mCbu1G
+         eDSS4LtNhk7GTJZeRfgxB7AU+9SYSZI+n6dLNt9oI3d9/tT+bbIMyuo64oxNgQoGlswX
+         w7hD0NuoHgb7YS6hDBMnQ30510x1jnc+++YKta7t5JSh8rcF8JAvvV84oasuB8KCjT5H
+         0HHxUQ2OEToZz/kHdxbbeHq7ahEedA/uBhs9BWJjXM4DaX6tTYIAZO1otBGwKoarMKzd
+         QmEu/FaxpIibSIlIXXmFyF/VrZSEKiTLkNbkEQ5W5LOxBYgOlU9ha8YmhV6r+ZrAdbgX
+         culg==
+X-Gm-Message-State: AB4q+uFzQspFMuTSsS6UxjU5mo0tNrOQvfZiQ/dstlewvKdpx0F4sT1b
+	a5LMOtiuMsVhTt4YdUMpX4U/GmiFHjJTmaKX0U8SkhYkEbYC7HI5wS9BykqaePZRSL4=
+X-Gm-Gg: AZFdTZfR/sDOgqQigExbRcKbdyjmMbLPcnPEDvJAqQD8yTgTdOkv5ezJt4gmXCpEAG9
+	4gxkD0FEqaaiQfGqCLsOLjgW7Jfvrx68z7N1ZNUOKTOeaAn6Wanem31imrnyJhTZbfH9Hir2uf1
+	LFO3NkuCnd7GLiTb3DHE9/n26cYvUl2jMMtrrmA1a1DHap8QiKbLIzY7rWeuw9bm+Puv4emis4f
+	SqeuXmHLNHW5x6zbzbXM2H03q2o6J2vmCng0GhPhgK7xknvUbwanBQrFeIxjwGAQIPh162gYD10
+	+bKF/CS61IAm/0YThFJ5LJiv610mqe7C48YH3kV+oP0VRHngCoGC70metuF4IMBN24bQpSctWQz
+	uvfqv4BO7MlnQ/bIN0OPVk7i4LyAz7uHPOB4jHHQ0aPMOIJfBoRnU2MwZDaFZ+cLtLqCUI+0RGo
+	+EFnb+bv79zF7cYCYWo8A9G0I0vae3TJU0Jk2TbkaJ54p5SSm9RAIr2Ryt+PLmKBJLdkz+YVsQ4
+	3G99+ocVKsMfxZ4lyU87ezDoZoZzOZxdFzf4ZsKudCWReiLizEJmICqWZwZMjgqVtbqJ8vLSB9h
+	mYIEJPXGmRixUZGPPmf4sGD+HdkLzUpsGVqR0ERcN8+OcvbPJR6JM+TfnvXTSrciIn+bLNckN9p
+	0nMwdkGdUm4EBpYChshkPpT02fQFkm6w9iBoSd5F+L1y/wzku3lTROYUvOQ==
+X-Received: by 2002:a05:6808:13c4:b0:580:506f:9702 with SMTP id 5614622812f47-582730c4188mr4892480b6e.39.1797612458632;
+        Fri, 18 Dec 2026 08:47:38 -0800 (PST)
+Received: from r7625 ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58424b8a72bsm1122885b6e.6.2026.12.18.08.47.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:47:37 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: stable@vger.kernel.org
+Cc: io-uring@vger.kernel.org,
+	gregkh@linuxfoundation.org
+Subject: [PATCH 6.12.y 1/1] io_uring/waitid: return -EAGAIN for a non-blocking pidfd
+Date: Fri, 18 Dec 2026 16:47:34 +0000
+Message-ID: <20261218164734.4152225-2-axboe@kernel.dk>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261218164734.4152225-1-axboe@kernel.dk>
+References: <20261218164734.4152225-1-axboe@kernel.dk>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -79,56 +97,66 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 03:09:36PM +0000, Josef Bacik wrote:
-> Hello,
-> 
-> If you pass an fd to another task, it can do a lot more with it than you
-> might want.  It can open the file again through /proc/self/fd with a
-> different mode, do any ioctl, fchmod() it, connect a socket to something
-> else, or leave a directory with "..".  There's no way to tell it "this is a
-> handle, use it, but don't change what it is".
-> 
-> I want this for cells [1], which get their files from whoever creates them,
-> but I think it's useful for everybody who passes fds to something that they
-> don't trust.  So this adds seals to struct file, a bit like those of a
-> memfd.  Each of them takes something away from everybody who has the file,
-> and nobody can remove it:
-> 
->     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
->     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
->     F_OFD_SEAL_META      changing its mode, owner, xattrs and so on
->     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
->     F_OFD_SEAL_BENEATH   leaving the directory
->     F_OFD_SEAL_ADDR      binding or connecting the socket
->     F_OFD_SEAL_SOCKOPT   changing the options of the socket
+From: Nickolai Zeldovich <nickolai@csail.mit.edu>
 
-I'll try this under a feature flag in my Landstrip sandbox project.
-Generally, I like the idea.
+Commit c82621eb2c9a00b514a459951609e04843d467bb upstream.
 
-One thing I noticed, which has turned handy with larger patch sets: in
-order to quickly stablize them is to make most out of Sashiko issues,
-and maintain "an errata test" throughout the process.
+IORING_OP_WAITID on a pidfd opened with PIDFD_NONBLOCK completes at
+once with res 0 and an all-zero siginfo when the child has not changed
+state, although WNOHANG was not requested. waitid(2) with the same
+arguments fails with -EAGAIN. An application that submits the same
+request it would pass to waitid(2) and treats res 0 as "the child
+changed state" sees si_signo 0 and si_pid 0 instead.
 
-It does not have to be anything too complicate, see validate.sh:
+kernel_waitid_prepare() turns an O_NONBLOCK pidfd into WNOHANG in
+wo->wo_flags. kernel_waitid() then maps the resulting 0 return to
+-EAGAIN when the caller did not ask for WNOHANG itself, as added in
+commit ba7d25f3dff6 ("exit: support non-blocking pidfds").
+io_waitid() uses kernel_waitid_prepare() and __do_wait() directly and
+does not do that mapping.
 
-	https://lore.kernel.org/keyrings/20261217235106.2732079-39-jarkko@kernel.org
+Do the same check in io_waitid() before completing the request. Only
+the inline path needs it: with WNOHANG set, __do_wait() never returns
+-ERESTARTSYS, so such a request is never armed on the wait queue.
 
-It would be also nice, especially if doable with bash, to check up
-things from it in the future versions, and it would be easier to 
-notify if a review comment is unaddressed.
+Reproduced on x86_64 under QEMU: with a PIDFD_NONBLOCK pidfd of a
+running child and options = WEXITED, waitid(2) fails with -EAGAIN and
+IORING_OP_WAITID completed with res 0 before the change; it completes
+with res -EAGAIN after it.
 
-Just an opinion/idea but something like this might make sense both with
-this and also Cells.
+Fixes: f31ecf671ddc ("io_uring: add IORING_OP_WAITID support")
+Assisted-by: LLM
+Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Link: https://patch.msgid.link/20261018025824.799245-1-nickolai@csail.mit.edu
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+ io_uring/waitid.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Landstrip has a concept of shields:
+diff --git a/io_uring/waitid.c b/io_uring/waitid.c
+index 197b831c5e79..f783ca1b4c19 100644
+--- a/io_uring/waitid.c
++++ b/io_uring/waitid.c
+@@ -10,6 +10,7 @@
+ #include <linux/io_uring.h>
+ 
+ #include <uapi/linux/io_uring.h>
++#include <uapi/linux/wait.h>
+ 
+ #include "io_uring.h"
+ #include "cancel.h"
+@@ -399,6 +400,9 @@ int io_waitid(struct io_kiocb *req, unsigned int issue_flags)
+ 
+ 	hlist_del_init(&req->hash_node);
+ 	io_waitid_remove_wq(req);
++	/* a non-blocking pidfd implies WNOHANG, report it as waitid(2) does */
++	if (!ret && !(iw->options & WNOHANG) && (iwa->wo.wo_flags & WNOHANG))
++		ret = -EAGAIN;
+ 	ret = io_waitid_finish(req, ret);
+ 
+ 	io_ring_submit_unlock(ctx, issue_flags);
+-- 
+2.55.0
 
-	https://github.com/landstrip/landstrip/README.md
-
-What I'll do is to add an experimental "cells" shield for Linux, and
-see how all this behaves.
-
-Br, Jarkko
