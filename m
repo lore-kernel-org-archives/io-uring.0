@@ -1,96 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617433;
-	b=cE/T0WCrKUHH+4QhJCm2Tk4SLekeLJQTrtaBvWIn/rwp/BYO5Wqo7xq+SO653gHT+hSs
-	 Mw36o3Z/3V4PDsjxuw8YslctCFGlCAL7qC4KNmxgvymbDfXunCaXoMv+a9bn+rClyls+t
-	 nNa7UraHHTYS12R5rShyZUrdRnQrPXkakugQO5Dafe8Lw6qIDsiA/q5UBIEuLj3f4x8cM
-	 UP6ZfcO+q0K4huzv1lBr+Imi2uVHRbRuzsd70K942b1a9Xtbnw3FGpnWRvga3v8s+h7zu
-	 pMMckVZZGHtdgCheqnTk9qhgWt122jQhtVP+/jUhG/VKpSnP3hJLyAjMiVifR81A5tg==
+	t=1797619759;
+	b=Oy6TQaF7aWsTxjNItzR7Q66dr7cmiK4nxHvIoKoBKaDMQWw0B0Kva2hX156glz2x9f4f
+	 TUDK7GU0OTqvmCHVGftkcRAso9oCO3X5IMKSzJ9Gv5x5qQ4VWr8hJtaILCINp2xKP9uN2
+	 fVBp7xpGPjrjpje9JygZ4+oHxPdmJl5Ekrex2nMxv1X3N1uCbY+Pw0+obgrRYAo+ASfKa
+	 ldDN7OcZmhaWkoQVkzhM2rL9yHVrTx0ijo4iT8RDMXevCqTV+wmuUoi+iXInPEO1StjDm
+	 GvP19leAojQ3+NLuGdQMjhz7dA/eql2zkeoQnx8x/tXzGWbdC/mMPyU+Q6cWPmuEiGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619759;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UjqA98zHHowjMrMusoOd+ih9kAGxlYu7IPeSLk9BlwM=;
-	b=lzwQEanRcVJlRFGHSnyJ03vG5O3NGg6Hd3a92AaTVpqrS4AgOe4k4RwDCrFGru0ExpND
-	 L1NT5dx80G0ulIbsAJ+v1nkulDQcIcYWtI6Tst72HP43t9ER89ocAwpz7iP8ORXYz5KC0
-	 JZ8QS9H/FuZQHS9AqaxV4f5zr5MOd0pQ/KFyYI4YzaEh2d6528LpT05MV95j4sLJxuY7b
-	 zfKSiOgQbKtxXdTe33GydG+EGL6LkaJozwfGNPVTxzQqVpUDYTq9L6o0Uq0oayJzwnblt
-	 6bgwK6Xys+1vX6n+EmyrKabkXkFNlI3lwIhlyYJm0xD5QnEeRmz3/NgbqHoydwacopw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=nqssLI3/q3wWCBHNd6CMW+gLk7W79BRjtsPp099MLHk=;
+	b=RaMDQk1Fy90fOEqWiKQt7DAVBSf+gTDrfzpLYAbWPe2r7c8puZus9omECGki4e6CHXOG
+	 4YXq85oeOpQkSFy/u6odWdyC+AYhC4ie5fk81y5X1toZD1XTBGWeYkWyuKDaCiZPEicBd
+	 O/QRJXDyz9fMI2tITx/6iAYa5cU2gEVE2rTSW93dH0ruTv4TKqKpIJ7K09xcPWnf8uqiu
+	 snCgicxWwvsJMyq+wFRe2Xm0RpaIozkEXpBnRHpO9EQYoIOCTO70fsto9rD53Tg/FzCZU
+	 33LCr3xrlRcs+ZRpWrfLVHmGwmoNbzEVzhr6jmOq3aReJvbk4Ug/83RRe8YefJhkNJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xo9WL4oO;
-	arc=none smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UgDdKL0F;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F1A606A68D
-	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 18:10:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F1A606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96CBC606A691
+	for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 18:49:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96CBC606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xo9WL4oO
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-53644ab1f7bso20161421cf.3
-        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 10:10:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UgDdKL0F
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-8654b652497so1417393a34.0
+        for <io-uring@vger.kernel.org>; Fri, 18 Dec 2026 10:49:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797617432; x=1798222232; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UjqA98zHHowjMrMusoOd+ih9kAGxlYu7IPeSLk9BlwM=;
-        b=xo9WL4oOghc/cJ2YwC8yBoq4Kw7hSruqplbp3qsnT+mVAgRsuVJ/pGIKwx52Y0DvFG
-         DHlSQDJYxV0nC5MtX/R81i++qTfQOMLPapZpqhL0Na3OuJH2FbWdLt9c3y49uE8OKYQU
-         TKDEwfo/VZrTqZpj3ejnCginGTMqwRwIZLwPxMWE+FwlKoRicjNiz2BLWD4FfFmnpGbm
-         WLD8WtksMbrWnErUDV1mqF3R0vR/VSS9WzdDFU9QlzZMoiy1ij+htGdCneUpHEHgHZQ9
-         zAbv02N33M+1aUJemQDemQ5Z0NGOmjceq4C5Cr5HGBqDJjKNP2AtkFuzIH1ENx3AwtJO
-         FWSQ==
+        d=kernel.dk; s=google; t=1797619752; x=1798224552; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nqssLI3/q3wWCBHNd6CMW+gLk7W79BRjtsPp099MLHk=;
+        b=UgDdKL0FFn3duJPKryNteIKBfvTS6e+zMIrm1uj3jmSmwywhT5MN0coMqlDl9IXOlQ
+         LOXuhO4G/QAI29WQwFuHZwHx6aEBw46FuxnKp8u5mUC9rcsoO+CQRMXNSLCq7HJ1qFXh
+         sa9dnCwFbG9NewR9pjuatlLT7Ho2X3jeHTXBvwvQDSDM2x701YgQuy3alPYkPOvdpbLT
+         gu8MY7FS7KeUFTvyGwRD6EiO9MA0SqCWisvsqMDTem/Re9s0jcZybJQGjBgVTrlobm9s
+         NUKf5zESJDXOWgApD1c88VsC05egOQ6B2Z2mpC6sJvHO/zn7qmHJSsk0891XZ6Mr0A1W
+         lI/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617432; x=1798222232;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UjqA98zHHowjMrMusoOd+ih9kAGxlYu7IPeSLk9BlwM=;
-        b=j2a6g2MOjN2dj2KHixHGkFVHlkfOqkagSO64IK2y8xeEyMETGtK4EspDiaN0QXzB0b
-         1gzSirlT2mEcijaTuTusioW1jSKf+Gbl0mCI1hc6SaMw//6m8UsoieFjWckmr80FtBbp
-         EUmgCYeGIYMZmU0BYVs4lS9a2mJiir7uhukr7FEtSFdU2vJqBk1IrqLO/SygO91nRaDP
-         Cb2MsbelAXzZJkn73wOlNBhw7pWFjDBM/y0F8bU5W5/iYpaHsL4eslZ06bhtoML95RST
-         X/b0zs+5i2MuC7cBoULTlgCNDLbn72iPd5CSSv37iySkwdPPDOBYx7gLrWO3RARqPysB
-         pFoQ==
-X-Forwarded-Encrypted: i=1; AL+hErGe9OhJcun485PLJqqJ5bzcrTDrlRdEqt2efNaq1tb+msjDkgfb9AKakehtK2qfwXP72T34fqO64A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeb/DCXH9WItOqqc9FQQ1B1qeQC0ODBH4VbUPRQHSJ9DwtNYuD
-	5eMmJi0tgUGCergd1KR67orGQ2XhDJK3cUja5KUaO/oiyn1C4lgDX5ORf/5QI3FIXPxDDA==
-X-Gm-Gg: AZFdTZchsBSYwUr340lya4bDGPX2fv/POTNv+df/IO2G6mnmSKScBV3aC3SNgrJCI8Y
-	rTjJnr+k4DM5jz5s4erwDJKPxot/iuTk9gHj7kJmen6o9mT0Ayw9rcyrQt/y8OFmw/fy3/CSCIA
-	qsYF0yxg8WTbjgBodQ3Li2/72Zha42Llicpci364DHbXbDnNa5vjfnU7B/h/guHTdzut7SLt/Ot
-	QemB9HvGgixHe+WoxLmOvZrjz05DqwdK7HhJijfQEhWe5eONM39bMPNtWeA45uL3Ka5gUVWcwss
-	Zjhorsboje7iK0eFo1Btqi83WZlyG0UAYRtsARtuF1kMUZalj3U0poznydcnDrKSx07WBw3rppn
-	kgSboL1HSe8OrIBNp1M7UyOYve3QOapcna/NdTTpyjRHIyX82iQHxQQQd/oiJZ1X7dtbesommpJ
-	fyYr7oG50ziGPke8C8t/YSQd+JcO+6EnWUZwrtMey3neRh+dwLbNA0P3D5LtFFW9FZyjZDnGQSH
-	TTD/sOl5eRYKpVyeu/rzZH99iqjucKdcHgQx244sk0/sBMtpr/hlu78FZKmBW+osN2YAVY542rM
-	JqpxWGmVAmAd1pHcVg7Hn7vgy/+0F+u9uhbQb1/Ck5Ubx/6Q4MX0cNeYBjyOKJOh5QgsGA3UckD
-	CR5bGrAToNOauN0sWFusaLUPh8Q==
-X-Received: by 2002:ac8:5f92:0:b0:560:35c5:8e1f with SMTP id d75a77b69052e-56050afc7dcmr114725721cf.75.1797617432354;
-        Fri, 18 Dec 2026 10:10:32 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355bdb88sm74387736d6.6.2026.12.18.10.10.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:10:32 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Pavel Begunkov <asml.silence@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>,
-	io-uring@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] io_uring/kbuf: fix mmap offset decoding for large pbuf bgids
-Date: Fri, 18 Dec 2026 21:10:23 +0300
-Message-ID: <20261218181023.118-3-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218181023.118-1-ndokutovich@gmail.com>
-References: <20261218181023.118-1-ndokutovich@gmail.com>
+        d=1e100.net; s=20260707; t=1797619752; x=1798224552;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nqssLI3/q3wWCBHNd6CMW+gLk7W79BRjtsPp099MLHk=;
+        b=DYuKiGnSTm0yrxNsBq0WElEtubUx1ZUP2ulCIns6vuIkbdtyg6OctbqpDh+7CO2qgH
+         MFVl2SGNAsoXtPAGgiaTwmNS3FrtCJ/9a7C6hqk/QJTOUDrXMHkpKBoTkqomsVjqiJvH
+         oDlxen9k1KdboJ50x/2ts6CRQ5iE2LXeSVTX//9vJaF6lajVVCqCl0iRoturFMty45mC
+         F5TRZYw2DiLyCXEp4mVcTk3s7UZeNpg0ogf187fgfsrvwnr60uNn1s1c7TNSqajTzq+Z
+         ea/obrzM/a7tJa+H0I4NIHQgKjvxjUgsksh4qRcjzOHd5n96JvNruKCPfDuiJZqk0w86
+         v/+g==
+X-Gm-Message-State: AB4q+uFPO5iKLl2g8r6c1uFSX723VUkjg+7ixATserkI+k4fq5iO99PQ
+	L2XRUgbONMHZEK5Tw+dUukem14jd4lYtzWFx5SESPIHgIb8ku/eeDyBWWfZr+pBvI2Y=
+X-Gm-Gg: AZFdTZds80a4j4IxrEsoQagV5b+Krpmf8/b3J1v0VaCFZRyoxPJCEqza03nHDmIbK45
+	i8xdFZFiJ+INvBy1CqHUy3GUbikK/pzFMiR10ZyQ1Y2vPmez61ZCjXn8utPfRQtvctfsIJ2CigQ
+	gYG0mvh2UQs8uTZmuhX8PQwTMREG3IyZekqgxWqiXfthCEvcWktoqyDYTMiMDwCiOpRynIe3blB
+	pj9gdygxSEnCCEa7trrQNjoF0wxnecyMa9L+9UFb9P4eE5ZGutRfd2pQZ43qt8de7QDQqHlcjor
+	Vhpf7zqRKys0xakN5Z8XOgd4c+uaj8ciKVd7i4Ug5lW2SAXxDZ9lDAByRhADYHetYjHpFqUKktN
+	pFML80/K6kj4I8rbNC8nhbgC6qMVYGsN+1wtFyG5Bq+AbUKd/pZudY2/LzGePWyAFI1VJZKJlpz
+	emDTj/DOCq+765YpBO+bei0l2ry2lNAQtu2EJT6I8Ic2SUJGPqkZWxUd4reTUtGmQum5gkmJBzB
+	g+PkcTMdiLqtJa7xwvLciJSz4mMgpH+2/Od46zcQsGKuba/ZEyS9XKPIQBuiJTTpfp47HQktm1b
+	rOe42Ah2tRGdlhTMYiQjKhw2xergvMg6ZxotvkyzYuqfcWyPNxQntyExiTjUUHEG3fOuUeq2DjZ
+	YoU4BmkTSSHp/TLrk0CapcZ/JUpaUjlfGuMeDyy0WUL4rj96lW9CuC2lDYTKGvJaHFw4G
+X-Received: by 2002:a05:6830:a1cc:10b0:862:af88:e9bc with SMTP id 46e09a7af769-8663ebd422fmr1620300a34.7.1797619752537;
+        Fri, 18 Dec 2026 10:49:12 -0800 (PST)
+Received: from [192.168.0.102] ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961a3932sm12013481a34.15.2026.12.18.10.49.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 10:49:11 -0800 (PST)
+Message-ID: <2a3d026e-6c64-4195-a746-119306107040@kernel.dk>
+Date: Fri, 18 Dec 2026 11:49:11 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -100,113 +91,101 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] io_uring: fix mmap offset collisions for large zcrx
+ and pbuf ids
+To: Nikolai Dokutovich <ndokutovich@gmail.com>,
+ Pavel Begunkov <asml.silence@gmail.com>
+Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261218181023.118-1-ndokutovich@gmail.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261218181023.118-1-ndokutovich@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-io_mmap_get_region() identifies the region type with
-IORING_OFF_MMAP_MASK (0xf8000000).  PBUF_RING offsets are encoded as
-IORING_OFF_PBUF_RING | (bgid << IORING_OFF_PBUF_SHIFT), where the base
-uses bit 31 and bgid bits 11..14 overlap the type mask.  For bgid
-2048..32767 (and 34816..65535), the mask no longer matches
-IORING_OFF_PBUF_RING, so mmap() of the just registered buffer ring fails
-with -EINVAL; for bgid 32768..34815 the bits wrap and mmap aliases a
-lower bgid.
+On 12/18/26 11:10 AM, Nikolai Dokutovich wrote:
+> The two patches fix mmap offset encoding and decoding for large zcrx ifq
+> IDs and provided-buffer bgids.  Both ID fields start at bit 16 and
+> overlap the region-type bits in IORING_OFF_MMAP_MASK: mmap() of the zcrx
+> offset returned by the kernel fails with -EINVAL (and some larger IDs
+> decode as another region type), while for pbuf some bgids fail mmap()
+> and others alias a lower ring.
+> 
+> Patch 1 preserves the existing zcrx offsets for IDs 0..2047 and moves
+> the upper bits above bit 31, leaving bit 31 free for PBUF_RING.  For
+> kernel-allocated refill regions on native 32-bit kernels, IDs are capped
+> to the legacy range because the mmap_offset handoff is unsigned long on
+> 32-bit; compat rings on 64-bit kernels are capped at 0x7fffff, the
+> largest ID whose encoded byte offset fits a 32-bit page offset in
+> mmap2(); user regions and imports keep the full ID range.  Patch 2
+> depends on patch 1 and decodes PBUF_RING directly from bit 31 plus 15
+> bgid bits, rejecting IOU_PBUF_RING_MMAP bgids that cannot be represented.
+> 
+> Compatibility:
+> - zcrx IDs 0..2047 keep their existing mmap offsets.
+> - pbuf bgids 2048..32767 now map instead of failing or aliasing a lower
+>   ring; IOU_PBUF_RING_MMAP registrations with bgid > 32767 now fail with
+>   -EINVAL instead of aliasing, while userspace-backed rings are not
+>   restricted.
+> - On native 32-bit kernels, kernel-allocated zcrx refill-region IDs stop
+>   at 2047; on compat rings on 64-bit kernels they stop at 0x7fffff.
+>   Registration beyond those limits fails cleanly instead of handing out
+>   a truncated offset.  User regions and imports keep the full ID range.
+> 
+> Tested on x86-64 under KASAN on the final series build with raw io_uring
+> probes; native 32-bit and compat ID caps were not runtime-tested and
+> follow from the unsigned long mmap_offset handoff and the 32-bit mmap2
+> page-offset bound:
+> - zcrx IDs 2048/2049 failed mmap() before the fix and map at
+>   0x130000000/0x130010000 after it.
+> - pbuf bgid 2048/32767 failed mmap() and bgid 32768 aliased bgid 0
+>   before the fix; after it 2048/32767 map and bgid 32768 registration is
+>   rejected.
+> 
+> The series applies cleanly on the stated base and checkpatch --strict is
+> clean on both patches.
 
-With the preceding zcrx offset encoding fix, bit 31 is not used by any
-other region type.  Detect PBUF_RING directly, validate the low zero bits
-and reject high bits, and decode the 15 bgid bits stored in bits 16..30.
-Reject IOU_PBUF_RING_MMAP registrations whose bgid cannot be represented
-because bit 15 overlaps the base, and document the limit.
+This to me seems like some LLM finding, because who on earth has > 2048
+queues? IOW, why not just do something ala the below rather than try and
+"architect" around it?
 
-Reproduced with a raw io_uring probe on x86-64: bgid 0, 1 and 2047 mmap
-their rings, while bgid 2048 gets offset 0x88000000 and mmap fails with
--EINVAL; bgid 32768 registered with mmap produces offset 0x80000000 and
-aliases bgid 0.  With the fix bgid 2048 and 32767 mmap successfully and
-bgid 32768 registration with IOU_PBUF_RING_MMAP is rejected.
 
-Fixes: c56e022c0a27 ("io_uring: add support for user mapped provided buffer ring")
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- include/uapi/linux/io_uring.h |  3 ++-
- io_uring/kbuf.c               |  3 +++
- io_uring/memmap.c             | 14 +++++++++++---
- io_uring/memmap.h             |  4 ++++
- 4 files changed, 20 insertions(+), 4 deletions(-)
-
-diff --git a/include/uapi/linux/io_uring.h b/include/uapi/linux/io_uring.h
-index cf1afd11bb87..520e4a4cc0d7 100644
---- a/include/uapi/linux/io_uring.h
-+++ b/include/uapi/linux/io_uring.h
-@@ -916,7 +916,8 @@ struct io_uring_buf_ring {
-  *			io_uring_buf_reg, instead it must subsequently call
-  *			mmap(2) with the offset set as:
-  *			IORING_OFF_PBUF_RING | (bgid << IORING_OFF_PBUF_SHIFT)
-- *			to get a virtual mapping for the ring.
-+ *			to get a virtual mapping for the ring.  The bgid must be less
-+ *			than 32768 when this flag is used.
-  * IOU_PBUF_RING_INC:	If set, buffers consumed from this buffer ring can be
-  *			consumed incrementally. Normally one (or more) buffers
-  *			are fully consumed. With incremental consumptions, it's
-diff --git a/io_uring/kbuf.c b/io_uring/kbuf.c
-index 78d29008919a..55fe57b1eb4f 100644
---- a/io_uring/kbuf.c
-+++ b/io_uring/kbuf.c
-@@ -651,6 +651,9 @@ int io_register_pbuf_ring(struct io_ring_ctx *ctx, void __user *arg)
- 		return -EINVAL;
- 	if (reg.flags & ~(IOU_PBUF_RING_MMAP | IOU_PBUF_RING_INC))
- 		return -EINVAL;
-+	if ((reg.flags & IOU_PBUF_RING_MMAP) &&
-+	    reg.bgid > IORING_OFF_PBUF_BGID_MASK)
-+		return -EINVAL;
- 	if (!is_power_of_2(reg.ring_entries))
- 		return -EINVAL;
- 	/* cannot disambiguate full vs empty due to head/tail size */
-diff --git a/io_uring/memmap.c b/io_uring/memmap.c
-index 99f9b065dbd1..37efb17d2ce6 100644
---- a/io_uring/memmap.c
-+++ b/io_uring/memmap.c
-@@ -267,6 +267,17 @@ static struct io_mapped_region *io_mmap_get_region(struct io_ring_ctx *ctx,
- 	loff_t offset = pgoff << PAGE_SHIFT;
- 	unsigned int id;
- 
-+	if (offset & IORING_OFF_PBUF_RING) {
-+		u64 off = offset;
-+
-+		if (off & ((1ULL << IORING_OFF_PBUF_SHIFT) - 1))
-+			return NULL;
-+		if (off >> 32)
-+			return NULL;
-+		id = (off >> IORING_OFF_PBUF_SHIFT) &
-+		     IORING_OFF_PBUF_BGID_MASK;
-+		return io_pbuf_get_region(ctx, id);
-+	}
- 
- 	switch (offset & IORING_OFF_MMAP_MASK) {
- 	case IORING_OFF_SQ_RING:
-@@ -274,9 +285,6 @@ static struct io_mapped_region *io_mmap_get_region(struct io_ring_ctx *ctx,
- 		return &ctx->ring_region;
- 	case IORING_OFF_SQES:
- 		return &ctx->sq_region;
--	case IORING_OFF_PBUF_RING:
--		id = (offset & ~IORING_OFF_MMAP_MASK) >> IORING_OFF_PBUF_SHIFT;
--		return io_pbuf_get_region(ctx, id);
- 	case IORING_MAP_OFF_PARAM_REGION:
- 		return &ctx->param_region;
- 	case IORING_MAP_OFF_ZCRX_REGION: {
 diff --git a/io_uring/memmap.h b/io_uring/memmap.h
-index e688720b9e3b..fb7b49d227bc 100644
+index 0714bb5a9616..afa3dd8f8e68 100644
 --- a/io_uring/memmap.h
 +++ b/io_uring/memmap.h
-@@ -13,6 +13,10 @@
- /* Largest zcrx ID whose encoded offset fits a 32-bit page offset (mmap2). */
- #define IORING_OFF_ZCRX_COMPAT_MAX_ID	0x7fffffU
+@@ -6,6 +6,9 @@
+ #define IORING_MAP_OFF_ZCRX_REGION		0x30000000ULL
  
-+/* PBUF_RING base occupies bit 31; only 15 bgid bits can be encoded. */
-+#define IORING_OFF_PBUF_BGID_BITS	15
-+#define IORING_OFF_PBUF_BGID_MASK	((1U << IORING_OFF_PBUF_BGID_BITS) - 1)
-+
+ #define IORING_OFF_ZCRX_SHIFT		16
++/* the id sits between IORING_OFF_ZCRX_SHIFT and IORING_OFF_MMAP_MASK */
++#define IORING_ZCRX_MMAP_MAX_ID		\
++	((~IORING_OFF_MMAP_MASK & U32_MAX) >> IORING_OFF_ZCRX_SHIFT)
+ 
  struct page **io_pin_pages(unsigned long uaddr, unsigned long len, int *npages);
  
- #ifndef CONFIG_MMU
--- 
-2.43.0
+diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
+index 6b83a0c5e1a8..f539a0d1af70 100644
+--- a/io_uring/zcrx.c
++++ b/io_uring/zcrx.c
+@@ -1041,8 +1041,14 @@ int io_register_zcrx(struct io_ring_ctx *ctx,
+ 	ifq->rq.nr_entries = reg.rq_entries;
+ 
+ 	scoped_guard(mutex, &ctx->mmap_lock) {
++		struct xa_limit limit = xa_limit_31b;
++
++		/* the id of a kernel allocated region must fit the mmap offset */
++		if (!(rd.flags & IORING_MEM_REGION_TYPE_USER))
++			limit.max = IORING_ZCRX_MMAP_MAX_ID;
++
+ 		/* preallocate id */
+-		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, xa_limit_31b, GFP_KERNEL);
++		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, limit, GFP_KERNEL);
+ 		if (ret)
+ 			goto ifq_free;
+ 	}
 
+-- 
+Jens Axboe
