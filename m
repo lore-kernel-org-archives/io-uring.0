@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.120
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797652079;
-	b=p5VsFZ4SsySPz7yKy+5Aox2goBqU+WKU2HkcK30ZWjLVsALw5edPL6LY7o766El1H8DG
-	 5+WhjSbMTg4PP/ez9pB4kBd5gpD1lF8j23houxzLqe3xwmkhMvmqIYLds8wxDSeH62kfF
-	 BG6b8iX0jg5nTY2H/P0GCsw0cMXk3v+B0wiArto3KM9EgJQqRtWq6lZwhQwP14iF6h4fF
-	 gQbcm2k6rdoSXU2JtTbhfJ+ULBgJYXsNn8mcw9CIWd7dYEi1C5+UuB5PRWTP6zU1c8bpg
-	 KXf15pSotfg7hKQ+d5qr0Ya2SXX/S1R8mKFkviHND6C7M5avt7TSbLBppEDBtFbFt7A==
+	t=1797652091;
+	b=t7GpbZbn1P1yt8opgWNIstb7jghpCWJjIMf+2TvbgMg93+HHsm+e3m8y+jA6xmmv3by5
+	 21/PQ19pE43yw5gVRkQLEIGL04C0VOEVLMU93zBndMdFQ7ZQhWiyyrMSLo14Hs9kSWy/J
+	 kTFILqzkj1ELXVIgK/vrvSfc1lxOgjB1lzaPWCyo8E+D0au0ktHDlURLf+x/RqMPT9ePs
+	 SZ/Yx5R2O5gXtvG9qhS7UPmmmtTIqKNmzXyUL9tnRdegSpQGBghfeAuTnTYKUKyHb9GOv
+	 2rg13p6w8lp+4HFCaVwqgPiUM6tJtnhr+urA71FoWaZfz6Dm06ypVJgJ2l4NLNs6aMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797652079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797652091;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TH4znRQ94mBCrGbSkj09xkMMhFfekqRx1riB86vWZuk=;
-	b=XcF3VIbBZDgZBlJfUJP/MNKrpbQn55boquDDju04ILtomuHtbPhubBVsc6yQkVqM3Fat
-	 6SNVq3Y7fIKGIjwM84h9b6B6Cp+3v/4XYCY8oG0lCOE7MiQLTzaphSTRMk3693Vk54qLc
-	 XMFdJNrDubth8cVjzcgEGfzxdCEKCBdfYtJs5ThRbcfCePqM54R1OunT86DDxK8D8CBV4
-	 +dC7TPkJbztgcphRsAoUT4hBm/EchHuxUOttXhZ6K9W9qSkL9GIjfFSuuPGxSgyDkQ2tS
-	 W4cwyjSj217sRwd8/J3y77Uo1p1RkMbtNAUBfWBgmCt6+ucHtxRhsVqGw41CdU/pKFQ==
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zVHxBL3Ld+U6FMfxPXpikw67lh6TjXg5k7Nl3DvC7KQ=;
+	b=V3YtnxzecFy2iz58UVMPerg46xUvG/GHhZ72nRFqcI1XQ7B3wqI6vY30nc3EUG9/pUHb
+	 27XiJZTgEuXBtwIl4SSCO1Elyk17L48lVh3uQvscvahNVgS8iC9uo+QzrjEwKKjc9NEl2
+	 qaV9i74AhbXsFn+MEpYZo7N4KGDQqY5bSxd8NaHjTEV7GGMfsLltOdupyX9Pb+ulhX0+r
+	 hx5kCrorbX1nFaH5Nup14rBhSnH+V7airCEr0+m+L0FZE5gKZBaYosmecueTi8BJFgKCR
+	 HTJJf7Vki1INxm8YXkgQbiNVV7+T4AZk6GMGK3fvNf5yUvidKSA2CJL7UXoVQwW1/PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=a7snv.com;
 	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=DX+iHgOA;
-	arc=none smtp.remote-ip=109.224.244.118
-Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=P+z+qSx5;
+	arc=none smtp.remote-ip=109.224.244.120
+Received: from mail-244120.protonmail.ch (mail-244120.protonmail.ch [109.224.244.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF44F606A33C;
-	Sat, 19 Dec 2026 03:47:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF44F606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B6A2606A686
+	for <io-uring@vger.kernel.org>; Sat, 19 Dec 2026 03:48:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B6A2606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=DX+iHgOA
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=P+z+qSx5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1797652075; x=1797911275;
-	bh=TH4znRQ94mBCrGbSkj09xkMMhFfekqRx1riB86vWZuk=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=DX+iHgOA2TBvjNY7+yfsmOZtktdJJrZFXes9F8wRLvf/6Y8xs+2Lu8H7WK0cnmRqp
-	 oWs7Ygxo3QKceXWkH1ol86VzT4rlKl/V5rIUp+8so5DMZdXE3vop03AZnIii1qIYsq
-	 bpKl+Vu48K4wcHNSR62jz6gyx4TRXIYfjvVTU5UAMpDt70ZHD2/apI10xrbx+WvuNF
-	 xy1E8zYcEFQg1V6+v2S5msukOXvzCcwbdv34h/Q1Dx74h2EnZGRsKMtUcaM5SyXKo7
-	 MD8C7tM4a2VYldBzYQ/DWoQbcVvsWa+v4c0l+3D4v+x0PFn/6KNuYFFIOp/KfoXpoM
-	 IlwpBFvW0Y+9g==
-Date: Sat, 19 Dec 2026 03:47:48 +0000
+	s=protonmail; t=1797652087; x=1797911287;
+	bh=zVHxBL3Ld+U6FMfxPXpikw67lh6TjXg5k7Nl3DvC7KQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=P+z+qSx5R5pUFExU6tvKTKgpEMO3xcKjPOSJUqKmle5fm88aGXfmO5zpZqyy4yF1R
+	 nXScg1X376CsdDh2+9kafX1N8EzLAfzzkTyS9SHjydFgybd6atJXrEiWi6pRFuUbZ/
+	 eio+ER13UZdFfpYFrNa1wD0sdiyrDIIH4hlJqly6KRpPuidTGyGnk3IpTP7/LFXbGN
+	 2tyOKfke8utaz4ZAcRyHuR8SjEyFTY8QJqvm/0IAjGZTDjftNf1IMQ+ANadAn1TRxq
+	 KpYSj5e9BZaY3OFDUSbuyDgZpjuHTyNP9+s3D1y9xbdn+yvRpNB90Ce5WAwecz8MCp
+	 /nHiRB5DzIrSg==
+Date: Sat, 19 Dec 2026 03:48:03 +0000
 To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
 From: Yun Wang <arsenova@a7snv.com>
 Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, io-uring@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] io_uring: fix bpf_link release deadlock and loop task_work wait
-Message-ID: <20261219034738.2729132-1-arsenova@a7snv.com>
+Subject: [PATCH 1/3] io_uring/loop: check task_work_pending() before sleeping in io_loop_wait()
+Message-ID: <20261219034738.2729132-2-arsenova@a7snv.com>
+In-Reply-To: <20261219034738.2729132-1-arsenova@a7snv.com>
+References: <20261219034738.2729132-1-arsenova@a7snv.com>
 Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: ec7961fc1b4601fdecbc53f820876988501eff5a
+X-Pm-Message-ID: b369e3fc97a6f56118e986c09d178c9b257397ff
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -64,93 +67,53 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Since commit aa001b5a2660 ("io_uring: put request files before posting
-the completions"), __io_submit_flush_completions() drops request files
-with __fput_sync() while holding ctx->uring_lock. io_uring files are
-still deferred, because releasing a ring takes its uring_lock.
+Unlike io_cqring_wait_schedule(), io_loop_wait() does not check
+task_work_pending(current) before entering TASK_INTERRUPTIBLE sleep,
+even though __io_run_loop() only runs pending task_work after
+io_loop_wait() returns.
 
-A BPF_LINK_TYPE_STRUCT_OPS link attached to a ring has the same
-problem: bpf_link_release() runs bpf_io_unreg() synchronously, and that
-takes io_bpf_ctrl_mutex and then uring_lock. Dropping the last
-reference to such a link under ctx->uring_lock self-deadlocks inside
-io_run_loop(), and across two rings it is an AB-BA lock inversion.
-(patches 2 and 3)
+Requests submitted by loop_step() can queue TWA_RESUME task_work on
+current (for example, ____fput from IORING_OP_CLOSE, fixed-file
+teardown, or deferred fput() on io_uring files). Because TWA_RESUME
+only sets TIF_NOTIFY_RESUME, which doesn't interrupt a
+TASK_INTERRUPTIBLE sleep, schedule() blocks with the work still
+pending. If the awaited completion depends on that deferred work (such
+as a pipe write-end close delivering EOF to a reader), io_loop_wait()
+sleeps until a signal or an unrelated wakeup arrives.
 
-Separately, io_loop_wait() sleeps in TASK_INTERRUPTIBLE without
-checking task_work_pending(current). TWA_RESUME work doesn't
-interrupt that sleep, so work the task queued for itself, such as the
-____fput() from IORING_OP_CLOSE or the bpf_link fput() that patch 3
-defers, doesn't run until something else wakes the loop. (patch 1)
+This was pointed out by an LLM while testing a change that defers the
+release of bpf_link files to task_work.
 
-Patch 1 makes io_loop_wait() return early when task_work is pending.
-It goes first so that the fput() deferred by patch 3 runs promptly in
-loop mode.
+Return early from io_loop_wait() when task_work_pending(current) is set
+so __io_run_loop() runs the pending task_work before sleeping. While at
+it, move the misplaced closing parenthesis of unlikely() to cover the
+full condition (non-functional branch-hint cleanup).
 
-Patch 2 adds is_bpf_link_file(), since bpf_link_fops and
-bpf_link_fops_poll are static to kernel/bpf/syscall.c. It only adds
-the helper and leaves the existing f_op checks in syscall.c alone, so
-that it doesn't conflict with b5d2dc08f2ba ("bpf: Don't speculate past
-fd type checks") in bpf-next [1]. io_uring only uses the result to
-pick fput() or __fput_sync(), never to gate access to
-file->private_data, so the helper needs no nospec barrier.
+Fixes: 033af2b3eb19 ("io_uring: introduce callback driven main loop")
+Cc: stable@vger.kernel.org
+Assisted-by: DeepSeek:deepseek-v4.1-flash-1214
+Signed-off-by: Yun Wang <arsenova@a7snv.com>
+---
+ io_uring/loop.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Patch 3 adds bpf_link files to the existing exception for ring files
-in io_req_put_file(), when CONFIG_IO_URING_BPF_OPS is enabled.
-
-The other way I can see is to only __fput_sync() regular files, which
-is all the ETXTBSY case in aa001b5a2660 needs. That would avoid
-patch 2, but it would also defer every other kind of file again, as
-in 7.3, so I kept the current scope. If you'd rather go that way, I
-can send that instead.
-
-I'd suggest taking the series through the io_uring tree, with an Ack
-from the BPF maintainers on patch 2. Patch 1 has Cc: stable: the loop
-came in 7.1 with 033af2b3eb19 ("io_uring: introduce callback driven
-main loop"). Patches 2 and 3 don't, because aa001b5a2660 is new in
-7.4-rc1; if they go into 7.5 instead, they need it for 7.4.y.
-
-Compile-tested with W=3D1 for both CONFIG_BPF_SYSCALL=3Dy
-(CONFIG_IO_URING_BPF_OPS=3Dy) and CONFIG_BPF_SYSCALL=3Dn, and verified in
-QEMU with CONFIG_PROVE_LOCKING enabled:
-- pipe close + read in loop_step completes cleanly instead of sleeping
-  in schedule().
-- The single-ring self-deadlock reproducer completes cleanly without
-  hanging in D-state (without the fix, holding io_bpf_ctrl_mutex also
-  wedged an unrelated ring teardown kworker in io_unregister_bpf_ops()
-  and another process releasing a bpf_link in bpf_io_unreg()).
-- The cross-ring lockdep and two-thread AB-BA reproducers pass 300/300
-  iterations without deadlock, with zero lockdep warnings in dmesg.
-- liburing bpf_nops and bpf_cp (O_DIRECT on ext4) pass with zero
-  lockdep warnings.
-
-AI coding assistants were used to write some of the reproducers (e.g.,
-for triggering the kernel thread hangs/deadlocks), review the code, and
-help organize and translate the commit messages and this cover letter.
-I wrote the core patches and the initial test that triggered the lockdep
-warning; all traced call paths and test results were reviewed and
-verified by hand.
-
-The patches are against io_uring-7.4 (639dff83d837), since patch 3
-fixes a v7.4-rc regression, and also apply to for-7.5/io_uring
-(7f8ecf0eea7b).
-
-[1] https://lore.kernel.org/r/20261217011654.2863127-1-alexei.starovoitov@g=
-mail.com
-
-Yun Wang (3):
-  io_uring/loop: check task_work_pending() before sleeping in
-    io_loop_wait()
-  bpf: Add is_bpf_link_file() helper
-  io_uring: defer fput for bpf_link files
-
- include/linux/bpf.h  |  6 ++++++
- io_uring/io_uring.c  |  9 +++++++--
- io_uring/loop.c      |  5 +++--
- kernel/bpf/syscall.c | 11 +++++++++++
- 4 files changed, 27 insertions(+), 4 deletions(-)
-
-
-base-commit: 639dff83d8375d57a5cb0b1fd462101638433da3
+diff --git a/io_uring/loop.c b/io_uring/loop.c
+index 2340459164a1..c1a4cebda7cf 100644
+--- a/io_uring/loop.c
++++ b/io_uring/loop.c
+@@ -22,8 +22,9 @@ static void io_loop_wait(struct io_ring_ctx *ctx, struct =
+iou_loop_params *lp,
+ =09io_cq_wait_arm(ctx, nr_wait);
+=20
+ =09if (unlikely(io_local_work_pending(ctx) ||
+-=09=09     io_loop_nr_cqes(ctx, lp) <=3D 0) ||
+-=09=09     READ_ONCE(ctx->check_cq)) {
++=09=09     io_loop_nr_cqes(ctx, lp) <=3D 0 ||
++=09=09     READ_ONCE(ctx->check_cq) ||
++=09=09     task_work_pending(current))) {
+ =09=09io_loop_wait_finish(ctx);
+ =09=09return;
+ =09}
 --=20
 2.56.1
 
