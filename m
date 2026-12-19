@@ -1,60 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797652114;
-	b=yYlPGcUtyCbrUc92NcZh/Z3WgKzEHGaPWpS9pIKMoSG0wyJRNT1RC9huQIS6GILl5gPW
-	 0amxMY59kbg3lA+JAIgy5ISaTHz6RbWuagB4hopZo3B45qRmOnyi8ky7UQz5/xIBT8HRZ
-	 iZAVZxZC0SmIl77ecajXm64Gg+slQPUrKLTnVi0XmGbg5iyp16bdIJYTxKQpUkL8XLW0U
-	 0vUdyxIPasjipF4D6oVpTk1FSEqMTrdU/URU/QH8/X+nAblPKOj2qmzWNs//4yi2TkB3W
-	 8A23SwiOYdhdmp/pD1A481USWmm2kqYx9QGYdbY5S7OHbuwVEI2HaNAXI2nvvpIjrqw==
+	t=1797683366;
+	b=WliqInb+2yUQUv/eS/o7rn4G37robQGuIAoqO9/oXl5v1xJiSZ5qcrneAkjVI1gus+VR
+	 lNSqwDgsKRdT5DQDZjnZXtO7CdYF4UOeLOeB8EtT+O6AgP7rxIuOs+wVXi/sraNrWM8Of
+	 Vl5cqCTXUifRljTgByqy/nmijXiMrcUkqjy82paq8Jelfu+/EFg06i3Z+XMZhltzVOyDk
+	 szNAXr7giUr0ikJW7DJrH3TlpjhieigTNuv3kQez4gIfwqVFQZNgOyCOH2P2NPN4i5z4z
+	 zZv/caicXtFnJ/XJQdtpic5lMdhmshpKnZKun5+S4y91GXefca8qCDlE2rmsjBqvI3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797652114;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vfz/FzcAROIBFR2Io0yHfztWbf+bHIoOTs8HwImyIhw=;
-	b=g7MFceuPAvw4BJfTXp+dTR6A8LWK4MWnqTijXh/PDmX73js6p5bUMm77GSW/ZqRIhmKd
-	 pgsJmRQz103g1unktjwaDUshUWsMtNURKDOPOP6ENREYrAACzd2O3/0XOb5AAFIHhQP1x
-	 zkhCMdzi/8c9ZKjah25ITWzeji72UchzHZZKQqbE0y6Uum/PVYm4bNR+CGtBZQr6tJaAx
-	 /0YIciVwcHmER7tJv3KAXAFAp+Nyg0VZLTWFPQvskyRFLPQBOIQ12Sbfiq1rzdQf0+xJs
-	 6RoEuXtMGprQQGIjcxo2BCozmAdNe7jSoY/qHhbo4Aa1dLIdIO3xXqkuM2uYCIr0DOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797683366;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=4LOADxPsNUZ92lueZ1sL9p9J3GpeJdn4IWdNFvv1BG0=;
+	b=wyGHoOTXTviQese9hh1tvjn6oD5eSgg1SY+4FeLstTDCCNEGxp59eurpNd66uyHac3tm
+	 55HWOmj4pF+gXn7qEHf/wKl6AT/5Y3UD6czdJvjPovzJ1t0UU6QLdvcXciAnUNknUiFYK
+	 xwoNVW6bSviF/hkcV59wLEmxtiV84+c6NzE1xY7jchaDhsFip6fwK6mkUjKld4Z3+K2lB
+	 KhYHQ2G8I5FzLKoY9PT/4HYxahVGcRlYH+bKjtH7mcsENDMGP/xQA483Oo0xHSJsUUjWL
+	 vw/yCLOeLP5cDWZdKodtIqKKhvvH0WtyTdW+lfeH+0LwHObefhwA5mFU5kPd/Oj255g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=Ro8mt0Jr;
-	arc=none smtp.remote-ip=79.135.106.27
-Received: from mail-10627.protonmail.ch (mail-10627.protonmail.ch [79.135.106.27])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FLwu86qG;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA9F3606A32D;
-	Sat, 19 Dec 2026 03:48:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA9F3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70FA7606A33A
+	for <io-uring@vger.kernel.org>; Sat, 19 Dec 2026 12:29:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70FA7606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=Ro8mt0Jr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1797652111; x=1797911311;
-	bh=vfz/FzcAROIBFR2Io0yHfztWbf+bHIoOTs8HwImyIhw=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Ro8mt0JrpCbau+q3mSoQnKi3XJxBOa7y7YRfG4Qwu3D7CwlCc14Y2WRsjXWnf9Xpo
-	 /RHTd342ZQaHMnoapSZCVu2i/yyYyFOP4vfU2BiqeMyrg+v0V2msKknEc2j96VAXyb
-	 5KtSIBPYbAAyvhLyxVeK8RyDqafqPe8OBZwlRWXwF9awPNt5uVC9KE+BtqQbq2U0JB
-	 1l0RoqTozdvVGHIEQcYTVEkws3PP3ssSWsd9tOUWCmi3ozDtrd5zCcnxZ2+9Ua+dJV
-	 HKn6ygGcF91Zn1miieNbYtcQtNf/jSTS4vpeJxJRbh9LQg3ebUMiuo4pj08K8W7W0F
-	 KYv0YRHHy7Upw==
-Date: Sat, 19 Dec 2026 03:48:26 +0000
-To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, io-uring@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] io_uring: defer fput for bpf_link files
-Message-ID: <20261219034738.2729132-4-arsenova@a7snv.com>
-In-Reply-To: <20261219034738.2729132-1-arsenova@a7snv.com>
-References: <20261219034738.2729132-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: b5eecbf552b82563779f6b6429fccfb4fa1e7f0e
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FLwu86qG
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b877050391so809445a91.0
+        for <io-uring@vger.kernel.org>; Sat, 19 Dec 2026 04:29:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797683366; x=1798288166; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4LOADxPsNUZ92lueZ1sL9p9J3GpeJdn4IWdNFvv1BG0=;
+        b=FLwu86qG/AFBZa5OUQMkyjIhf9JwaqRTyzMM90LWjHbp3pq9ccSmC7H3DpAS+XLTdg
+         epyhMlH8iHuUlxir5ETVu1kSJ/Tf4LvbP4cgFc9fyCxeXdRWzkAnN5N/Ev17W4u0P1Bj
+         ojItW3xHSSYyfv5msOcGmg1gCMAsoVNZDz7mSs/rd0G9SY628k2Bvv4zCA+mFJLuXjPQ
+         +oz2YzUAQwANDjMbbimC0vceG4qf//+A5hXOot8MH80GprEEuvMndB7WNM4zaiKR/AWS
+         2FmA8+MDX+WbgmFt54LrvXmnlFCj9aSanMVjcG6MlgWv0Chwc1jh06t8EuL9MfZ0yQQm
+         FcyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797683366; x=1798288166;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4LOADxPsNUZ92lueZ1sL9p9J3GpeJdn4IWdNFvv1BG0=;
+        b=HifZLkrj+kUWyzibfUpsqFJhOV4t9Uum18VhbwIhiF7ZpxYZefEyvo/gDgn79LMYxf
+         xp8mAAQ75GQbvzDR+0IzYexMCp6vQKPjoHBMmnSAH6Clgbn58Qg25Pr/RihDiGiiHd8u
+         b1/VQDeet8L64X73X4TdJ2bm401jfroOqv03xoCZnTYTaS3IH8GfBmu5E3k+H7TSDbdH
+         8cm+/5dUq7bGG6SWzLCk9SA88AHpE7WXHp7GpdcXATvhfz1z9Sz7pJdj+hHcH8Yjb+Un
+         yOHvveymP6esnD394EOJYQTjdeQcJfIyG06YDf6kPJMWJ8ih66uD1u1ixqLIEKW6GMdo
+         zyww==
+X-Gm-Message-State: AB4q+uEyFjrx2bOUqZZgB1iNi/pQX7uNnU9L3NuUU6UELip1cItrWGPg
+	E5gmAdQHOmp19bpf9mAuazY+Vh0ArClxxki4fsyyDxilC3pU6P48/Hc3
+X-Gm-Gg: AZFdTZciJCPSuZ6eqBoAz5QTW2dEuAt+2kXw20KGTPqjZ+HR6vO292XQEHx1Eq6eMSS
+	Y28H45II7O54lnjroOpF2yDahTw9hvSvuj3jz5DB2+q0ee5i/F8Y43BYrbkIIuQ8IWNqgLH36no
+	QcPsjJm79slN42v/sFqRxgAYrZyUU70lupeuwRpvuynsz71WiiF0NnJd3xGWSZzxGspCXfhMux+
+	8aUuyoCtXesKMTRpXI5DwCzUR5iABmQ4N9NwkA2jbGfeW3NsWCT/SzDPlB5rJH4vXR7y7EU5Ly5
+	8lIKk8rK4yALaoUGPUMlJvPrpgBC0aHEZ88c4k2kD8m+gxVjtZHp+9drRfN0JaqSE0UHEltBF0n
+	IShpHMKY+rMgqMG0CgsLYvPpAO2rxFa4b0/YNA4iQt7dKWWBEc1zREQE4IY3/5j8qIMksnvvzRT
+	LM5eK+O0cqY8xShX9fuS4T9/2wmldFbeZFSeIPK7a2ivBiKPn/wace09HlaNv1beBY6L4Nc8cDR
+	b+Llbqm7vWai51HK/IlgnPZUFUPtwRg3XzKGGjDBnMm7kWmfim5J3UBe0wiZ7gxXLJ0rcWx2naG
+	98xDYMNN04GaHCcFoqFcym0RLCbgdX6CeKbdZyazfTl6cdRm1TgtNUQBNdNgmvl1mSG5CKER
+X-Received: by 2002:a17:90a:38a7:b0:3b9:c876:eb2a with SMTP id 98e67ed59e1d1-3b9c876f982mr71071a91.23.1797683365747;
+        Sat, 19 Dec 2026 04:29:25 -0800 (PST)
+Received: from 192.168.0.11 ([175.145.217.221])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4e290bsm4847934a91.2.2026.12.19.04.29.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 19 Dec 2026 04:29:25 -0800 (PST)
+From: Kavish Sathia <kavishwer2301@gmail.com>
+To: axboe@kernel.dk
+Cc: io-uring@vger.kernel.org,
+	asml.silence@gmail.com,
+	Kavish Sathia <kavishwer2301@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] io_uring/poll: don't claim a wakeup without getting ownership
+Date: Sat, 19 Dec 2026 20:28:36 +0800
+Message-ID: <20261219122836.62140-1-kavishwer2301@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -64,106 +94,77 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Commit aa001b5a2660 ("io_uring: put request files before posting the
-completions") changed __io_submit_flush_completions() to drop normal
-(non-fixed) request files of non-shared, non-reissued requests with
-__fput_sync() while holding ctx->uring_lock, keeping io_uring files
-deferred because releasing one takes its uring_lock.
+io_poll_wake() returns 1 even if it didn't get ownership of the request.
+That tells the wait queue that an exclusive waiter was woken, so it
+doesn't wake another one. But the owner may be about to end the request
+without handling the event, and then the wakeup is lost.
 
-Releasing a BPF_LINK_TYPE_STRUCT_OPS link attached to an io_uring
-context has the same problem. In io_uring/bpf-ops.c, the established
-lock ordering is io_bpf_ctrl_mutex -> ctx->uring_lock (enforced by
-bpf_io_reg(), bpf_io_unreg(), and io_unregister_bpf_ops()). When
-io_req_put_file(req, true) drops the last reference to such a bpf_link
-file under ctx->uring_lock, __fput_sync() synchronously runs:
+With two accepts on one socket, this happens if a client connects after
+one is cancelled, but before the task work for the cancel has run. It
+also happens if a multishot accept ends with -EMFILE while a second
+client connects. The other accept is never woken, even though a
+connection is waiting.
 
-  bpf_link_release()
-    bpf_link_put_direct()
-      bpf_link_free()
-        bpf_link_dealloc()
-          bpf_struct_ops_map_link_dealloc()
-            bpf_io_unreg()
-              mutex_lock(&io_bpf_ctrl_mutex)
-              io_eject_bpf(target_ctx)
-                mutex_lock(&target_ctx->uring_lock)
+Return 0 if we didn't get ownership, so that the next waiter is woken.
 
-This inverts the lock order to ctx->uring_lock -> io_bpf_ctrl_mutex ->
-target_ctx->uring_lock:
-- On a single ring inside io_run_loop(), submitting a batch that drops
-  the last reference to the ring's own bpf_link fd immediately
-  self-deadlocks on ctx->uring_lock while holding the global
-  io_bpf_ctrl_mutex. Because io_bpf_ctrl_mutex is never released, any
-  subsequent bpf_io_reg(), bpf_io_unreg(), or teardown of another ring
-  with bpf_ops attached (io_ring_ctx_free() -> io_unregister_bpf_ops()
-  running on a kworker) also blocks permanently in D-state.
-- Across two rings, it triggers an AB-BA lock inversion and same-class
-  uring_lock nesting against concurrent bpf_io_reg()/bpf_io_unreg()/
-  io_unregister_bpf_ops().
+A busy multishot accept can now cause one extra waiter to be woken. If
+that one finds no connection it re-arms, which counts towards
+APOLL_MAX_RETRY.
 
-This was found while experimenting with io_uring BPF ops: closing a
-bpf_link fd with IORING_OP_CLOSE while another request still held a
-reference to it made lockdep report a deadlock. The reproducers for
-the cases above were then written with the help of an LLM.
+This doesn't fix the case where a request gets ownership from a wakeup,
+and is then cancelled before the task work for that wakeup has run. The
+wakeup is still lost there.
 
-When CONFIG_IO_URING_BPF_OPS is enabled, also release bpf_link files
-with fput() as is already done for io_uring files, so ____fput() runs
-from task_work after ctx->uring_lock has been dropped and loop_step()
-has returned.
-
-Deferring the eject inside bpf_io_unreg() instead doesn't work: its
-callers treat the ops as detached once ->unreg() returns. Both
-bpf_struct_ops_map_link_dealloc() and bpf_struct_ops_map_link_detach()
-(BPF_LINK_DETACH) put the map immediately afterwards, and the latter
-then wakes up pollers of the link fd with EPOLLHUP. With a deferred
-eject, user space would be told the link is detached while the ring may
-still run its programs.
-
-This defers every bpf_link file, not just io_uring_bpf_ops links.
-Telling those apart would mean inspecting file->private_data, and the
-others only go back to the deferred release they had in 7.3; bpf_link
-files can't be executed, so the ETXTBSY problem that the synchronous
-put was added for doesn't apply to them.
-
-Fixes: aa001b5a2660 ("io_uring: put request files before posting the comple=
-tions")
-Assisted-by: DeepSeek:deepseek-v4.1-flash-1214
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
+Cc: stable@vger.kernel.org
+Fixes: aa43477b0402 ("io_uring: poll rework")
+Reported-by: Syed Ali (GitHub: xuckless)
+Link: https://github.com/axboe/liburing/issues/1704
+Assisted-by: LLM
+Signed-off-by: Kavish Sathia <kavishwer2301@gmail.com>
 ---
- io_uring/io_uring.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Based on for-7.5/io_uring.
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index e04c8690157a..e1f984b6d97b 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -60,6 +60,7 @@
- #include <linux/security.h>
- #include <linux/jump_label.h>
- #include <linux/kcov.h>
-+#include <linux/bpf.h>
-=20
- #define CREATE_TRACE_POINTS
- #include <trace/events/io_uring.h>
-@@ -990,8 +991,12 @@ static void io_req_put_file(struct io_kiocb *req, bool=
- sync)
- =09=09return;
-=20
- =09WRITE_ONCE(req->file, NULL);
--=09/* releasing a ring may wait on other rings, keep that deferred */
--=09if (sync && !io_is_uring_fops(file))
-+=09/*
-+=09 * Releasing a ring or a bpf link may acquire uring_lock on this or
-+=09 * another ring, keep that deferred.
-+=09 */
-+=09if (sync && !io_is_uring_fops(file) &&
-+=09    !(IS_ENABLED(CONFIG_IO_URING_BPF_OPS) && is_bpf_link_file(file)))
- =09=09__fput_sync(file);
- =09else
- =09=09fput(file);
---=20
-2.56.1
+Tested on arm64 in a VM, 20 runs each. This is how often the other
+accept got a connection, before and after the patch:
 
+  6.18.68:           cancel the older accept, then connect   0 -> 20
+  6.18.68:           multishot ends with -EMFILE             0 -> 20
+  for-7.5/io_uring:  cancel the newer accept, then connect   0 -> 20
+  for-7.5/io_uring:  multishot ends with -EMFILE             0 -> 20
+
+7.4 wakes the newest waiter first, so there it's cancelling the newer
+accept that shows the bug. The reproducer in the issue cancels the older
+one, so it passes on 7.4-rc7 even without this patch.
+
+I also stress tested this on 6.18.68. The extra wakeups did push 3 out of
+about 2 million accepts over APOLL_MAX_RETRY, so they ended up in io-wq.
+It's rare, but it can happen.
+
+The liburing tests give the same results with and without the patch on
+for-7.5/io_uring.
+
+ io_uring/poll.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/io_uring/poll.c b/io_uring/poll.c
+index ccea952e3..f1190ecc1 100644
+--- a/io_uring/poll.c
++++ b/io_uring/poll.c
+@@ -453,8 +453,9 @@ static int io_poll_wake(struct wait_queue_entry *wait, unsigned mode, int sync,
+ 				io_req_clear_flags(req, REQ_F_SINGLE_POLL);
+ 		}
+ 		__io_poll_execute(req, mask, IOU_F_TWQ_IN_WAKE);
++		return 1;
+ 	}
+-	return 1;
++	return 0;
+ }
+ 
+ /* fails only when polling is already completing by the first entry */
+
+base-commit: 7f8ecf0eea7b8508bc0abe0d9460f9da9663ca2c
+-- 
+2.54.0 (Apple Git-157)
 
