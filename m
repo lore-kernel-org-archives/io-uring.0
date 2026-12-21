@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797891617;
-	b=qWroDpdzJuI9nUG/HZCcKo4DMIh64EGw/H6MoxnbN6wvCj40CHiFLFdrxTRsfxkEjK4l
-	 OuhhjWGfKJpPa9vkknIi9SkG92LOOqu0LOifTOpDMpo8fNCpU4xrBmK6XxDoiRz/FC6x1
-	 oxq2vB4pQIpQ6JzRN6ZxLFqnmlrRLF6KH5mjknMVrQaoX7J6ruQresZnriMnQvdq9DqYb
-	 9dCtDg1NZKqVkwkkwZErxpkEQ72pxjRFmIOtx5hOhwu2r4xPWk23Qihs2zLnd61O3sC7n
-	 4Yf8snl5N3pT/Cn+7EFbrXoBjgEk+90Yf3NXedU91wrY5wSNQIW7tSzVQrNU8WoEsmA==
+	t=1797891907;
+	b=dG16ksPmhoUNTcBf3uTCNURlAc6gMougpuuPd4DNlwcWsmc1C8mWN2BAI69lwpWDgnCz
+	 MHncPAB7F0udS3PLnzpaathhSIVwSzIBqfnTesE5KFk9BLScOcdDhDHvZ01xNc5CtM9tJ
+	 /yXDfEPB7zTy0q2bWtKjRmOnL/B+c42DhUyNtSBBjWJzFk5o3ZiWbeDZmbgC6ThvXK/83
+	 hK8atjt33gq+tBhDjvZROt9XTG7ogh9UED7TyUrv2lx03A7qxG9eEr5BR2usNf+d+LIyy
+	 ZZ2qMXP/O+c9OV6Ex5H6NJysfdtahPnJ2pDaoQc75o3lObQWjZaagEn2Tt95sLloD7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891907;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jvohf+lL54V8YzomH/rvVf0aTAQ9bZyj/od1OqQ7k9c=;
-	b=2kd9Z4pSkbebVk/pZ+v/BDsrZ2ULPalzZuKpkwR61owUX0Kw0O8716idGkNUSQZ/8gD2
-	 XkoIcMVjnK0VbIqYmVO0h1nfPa6FXc6DM6otohEyOas7YuVGetM7jrDk57HgD5aO05Ymr
-	 2yGaEQvAj8gV0TbOhL+j2vIMpc6wvL7zl1cqV5220nZ9faPm0J5NrP2ej6Z3oDKRwv++n
-	 T97fRNIumBSRmLoRb8E+hKt4PIolMpiunzclKpnE+E1hZIF+KqwhZz9UxLEUN67s7c+P2
-	 6sTMqJVkDNU1nmhQnuImYm0Moab5M+NFURI4x7mzEWuRuQa4eg6AHshlmfpmJ9FunoQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ioyD3QSYS4JII91Mg3UUlzsEQ40tES8IRGYnYi+fFgE=;
+	b=Q1FVHwlzYkUDbu5okdg/0eaqgGGsc1GGCr9J1yrG1TW4PCLLAk++6pqhUqBxAYwVlCjt
+	 UqqUNYm6c6YCDhg8YLKBjbut4RuCSmn7Ir0I2e4UoCkENzCt+1k3z9iVcJDjbwvP5Wt+D
+	 +xw9Mvg6ZN3Gzvz1ulcwf1YG60Peg9wYC+owcBgMzcxIsVRlNfDINmkwvLZoCcaxYFyHi
+	 eH+0TdID7U048MBx/Lr/hPF6zX7GXVx8agVaHnsEfJrnBx7W+jaCGVSMZalZbRD3gqDep
+	 JE25RaZswRpmGwiCxNyZly/Nr8ubyrnX7nNeRpZzYqlTc/yfrlf5DsY9mbeMUR7J+Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qOMfGhXA;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="K/jats8q";
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455D1606A330
-	for <io-uring@vger.kernel.org>; Mon, 21 Dec 2026 22:20:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 455D1606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C706606A31A
+	for <io-uring@vger.kernel.org>; Mon, 21 Dec 2026 22:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C706606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qOMfGhXA
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so69562f8f.1
-        for <io-uring@vger.kernel.org>; Mon, 21 Dec 2026 14:20:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K/jats8q
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-49d05d51553so1428725e9.2
+        for <io-uring@vger.kernel.org>; Mon, 21 Dec 2026 14:25:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797891616; x=1798496416; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797891905; x=1798496705; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jvohf+lL54V8YzomH/rvVf0aTAQ9bZyj/od1OqQ7k9c=;
-        b=qOMfGhXAyaJFYz72Xf0z9efVd7EPOgxj0F/zCMZgI8iWGeQe6ydWboOW8VoebTYnfC
-         onGMk1LOFKxKVRypTyF7Z7os6iTgQIPr0+jY67hIA76NJWvPbyh/O2sDG2gFhquXx3iu
-         3CWWXKDjA6lV8LGz8hFbQH64wEO6uSPboTMdMmDxWRMsEHLnUlfZKdDu/A1E3boovVNd
-         suI6VA9RnWVni1wuQVIJ5lyaisHrUgMa1HO3KQzUaStaE/CojdM2Qmw0vs2n+BOmULuY
-         bdiT6zdAve5+lmDqaQHoq1wU9+QAzqv9pA9469sRu7UHXBZLw0YOx1BtlnaPbHNUry9k
-         DQXA==
+        bh=ioyD3QSYS4JII91Mg3UUlzsEQ40tES8IRGYnYi+fFgE=;
+        b=K/jats8qabZ0/A4CkwKQBtuL50r699KAgd0jfzhBlO/N+pSFIN+VdcPW3CJ9V0NsVR
+         63S4Sb0T2ddlO4Xh1Y29myuOZ5n4FCfE9Klon54tLFqk1npOpuxBUEuiA5S6yyeOjCpo
+         +51UpTr5m57zhaQW0y//Ss50aqupVMWsU8k6BRO4QZn3EEPGEmOm6OoxsDQnpvcycHJY
+         dxmCXxs7d7zxyFgdtcIZ0S7avCdGOw9UyUeQ9Z6lBeNzKUHc/o9aKpJpl0DNi2vE8txy
+         Av86ms9csMqJoGVKYuP1NeHCxlAg/aL1of3H9iMrm0xMHYKxXsiaydPoyTSyg+rRbGxZ
+         qh7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797891616; x=1798496416;
+        d=1e100.net; s=20260707; t=1797891905; x=1798496705;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jvohf+lL54V8YzomH/rvVf0aTAQ9bZyj/od1OqQ7k9c=;
-        b=LO1NaMMNoHaWa70q5bOOW2K5e6WstrakAHw6gc8hcE/q9yWOCwNdfN5Vr7bN9GFuOO
-         j5P3XeZ16CS0fKb/UOVgjSE7J7mTqXWAsMaMTowr/4Wa4xWLNQoTEbI6hwoaptQV+96R
-         1xaeZOTNxMEEHu4jXcmIHcuofFiY/N5PQ3ywPrtqzuK5W31Elq2j+vGiC0drQ3diATQ+
-         fhW1YZferr5mgagGYvc4VSWzkNNBi67e3ZYQFXS+Ui2+ai9FG0w61NqjHxTX0w5gQW2F
-         RRbK5tEiMwWEWJ7plXc7mIWcFB9+hHOqos2maygPyn3sxylrEvoUnFoRMz+otabc89vD
-         kH0w==
-X-Forwarded-Encrypted: i=1; AL+hErEIPHJeKzGrrQpg6UTc8s/SoAnij5wdivXhCXPqTTN5Q5XTGVOLwcBwPz/3a2Fkxw7jZoSwnzAwxQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtgMkfFOWABjF59j0jlQ+Z40Y+o71vNIeDi0WdY9gA25xAqzTl
-	n5e6A1kL2rRIpNqF8EJ3/cA0LC/zfJas1nzwDHCka4XDHhS6ERYbiYik
-X-Gm-Gg: AZFdTZcX3WMplAoR7qNMgRa3GMyxeNymeqilbxub1N17d8qTh8yMuiZw1v8VT7f52gc
-	9eukl/VQGXWJDRJ/BTRNGOYgbtQkyEIttXFnBY5A13PGhdtvNjFF3E4Ue1WpVfAJL6Qx2WdZY8/
-	fuEPPo44LC8+7MVwdMKMf1Lq6a/oVuyGD95gk8LGQmw3I4v9PuaZ4yaxiDzzpKgmRW2iKllMv0L
-	YK/NkQzgE+2iRdxXzbPb+y6VCvYPf0LLWNQTRjpR4yf5f4PzuUvDjrQR9bSDRztWIMoJsgol9S7
-	xDdJF50hknl7SLpHyTXGZonHt4+Hy8Nt3PPdQQvaujpBVAyIBK9M+QY2MqvHA8SsaTdyTL4vv+0
-	4b2+zPOu6Jq2iEb1uQfl+UB/ooah+MKjG1P3PlTHmUZ2qO+rlx/ZscUx0MMSMfojyqbPB0Ni/I1
-	tmf8dBg3p3rvTAdLawtf/HqPwDjXdDVLlhpHgBgBxqoB9oUfrP50fPaIKOAj4AAeR4mpvY/R/Ww
-	R4RLOcNtPAKC21Ly07ZCDdz4MZjURtu0eBfuCAYnCMT7/99v9S6flMw1o684zxJuXYZs1eeRp3Y
-	Ho1w7tm/5+unQsza9h3KbTVdmsH6xTKAGPTkW+81TMUP8S2LpTbvJYkh1f+1lI7Vdja1vxwU3Fo
-	yvnw8hSOKUFs6DqqVNuReXMgH/TuZDW3Tn2KKeXNBCJGQSaFUEQG77Q0MvLi9V4VBZrSyFGJObL
-	Lu16gWEZ5vMRaGEJeCzd46o6Cp
-X-Received: by 2002:adf:e942:0:b0:4b7:80c1:11bd with SMTP id ffacd0b85a97d-4effbcc9472mr102415f8f.35.1797891615689;
-        Mon, 21 Dec 2026 14:20:15 -0800 (PST)
+        bh=ioyD3QSYS4JII91Mg3UUlzsEQ40tES8IRGYnYi+fFgE=;
+        b=vPNKFfqC+MEfTK6Gn+qFOJ6M7thRWeqS5OPZVRyH6qUKr06F++V6T+GH2A5GIMo4QD
+         5q5v+u1qSiv7YWEZFTNnOXgY7aZSIZuLR+ioWZgoT8ZmML1V5AH/FYk5+QbexbvV2AZH
+         5Miz9kMUs9Vx0on0XKHZNFx6Omj+w5jMJh1OmEnAIjJwg+DjwFa3KRLszwn6MXsWOy5c
+         DmJUfPKCvxraDLduCcibpWzuj5tD5NDnjrXcDA88WX2WTI5fP4Gb0pZEK/t951cswN7Q
+         t0wqYp4h7KN69PN2pxxk5/hW7AnRrKThmnUQTpuM2B5k8v9tEjjU0ehNHVlRHrblU3Mi
+         +roQ==
+X-Gm-Message-State: AB4q+uEsQYBSnaC2dpSOqOOSQH/0XYWY3ePOOlEg4U6f8Mmwz8EII2i7
+	pkL1NkdxtC9Bu4GVOdfRK0Qk92FTgnk4Y+yfw8XR9b55DrH/nUik1yFS
+X-Gm-Gg: AZFdTZc8SibGiInE0aCncpCeJSB0X0nIa0gZbAB5pHQdNeWx9ZUf05FWKjO/hjP6xTy
+	jd2BkL2mUIFTIFZUIvJH/Yd9zbUrn5wPeXuurRLdm7RzD2PqnEp1u32F/eopYW18x1zXTUAUqzQ
+	vfUEMoJuCAZLxFROhOzYmPK4tIXr+gUnGa2aDLtKgaR1BzO8tlrXFcbrGilL2TxMVnTeqcNj2XG
+	P2GiXGJjlXtbPNNgjlf2cyIs7eKiIqC0r4tU2qqq9XAMVK+3T8R+azrRerkZawcJhr5cjg0dbqW
+	w1N57U1dyu+fNzeZdnJeJxOBK8Iplc1kTH5H1GsvmTvtqE1xXYfGWHnCSyZpp1Fc7MNLXXe4BnI
+	iTqSbsKWc33hAWcL9Pxzv6G/FVfC22UkD0n8wRjzdhooPcBIzGd/e4AqTZjLfGIVjtAZZq3zJDJ
+	rc50LYcmTPiqIlSxNC+nY0VQdGX3rOvr3qVFuKb/E4KLWfaNCqnhustmKdTIPIkLrEm7m1dKgUX
+	f7JH3vHnb/wLke3AzvFe7Vw6//GSy2aFARz9DV6H+ipuUQFTfFcxeHiiWpU4yqaU79Cd4Q5SeC1
+	I3vQsOZdaezHjOM9imLyy5fOVRFxNBm8BkGLBW0c+/2UbMCwtlUteeOaDcJFrZNYCVcZiamC3b8
+	r6vf9ZYKXxFRupQOUkIc52/oj9LZb7tvcVsk1HzhhR0uKCTUGxIa7xSpPZKB/+a63zo/9c4q5BQ
+	y91mIFefvRWKTlETfs70rOlm3UEUsBSVhuiLZ2d7rWGMtdcg==
+X-Received: by 2002:a05:600c:4ecd:b0:4bd:c862:b807 with SMTP id 5b1f17b1804b1-4bdcf8ba12emr2774885e9.8.1797891904785;
+        Mon, 21 Dec 2026 14:25:04 -0800 (PST)
 Received: from ?IPV6:2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c? ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd0255sm19968343f8f.51.2026.12.21.14.20.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm20701124f8f.9.2026.12.21.14.25.01
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 14:20:15 -0800 (PST)
-Message-ID: <1cdee8a3-d124-4cef-8461-9100120af838@gmail.com>
-Date: Mon, 21 Dec 2026 22:20:12 +0000
+        Mon, 21 Dec 2026 14:25:03 -0800 (PST)
+Message-ID: <e394260c-3b1f-4597-b22e-3a3af7b6f207@gmail.com>
+Date: Mon, 21 Dec 2026 22:24:59 +0000
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -95,56 +93,73 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 5/6] net: propagate busy status on memory
- provider uninstall
-To: Mina Almasry <almasrymina@google.com>, netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- shuah@kernel.org, linux-kselftest@vger.kernel.org, sdf.kernel@gmail.com,
- bobbyeshleman@meta.com, razor@blackwall.org, daniel@iogearbox.net,
- dw@davidwei.uk, axboe@kernel.dk, bestswngs@gmail.com,
- io-uring@vger.kernel.org, hawk@kernel.org, ilias.apalodimas@linaro.org
-References: <20261204231030.3815575-6-almasrymina@google.com>
- <179651566429.3148.3695287259978976134@kernel.org>
- <CAHS8izNbRCtE4-maJPamEM7oKYxHy6QzOddaBtaU6+AMEJCNhg@mail.gmail.com>
+Subject: Re: [PATCH io_uring v2 1/1] io_uring/zcrx: don't sync dma-bufs
+To: Mina Almasry <almasrymina@google.com>
+Cc: io-uring@vger.kernel.org, axboe@kernel.dk, netdev@vger.kernel.org
+References: <8e93a756a3b8fea2be7935d34e1b833fd98e40ea.1796301395.git.asml.silence@gmail.com>
+ <CAHS8izOsFoXbjZyQ1ypMwOL7Z5fJO8-WLzCdKYG2nq-eYdudxA@mail.gmail.com>
 Content-Language: en-US
 From: Pavel Begunkov <asml.silence@gmail.com>
-In-Reply-To: <CAHS8izNbRCtE4-maJPamEM7oKYxHy6QzOddaBtaU6+AMEJCNhg@mail.gmail.com>
+In-Reply-To: <CAHS8izOsFoXbjZyQ1ypMwOL7Z5fJO8-WLzCdKYG2nq-eYdudxA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 Hi Mina,
 
-On 12/8/26 18:24, Mina Almasry wrote:
-> On Sat, Dec 5, 2026 at 4:07 PM <netdev-bot+sashiko@kernel.org> wrote:
-...
+On 12/4/26 22:03, Mina Almasry wrote:
+> On Thu, 3 Dec 2026 12:38:24 +0000, Pavel Begunkov wrote:
+>> dma-bufs follow different synchronisation rules comparing to normal
+>> memory, the user accessing it must use proper API like
+>> DMA_BUF_IOCTL_SYNC. Don't sync dma-buf backed buffers with the
+>> dma_sync_*() family of helpers.
 >>
->> [Severity: High]
->> The new comment above says that when busy is true, hardware may still be
->> using the page pool. io_pp_uninstall() never reads busy, though, and
->> still unmaps every time:
+>> Fixes: a5c98e9424573 ("io_uring/zcrx: dmabuf backed zerocopy receive")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Pavel Begunkov <asml.silence@gmail.com>
+>> ---
+>>   io_uring/zcrx.c | 6 +++++-
+>>   1 file changed, 5 insertions(+), 1 deletion(-)
 >>
+>> diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
+>> index 21e042b3ccb9..ed5e81434bd9 100644
+>> --- a/io_uring/zcrx.c
+>> +++ b/io_uring/zcrx.c
+>> @@ -354,7 +354,7 @@ static void zcrx_sync_for_device(struct page_pool *pp, struct io_zcrx_ifq *zcrx,
+>>        unsigned i, niov_size;
+>>        dma_addr_t dma_addr;
+>>
+>> -     if (!dma_dev_need_sync(dev))
+>> +     if (!zcrx->kern_readable || !dma_dev_need_sync(dev))
+>>                return;
 > 
-> This is pre-existing in io_uring/zcrx, not introduced or changed by this
-> series.
-> 
-> Before this series, netif_rxq_cleanup_unlease() already ignored the
-> return value of __netif_mp_close_rxq() and unconditionally called
-> __netif_mp_uninstall_rxq() -> io_pp_uninstall(), which always calls
-> io_zcrx_unmap_areas() and io_zcrx_drop_netdev().
-> 
-> Fixing this properly for both io_pp_uninstall() and io_close_queue()
-> needs deferred-unmap / unregister tracking on the io_uring/zcrx side, so
+> Nit: checking `!pp->dma_sync` here instead of `!zcrx->kern_readable`
+> would tie this directly to the page_pool flag set in io_pp_zc_init()
 
-I haven't taken a good look at leasing, but do you have some particular
-mechanism for deferral or do you mean any worker pool? I'm trying to
-understand until which point you want it to be deferred. In my mind model,
-we have to unmap everything in the uninstall callback because the queue /
-device are going away and we can't delay it. Same as why
-struct page_pool::dma_mapped was added.
+I thought about it, it didn't make much difference to me so I just
+decided to rely on zcrx->kern_readable as the source of truth as
+it's a single flag, but there might be multiple page pools. It
+doesn't matter by the end of the day.
 
-> it should be handled in a separate net patch rather than bundled into
-> this net-next devmem lease series.
+> (and pp->dma_sync is already in the same cacheline as pp->p.dev). Either
+> way works today since io_zcrx_append_area() enforces all areas on an ifq
+> match kern_readable, so fine as-is too.
+> 
+>>        niov_size = 1U << zcrx->niov_shift;
+>>
+>> @@ -1425,6 +1425,10 @@ static int io_pp_zc_init(struct page_pool *pp)
+>>        if (pp->p.dma_dir != DMA_FROM_DEVICE)
+>>                return -EOPNOTSUPP;
+>>
+>> +     if (!ifq->kern_readable) {
+>> +             pp->dma_sync_for_cpu = false;
+>> +             pp->dma_sync = false;
+>> +     }
+> 
+> Matches mp_dmabuf_devmem_init() and looks good to me.
+> 
+> Reviewed-by: Mina Almasry <almasrymina@google.com>
+
+Thanks
 
 -- 
 Pavel Begunkov
