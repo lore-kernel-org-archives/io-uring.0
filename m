@@ -1,89 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974360;
-	b=j8EaWevstChrnbbnZFTKV4NC/daWKJO3CdTmw2YYiKx+eaQhRgb4L0bo7SMNoFb7Tz4G
-	 RKLELokWLG5QCa+wO+Et84RqVw0dqZTDF3u0wCJd6igrxfmyasMuu5vDXuW2T9KRaz5qi
-	 WsuIt7JWVynWOuqKfGLUwDxbJyuUpHwj7bbrNnQnEqbQAAcc9I8LzrwGBZ40lUYiGUZxH
-	 OpGr6m/2Q6XO1qdh+J4882l4gkrw2PW6VFqWKvbEm7c8+B7XEcE+waMGdvOTuZZjOOiPa
-	 tAqScCxNZqPu3hyTa/3lFrOsuN6Lg9LnhKQWfCE320rJrmXF7Dd+R/THlKBoyG5WSjA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974360;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Content-Language:To:From:Subject:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7McehBDTAZy8Hzy3cDSoWs5k7Umj4HegEiAmPGITtHo=;
-	b=yCfm1WVeOJWKwtK6ZAOmAu5oilq2OfYaPP9diAQdraxkamAZwhQfCL2sajMCKYFF0AeX
-	 B2r0kVVMlZH6H8xCjbxjB78TugNExGgVlhun11p8BtMVe3ICf71rZ8WKisOD1HEFP6yfP
-	 DFy2yUwgczCvUT2hSQltxlLF1XDIHVunYNcIdH2YBccjOl70DVWGrMyUwrEE4GHjRtQKC
-	 4oZK6bc7vqoNIyGFu0kYQGg0pMdHyuXRryH626eOYS/2Nw/Fcw8RASyNEvWq7oTsgYbMH
-	 X+EmU29UeWE88MdOVHojRq5/XQjyK9wzqQSuZeClgXmM1ihrXFhEnyvpWecILyB8tmA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="je+LI0/z";
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=95.168.196.40
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797991779;
+	b=5F2olFg9FtCWDjvwkkf4NM0uF9fyVJILYEJfed2FwqdzmRNK3ewdcB5KevI0HXj+Ekri
+	 N4Jkl41dN5RbdueKZliu+v8NWf7o3AESe2S2O30pWYRzuapMjn1IWO5xvI9g8SZFVfBFY
+	 8zXtkGmWeEXAlZrQPmnfNZEArHeqvc5IyEZiaIZKltI7logxT6CcLs1273jmFy4dT27ys
+	 eVONqYw+01c67mzew6ak1B0E/9Fsl/pXCylwi3XwF+fbe/aP5j+ESxLFHoqSqwXgaBhSy
+	 6TGDyYEkmYmref3vWtFpVUiLRTmJs9S3j+aB7qh7qt4JOPXc9XMJN8fIJ4iLscA5kSQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991779;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CTCH;
+	bh=kg/W/Hxklod477sBdEXkPwIeXBf1mC/eKEHALd/faWs=;
+	b=YZ5LPaNlvlHe7Slzqjw39SfHZGXWO3EPqE2UdhbF2CVPweMBx30prrr72m2ZSBW4GI7J
+	 CsbPpE2UPzGeUDIart0Lyuu2gpW4l00xsGnxT/xPdh3aTN+O3TKeND8Gd8ck69DjQWlML
+	 kUWJJOmzwjL9x9EQSUPFK1/vv7zA86u5rn6vHdFYvniXnfR4BVhMtmTS+ZJZbaHYPHvQr
+	 EkOu/x1BdIH6qRDJWgPcpJGqodLM60R6q1XvTX4YTSqS0zjSEF5/jSZC20LyZd64L0YFH
+	 WYpsGICP61gV3G2pTv9oN3xeJR7syHgtPXWZlB8h91RqD/0ECI9uoof070EjmmuFq+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cdn77.com;
+	spf=pass smtp.mailfrom=cdn77.com;
+	dkim=pass header.d=cdn77.com header.i=@cdn77.com header.a=rsa-sha256 header.s=dkim2019 header.b=8QV45zOH;
+	arc=fail smtp.remote-ip=95.168.196.40
+Received: from mail-internal.sh.cz (mail-internal.sh.cz [95.168.196.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BF2606A31A
-	for <io-uring@vger.kernel.org>; Tue, 22 Dec 2026 21:19:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5BF2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8FA5606A334
+	for <io-uring@vger.kernel.org>; Wed, 23 Dec 2026 02:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8FA5606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cdn77.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cdn77.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=je+LI0/z
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a2761c69fbso2151126c88.0
-        for <io-uring@vger.kernel.org>; Tue, 22 Dec 2026 13:19:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797974359; x=1798579159; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:subject:from:to
-         :content-language:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7McehBDTAZy8Hzy3cDSoWs5k7Umj4HegEiAmPGITtHo=;
-        b=je+LI0/zFH8ejSL9axLzzwRKp9dT51iaCO1Lboc+nuNGLgVrH+WikCqkAEaYjIDHeF
-         0M67VHO0/RYzFZPuq1OMtco1zae0jn59YhWeeVwNbS9Wa3SgiLT6YdDlcYC8JN44Wza2
-         tbtll+nrHyS9hSE/6IzzCR8om5x99YFllU72ST+v1V++8g2vY8FQblCCbH8oXPZooXq3
-         EPO54gdNEYyM2xeiXxjVHgp05ZDD71r/KTS2L3vgxfi6ucf8h4RcQbBE0HcbTHj354vI
-         +HsKWNLqTS4Z5Ltww1xkYhk5HlEReQO393T0rQTtWg4OhPHOvfiQAn1xDqD5CxqW+uJv
-         uahQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797974359; x=1798579159;
-        h=content-transfer-encoding:content-type:subject:from:to
-         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7McehBDTAZy8Hzy3cDSoWs5k7Umj4HegEiAmPGITtHo=;
-        b=ZyfnjZMicEstaf4gTdUzbEAZbDJO3kOL+K2PqnLl5Es8J7RsFGIg2HJeqlPKfSVKaE
-         xrDQIuY9Ri3HyWJFsz6VFUJFig9UsvhqNLkUBuIn2XPxVBcIeKCEIC+4btfUYWj2e7xq
-         MvvwuVFzJWaxQRwla5DLAYlR5O2UQTMFpzV4r/U8HGWCjtVPD5GCoLlUMGxhf9cJVdIr
-         z1f/xTSmq9yVdnF/JLmFz4cfYKJLDhROH3pm5hNRWGhlvvg5KtLiR+MTCZwh8Qt20tvl
-         FGuB0n6klMHme7V7fc10dyHD1xJ3p6Gx43aTM7rAJoncvW8dxCAeTUQVwAXiGZOljbiv
-         pETQ==
-X-Gm-Message-State: AB4q+uHeeGocisE90AKoBPf1eHyrcOVRYw7BmvhVFTyukXRJi/SsgwT9
-	T+MfyCIaA/ypaLORdtgYyw3nsb4/fWLABRyFXoPetSOR4vQ6r31O5zb/j9agxWlxJmzS93g8RB3
-	aYwaEYXI=
-X-Gm-Gg: AZFdTZd6xYrBYHzmjDGK88HJ/IriCrWrfKLBRpejwPvHJmBLaILGUDZw8mCcJcc/paa
-	a39Dq6NG1cgy+k4bAYSNgR9St63Z+WjEwL/VNUndXs1az6Pj5IGhHL1HiS87a8Ejdet7RbdUem1
-	74i6mCnveAtTUcyiVbBxD4D2SwVADKWQ0gSnwFQFNEayi5mUg3gjcpn7uvxoBm9Tto+E3i7zn5h
-	AYIHhOiq+UumvKDAvnv+CF8A8eJOtwiM26BUpKeY8WgQxkQa7iG7kKj04gExYmld5tS4NBvwhCZ
-	oGWgiT5fsN5kq1lN2stIv/WlhXwpKWx0AC0+SJ05Wyo/GH0vhTOP/wRyd2K2+WFrvwYPhOz9gzs
-	xKKELj2nfnQUuzd7IMljk0Gi2aA7y/OV71QTeGkTphogTirRkxEWHl01ndvkwf1ZBMb2QIMfFe4
-	63vHrECzmVBZZ4XxZNA0xiT7HOwizzwKejJGiy45MF7QQDuooa0GMsXtNMT6oXKXtAIKdyxNYoP
-	g6HLvuj+OiNQ2Z03gNcpGt0qJacPjx0Ezd20bEkHjRBiP26fzg7OHuOvIbCKw30QoTqdiePKUmk
-	4IzBL90BD+ELi1qDO445alyBToAx0782Yjq77DDCipqZ5nuN22HL6gw+N3vN+aePaCzWAljQ1Ts
-	NbFj/Seg7hcKX7gyny7zFg/tffABurmJ7U4QvlN6xCde98GKqsN9JpyEE0LXMoypn9pXFKu/MeM
-	hPxWdgw9sH
-X-Received: by 2002:a05:701b:465f:20b0:1b6:1a65:1e81 with SMTP id a92af1059eb24-1c9b7db1136mr3172427c88.22.1797974358662;
-        Tue, 22 Dec 2026 13:19:18 -0800 (PST)
-Received: from [10.61.97.38] ([155.98.132.6])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm34622512c88.13.2026.12.22.13.19.17
-        for <io-uring@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 13:19:17 -0800 (PST)
-Message-ID: <20ebd96a-e82f-4643-a3fe-79bf3a64df1f@kernel.dk>
-Date: Tue, 22 Dec 2026 14:19:17 -0700
+	dkim=pass (1024-bit key) header.d=cdn77.com header.i=@cdn77.com header.a=rsa-sha256 header.s=dkim2019 header.b=8QV45zOH
+ARC-Seal: i=1; a=rsa-sha256; t=1797991769; cv=none; d=cdn77.com; s=dkim2019;
+   b=tItS66xkDPXegnymR9LF5YwE6jEBGWyLDOF+R4OggfhVvgW+ZpzoxqZ955t64ZheDJzUiPaAhK7hv76xuq09Q2Mk2tghPSiDQDrL1XD98Nog5vyoKNgJjJ075qJAz3l2sRvhLwygnx+Pwg09MdcrFqkUYYoYERNpeo1oBlec0kc=
+ARC-Message-Signature: i=1; a=rsa-sha256; s=dkim2019; d=cdn77.com; c=relaxed/relaxed; bh=kg/W/Hxklod477sBdEXkPwIeXBf1mC/eKEHALd/faWs=; h=to:from:subject:message-id:date:mime-version:dkim-signature;
+   b=XOHtaHw5XBuMYlPRjVkp2ggLakrf8Xy1psDVkBRbIaSPbayZ0q4bSwckODX2g5vcs/xtV+HAgPnrFathUIXAHph807eRhUk4lkDgA89m7vFLzC44HOAghAVrrzZqf3XLLd09BT0gUcPfo8kGsyBp+yrmgH1F59xQt+B6JMfnu2g=
+ARC-Authentication-Results: i=1; mail.sh.cz; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; t=1797991769; x=1798596569; s=dkim2019; d=cdn77.com; c=relaxed/relaxed; bh=kg/W/Hxklod477sBdEXkPwIeXBf1mC/eKEHALd/faWs=; h=From:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Transfer-Encoding;
+   b=8QV45zOHqD6jQxKgTlxqjvx3w/XzCyIit8vnJ/rZF4YnbsnnX4nIPtmiFrPV+KShFCTyNJ+c35OEMuG+DJgDWmEz8uiO5fLMt9Br9yJndHs2FwkPCMrmgB4jCsrS9BUnQ7PxALqrzb/PaCm47XV5V22+C058xubpXbKNmbQe2gg=
+Received: from thunkpad ([78.44.198.142])
+        by mail.sh.cz (14.3.0 build 16 ) with ASMTP (SSL) id 202612230309280978;
+        Wed, 23 Dec 2026 03:09:28 +0100
+From: Matyas Hurtik <matyas.hurtik@cdn77.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: [REGRESSION] io_uring: DEFER_TASKRUN eventfd wakeup lost
+Date: Wed, 23 Dec 2026 03:08:59 +0100
+Message-ID: <20261223020859.321849-1-matyas.hurtik@cdn77.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -93,108 +59,184 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: io-uring <io-uring@vger.kernel.org>
-From: Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH] io_uring/net: pass on the wakeup when a polled accept fails
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CTCH: RefID="str=0001.0A2A0B70.6B2B2D59.0042,ss=1,re=0.000,recu=0.000,reip=0.000,cl=1,cld=1,fgs=0";
+ Spam="Unknown"; VOD="Unknown"
 
-Accept arms its internal poll with EPOLLEXCLUSIVE, so when a connection
-arrives, only one accept request waiting on the listener is woken. If
-that request then fails without taking the connection, no other waiter
-is told about it, and it remains in the backlog until the next
-connection arrives. That happens when:
+Hello,
 
-1) The request is cancelled after the wakeup, but before the task_work
-   queued by the wakeup has run. With DEFER_TASKRUN that can be a long
-   time. The same goes for ring exit, and for task_work that's run
-   with tw.cancel set.
+while benchmarking our proxy's integration of io_uring, which sets
+IORING_SETUP_DEFER_TASKRUN and uses eventfd to wait on the notification
+before calling io_uring_enter(), I noticed event loop stalls in
+epoll_wait(), that were not happening before a kernel upgrade.
 
-2) The retry fails before the connection is dequeued: -EMFILE from the
-   fd allocation, or -ENFILE/-ENOMEM from do_accept() allocating the
-   new socket or its file.
+I generated a reproducer program (see below) and bisected the commit
+where it first appeared:
+- Earliest commit it happens on is d46ab2c98aba
+  ("io_uring: switch local task_work to a mpscq")
+- On its parent, 50cb44bd0d5f, the stall was not reproduced
+- Versions since v7.2-rc1, v7.3.10 and v7.4 are affected
 
-Add a ->fail() handler for accept which wakes the listener's waitqueue
-again, if the request was polled and the listener still has something
-to accept. io_req_defer_failed() calls it for a cancelled request, and
-for a oneshot or multishot retry that returns an error from task_work.
-For those, a multishot request has been removed from the waitqueue
-before ->fail() is called. A do_accept() error is completed with
-IOU_COMPLETE rather than through io_req_defer_failed(), call the handler
-directly for that. A multishot request is still on the waitqueue then,
-but it holds the poll ownership and hence io_poll_wake() doesn't claim
-the wakeup for it.
+The missing eventfd notification is lost because:
+- The eventfd is signalled only when the local work list goes
+  from empty to non-empty
+- After the mpsc queue was introduced, a pop on a non-empty queue
+  can fail when the last entry is being taken out, and a push
+  interleaves with it in the right way (see the diagram in Patch 1).
 
-Fixes: 52dd86406dfa ("io_uring: enable EPOLLEXCLUSIVE for accept poll")
-Closes: https://github.com/axboe/liburing/issues/1704
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+I made an LLM-assisted patch for this case, so that a failed pop on
+a non-empty queue is retried.
+
+During the review, another case for missing eventfd wakes was found
+by an LLM. For that one and the reproducer program see Patch 2.
+
+(Two patches follow as a reply to this email.)
+
+Thanks,
+Matyas
 
 ---
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index 5fcf42698b07..f9acced32e9d 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -1765,6 +1765,22 @@ int io_accept_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
- 	return 0;
- }
- 
-+/*
-+ * If an accept fails, it grabbed a wakeup that no other exclusive waiter was
-+ * told about. Ensure we pass it on if there's something to accept.
-+ */
-+void io_accept_fail(struct io_kiocb *req)
-+{
-+	struct poll_table_struct pt = { ._key = EPOLLIN };
-+	struct socket *sock;
-+
-+	if (!(req->flags & REQ_F_POLLED))
-+		return;
-+	sock = sock_from_file(req->file);
-+	if (sock && vfs_poll(req->file, &pt) & EPOLLIN)
-+		wake_up_interruptible_poll(&sock->wq.wait, EPOLLIN | EPOLLRDNORM);
-+}
-+
- int io_accept(struct io_kiocb *req, unsigned int issue_flags)
- {
- 	struct io_accept *accept = io_kiocb_to_cmd(req, struct io_accept);
-@@ -1801,6 +1817,7 @@ int io_accept(struct io_kiocb *req, unsigned int issue_flags)
- 
- 		if (ret == -ERESTARTSYS)
- 			ret = -EINTR;
-+		io_accept_fail(req);
- 	} else if (!fixed) {
- 		fd_install(fd, file);
- 		ret = fd;
-diff --git a/io_uring/net.h b/io_uring/net.h
-index 51fda715d3c0..d9d3bd5bbaca 100644
---- a/io_uring/net.h
-+++ b/io_uring/net.h
-@@ -42,6 +42,7 @@ void io_sendrecv_fail(struct io_kiocb *req);
- 
- int io_accept_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
- int io_accept(struct io_kiocb *req, unsigned int issue_flags);
-+void io_accept_fail(struct io_kiocb *req);
- 
- int io_socket_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
- int io_socket(struct io_kiocb *req, unsigned int issue_flags);
-diff --git a/io_uring/opdef.c b/io_uring/opdef.c
-index 9e29638ccd77..0d288bcf45c5 100644
---- a/io_uring/opdef.c
-+++ b/io_uring/opdef.c
-@@ -660,6 +660,9 @@ const struct io_cold_def io_cold_defs[] = {
- 	},
- 	[IORING_OP_ACCEPT] = {
- 		.name			= "ACCEPT",
-+#if defined(CONFIG_NET)
-+		.fail			= io_accept_fail,
-+#endif
- 	},
- 	[IORING_OP_ASYNC_CANCEL] = {
- 		.name			= "ASYNC_CANCEL",
+Here is the reproducer program:
 
--- 
-Jens Axboe
+gcc -O2 -Wall -pthread -o repro repro.c -luring
+taskset -c 0,1 ./repro; echo $?
 
+// SPDX-License-Identifier: MIT
+/*
+ * An event loop that waits for completions on an eventfd it watches with
+ * epoll, on a ring with IORING_SETUP_DEFER_TASKRUN that four threads send
+ * messages to. It is stalled when it is left asleep with completions queued
+ * that the eventfd did not announce.
+ *
+ * Exit status: 0 no stall in 10 s, 1 stall, 2 anything else.
+ */
+#include <err.h>
+#include <errno.h>
+#include <liburing.h>
+#include <pthread.h>
+#include <semaphore.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/epoll.h>
+#include <sys/eventfd.h>
+#include <time.h>
+#include <unistd.h>
+
+#define SENDERS	4
+#define WINDOW	8	/* messages on their way at most */
+
+static struct io_uring ring;
+static sem_t window;
+
+/* For calls that return a negative error number. */
+static void check(int ret, const char *what)
+{
+	if (ret < 0)
+		errx(2, "%s: %s", what, strerror(-ret));
+}
+
+static void *sender(void *arg)
+{
+	struct io_uring_sqe *sqe;
+	struct io_uring_cqe *cqe;
+	struct io_uring src;
+	int ret;
+
+	check(io_uring_queue_init(8, &src, 0), "io_uring_queue_init");
+
+	for (;;) {
+		if (sem_wait(&window))
+			err(2, "sem_wait");
+		sqe = io_uring_get_sqe(&src);
+		io_uring_prep_msg_ring(sqe, ring.ring_fd, 0, 0, 0);
+		ret = io_uring_submit(&src);
+		if (ret != 1)
+			errx(2, "io_uring_submit: %d", ret);
+
+		check(io_uring_wait_cqe(&src, &cqe), "io_uring_wait_cqe");
+		check(cqe->res, "IORING_OP_MSG_RING");
+		io_uring_cqe_seen(&src, cqe);
+	}
+}
+
+/* Takes the eventfd's count; 0 if it was not signaled. */
+static uint64_t signals(int efd)
+{
+	uint64_t count = 0;
+
+	if (read(efd, &count, sizeof(count)) < 0 && errno != EAGAIN)
+		err(2, "read");
+	return count;
+}
+
+int main(void)
+{
+	struct epoll_event ev = { .events = EPOLLIN | EPOLLET };
+	unsigned long messages = 0;
+	int efd, epfd, ret, i, asleep;
+	pthread_t thread;
+	unsigned int n;
+	time_t end;
+
+	check(io_uring_queue_init(64, &ring, IORING_SETUP_SINGLE_ISSUER |
+				  IORING_SETUP_DEFER_TASKRUN |
+				  IORING_SETUP_TASKRUN_FLAG),
+	      "io_uring_queue_init");
+
+	efd = eventfd(0, EFD_NONBLOCK);
+	epfd = epoll_create1(0);
+	if (efd < 0 || epfd < 0 || epoll_ctl(epfd, EPOLL_CTL_ADD, efd, &ev))
+		err(2, "eventfd, epoll");
+	check(io_uring_register_eventfd(&ring, efd), "register_eventfd");
+
+	if (sem_init(&window, 0, WINDOW))
+		err(2, "sem_init");
+	for (i = 0; i < SENDERS; i++) {
+		if (pthread_create(&thread, NULL, sender, NULL))
+			errx(2, "pthread_create failed");
+	}
+
+	end = time(NULL) + 10;
+	while (time(NULL) < end) {
+		ret = epoll_wait(epfd, &ev, 1, 1000);
+		if (ret < 0)
+			err(2, "epoll_wait");
+
+		/*
+		 * A stall: 1 s asleep, the eventfd silent, and an enter finds
+		 * completions. That enter signals the eventfd once for the
+		 * CQEs it posts. Any further signal is from a message queued
+		 * meanwhile and announced as it should be: late, not lost.
+		 * (Not told apart: a sender preempted between queueing its
+		 * message and signaling, for all of the enter and the read.)
+		 */
+		asleep = !signals(efd) && !ret;
+		if (asleep) {
+			check(io_uring_get_events(&ring), "io_uring_enter");
+			n = io_uring_cq_ready(&ring);
+			if (n && signals(efd) == 1) {
+				printf("stalled: asleep 1 s with %u completions queued and no eventfd signal, after %lu messages\n",
+				       n, messages);
+				return 1;
+			}
+		}
+
+		/* The eventfd is read: enter if there is work, take the CQEs. */
+		if (IO_URING_READ_ONCE(*ring.sq.kflags) & IORING_SQ_TASKRUN)
+			check(io_uring_get_events(&ring), "io_uring_enter");
+		n = io_uring_cq_ready(&ring);
+		io_uring_cq_advance(&ring, n);
+		messages += n;
+		while (n--)
+			sem_post(&window);
+	}
+
+	if (!messages)
+		errx(2, "no messages in 10 s");
+	printf("no stall: %lu messages in 10 s\n", messages);
+	return 0;
+}
+
+#regzbot introduced: d46ab2c98aba
