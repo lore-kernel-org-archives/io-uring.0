@@ -1,94 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997194;
-	b=zTy5r6ogtzVzbl1rd/rlZWaVE9ylZD/+16O5GM5oRBQe7WeC4FeBg18uhcogH2R8Kmc8
-	 RSjE5Otxzx96Esu0ZB4G3vjY2B+j4COEnFLmI2/8ptJc7ZceuytKRe39CgsWHdWeIrsmO
-	 9xXjraJFtIKx+k2xLcyT5eY4UJ3xaPDZRidlmwgf6GYJ1zCl2A0EzqHFNHIaffXmRmeG0
-	 5IA2+Yr/Aafy70DyryP8eGkCA6ACoGbpTRjdcI1RQwvPbV1bEEFb050m6IF7HizS3vKwE
-	 gHjzPcCyvlWmKl0O+GBGv9DJITNJi9lu+D222542+n3XQIPv/G5zFC9W+hmiRbB0s6w==
+	t=1798003069;
+	b=tHqbPQIYcNTvWqJLGiLqxSrYMtcizXhNSMPVBxrOnJNp0wF2BLDfUni5BYfhWrD1J4Qc
+	 zHd6zh3kbCtq8c6XSSt103yj4fvmuFZy0MLXC08B7NnoMQZLihn5c3QICVncXa6n0RCqa
+	 FdAAiudBFUYVzURHQlx3cGSgqo7dm21dTk2tNziO0AqhdvnAQRsJHFKiNcPX7FiWta9Vh
+	 X9Im+48HNBT/UoP3uFzBA2POiwMedKMVwUh1z2zh7sxxqEj9j6RjeCaPNgp5prXc+5Bx5
+	 G5ysCcxZTIqQ4Eyw+6FF9bMpKk1dUwd6KsB5MNPrV/yHMNrk5jslp7EGz9KCtpte7QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798003069;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=tjmRPRpEe6FOezvguj8qeFULT4Ac7L3aC9tGc/tu+m4=;
-	b=rwOsJ26ijkOwXL0aAskzCaasJ2170TteLK9MANz4pPRDGeWx/XyooJU10faj1Ux8zx8N
-	 8qDyN97XFQOTYuqi1x+vJnEi/2K0zdrcav6lIaNmpH/rQDPRACmO24oAGPA+FLz2FAdXM
-	 3Bi19imB8GtT9Usghw0eFCRDc2C5CQZtUlZAyXmMgqZaQw4wHMBhgoH+FElzjEDapW16p
-	 xb5pTkEZPIrUzzHYxN69UcRDURBm9o74eUhDoRjhNFyXxSrBlSQtLaPcNny8TkeH0qhEM
-	 emZX7Gbcd+rui7B5TSymmEAkxDh22vDTHfaXuDlG/HQBuQC8cBWh8SDuIaEbnRCupSg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=OkuCfke+euVB4Of+Oiqicc+LFO/ehux2Eg3+2iPTuwU=;
+	b=J4RnjRrkdYUrOpeAjfBAkY/wkExgrySnuSJ3Ry/lYahKqZscE+0+rV5dzHU/IYB5K4la
+	 rd3GB0dPjOi61CY2lnVBhm5KedJ8Kw5XXKkFf4H6KfhLJvBAp3VEHGuo7DhgTJwRezPxE
+	 vNYtnkaaYH8DYjdwl41vwmpgwE2jDwkRKLdZRrAvFctuZuIwWnrGN/f76f2rdDnj9dge4
+	 jiC3ahSBIxve79K/6vKxznLBpmW8YrrfFnVztkMksvDj5QfhMAuo1HuKxWR3aXxze0AdH
+	 Ex5LHPP+j6HvfG3jxYDrG80V4iBpDaOBY65rR79BLeOI26kTf1mOdkukauuu4m6NvFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=c6MY8akP;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yuuttIvE;
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4039A606A685
-	for <io-uring@vger.kernel.org>; Wed, 23 Dec 2026 03:39:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4039A606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67696606A334
+	for <io-uring@vger.kernel.org>; Wed, 23 Dec 2026 05:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67696606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=c6MY8akP
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38aa42d64daso2433376eec.0
-        for <io-uring@vger.kernel.org>; Tue, 22 Dec 2026 19:39:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yuuttIvE
+Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b9893509f3so948167a91.0
+        for <io-uring@vger.kernel.org>; Tue, 22 Dec 2026 21:17:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797997193; x=1798601993; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tjmRPRpEe6FOezvguj8qeFULT4Ac7L3aC9tGc/tu+m4=;
-        b=c6MY8akPkaHsi6wLaCWoF/LOskI6evQZ1H2jPmjQtDPqvB0S6vvv4REDCzI3tK3z9N
-         1QQ6CD/RkvRimOYoQZoi/ZTPsb3zNEfYr0MChrhZ8QFlh1MnLPkj2gst3YRM/JSjCkLV
-         IDv5r4EG9J56JP++uu9n9ar3iZwdXVsSY9ng/mspr1M8Ja2NvJdUw0xPq7eKj7AEyVXj
-         Au3LddbGvfzGKl2YYQGLVKlYODTibXuuWuuGyfYzH54C/WuMEoEFyDrJBgoSntifpgNU
-         JlbIxSAdVmpCzIOAdzJfW0be77ruE/NkUihg8t8FFo0+oWWyUAsJZtoPgXmfx5m/NFEa
-         pCqg==
+        d=gmail.com; s=20260707; t=1798003068; x=1798607868; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OkuCfke+euVB4Of+Oiqicc+LFO/ehux2Eg3+2iPTuwU=;
+        b=yuuttIvExwZNva4TQvIvNAFR/snk03efeqqTNCpvadH3ATNYhpA6Ifwb8t22AxJCZc
+         IS9aLy2fMmByzrlauYBbqSTe06HhX/N5SrutOmvwlF85jNuTaUrdsCV2T+rTboouWcaf
+         Nrylj2PoOpNCDuqFX5eDAmHUIAE9wN8QH7exSrdXAaWrzgwRz8gzFHiFVeM5WRT1oWfl
+         qE3+dZC3lA2nCMugcugHiFjAa+hry/m1wKT77B1BkiFZgtV0RKqEA5h5UtqbBFKEnV0j
+         uy3sX25y+D3nBnQiSSJ15q2c9zGMj8AhciaP1PtuLav1FnIml+IlhBh9tB8URr/UPTie
+         9IOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997193; x=1798601993;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1798003068; x=1798607868;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tjmRPRpEe6FOezvguj8qeFULT4Ac7L3aC9tGc/tu+m4=;
-        b=mDokXFRSjhHhU3q0XH5Vx50ie97Md4AS/IQz8cLCMUdLkPpGmogFBxukYBY/WAkLxR
-         HddGWdLibGmGwH9Q4iY+fEFjSNNP0F7b4sboisAHRtWPo7VcCWGuq/FziE3vsnDsFeig
-         o+rpktA5hyQbILyY5J5sqJZN3KdvDh9tqRYNlgDjoOg07n0t4PeriZez4/J/pkavtsEF
-         HApuAgTQvk/wAadxrbbIWNxQFVu7RIqBPeKJPxb3X9q0/PyjI1p+MdvqVPbTiNBVHLEY
-         t0tyEDX6/piRB2PatdtrrxrB8Fze4JvQ7BS+6hfXvTRXjQp9pyDlj5kPg8u55bbh3hPL
-         Xjvg==
-X-Gm-Message-State: AB4q+uG6ET6Y8hxhx5dSK1bzT1e9D7vJQxOLwtL8pFSmuEUUGsAyTbyX
-	Gk60A+LN6mCMobWqxV+1MknPn4VQXZH17X/rvLiju1WjLckhs4fWM1hxptYpxyzi5bA=
-X-Gm-Gg: AZFdTZdXE6SBKXA7AP0ItptJZnfeFuUmd/x0FCIHOOYbfKMogaeA7Z0ch7ddg1ZHXDC
-	tm7+d9RrnwLwNBy94/MniCjoWWi/zjKv7ML8beYAyqDkVaFmsvqe7ZmudmaBoTziFTMk5mG2Z0n
-	MhE4IeZvg6evxu5w8P3PzXLYfnsE6R67yOu9Wpf3WESnm1q0ex+dt1omWqchhJwVZvYgRzh2FTi
-	QaSqjfwgQvD86f8ixeY9nNpFJeGMouIgZ/t/EG9uoCWUi+yhAiciTrZ9FErK7ochUfKh0Pdtbn/
-	fxJ/BtUMkmCA0h68VnLXf/KJpIgzTIUy+CHCkJ3V5lwbTBdkC8mp/iquLjMQUQEB6LFG7I20h+y
-	BNq2TY7dV9W7YXSR8ks2JuO39Lb3gUYSgb+M8v4Y6e5LmS5TSG+1lf6ap05TWkFxrPJc2iXF6fb
-	8dl0p92y+tGnigCWOMZuKjlmPY3VaHLM5ncqzzHg6U9/o+ghe9j4VxEVJEh1V77xTpMlpqu36jt
-	vIe68YV8j/INW/RuJ3ZdDMudwNhOGSOtXJoxpcbGcDuJ70D2yzA+D+PH8zXctushHaTfLol6snM
-	C3jgcpfJNj562ZPp3HIIgqp754rOzws/VYthCT67knnsAKDHEQuXvEs0/6LUVbhpy/GQD1Os7Mq
-	yOaS5ralxrpKFisAG6inyzDgoG9RqIqe1EjXuWGNZ84Ss6OAPPCTwk/13O66wxcLf1PfqFlty
-X-Received: by 2002:a05:7300:504:b0:38a:b962:e61b with SMTP id 5a478bee46e88-38b1487af2bmr5941925eec.3.1797997193338;
-        Tue, 22 Dec 2026 19:39:53 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm38377940eec.1.2026.12.22.19.39.52
+        bh=OkuCfke+euVB4Of+Oiqicc+LFO/ehux2Eg3+2iPTuwU=;
+        b=hR+jyXNv9iwxbhyshNBoMX0akmfd+GvqteHsupP2ZmcZq0mdpM354QMy0QjhLeUAQE
+         m1mE4/0qaYnDRLGa6//l8e2FuD/jC3G82NrewzzNvSr53ieRQl8tdPPynWwUsDSKIcxc
+         yf7E33dQjnkPDSu38jt4FiBhbj2EaE34YD+a6gu+xAYgQJwwJDbOCQ8sduzFgRRch2rm
+         LLYl3v7L4NFxgrku5Cxs5I58qqyKRBEXSmhUmKQG0jjS6utp1LYRiaX+OGSL3qLICAsB
+         bLjqMYgARIG9jPOfIceyQGHqzxB/XUB2JeaxYzWafq0kwiSkwhGwlOP6yeD5BWBWmDvz
+         iQ6w==
+X-Gm-Message-State: AB4q+uHAOWDbKbFIS1dHU2y/Zp+w94agmfPgWjFIy7Z6lJf3LUVNiqL6
+	B6pUT3sqOjADypnaKQAooTgNOebF0HwTfSbAj33OgRQiyXSBgiPlr3Ht
+X-Gm-Gg: AZFdTZdSE7b11e1HJQEaH60r4QtZ40tXKWgNN2oSB4HzBitkUTXiI0QtJw7+yRtQcbb
+	x1yzsg9AUJfqomLoqQM4BuBCt/bqlA3J9SJMxGwiZLgeu9mlMEr7w7+agYrH8riw1zdkc24nf/y
+	QpMzBxkOq2VasPYyqPlyuMJ8jHboEPjhLdupDJwRupFMaum20Y0BfejebQ5g0KTBZ7UNnrgt1S8
+	pgzNNmEH+4JIQfCyNSvLdQvwmLjkVU06WHGtK+NfzWSFjtBWGiTXkgObD2iV9abLBbLTE90s5kN
+	Mpgx4gB0k4+1NlvX5Z54VAlszipgRmA0SJ/mERbPi3e+bkUgFvIb5U2jxN3uwwoSU1DETqa/W0/
+	fdbMNwr9AE2u7BtV7dcVaARuKS3ld0zsHvaYrA/xZSiF44DPRtJZ34ybJ/JKC7tzSNv5p5/Amvn
+	XB3cPVekg7Q50RCJiCELQ1AtrM2cHD1EdV5nvsQOlk29QMCrI/gA9+iPE1QCF0+YeQGwTB+KJZF
+	TZQCWyup+QkOAASG03Vgc176bTti5NA5FU6OsgXz0nPkgc3G5nQQwH4riMLsq7L3pf8/ba3rhId
+	v3BVTVn3UCORO/a613H9zd8qVrOJ5MDih2c0HOwganI5va/9aycJj8a9WbYKiW0pKFegM8XLDOg
+	4kE73YDt/6K0iYBjKNytPKhBldhR4GTJ0+WI8bMsrnS1+sv9ts6zacIJFBG7yjOuOt+YE
+X-Received: by 2002:a17:90b:3c84:b0:3bb:a3ae:9d27 with SMTP id 98e67ed59e1d1-3bbbb7c7013mr3822593a91.41.1798003068245;
+        Tue, 22 Dec 2026 21:17:48 -0800 (PST)
+Received: from [127.0.1.1] (2001-b030-a81d-0a00-0000-0000-0082-0318.hinet-ip6.hinet.net. [2001:b030:a81d:a00::82:318])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm20043930a91.1.2026.12.22.21.17.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:39:52 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Kavish Sathia <kavishwer2301@gmail.com>
-Cc: io-uring@vger.kernel.org, asml.silence@gmail.com, 
- stable@vger.kernel.org
-In-Reply-To: <20261219122836.62140-1-kavishwer2301@gmail.com>
-References: <20261219122836.62140-1-kavishwer2301@gmail.com>
-Subject: Re: [PATCH] io_uring/poll: don't claim a wakeup without getting
- ownership
-Message-Id: <179799719269.13269.9719641066697871674.b4-ty@b4>
-Date: Tue, 22 Dec 2026 20:39:52 -0700
+        Tue, 22 Dec 2026 21:17:47 -0800 (PST)
+From: Zixin Wang <w1355457260@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org, Pavel Begunkov <asml.silence@gmail.com>,
+ linux-api@vger.kernel.org, Christian Brauner <brauner@kernel.org>,
+ bpf@vger.kernel.org, Shouvik Kar <auxcorelabs@gmail.com>
+Subject: Re: [RFC PATCH v3 0/2] io_uring/net: expose sockaddr filter context
+ for send and BIND
+Date: Tue, 22 Dec 2026 21:17:42 -0800
+Message-ID: <179800306215.42331.725241408369068846@gmail.com>
+In-Reply-To: <47bba591-07f4-439d-a049-5e670f144b10@kernel.dk>
+References: <179776880693.62062.447167484027149051@gmail.com>
+ <47bba591-07f4-439d-a049-5e670f144b10@kernel.dk>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -98,32 +102,12 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
 
-On Sat, 19 Dec 2026 20:28:36 +0800, Kavish Sathia wrote:
-> io_poll_wake() returns 1 even if it didn't get ownership of the request.
-> That tells the wait queue that an exclusive waiter was woken, so it
-> doesn't wake another one. But the owner may be about to end the request
-> without handling the event, and then the wakeup is lost.
-> 
-> With two accepts on one socket, this happens if a client connects after
-> one is cancelled, but before the task work for the cancel has run. It
-> also happens if a multishot accept ends with -EMFILE while a second
-> client connects. The other accept is never woken, even though a
-> connection is waiting.
-> 
-> [...]
+Hi Jens,
 
-Applied to io_uring-7.5, thanks!
+Thanks for taking a look. I understand it's a busy time during the merge
+window; I'll wait for your review after that and will be ready to address
+any comments or run additional tests.
 
-[1/1] io_uring/poll: don't claim a wakeup without getting ownership
-      commit: e7b9098db8b18fb4371855c8917f11a6a042a2d6
-
-Best regards,
--- 
-Jens Axboe
-
-
-
+Thanks,
+Zixin
