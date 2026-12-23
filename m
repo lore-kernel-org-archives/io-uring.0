@@ -1,87 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798051486;
-	b=HQW7K4Ol8Wjg1j5jUv31Fi376n6x4XIVZEJ8/EEWfwgb7syS4JCfUlP86faAB53KGuLy
-	 m1yBg1PocietrV93Qa9/VrTc0TUJ5mByyVNv/CTRjzrl2FvGULhmK/Tl83pIjQMz/8452
-	 HmQndDK/ojzhe8cy/qu+MPEKRMFzeH564a/ABT+yY4veAjV23ysUIlGgxZM3QBxQHpEoe
-	 DmbuyPTerSYAdIFZVlbLlnI1NdlO+GsHOlGiQseBbDnV0O6ZQqFjfRNlZ8zFPnMJ/5Zk0
-	 5H14fDUnJO4GaGmFddMEs9x3FORTWaNjGIaARLZElLksGimCDooVMtbS0F+Br38XQ+A==
+	t=1798068815;
+	b=h+fDzOH6Et5hH09Z+g2ETfWS8XP90hmgjlc4OF5d06iK/4pEy98RG1GbjSIkGO0Oa+cq
+	 bRjaZbrLs4HOV2GB1BFKK/byX4nztL+/U2MZUxw7TAnWHaJPEUHWNYSbazY9TbwWmSK5q
+	 Vo9jNBUczCmtG+0DktH5BFttPaAgCGR1DjP3ePDLqEb4GSSbVZarwTXrOlTxUuoPGgL8k
+	 ThQTequ+eOE2lnbglN+UNqjrBIypdHVaTe9sAq2740vAVrNV5ET6b+pOs9h6IgkOXn5sh
+	 5/yGvKtq8lfPqDqXqKLvn609rZ/KIO4Sn9yYFY4lqaeqfl2AtTN5m/l7SEuDDgGT9FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798051486;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KxoNDmHAhZjbTx7q4NfDKwgsjDcl4Od12jON7gsSp9E=;
-	b=4LKcG6Au4N935oEiJm16e2h3CSexAGi3w7qlistWDrdMUS6alioEua4K5CC9Bs5bJjHL
-	 aLQNULJ6orzK1hl5kyxKhx8Qkpk3jhRIpbh5MNrfyaZSf0iDenesGERtAVxrCFw4vcqIr
-	 zkN65TPs/8ST0S+f5kCdR3LHqeA331ebfroJmbQubrPW+Zm6Na0G+IKbjTZFKmz+RpIS8
-	 T9QZwmq9HjTrnvz6apxI0J17vGSKQ7QTB4Ip6iyAV6E5UIUJ3GOdnpdNoqMO1hdLJbGC4
-	 qalaeg7D42Pu/xUD7oZexbJw2C0TYWLDSZrmKCfu7/F7Y4X0TVEzDpKp3bmHr7R8hlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068815;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=91W16ujJfCLp624sYEEe11V0XtgOuQyB2vwGcaBaC6g=;
+	b=wup7MEJqqsi3quW+7UKW3vjISwP7GsKG7y+jXPt8tddHRtUGyE1gL6vmNJt3I8IS2qnC
+	 gQamXzoqPR4Be7SOWV1fSiXQZsvevd2IndYuL1rpfw3QcH3in+zvFYy8khw+pjkh9Ot0j
+	 Yfw96w3A+nhiaNxEOpb/5aKUZPnPXNPjY/YgMJFsbDmmocZqiwtl74lYGhbs3CQT4qTBl
+	 qfjStSuTDD0M26DdSUXjvnLL9wVFEGgBi8OyZeXs7XT9EYG1BLpOUGqFbNuqePfn/eUWr
+	 CsEGRGJHB9tG0CLdugJTZwJvG+YUe+BGkF1/Ls/JUjbFVsFtXePYSbQbnW8V2tUmzWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UVas2gLj;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB40606A334
-	for <io-uring@vger.kernel.org>; Wed, 23 Dec 2026 18:44:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFB40606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UVas2gLj
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38adaf3b69aso2291059eec.0
-        for <io-uring@vger.kernel.org>; Wed, 23 Dec 2026 10:44:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798051485; x=1798656285; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KxoNDmHAhZjbTx7q4NfDKwgsjDcl4Od12jON7gsSp9E=;
-        b=UVas2gLjHl9Rbeiq6M4vbjjuEXkopO9fxgZx1CSsxABCLNswyHlkaAAhCk9JNxHg6D
-         Wdh91miGeEdoXI8UgxbCoKaDaLnLB7REBN1Np3tJQua4SlVSKGcF3j5avQwgFNrCbIPZ
-         6Yvqqxxv20N++qIH94Z2LW/evCtsl4pj3isGQizLYQdhulQB327UvkVvBYYJDSCc4bP6
-         JDNG5gBUIYx2PlMEZ2pYP7ftb1Uc6QfRGDksFWFysCcQz8X+S/zl3+W19gVeTPQUnl1C
-         W1xhAoXlE8len+UsEWb5jUkdKoE35vdptNRxkMeBnikevdur7iAKv2oT/PmHyl0BBX0h
-         /mrw==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76669606A31F
+	for <io-uring@vger.kernel.org>; Wed, 23 Dec 2026 23:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76669606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8668acf2465so213322a34.1
+        for <io-uring@vger.kernel.org>; Wed, 23 Dec 2026 15:33:35 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798051485; x=1798656285;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KxoNDmHAhZjbTx7q4NfDKwgsjDcl4Od12jON7gsSp9E=;
-        b=Qua3ZYrR5/0F8vtBdBo/mwv6YgTl2bO5i38/GuQpnOqge/P9D7Erel8EsDs3hpomV0
-         oNvyohogM6n5VPP/wDt5OiPVOdx7ebC2v++Tb2AWyYL00d86/3Uv3tr1lpcoDxaanrnE
-         +uZqDRoxDagpA+TDCXij8Ewq61jdXCPCC5EetYqM9gKb6rB6waPWX86WJwAdDjSn30o+
-         gIeZx1NuLJyBOHYKRVmmqfGYxK4wXqjE61ekeiKKMyzqRRhISN+723oJBMxTtBMlBoBu
-         MvwhRV96Qpx35t5y4l9V4yQ7nac58nNfxe5eQPFUg8MqenHZ+i5cvWROH8+2+dGhZWmt
-         xLFw==
-X-Forwarded-Encrypted: i=1; AL+hErGK2Q3Lm95/R/bxSXjLU/eT7IruIs1JwX0nBYoFrrXKj4adJ2slQERb/9Vw8VNTT3QgC6mARuyHmA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKqxW/gLWTO8ZLZYgsehMivucOdYhDK7b2HJGes4ZJKB6gDOIa
-	k8E6+lUV3ApsWpnxN9etTJlzzwB0ckzaqihbBJ1W/bxF/fsetbn3S9Gbg9oLGmleklY=
-X-Gm-Gg: AZFdTZfTnyq2SjiKvlFpLu3CURDgHeDBrXc6oXGD/vIPB8uAjq8nrR2OUGOWv4xMHAk
-	1ZwKtotACyTUSu4IBKE5UIkCuPzO9HpNsL5FJ9S2IyEvNzhq51pHftb643ovLMFmhub1Dsx7B2O
-	XaMkn6FewZVDHaExePcQWlFYyhZ8MByDgXWyRGad91NrjxwOopTb0JTBYSEKu+q/3m1eE+uhRXU
-	VFpfsHfcX9YNTEyq+bHGtiNAFvo1HMolircWWGxS4MtnWYRqZPvM7wtpBJa7pi6mlyOkr28T3qY
-	48BeZT00bfc/xJg5alK+EwOCi7/nDxKNLXjjdz+P5mDKgDJefkngMb5ImBL1/9jyjLQ78Q9xNQT
-	NXYFH1cjWFAnHwgdr/kax53k/dmSTl6wXJJ1b2rSTsfiFqPs+Em0w5a59ZqWYedk5WR3j1YdnEc
-	apcJPCr36yuTVLJPk9kAjI2RApMQ3OJo2EadJZ09X1Km5TYG/fULW92g2FlmHVbFNi3yL+30iWD
-	qbJJ45n/uUBrVi8RR4eQhOTNrC9yv+nShEdjj+gKNHpc2TB8nTY8AeyLusYeYzUxSR+vMLcq/3L
-	1tsi7eeJzJwahrtK1L81RLH/MiAlAsTUOkE3wUyxtgmHtzwz83ev0+Oay3SZrMXCYzEPdkbys89
-	shf9B4MNo3qK/hvOdmp9HDBhxIc2rfgZeYQeW8mFAMuNEpS699vffLfiPWVkiNZMvPwtlLoU0
-X-Received: by 2002:a05:7300:238f:b0:38a:5ce0:3919 with SMTP id 5a478bee46e88-38b1822abadmr8746528eec.7.1798051484771;
-        Wed, 23 Dec 2026 10:44:44 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm18299837eec.3.2026.12.23.10.44.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 10:44:44 -0800 (PST)
-Message-ID: <7d3e0b20-f455-4f3b-af16-6d11f85ffcbf@kernel.dk>
-Date: Wed, 23 Dec 2026 11:44:43 -0700
+        d=1e100.net; s=20260707; t=1798068814; x=1798673614;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=91W16ujJfCLp624sYEEe11V0XtgOuQyB2vwGcaBaC6g=;
+        b=YCqzDjIFHtg150xnT140h2ALTBCoa0xLM+D8YPsnMHmZ3tjG8crKvV5M1YiwnTgLjY
+         7llzF/550v5gPk4FqYHIKpb3WUQykQ7AN5GfBw23Khbi7Bl7mQSUYkUsTC6St6MovWr7
+         VRdPZljMM311/C2+TzydRcSFr4ETbdSEQzX8M1gYRpzlcb5ylE5E/1zd/CMBIN5i76qp
+         fAjlDOdAmK347Sazdn3x1If5f2BcT2Lhl0zgHR9m6vnPfUWCfU4R3fCdUxpQ82P77qUT
+         EMjYmDyO/hXVE7zJ2EKnjLMT3h3/giHhbPpBy9vy+aGo2FMmFFSnw5NxF+bIUVADqtqo
+         bibw==
+X-Forwarded-Encrypted: i=1; AL+hErFxcu/fvr0Pq/dYwOJXpN+63plncp/JhLY1cz0VwYW2A+lNTLLzt2HPc1WoEjEngts4DxZaJXgqFw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4KvG1YjHwzn72boIZWSJyXcYUEi5sMpxb2NVyp3KTFQtD8Q5w
+	nsDAplIF/H8yOO/wwnpYPeIXzTPhQqrwvwTVVeFeLK6npXKfbdzhYfYzie6FtaRdq34dAxAmmAU
+	EAxbexImkqV8LVCkBi3nThPlC0Ut3UIfuamLlpaePtQRtQmUIVdNIJWyl/yk=
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -91,76 +58,122 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] io_uring: defer request file release in completion flush
-From: Jens Axboe <axboe@kernel.dk>
-To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, io-uring@vger.kernel.org
-Cc: Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261223170200.76021-1-zhuruofan.zrf@alibaba-inc.com>
- <e953b382-d6c2-4f3f-b55b-b81b3f43971f@kernel.dk>
-Content-Language: en-US
-In-Reply-To: <e953b382-d6c2-4f3f-b55b-b81b3f43971f@kernel.dk>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:1902:b0:582:11e6:f72a with SMTP id
+ 5614622812f47-5899d9c1598mr6026181b6e.33.1798068814431; Wed, 23 Dec 2026
+ 15:33:34 -0800 (PST)
+Date: Wed, 23 Dec 2026 15:33:34 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2c5a4e.730ae3bf.1c51ce.0036.GAE@google.com>
+Subject: [syzbot] [io-uring?] WARNING in io_sq_thread_stop (2)
+From: syzbot <syzbot+d8744aae9bc6488aa7a9@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/23/26 11:43 AM, Jens Axboe wrote:
-> On 12/23/26 10:02 AM, Ruofan Zhu wrote:
->> __io_submit_flush_completions() holds ctx->uring_lock and calls
->> io_req_put_file(req, true), which can invoke __fput_sync() and block in
->> a file's ->release while still holding uring_lock.  For FUSE with
->> writeback cache, fuse_release() waits for writeback and the FUSE daemon
->> needs uring_lock to process the ring, creating an ABBA deadlock.
->>
->> Use deferred fput in the completion flush loop so ->release runs after
->> uring_lock is dropped.  Task work still runs before returning to
->> userspace.
->>
->> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
->> ---
->>  io_uring/io_uring.c | 12 ++++++++----
->>  1 file changed, 8 insertions(+), 4 deletions(-)
->>
->> diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
->> index e04c869..43e2353 100644
->> --- a/io_uring/io_uring.c
->> +++ b/io_uring/io_uring.c
->> @@ -1249,16 +1249,20 @@ void __io_submit_flush_completions(struct io_ring_ctx *ctx)
->>  	bool drain_done = false;
->>  
->>  	/*
->> -	 * Drop the files before the CQEs are posted, so they're released by
->> -	 * the time the completions are visible. Not for requests that are
->> -	 * requeued or still referenced, those aren't freed below.
->> +	 * Drop the request file references before posting CQEs, but use
->> +	 * deferred fput here: this runs with uring_lock held and a
->> +	 * synchronous __fput_sync can block in ->release (e.g. FUSE
->> +	 * writeback) while the FUSE daemon needs uring_lock to make
->> +	 * progress.  fput() task work runs before returning to userspace.
->> +	 * Not for requests that are requeued or still referenced, those
->> +	 * aren't freed below.
->>  	 */
->>  	__wq_list_for_each(node, &state->compl_reqs) {
->>  		struct io_kiocb *req = container_of(node, struct io_kiocb,
->>  					    comp_list);
->>  
->>  		if (!io_req_shared(req))
->> -			io_req_put_file(req, true);
->> +			io_req_put_file(req, false);
->>  	}
->>  
->>  	__io_cq_lock(ctx);
-> 
-> As far as I can tell, this regresses what aa001b5a2660 fixed. This patch
-> also doesn't apply to any current tree, fwiw. I think the best way to
-> make this work is by passing in ctx->clags & IORING_SETUP_SQPOLL,
-> potentially mirrored in ->int_flags.
-> 
-> And please generate this against for-7.5/io_uring.
+Hello,
 
-Forgot, and you can't have your email From be a different identity than
-your Signed-off-by line. Either have them be consistent, or add a From:
-line as the first thing in your patch that is the same as the SOB line.
+syzbot found the following issue on:
 
--- 
-Jens Axboe
+HEAD commit:    5789f030ad97 riscv: hwprobe: Document that keys describe t..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux.git for-next
+console output: https://syzkaller.appspot.com/x/log.txt?x=156e99e9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=3d8ad646ea6fb76a
+dashboard link: https://syzkaller.appspot.com/bug?extid=d8744aae9bc6488aa7a9
+compiler:       riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+userspace arch: riscv64
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/a741b348759c/non_bootable_disk-5789f030.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/58d503ca4d07/vmlinux-5789f030.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/10d5537be659/Image-5789f030.xz
+
+The issue was bisected by AI to:
+
+commit 22d9db9fd64a493525d692b32c556875b7254665
+Author: Jens Axboe <axboe@kernel.dk>
+Date:   Fri Oct 30 13:27:28 2026 +0000
+
+    io_uring/sqpoll: don't attach to a thread that is canceling
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=e696e38c-a02b-451c-bad4-5a1fc7e1cf87
+
+AI-generated root cause summary:
+io_sq_thread_stop() emits WARN_ON_ONCE(test_bit(IO_SQ_THREAD_SHOULD_STOP,
+&sqd->state)) at io_uring/sqpoll.c:88 based on the stale assumption that it is
+the only place setting IO_SQ_THREAD_SHOULD_STOP. However, when an SQPOLL thread
+(io_sq_thread()) exits early due to a fatal signal (get_signal() returning true
+in io_sqd_handle_event()), it unconditionally sets IO_SQ_THREAD_SHOULD_STOP on
+sqd->state at io_uring/sqpoll.c:441 before calling io_uring_cancel_generic() so
+concurrent io_sq_offload_create() attach attempts reject the dying thread. When
+the last ring reference to sqd is later released via io_ring_exit_work() ->
+io_ring_ctx_free() -> io_sq_thread_finish() -> io_put_sq_data() ->
+io_sq_thread_stop(), the bit is already set and triggers the warning. The
+condition is otherwise benign and cleanup proceeds safely.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=d8744aae9bc6488aa7a9
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+d8744aae9bc6488aa7a9@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 22d9db9fd64a ("io_uring/sqpoll: don't attach to a thread that is canceling")
+
+------------[ cut here ]------------
+WARNING: [test_bit(IO_SQ_THREAD_SHOULD_STOP, &sqd->state)] io_uring/sqpoll.c:88 at io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88, CPU#0: kworker/u8:5/4973
+Modules linked in:
+CPU: 0 UID: 0 PID: 4973 Comm: kworker/u8:5 Not tainted syzkaller #0 PREEMPT 
+Hardware name: riscv-virtio,qemu (DT)
+Workqueue: iou_exit io_ring_exit_work
+epc : io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88
+ ra : io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88
+epc : ffffffff81954d60 ra : ffffffff81954d60 sp : ffff8f8003487780
+ gp : ffffffff8b14b300 tp : ffffaf801c1c5040 t0 : 1ffffffff2471f5c
+ t1 : fffff5ef04662381 t2 : ffffffff9238fae0 s0 : ffff8f80034877c0
+ s1 : ffffaf8023311c00 a0 : 0000000000000001 a1 : 0000000000000000
+ a2 : 0000000000000002 a3 : ffffffff81954d60 a4 : 0000000000000000
+ a5 : ffffaf801c1c6040 a6 : 0000000000000003 a7 : ffffaf8023311c0b
+ s2 : 0000000000000001 s3 : ffffaf8023311d18 s4 : ffffaf801c0ee480
+ s5 : ffffaf80233117c0 s6 : ffffaf801c0ee4e0 s7 : 0000000000000000
+ s8 : ffffaf8023311c98 s9 : 1ffff5f00381dc00 s10: 0000000000000000
+ s11: 1ffff5f00381dccf t3 : ffffffff882fda08 t4 : fffff5ef04662381
+ t5 : fffff5ef04662382 t6 : 0000000000000002 ssp : 0000000000000000
+status: 0000000200000120 badaddr: ffffffff81954d60 cause: 0000000000000003
+[<ffffffff81954d60>] io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88
+[<ffffffff81954e7a>] io_put_sq_data io_uring/sqpoll.c:105 [inline]
+[<ffffffff81954e7a>] io_put_sq_data+0xc8/0x11e io_uring/sqpoll.c:100
+[<ffffffff819550c8>] io_sq_thread_finish+0x1f8/0x2a0 io_uring/sqpoll.c:130
+[<ffffffff80017252>] io_ring_ctx_free io_uring/io_uring.c:2322 [inline]
+[<ffffffff80017252>] io_ring_exit_work+0x3f2/0x9cc io_uring/io_uring.c:2658
+[<ffffffff801d9be2>] process_one_work+0x9c8/0x2328 kernel/workqueue.c:3495
+[<ffffffff801ddffc>] process_scheduled_works kernel/workqueue.c:3578 [inline]
+[<ffffffff801ddffc>] worker_thread+0x532/0xcaa kernel/workqueue.c:3659
+[<ffffffff801ff2dc>] kthread+0x310/0x436 kernel/kthread.c:436
+[<ffffffff8006c99e>] ret_from_fork_kernel+0x94/0xec6 arch/riscv/kernel/process.c:230
+[<ffffffff867605e6>] ret_from_fork_kernel_asm+0x16/0x18 arch/riscv/kernel/entry.S:368
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
