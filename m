@@ -1,54 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068815;
-	b=h+fDzOH6Et5hH09Z+g2ETfWS8XP90hmgjlc4OF5d06iK/4pEy98RG1GbjSIkGO0Oa+cq
-	 bRjaZbrLs4HOV2GB1BFKK/byX4nztL+/U2MZUxw7TAnWHaJPEUHWNYSbazY9TbwWmSK5q
-	 Vo9jNBUczCmtG+0DktH5BFttPaAgCGR1DjP3ePDLqEb4GSSbVZarwTXrOlTxUuoPGgL8k
-	 ThQTequ+eOE2lnbglN+UNqjrBIypdHVaTe9sAq2740vAVrNV5ET6b+pOs9h6IgkOXn5sh
-	 5/yGvKtq8lfPqDqXqKLvn609rZ/KIO4Sn9yYFY4lqaeqfl2AtTN5m/l7SEuDDgGT9FA==
+	t=1798072789;
+	b=KIg4VXklfCxNP1smDM/N7Z+VI6vWS6AN8hFtxH//xXD2ThC2fWOT6StfuntMFGoi55eA
+	 JEdCLl/mgdnE/d6vi6MtG3VKaf9+LSEyhcGFFH41rluWp5U40MhXRnI/83TLVd9RNCibP
+	 ETRcLecTz3TdCURTH4wiUOC51X+rO6YBXpdjHYWRJrqHNVpdubNkEd6OwzFIZpjdyaJ8O
+	 eV9pdngkdrdhSsCsuz8dplL+uGYaSXy21912tMujJbSBmnkvjB0cG3owWqLHcWY/cZjxn
+	 qK2i7wTHvbpyGC2n/9ryn1fJ4XMm8aC95utkwYSwIz5DxGXfe7m6R3YeB4uugZ5sGPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068815;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=91W16ujJfCLp624sYEEe11V0XtgOuQyB2vwGcaBaC6g=;
-	b=wup7MEJqqsi3quW+7UKW3vjISwP7GsKG7y+jXPt8tddHRtUGyE1gL6vmNJt3I8IS2qnC
-	 gQamXzoqPR4Be7SOWV1fSiXQZsvevd2IndYuL1rpfw3QcH3in+zvFYy8khw+pjkh9Ot0j
-	 Yfw96w3A+nhiaNxEOpb/5aKUZPnPXNPjY/YgMJFsbDmmocZqiwtl74lYGhbs3CQT4qTBl
-	 qfjStSuTDD0M26DdSUXjvnLL9wVFEGgBi8OyZeXs7XT9EYG1BLpOUGqFbNuqePfn/eUWr
-	 CsEGRGJHB9tG0CLdugJTZwJvG+YUe+BGkF1/Ls/JUjbFVsFtXePYSbQbnW8V2tUmzWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798072789;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NCADG6YNKX/CePlkfIxkEELg/ZgQL/r1YCNxBE7KU5I=;
+	b=idBS2HzKCEpgiTDJBfPx861NOf4lZWMmTPKUTRv6zIcEkgUS5PfOZ/PEkuIqUBRaUBT8
+	 TYTGP3Xse5fhvoa6uh57mNbRQtjHaqNhe94JCbsqqIhFnvaJK/hKGwGd9QcHcIgjmcesa
+	 EqX+wog/1FgOUAOLGHchsFw1N2Oa1Ay4p1S64hrW+vYizXDcZVVqswbJmMsjW7BD0xITw
+	 OkCiS9NOoD7KB+e3R0ks3+tzL0UC604+eoA6S742rCkKGZ6lt6JCyWfoE2aiZfQexjcLb
+	 P0gXXqaPzc2G9yHcn/+fz3505y2lvqY/0/WBvFyT8WMmy8SDy+2oJPHLqJn/Q1x6Vzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.138
-Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="eI/fEw+u";
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76669606A31F
-	for <io-uring@vger.kernel.org>; Wed, 23 Dec 2026 23:33:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76669606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8668acf2465so213322a34.1
-        for <io-uring@vger.kernel.org>; Wed, 23 Dec 2026 15:33:35 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1380C606A31A
+	for <io-uring@vger.kernel.org>; Thu, 24 Dec 2026 00:39:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1380C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=eI/fEw+u
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso2289810eec.0
+        for <io-uring@vger.kernel.org>; Wed, 23 Dec 2026 16:39:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1798072787; x=1798677587; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NCADG6YNKX/CePlkfIxkEELg/ZgQL/r1YCNxBE7KU5I=;
+        b=eI/fEw+uSxUkoCoofTNHf0OV9Ya4d5hdmuW5OEC/2DmWXyw1thCmdozCzhCFgXawOG
+         5+v55C5JmrRuiecCwBS/5G8a+Vyo0a3QEoovjPj2yYSWsCCAphUnSo/RZLluBKugekM0
+         eg4PHTIMGQ78lqaLF7mLMj3M9FWYSV8q+25EStf/iIlFforprNr79PbzISxi5XfPfdEf
+         ijEbTfncj2ODY6pzfnAmj1szR2VgZCpxnRlPAzUitBae1Vmi9WEwTMmiTOzCyMYWynST
+         EOwT4s9QTaTycuZk6kyQfKCY45rMT2z5rNrZhnh+ZhJWHQNRN2t90ck4astlQTZAGUNk
+         EbEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798068814; x=1798673614;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=91W16ujJfCLp624sYEEe11V0XtgOuQyB2vwGcaBaC6g=;
-        b=YCqzDjIFHtg150xnT140h2ALTBCoa0xLM+D8YPsnMHmZ3tjG8crKvV5M1YiwnTgLjY
-         7llzF/550v5gPk4FqYHIKpb3WUQykQ7AN5GfBw23Khbi7Bl7mQSUYkUsTC6St6MovWr7
-         VRdPZljMM311/C2+TzydRcSFr4ETbdSEQzX8M1gYRpzlcb5ylE5E/1zd/CMBIN5i76qp
-         fAjlDOdAmK347Sazdn3x1If5f2BcT2Lhl0zgHR9m6vnPfUWCfU4R3fCdUxpQ82P77qUT
-         EMjYmDyO/hXVE7zJ2EKnjLMT3h3/giHhbPpBy9vy+aGo2FMmFFSnw5NxF+bIUVADqtqo
-         bibw==
-X-Forwarded-Encrypted: i=1; AL+hErFxcu/fvr0Pq/dYwOJXpN+63plncp/JhLY1cz0VwYW2A+lNTLLzt2HPc1WoEjEngts4DxZaJXgqFw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4KvG1YjHwzn72boIZWSJyXcYUEi5sMpxb2NVyp3KTFQtD8Q5w
-	nsDAplIF/H8yOO/wwnpYPeIXzTPhQqrwvwTVVeFeLK6npXKfbdzhYfYzie6FtaRdq34dAxAmmAU
-	EAxbexImkqV8LVCkBi3nThPlC0Ut3UIfuamLlpaePtQRtQmUIVdNIJWyl/yk=
+        d=1e100.net; s=20260707; t=1798072787; x=1798677587;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NCADG6YNKX/CePlkfIxkEELg/ZgQL/r1YCNxBE7KU5I=;
+        b=wTmq+7a8iuxbaj9Lxnw3W2qWuKRkY58TCHwnpp7IHALUpn4TM8nTTqUAlSWi6ybS5b
+         aMr8iz3N/X1oR1eUClASCtXyAA1wu4cFaitOF9cs9Tl95hjlHgoSn2sqvceRKPriAOZo
+         /IX3Cf0dNZj9yJvmmm0kPPMAHjNQmfK0w+V513nD6tqcfCdaSoPisxu7V9XdYB5D2EJ/
+         AQR4ij3HsIhJNgehGUAflyobX8SY0PyFZ2byClYl4JwWK6YHK57JgZowvyHwFJ3Jdk+Y
+         Gy7NuxTmRBgaWBuip6cKHzSmRvSCG8vhklu92YvwRG0pdLJgK5fiDBZYexOmquk7ejKU
+         cu3g==
+X-Forwarded-Encrypted: i=1; AL+hErGUaYp3Cxcnk3v85dDa6iBhULQOTWjvtzq3AswNVhhMSHfgHDHWuNGk/A2CxdgZH6LM8sC7CW61Pw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEX5zBDKZN1hX8AO5RzdGpjDlfWpjCkxhsZNSQl4Sk1bI+c0rBf
+	QGPBaGXsi8lm7NzHDobjbDoCBzluxJhhtU1wlqD6B/H0snu1QJ4yz7ZR3LYfuAPOcMs=
+X-Gm-Gg: AZFdTZc2XfYmBSGBP5H+h3aZV/La2fmeSgkK1hSFKlimm2Plk9ssA0FNw3bh0oqvg47
+	L9ePxQOEJ9Qjtnd9DbAccwD2sWdcMBGKqjpV9Pt86+7VSBKGiGzitihzD33Xwkx1su3KN/9t3eb
+	xWNxezZ3Xv+QDtmjgphCTM7crMs6EIRcwV9xv3jm1TmDW7D7LwV7zflgs+RaVPG7lxGj7TA/o2W
+	7d0XNT5ltPwSNQC3FN9IUdIQVDhdXLBI3dHkulbmmyogHlJf2bsKRPLcrOovG5jff1yEHu27jCu
+	/fY0Gt749MWv4l1+uUHc5dN5OypPye6ohPR+Qm1NiSD1Pp6zyacZkCY9cKAYTg1QKLKg7EdOxzf
+	GE4bWLVyv6fWGhz3LNeSqVgSb2TjvW1eRvKL+4qR0gg40GrjQ2r8QHED0Ou0CUcoTp9zKkKaHqZ
+	guZ8xPMXt3qHG0jzSzJ2y8Yg62Xk7n312Tyflkom+whi0RUL8pyUXzc1vqNKryzwyzq5U8Zonh1
+	kY3Tghwn0o5Sm0VzivlYuZXscNoGx3CLXuQaX5X4FX+g6bdP2rsQsDPS+A/kTnAyAtk5lNfvvQC
+	WwYsw6TFiuaVmHa6Uosb+cQ9WGELu60xUGxXoeVruZ4DIfXeF5UMjxjM8EH839qTXNspi2uk6rm
+	YWJe4sqc1doeGOyR8pVmAEBd+mIZEoSTyddtpuMdlM05CBpRFwnF/vxWNoWKUi3syTv7e00aT
+X-Received: by 2002:a05:7301:4181:b0:38a:3d57:ad5 with SMTP id 5a478bee46e88-38b2785b111mr10933392eec.11.1798072787064;
+        Wed, 23 Dec 2026 16:39:47 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338226sm46332278eec.14.2026.12.23.16.39.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 16:39:46 -0800 (PST)
+Message-ID: <61006c59-4012-4272-a71e-be64d401c3d5@kernel.dk>
+Date: Wed, 23 Dec 2026 17:39:45 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -58,122 +92,27 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1902:b0:582:11e6:f72a with SMTP id
- 5614622812f47-5899d9c1598mr6026181b6e.33.1798068814431; Wed, 23 Dec 2026
- 15:33:34 -0800 (PST)
-Date: Wed, 23 Dec 2026 15:33:34 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2c5a4e.730ae3bf.1c51ce.0036.GAE@google.com>
-Subject: [syzbot] [io-uring?] WARNING in io_sq_thread_stop (2)
-From: syzbot <syzbot+d8744aae9bc6488aa7a9@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [syzbot] [io-uring?] WARNING in io_sq_thread_stop (2)
+To: syzbot <syzbot+d8744aae9bc6488aa7a9@syzkaller.appspotmail.com>,
+ io-uring@vger.kernel.org, linux-kernel@vger.kernel.org,
+ syzkaller-bugs@googlegroups.com
+References: <6b2c5a4e.730ae3bf.1c51ce.0036.GAE@google.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <6b2c5a4e.730ae3bf.1c51ce.0036.GAE@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello,
+On 12/23/26 4:33 PM, syzbot wrote:
+> Hello,
+> 
+> syzbot found the following issue on:
 
-syzbot found the following issue on:
+This is ancient.
 
-HEAD commit:    5789f030ad97 riscv: hwprobe: Document that keys describe t..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux.git for-next
-console output: https://syzkaller.appspot.com/x/log.txt?x=156e99e9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=3d8ad646ea6fb76a
-dashboard link: https://syzkaller.appspot.com/bug?extid=d8744aae9bc6488aa7a9
-compiler:       riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: riscv64
+#syz fix: io_uring/sqpoll: don't set IO_SQ_THREAD_SHOULD_STOP on thread exit
 
-Unfortunately, I don't have any reproducer for this issue yet.
+-- 
+Jens Axboe
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/a741b348759c/non_bootable_disk-5789f030.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/58d503ca4d07/vmlinux-5789f030.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/10d5537be659/Image-5789f030.xz
-
-The issue was bisected by AI to:
-
-commit 22d9db9fd64a493525d692b32c556875b7254665
-Author: Jens Axboe <axboe@kernel.dk>
-Date:   Fri Oct 30 13:27:28 2026 +0000
-
-    io_uring/sqpoll: don't attach to a thread that is canceling
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=e696e38c-a02b-451c-bad4-5a1fc7e1cf87
-
-AI-generated root cause summary:
-io_sq_thread_stop() emits WARN_ON_ONCE(test_bit(IO_SQ_THREAD_SHOULD_STOP,
-&sqd->state)) at io_uring/sqpoll.c:88 based on the stale assumption that it is
-the only place setting IO_SQ_THREAD_SHOULD_STOP. However, when an SQPOLL thread
-(io_sq_thread()) exits early due to a fatal signal (get_signal() returning true
-in io_sqd_handle_event()), it unconditionally sets IO_SQ_THREAD_SHOULD_STOP on
-sqd->state at io_uring/sqpoll.c:441 before calling io_uring_cancel_generic() so
-concurrent io_sq_offload_create() attach attempts reject the dying thread. When
-the last ring reference to sqd is later released via io_ring_exit_work() ->
-io_ring_ctx_free() -> io_sq_thread_finish() -> io_put_sq_data() ->
-io_sq_thread_stop(), the bit is already set and triggers the warning. The
-condition is otherwise benign and cleanup proceeds safely.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=d8744aae9bc6488aa7a9
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+d8744aae9bc6488aa7a9@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 22d9db9fd64a ("io_uring/sqpoll: don't attach to a thread that is canceling")
-
-------------[ cut here ]------------
-WARNING: [test_bit(IO_SQ_THREAD_SHOULD_STOP, &sqd->state)] io_uring/sqpoll.c:88 at io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88, CPU#0: kworker/u8:5/4973
-Modules linked in:
-CPU: 0 UID: 0 PID: 4973 Comm: kworker/u8:5 Not tainted syzkaller #0 PREEMPT 
-Hardware name: riscv-virtio,qemu (DT)
-Workqueue: iou_exit io_ring_exit_work
-epc : io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88
- ra : io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88
-epc : ffffffff81954d60 ra : ffffffff81954d60 sp : ffff8f8003487780
- gp : ffffffff8b14b300 tp : ffffaf801c1c5040 t0 : 1ffffffff2471f5c
- t1 : fffff5ef04662381 t2 : ffffffff9238fae0 s0 : ffff8f80034877c0
- s1 : ffffaf8023311c00 a0 : 0000000000000001 a1 : 0000000000000000
- a2 : 0000000000000002 a3 : ffffffff81954d60 a4 : 0000000000000000
- a5 : ffffaf801c1c6040 a6 : 0000000000000003 a7 : ffffaf8023311c0b
- s2 : 0000000000000001 s3 : ffffaf8023311d18 s4 : ffffaf801c0ee480
- s5 : ffffaf80233117c0 s6 : ffffaf801c0ee4e0 s7 : 0000000000000000
- s8 : ffffaf8023311c98 s9 : 1ffff5f00381dc00 s10: 0000000000000000
- s11: 1ffff5f00381dccf t3 : ffffffff882fda08 t4 : fffff5ef04662381
- t5 : fffff5ef04662382 t6 : 0000000000000002 ssp : 0000000000000000
-status: 0000000200000120 badaddr: ffffffff81954d60 cause: 0000000000000003
-[<ffffffff81954d60>] io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88
-[<ffffffff81954e7a>] io_put_sq_data io_uring/sqpoll.c:105 [inline]
-[<ffffffff81954e7a>] io_put_sq_data+0xc8/0x11e io_uring/sqpoll.c:100
-[<ffffffff819550c8>] io_sq_thread_finish+0x1f8/0x2a0 io_uring/sqpoll.c:130
-[<ffffffff80017252>] io_ring_ctx_free io_uring/io_uring.c:2322 [inline]
-[<ffffffff80017252>] io_ring_exit_work+0x3f2/0x9cc io_uring/io_uring.c:2658
-[<ffffffff801d9be2>] process_one_work+0x9c8/0x2328 kernel/workqueue.c:3495
-[<ffffffff801ddffc>] process_scheduled_works kernel/workqueue.c:3578 [inline]
-[<ffffffff801ddffc>] worker_thread+0x532/0xcaa kernel/workqueue.c:3659
-[<ffffffff801ff2dc>] kthread+0x310/0x436 kernel/kthread.c:436
-[<ffffffff8006c99e>] ret_from_fork_kernel+0x94/0xec6 arch/riscv/kernel/process.c:230
-[<ffffffff867605e6>] ret_from_fork_kernel_asm+0x16/0x18 arch/riscv/kernel/entry.S:368
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
