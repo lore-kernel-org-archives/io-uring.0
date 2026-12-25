@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798168899;
-	b=2vs+PdqPA4+pJlfWarPOace+cpXrqxjkWjA0ik/ErQj93ML44IffYjiUcoa3PecvzQRn
-	 NEAyqI+T4cBELis5oOCeLwwTMms6UXZawHZ5j/tPFsVaPurMv+I/VOUtdcA5Ik+pFtgL7
-	 JKV80PC/sKMbbVKh6M4xDY14qELrd4PLoRRhjD9t7SUn7cH6wxcWddLHtwbQEKI+Xrgu+
-	 ND0AKp8LKyaEkAZC+A2tYxyV1EKJ2h3xEKo05PBFi6es9FYia/wek+9pbSdi8iQ3vft3l
-	 b1dUaFYDpt9wR43hvd6werkDyow7ks2ttcyeFn5T9wEPSCzAG8fcXJdIWLtqWVWeAHg==
+	t=1798168900;
+	b=A1hG9mKEpZnnuLugZtpimNIQKtlDuBrlyA76jSJ2dr/xnBExvBmDBU5u+sx2m+hqjuUk
+	 RWM1e1s3PHwjLB/MefHOd1NXimSYS1a8TLv8YZscyjymlh8wk2WWy2XnfyJYaDK2RJLJs
+	 z8tTpjNGNDVulK6v421qX2U6lEMjBvR9shOcHWblmZTiufXo51yR3A8kjadBrVQEpybNy
+	 aC3hH5mDPrWWy+64q39gYSyfqOibartXnuseApjL4tLAAj3Yh/yYn45cHwrhPnaUGtMAg
+	 sn5v1gjABgPNnq9l5D+AcMqIXBRPhD3iMRPdbtuCf1wydo3d9evMIi3QE+0cGB/JQFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798168899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798168900;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zYUfwFvKQ+P6ro2GNqfSKbtBl9ZtX3PEhaQxXw0fNw0=;
-	b=E9+bOuATHdVPthaendyFDGYI6I8ht8XxZ/WoMZiENGI5IviEtRpGLjRW1+O2tf3Q3POw
-	 wqzw320h4J00cdYsTeEaiMuw8+noPs3U35yR4EWkCoLt7JTekf7eGdmmu8XIcCxAVlpqC
-	 tUlHNE1/hZKSUA+WbuffRtG6vtfYP9jH+boQ09LJkjDFEek6r+Pzvh7pi57WQ/ySI2gEJ
-	 XsJumSIOp51QpoTtcdx5d8Gf7HR0vKpFLonhnt+CLmhrGAVKriXk9PdhCP0rhz+n09wBb
-	 xu4cdkh6KcRZzDdTeUovTFweW7QuYsVUfgmSxb6luC4YvZB0yBcSk1RorbV//Ls+4rw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1vAMcr88mLia33LlHhPVbo1xawdoKrVPXWRL9TXb8kg=;
+	b=m0Co5C97bjbd/yrXUymCkoBXboCMH+knNP7Rfw9GiAQ6dEjZ+WMYAX8EX2LnQqUshKcZ
+	 fC/bVn5XKSLozlVPrnjRXrB9IN0vBf/9hMZKk/fpka8j8BwPdk7rV/CnUyKUUYAsDKb0J
+	 gArZ8Y44AQB/DatgD5LywsMyNO8YUFLrkhVijByI7C73oD0SkJA/nBnOZy9C9nbBqYlln
+	 +YmNDZPkIeqW9sVzXphYkZat+wok5RBrdmqzwFdcklBpy/QcfzMV3Ua+tm5JsgyXVFR6N
+	 0653TzjOp6FZF365Qd5OOBBF0SicYRKGZR+hMmTfhQ1xjFe8OJGqF0FloElMg4NKk2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=furiosa.ai;
 	spf=none smtp.mailfrom=furiosa.ai;
-	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=KUQpVYjk;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=Y0iZXJm3;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6236606A31F
-	for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 03:21:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6236606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89282606A31F
+	for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 03:21:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89282606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=furiosa.ai
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=furiosa.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=KUQpVYjk
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa42d64daso5351286eec.0
-        for <io-uring@vger.kernel.org>; Thu, 24 Dec 2026 19:21:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=Y0iZXJm3
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38af265f23cso6658300eec.1
+        for <io-uring@vger.kernel.org>; Thu, 24 Dec 2026 19:21:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=furiosa.ai; s=google; t=1798168898; x=1798773698; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zYUfwFvKQ+P6ro2GNqfSKbtBl9ZtX3PEhaQxXw0fNw0=;
-        b=KUQpVYjkDOwJtcXP0ndmkGayD7yNHSgSljwsBKngEkHg4qOJbaVGu9Sh326rl26KA2
-         daogmohGGlpRrWerFgYcXgDpKEwgvMc6TA8Pz+O568KOCnheg/J1h5COhpqi7TCPbgkn
-         gDypbFesXNM/U18yzPB+Ki+Lz/35h7X5iZ3kY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798168898; x=1798773698;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=furiosa.ai; s=google; t=1798168900; x=1798773700; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zYUfwFvKQ+P6ro2GNqfSKbtBl9ZtX3PEhaQxXw0fNw0=;
-        b=PWa34cmu/xpxQNmadoWe6ouNek+tF7Uvjz8i27zDH7BzyhWuTIypGagngRk35Mp10e
-         KNBYd8bc1T8EUVkI0ZqSN6yFj/oL7kKm2XEDOe8yIa5/EGjS3ajXFWFNyuUueYcBXuos
-         W1dhtkGhxp157Ktpc7neYhnzxlueFLxx0Rru1IBH3WKwPS2M1/I1dNrlmfFRJOJ0/Ry/
-         u9jpsE1oIZCCW2mOilVaoomjq/Rdr+vOLEZ+gfNSEw1kgHkypa+fGhen1sHrz5AbjqlT
-         MJIr4W1hyLrbIex70fhqZi/rjnWGH+rUERU/DnV6L5EYqltM9bVzdUp77vP0TfU4nPQh
-         zmAA==
-X-Forwarded-Encrypted: i=1; AL+hErFUxO3d9FuBtaNZu+lCG0idwLbc6o8aea6CKNLNUGobXxUyvRay1+OLe8nZ40wZ938K9Oqjix2Srg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1xPvAxnlli+YUjV9KEiZnw2Wd5SjFivyD3m75/cepJvRGtF5U
-	6I7QoxxMicK81fj7gmeM6Zw8RCwz7kUml15ZB/pN2W+Um9zNos0j/EAHxMEGE1aJtCQ=
-X-Gm-Gg: AZFdTZeUh9FoRnQLhoNPkAv6ggQ30Ep2bSrsrvcPgLuucHZAmgkqATnIQsSKmiWj6RJ
-	1KLqTkrCdxSuRET73H1W8HJELFif3bwZNOeEZttilTOxJHqUAQNgtYkRGB0iSkJ2Oa6vS07K7Es
-	5SOz8+VV6d7ddkXIZ13xHsa2ATg/qOvtPcdqmvt0wPe4ltnxovsqrrDVcfiVJF+kVRV+uIKYkXn
-	CuR7yhoWG/0fcwBRwaCr/EuUv8iPq6Uy4P0z/JMDcKESf6cLK8cevEb2flecw7I5k8xUu1tY/42
-	wj9nXFkfOitXCzuSojw8UHN3cJikWY0n1SROo1n7edMkhJ1hlJm/tQ/AkmnoV0z382wM0JNo/mF
-	mtyrkVemj/AyIyoIrzPy4mRbKpbPCC+DbIcHoX/+OXQiXuBiL1WyYCYBZ7GmkdNuAeY8DgYjlmn
-	dnJ/Mi0bvZ2CVrkztOOop/HPLGmrSWr7Aty84XGm2HLn3xGoG6giUkrl6iA5X+ErZFsqgyqbRii
-	oNxnFLRcE8P1NynUby5kqJR+iSWgCKJfBDxq55E3c3PlhU7SopOqmrjehEdHvLky8r+MYscabp+
-	nGzgpTc0ZInppu+78LwZsIJAHdsEJAEU+Mfo8ZuVdppgQsT+PitoWkNhPIyvtRJRm2SpnqxfM8I
-	NtR4lPzY7JO17bG7GG9NvVOi25Af7xFYA+2kS33QQWB+B8IwpxuaL5Nh9ijCreZGnSobK
-X-Received: by 2002:a05:7300:2306:b0:36e:aa5c:7851 with SMTP id 5a478bee46e88-38b27837dc3mr16431981eec.27.1798168897795;
-        Thu, 24 Dec 2026 19:21:37 -0800 (PST)
+        bh=1vAMcr88mLia33LlHhPVbo1xawdoKrVPXWRL9TXb8kg=;
+        b=Y0iZXJm31qncLtXSPEtcAdYKnqvzlXOUaupSsMUdfJ6LGtriJSj7B4o28zBSD977+S
+         KbmCzIei84TEqTx0mNWXiXY1xRU8P8UkT0pNwabK8phqp+V0Dc7+yYvpGS8mHvvsNbiX
+         L3FhvDbjfdUJ1PtCIKYOtSqwTNdK65+9FJKbg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798168900; x=1798773700;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1vAMcr88mLia33LlHhPVbo1xawdoKrVPXWRL9TXb8kg=;
+        b=hQyvdKrzy8xQFcQ00P+83rpbNJokjBKd2KzS1ZPu46AUjSHDJufJp7+350XlO8vyNs
+         u7gt2eDSgBQmCheuwmMMMApabvruylIuYGrv7IHc9YJYjCaTvNwc47JYe4MUvTHDlhiN
+         Suoge54CYleMF+yyKWsPU0Lq0+h8YzZaRWGXTAnqobk/fMYV03Qqps/62gL1GWIAp6i6
+         QyqnzYFe5WDt0by59ITWnozZG69MefZRnCh5hm7jM8zhRK4B7i8h6JwYMBuDFQ9oir64
+         khX12T+jRntfU/hEpWIYgXDlXt/Wyx8fo6q0uhVqHeFh7AGp5uAELvMjQZoBsLP+6Fll
+         hRfQ==
+X-Forwarded-Encrypted: i=1; AL+hErEXVxxbQ8C3MEuDxIKvlPvUKSQRSgc75hS4b06Qo+5Z2rAcI+4cVa4PSWW/rnqEbuMzH1wA1tqd8A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHx74xt+KyivyeLKGPfkYgK73kSr6Z0UjAWa2CsIbvkVBKR/M3w
+	1ZsbuNM6PIyOwEuWhZwsWeWTUPlzZyODSKkQ/i1W0Mm8ir/OjmQ+bfhCXaxgGHZEGFk=
+X-Gm-Gg: AZFdTZePZFI1tpmfcvG3TFnJbM6QCuF67BSrL9tjDcBt3+mb8o5Q9cgVvIyy6oSpi5B
+	UWmtQzgWN3u/DltQBBmYrRadnguRYxkg/JCFvkh2+8iyk06wy2F1OKWByHPWZJil7v/nv6Au7dM
+	2KhDlIuAvR3IUu1VHX1o7LVqV8gXfyDApO4z87QwW3/hgcW5vwXbi5q7WgZe2sjoYL8O6IxR94M
+	5yF9MGlVDMFhBGkHAiDdGJZdQi83ACPOAyRGqrHvxvLKLfxKDRwENOtsnNoOg8KtSIEsRlib9KU
+	kaZYjjz7ijYRenub2rU7SQCCiNrE0Z4fswipK4gz9R9EMGJY+0Tzus5J2mCOHnpM+tOuwwCwqy2
+	qXmcUUmULCDKXUhasecJiNuF58MIVEe+C/jF+hYO5czqHTPWEgBQF8fTCfDkBkgKzB3Q9b1kiXJ
+	2djDmxBdd0yJy3RM7trme+F9EpH8yvU4qewbJRJFSqJEi4Xcmd/k4CPyCLsXjeQcGpOacEh5KcX
+	VZzeRlXc9bK2SBfylymlmoUAMlUqJZ71BCN0zP5OLpuugMMmajw1IOMDaBa/1At6hSEX2uD9SOm
+	yjFx+9gyx/UAJzGxY5Z7YwSXlc28Srk2Tov5WZhIH2erUALWVQqS4IWYAyZKzJ+gPAes/A058FU
+	tZ/7x5AVZ5v4CP0//D11dyf/MOYiPdIXSUba2L40q3/ppmAkZ5kin1aqdgiwVRimMnagx
+X-Received: by 2002:a05:7300:7312:b0:369:1401:c5c2 with SMTP id 5a478bee46e88-38b27835644mr13656827eec.26.1798168899637;
+        Thu, 24 Dec 2026 19:21:39 -0800 (PST)
 Received: from smc-tnrt2-11.nest.netbird.furiosa.in ([221.149.27.193])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm58156275eec.19.2026.12.24.19.21.36
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm58156275eec.19.2026.12.24.19.21.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 19:21:37 -0800 (PST)
+        Thu, 24 Dec 2026 19:21:39 -0800 (PST)
 From: Sidong Yang <sidong.yang@furiosa.ai>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: Hui Peng <benquike@gmail.com>,
 	io-uring@vger.kernel.org,
 	Sidong Yang <sidong.yang@furiosa.ai>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] io_uring: don't get stuck on a 32b CQE in a 2 entry CQE_MIXED ring
-Date: Fri, 25 Dec 2026 12:21:30 +0900
-Message-ID: <20261225032131.1539912-1-sidong.yang@furiosa.ai>
+Subject: [PATCH 2/2] io_uring/timeout: post the CQE before starting the next link
+Date: Fri, 25 Dec 2026 12:21:31 +0900
+Message-ID: <20261225032131.1539912-2-sidong.yang@furiosa.ai>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261225032131.1539912-1-sidong.yang@furiosa.ai>
+References: <20261225032131.1539912-1-sidong.yang@furiosa.ai>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -96,53 +99,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A 32b CQE doesn't fit in the last entry of a CQE_MIXED ring, a dummy CQE
-is posted there first. Since commit 4f3c75125533 ("io_uring: check for
-room before posting the dummy skip CQE") that is only done if 3 entries
-are free, one for the dummy CQE and two for the 32b CQE.
+If a linked timeout fires, it takes a reference to the request that it
+times out, and holds it until io_req_task_link_timeout() has run. If that
+request completes in the meantime, io_req_task_complete() sees the
+additional reference and leaves the completion to the last put. For a
+linked timeout that is io_put_req(), which starts the next link first and
+only then has io_free_req() complete the request.
 
-A ring can have just 2 CQ entries, which is what setting up a CQE_MIXED
-ring with a single SQ entry gives. If a 32b CQE is posted when the tail is
-at the second entry, the check fails no matter how much the application
-reaps. The CQE goes to the overflow list and is never flushed. As pending
-overflows force later CQEs to overflow too, no completion is ever posted
-to that ring again.
+With a chain of A -> LINK_TIMEOUT -> B, B can hence be issued, and its CQE
+posted, before the CQE of A. For NOPs with a timeout that expires while
+the completion of A is pending, the CQEs come in as LINK_TIMEOUT, B, A.
 
-Cap the number of entries needed at the size of the ring. With 2 entries,
-the dummy CQE is posted once the ring is empty, and the 32b CQE follows
-from the overflow list after the application has reaped that. Larger rings
-are not affected.
+io_wq_put_work() deals with the same case by checking REQ_F_CQE_SKIP, which
+is set if the CQE has been posted already. Do the same in io_put_req(). If
+the CQE is still pending, the next link is started when the request is
+freed after posting it.
 
-Fixes: 4f3c75125533 ("io_uring: check for room before posting the dummy skip CQE")
-Cc: stable@vger.kernel.org
+Fixes: 5530a5102e3c ("io_uring: post io-wq completions from the last request reference")
+Cc: stable@vger.kernel.org # 7.4
 Assisted-by: Claude:claude-opus-5-6
 Signed-off-by: Sidong Yang <sidong.yang@furiosa.ai>
 ---
- io_uring/io_uring.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ io_uring/timeout.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index ce264b385b2a..d1e2c149ad53 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -804,8 +804,13 @@ bool io_cqe_cache_refill(struct io_ring_ctx *ctx, bool overflow, bool cqe32)
- 	 */
- 	if (cqe32 && (ctx->flags & IORING_SETUP_CQE_MIXED) &&
- 	    off + 1 == ctx->cq_entries) {
--		/* one for the dummy CQE, two for the 32b CQE itself */
--		if (ctx->cq_entries - io_cqring_queued(ctx) < 3)
+diff --git a/io_uring/timeout.c b/io_uring/timeout.c
+index 8be4627831ed..b5408ba44257 100644
+--- a/io_uring/timeout.c
++++ b/io_uring/timeout.c
+@@ -88,7 +88,13 @@ static inline bool io_is_timeout_noseq(struct io_kiocb *req)
+ static inline void io_put_req(struct io_kiocb *req)
+ {
+ 	if (req_ref_put_and_test(req)) {
+-		io_queue_next(req);
 +		/*
-+		 * One for the dummy CQE, two for the 32b CQE itself. A ring
-+		 * with only two entries never has that many, it has to post
-+		 * the dummy CQE first and get to the 32b CQE later.
++		 * Only continue the link from here if the completion has been
++		 * posted. If not, io_free_req() completes the request, and the
++		 * next link follows after the CQE.
 +		 */
-+		if (ctx->cq_entries - io_cqring_queued(ctx) <
-+		    min(3U, ctx->cq_entries))
- 			return false;
- 		if (!io_fill_nop_cqe(ctx, off))
- 			return false;
-
-base-commit: e7b9098db8b18fb4371855c8917f11a6a042a2d6
++		if (req->flags & REQ_F_CQE_SKIP)
++			io_queue_next(req);
+ 		io_free_req(req);
+ 	}
+ }
 -- 
 2.43.0
 
