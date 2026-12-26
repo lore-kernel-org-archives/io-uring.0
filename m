@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798254986;
-	b=fpAHYKNgScoFgrO8EIf3leVxU77l3ojRMnK6EU4W4sL0OE7YjbW6UwskZB5h+eA5WTNl
-	 P2C2SVZO6VHsAr8wP6f1jI5HcKSEuuzL0osvnBh+GMDco6XpykDnJYSi3agEQ1c8+Ae3w
-	 XBCznNlToN/qApJxeWygbt4q2EdgV3bFyfcIk6o9MggsSlNK3ekwAt3o+h+gbejYaW6zR
-	 CefJIJxwfAtqEfIEvQiiGrDsb8e/ecpyjmMZpXk/1wsT/AAOwl/qzR/nAo996OYsujRps
-	 +a3HawG1AsrNzq+9KhvsW+VgT/tAquzwSXdvzNu4nOBxYugoLncvSO5TY/ak3dTxyQw==
+	t=1798254988;
+	b=ZheFUqnRIEStrEi/GyC8IIp0JIcLNMFMNZ/OBiXxOHUv2eg5fbnLrYVLl36pG2hLMGCv
+	 x4lohJSce6dQ+y3YV8MNI6sMxpj2VccABjxUWw2TpWI4Ar8N34WK9ugVvzpnAXZtI+C2X
+	 JHF3/nr13HE8WhwRdSgdfqJA9jlVn8PTvyiEuupJEeqDeDBdV85Bq0gXBVAWFU6H+CKXv
+	 eCchR5rw8VPwEYMU9kPdA+oZAIONGfKNRFnSoNJOa9jkcHu9+mZ4904GewlqSXU7gmsb6
+	 7n393PUjikMrYnd6MIdwdU/lbSWZ317hWSakSTyb7TofCQB6HZROcdrX3ZTjqwLTsgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798254986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254988;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AQ9/zUkZ4g1CH937lfHzIqIdSzvRHiPUmgU96susrnE=;
-	b=WQb4Stzv6z0sMsAMrsrnMfU8hCy/+ncCS/U4fRJhW3WDqJ52l89sX4MMoeMmeDo3i0/H
-	 bQbVijlZJETOOcetxELc+iaSHfWPwOez7+RcxNmDYFdb72MUAaEBuZNismuHzG/kGz5n3
-	 ii/L2/fI2zQDpaWuUsgM1qwUZa/V8AQD6s/atRJpRGOB3i6GncoA01QuPaW7q6rUdwvSo
-	 smZZoSJDcwbBwwUH82j/FwrSPdbltheOt6WftcXmAfc8H+CshJFWtRNSOWQN08mkFlvnY
-	 sFCPJ5hmKBl6D2Qu7SU2hYiRZedq34hMPKuBY48Qt6kluHKbP1Z8r/MqCejYCL2eH2Q==
+	bh=4ZiVcyj/F5+KfGQt6s4ZxxWYhWLujnQQlSdtOfc6Qco=;
+	b=kXfS78rc3OKyey1D1kZl4Kb8UNzfnTneiY5q3D8YNeJuwzNcqtt7UYFtth3k5YDvNSt/
+	 SCGYe4kY2nwLCj41g84ndK49pQ1LRY4rEvVDN5TNMDk4mnfmP5YYS6bl6upXPi8g2MLCJ
+	 t+WiCNAlud4ZklPCLlAFuBqZ7thfHFbHUIhYENlPSFusSNxvCr4syFp0RDKlxsFBhRjtf
+	 WDXRMkda/da4tQ81FA6pstRDyfbsdbthlP4YY1+hbV0NQHSjdP4+fcS/EE1SE0MFNFT7f
+	 8dBq55ODCH8XJjzAhV2yks3NLRmVUNtaH7JEwSY+ShVPQYSd/7TpKErmcJHogGRSi4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=oVBcDrYa;
-	arc=none smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Xq+n1VuA;
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D26B606A320
-	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:16:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D26B606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22386606A320
+	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:16:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22386606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=oVBcDrYa
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-866d2f23036so512129a34.1
-        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:16:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Xq+n1VuA
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-866bde3393eso1183433a34.0
+        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:16:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798254985; x=1798859785; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798254987; x=1798859787; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AQ9/zUkZ4g1CH937lfHzIqIdSzvRHiPUmgU96susrnE=;
-        b=oVBcDrYaDmCzbHIbBV64naU5si/KTScJKwCYZ67NIEMiPfMVwn8UHOann7WWBo9SD1
-         D7AwXTx74867vKXQubwWzssLtb8ms5YKvsCv+V6nVTZcV9oPKTZp+A5720gqKk/T2TEk
-         iVxRHqIChAENaO48RAHuVwGYsliaxXi/VRLE0uF2I0GmKteuaqyXQvjqWfAACUYsNO50
-         0MH+OccEWI77vx61EJhDXesy9cBnNiC0tDQY+IrUZ2hTJ5MqigPzq5gqqsHn+tXvLow/
-         hQIyopzsR6vU2QOgZM32b3kXN3GFTBDUCGSQIwPPHdN3QtGeexOGPi+LxP0itk8Zl4Pn
-         2chg==
+        bh=4ZiVcyj/F5+KfGQt6s4ZxxWYhWLujnQQlSdtOfc6Qco=;
+        b=Xq+n1VuAgxSXiLbLvzQR+vqx7Ya63wUt9sZOjZqI2OJ5brCjsU9DoScocLTKQAFRWn
+         +yhTdu7r/yK1D9cTwNpCsDXy7zD3UpgNhM5Z26x70j3kNW2tx249a5CiLi7kbj0HGZ8E
+         NOz1Ev8896G9u6TQqYic7X2Z/kmVWhEODzIBa0tp+ogg3U0cquibGEKJ5Eup3rIIcXJP
+         HxAsBbDqnOGN0ZaBKJAKYol5CKpuwBP252iTyv6uMrwN2qTTEy7a/axIGnsF5IYNdqPf
+         9vYM1rd6MiDh+AZS9KOe8xtteZYRJiMkuNisAKY5h0/cnRPWlCj7HeBDtLD+lJ66kCrj
+         CQ7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798254985; x=1798859785;
+        d=1e100.net; s=20260707; t=1798254987; x=1798859787;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AQ9/zUkZ4g1CH937lfHzIqIdSzvRHiPUmgU96susrnE=;
-        b=CCFZNeUFyP1gSmiAlYKRYQsovzDQzpQuhkFICPZf7ijJuIUllOJ9gS6LciFF/55UrM
-         G9hIrtL+O0Zyx1CQnu9rnrXBSv7rRbmx9LB2+c5gyzl1e2DbX3gJoTGxjmNAfv0NRXPc
-         jMqNNpv75pVomlrm/5Sah0VkWLFc/Y1zp55fPPHIGit1JY5HymjfyyLCVNOXcvSxjBxI
-         e1GHfswdNsTj0XLbHQJZoLg9/eR2Ulg3xqryOT0Mq7JgfqXJpIShKkwurz4KTERFYDS2
-         mJCC1bmme+xEhCD13hxu/tswjghjpJvy7dESWd+7kI4mXn3xqmD9B3g1CW0rOMrax1fn
-         tx/Q==
-X-Gm-Message-State: AB4q+uF0evpAiYTvcTysqPoINnrAuMF/kKsS+YLw69TjI/DrWZW+EJcU
-	Hw6UY2JXcu+MZ3SoKQjneTFHJQZNpN/hVh4qUPmr1+3q2JFEwGbWzqCUzGbZKBomvCUX8LbxdAK
-	3AV6cLm0=
-X-Gm-Gg: AZFdTZckGIFyGnKDaSSdowzB6g+Eklpy1uXj/fE3FFYavmD5oAvKl7giD19XtwY///0
-	5av2xO5t+UH6YvZP7lY7ZblmQrUvbeJYjeguTy5n/0hYXbrZXISLBqS/6KPHr2uWMjIdqCna0UJ
-	FVqBF1kMTHLycUdQHPb4cIuBqKpO11rlrVb/X3rf3D9mWfBPaKKnPksE3zRLzC1sVCtFYR5wp93
-	vL9CtERsS0ovintfEhN78zdCXiXuiCyWKejWs/pRT7esNmoTOfOj+vHYHW8OGMzWCQmON40BGLx
-	sXI45JeVX3UT3aVWVOb/kig2GLqR5CMCwTU/+WNO0KjZBeAMNAwqksiCnN+U+LzZ1VXvoEWFeIW
-	HwPDs5sLYsUn17XFpbjDWf+XSnHsjc6rNb+A7Laf/p6WM16ak8M6/JvEplDZucFB0P+1S3hJ80w
-	Fq/uBMAsytUVaWAJbH4wSJJ6z6bTEif6wlysygAF3ld+89l+W6Rc3mh+pMYxE2cV3KAfklrTI8n
-	NV1uJXLIZAo0mmT3H2YczQSyQ1AmmOmcdxNUhgPY9uaZrgS2UFK5BthPs1dLw+rFpl/N5HkNLQB
-	HaJUiQpK3GSQIqOZbpCRgm/xTOt+jrJW24NL3gi0oxpUWSQ5jwxOK76D6zPfQZb46xq+hL8x6LF
-	6cH1bkAGSKqU2sl17b3xPcjTuGTK4uDUx3E0MtI++keZ/pH1aNK7T2BUGGw==
-X-Received: by 2002:a05:6830:680b:b0:862:eaac:1738 with SMTP id 46e09a7af769-8667b3afa95mr9576455a34.10.1798254985259;
-        Fri, 25 Dec 2026 19:16:25 -0800 (PST)
+        bh=4ZiVcyj/F5+KfGQt6s4ZxxWYhWLujnQQlSdtOfc6Qco=;
+        b=iKCoUrCa86DUw5XC9z99ZEZNBSRvZpCwspJeJhFbeZJUYrjXfnBJff/aGiqxJalQm2
+         lkgUJ4B5KYgoqpwFDDGrxW0b+N2kFGrf+6SfRySh/G22wFNW/9E8RbUi65o4WHBOK3Jv
+         oYt9alQqawy1yy8/GMuKoG4Wonu5JMhZks8gnrH0fzN+cfillaj80Rynq+iJsSHodzG9
+         rrx6KnYVH+ANkoC1+BA4vi+95llFWlN1FcvvNbawolOf7N08SpcZ+JQgM+PQVSOHHGyL
+         qeM5bl1jfQSHgWHOcAG5Nhz8dBvOeOqmnlE+ylX4TJ7d31NGHfw0g0V20ClhSvl3xLHN
+         QXEg==
+X-Gm-Message-State: AB4q+uFHSse5ZgJVYeBP6uVBvU3KzHeS8YxmbjkWq5zvx66jGyJeW8R+
+	7rgGDOKnL/VWaRqqnJ/B2b4WOsNO9ku1duMApD2SOGQc2ny3z+OF/0ikS4xTwyqjaoM=
+X-Gm-Gg: AZFdTZd+gvlnTm/2B8FhK+OAL2Zv1iJZJMeZqGU2AKStlWRlqnbMycsyDE5J6v4PU30
+	RdMzYZAWQrwD5oDrEq+FwsQ33h3oHbHOGSTeDYQFoidIucQFenzoxsZFQDxP62WgmkAZ82Srofk
+	+Ynq+zG4N02MpuQ5QhZ0yHBSgEX03SvPSDn0qPPX2EZCTxOn+n1kkaTU85GRTjtm8s7PuUk/47L
+	9tcb7CUE2eYmGfq4NCzispm9bGeH9gEvIPJotWg08c5TmoXRad+qU9A7wr5rk60MMVGFp5nJKQH
+	w9tFgaSbpCnvkxAFgSBlaku0rmkk7BAjEt2zYQTwwZPe/HkKw4qAVWqE06ugcige9rzcuCguhaP
+	rbNy7Ud7PhTR2A2OQXvx9WQnikBUZenOHUP93tM5s5JE6eCaCkBORANOLUyeb7XObqSEN2TLbhW
+	csisIP7osROP+Ioog8N7HOyC5SLyTyrT+brCHtH+pkroibwoohHDxgRiqPlNCosSTflblRzItO6
+	u9EpUO96vxtY+O5n6Pm0fWEKIbtYglCGOkej+2dSZKiiiLVcv7vyXmt3TaLk2MlQCAfkp3hJWRg
+	47HfvfH1tPRdFmSpEzlbsx94w+kLyUelH3ScfAbofkKfSLw00bl6pCpD65W+AgtklIeIoaQaaZH
+	L7MzVQdTWrq+BLAJzcZL9H8exvmVik4BIScUwqBUyWNBj0CzIPfGd3U94oKPSaof1rDm91i+QE5
+	RoILA=
+X-Received: by 2002:a05:6830:3146:b0:864:49db:888d with SMTP id 46e09a7af769-86683ee2a37mr11171788a34.4.1798254987309;
+        Fri, 25 Dec 2026 19:16:27 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b03053asm18859627a34.10.2026.12.25.19.16.23
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b03053asm18859627a34.10.2026.12.25.19.16.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:16:24 -0800 (PST)
+        Fri, 25 Dec 2026 19:16:26 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.12.y 08/13] ktime: Add us_to_ktime()
-Date: Sat, 26 Dec 2026 03:16:04 +0000
-Message-ID: <20261226031609.3146085-9-axboe@kernel.dk>
+Subject: [PATCH 6.12.y 09/13] io_uring: avoid 32-bit overflow of min_wait_usec in io_get_ext_arg()
+Date: Sat, 26 Dec 2026 03:16:05 +0000
+Message-ID: <20261226031609.3146085-10-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226031609.3146085-1-axboe@kernel.dk>
 References: <20261226031609.3146085-1-axboe@kernel.dk>
@@ -100,38 +100,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: David Howells <dhowells@redhat.com>
+From: Jingyi Sun <1045704958@qq.com>
 
-Commit d1fd972914239996dbd15c5142d7f6e09d95a002 upstream.
+Commit ffec39621f40c5a13e94e504f80e515ed4ada6f2 upstream.
 
-Add a us_to_ktime() helper to go with ms_to_ktime() and ns_to_ktime().
+In io_get_ext_arg(), min_wait_usec is a __u32 value supplied from user
+space and NSEC_PER_USEC is 1000L.  On 32-bit architectures where long is
+32 bits, multiplying min_wait_usec by NSEC_PER_USEC is evaluated in
+32-bit arithmetic before widening to ktime_t (s64).
 
-Signed-off-by: David Howells <dhowells@redhat.com>
-cc: Thomas Gleixner <tglx@linutronix.de>
-cc: Marc Dionne <marc.dionne@auristor.com>
-cc: linux-afs@lists.infradead.org
-Link: https://patch.msgid.link/20241204074710.990092-2-dhowells@redhat.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+For any min_wait_usec >= 4294968 (~4.295 seconds), the product silently
+wraps modulo 2^32.  For example, passing min_wait_usec = 4295000 with
+ts = NULL on an unmodified 32-bit ARM kernel wraps min_time to 32704 ns
+and causes io_uring_enter() to return -ETIME after ~1 ms instead of
+waiting ~4295 ms (verified on QEMU arm vs arm64: 1 ms vs 4298 ms).
+
+Use us_to_ktime(), which widens the microsecond argument to u64 before
+multiplying by NSEC_PER_USEC, in both the registered-wait and normal
+ext_arg paths.
+
+Cc: stable@vger.kernel.org
+Fixes: 7ed9e09e2d13 ("io_uring: wire up min batch wake timeout")
+Fixes: aa00f67adc2c ("io_uring: add support for fixed wait regions")
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Reviewed-by: Li Zetao <lizetao1@huawei.com>
+Link: https://patch.msgid.link/tencent_7BF8BA57151B424BF0CC689D2D57A7E7EE08@qq.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[axboe: 6.12 has no registered wait regions (IORING_ENTER_EXT_ARG_REG),
+only the normal ext_arg conversion is changed]
 ---
- include/linux/ktime.h | 5 +++++
- 1 file changed, 5 insertions(+)
+ io_uring/io_uring.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/ktime.h b/include/linux/ktime.h
-index 3a4e723eae0f..383ed9985802 100644
---- a/include/linux/ktime.h
-+++ b/include/linux/ktime.h
-@@ -222,6 +222,11 @@ static inline ktime_t ns_to_ktime(u64 ns)
- 	return ns;
- }
- 
-+static inline ktime_t us_to_ktime(u64 us)
-+{
-+	return us * NSEC_PER_USEC;
-+}
-+
- static inline ktime_t ms_to_ktime(u64 ms)
- {
- 	return ms * NSEC_PER_MSEC;
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index c47cf938682e..eef5965bf473 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -3395,7 +3395,7 @@ static int io_get_ext_arg(unsigned flags, const void __user *argp,
+ 		return -EINVAL;
+ 	if (copy_from_user(&arg, argp, sizeof(arg)))
+ 		return -EFAULT;
+-	ext_arg->min_time = arg.min_wait_usec * NSEC_PER_USEC;
++	ext_arg->min_time = us_to_ktime(arg.min_wait_usec);
+ 	ext_arg->sig = u64_to_user_ptr(arg.sigmask);
+ 	ext_arg->argsz = arg.sigmask_sz;
+ 	ext_arg->ts = u64_to_user_ptr(arg.ts);
 -- 
 2.55.0
 
