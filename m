@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798301631;
-	b=DueIDg7OwekAUjwko6A1CUO8at1RmpJg48S1QbaIaoZ4CDwuhMlnlB9LbixgHxiDfifp
-	 TchfBG4N6f+s9SnlbMDKSEMV+vp43+5h4W6qnCi7uCi5yOryxdsJpzwIKCtOJZfqcM+Mh
-	 0lFlUdgFcP+st5PuWUCRwmJHJZsfbRHCFGTRgm77O9FE/0ONpcmPIrsa5H2vL1r6MtG/o
-	 xNkmBZE4NWAwVHlvcxT2FbJgzgx6K2I/4lOo0QGS8EfeI1A8iypUImR9n6e9IJ2J3S5om
-	 tR/WS2IG3U5uDB7K7RV9lCI1aUbmcNV/3OVMsemk9xiNtz8iZjsHqjEsfD27cN65iXA==
+	t=1798326513;
+	b=qX5EqP6JMqfl10ot1Wy0PIiqsJJjC0X9I9sYVxRMiXWaQ9nKo4bA6U/ttgh44bz6TvSN
+	 chi+0qyoXCwDkRvNS9n/dWLPslarSoCv8ymFDj87oxB5rIGLlXMUOvQdu+OdMVuue4CN3
+	 0wqVjJdlYsYItY80cU6XKD70KReOYEpXnhs5JjHyCDBi150nsTeI7QO1alRxXPtz3cxxP
+	 LZGoXKlSmF9IV5vK/hRIzeB/1QwJD2IdlG1MYrEMWOG2ugNEPnLGR2LeRtvZrH+uDM0je
+	 389uts65fCHkUzTDgMhSeQGkhPLXOBvVjaFn5E1TU+hfkaBSIxd9ddglEz9ncfIFSEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798301631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798326513;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=dEp6wez0e1ifmZBSA+pFyCDHwVATblIBPfoJJUS9B20=;
-	b=q+zLePlUeEdblvgHfhVy5IoqtAITYzySRf73ZVuRHDpDXZLynnTDt43Syzyre7zq/4Vl
-	 u4zGt6V8ioPBFdQM4ClDI0/S1vmtoYNC10AukeJG2rksUJmoq3BNb1FFPdf36EILiDcrD
-	 KgzQTgtW8qhDCxSk8S2fCdPHT8vBnQtlH/TNezTXPTu7UUQTRKqc7/v4L2l5ElBKXOwEY
-	 ufGhLSlxPop39k+qeUZvigB/hX6MPz6cEAGAyw3W+vzrL01s4uUZUxxt9F7YugxGggD5O
-	 tugKSAH7REOnbh/QnSyrLWH1dIv0XtWQmU2ymyLUozwcRq7s1NenmiuZO4m/jVrE+5Q==
+	 MIME-Version:User-Agent:Content-Language:To:From:Subject:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oCxoP6/YxKhkRLAGaJQeHiSz67fWypi/mHLxkc/ADlk=;
+	b=ZFzr8wn07kwKRYjLatqctGOwPSYQijWYx1qiSOwoDkT4ytTmMMuvSp/K88pR6IIvfUus
+	 035zqC51ZrrcrwomXD6bja+8/FG/fIFIX0uqUN3ZC4GBFbaJXJzopu6qQltpdiCrLzSka
+	 MxJXgULvGLn8fAJV4CjwYiOmGTLfqcMyRLvK2zfuHk1jqEBqhc9j0YXPiUlHiIagwn+1f
+	 MCQg8EX8O9GWtfSYTdG6HOfKCryMeZgCrs5GqL9FGtJut+Pg32ZFJdya4u0IFVNGnP0RO
+	 ZT/T3u+dtXNJL4SvBp7nm4pW+rsZAAc45RnZf6XIPpXIjba9bbChf2tMhE4l8eN0RGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=XOQAkaSq;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BRhnjgUq;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E22DE606A31A
-	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 16:13:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E22DE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AEC606A31A
+	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 23:08:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63AEC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=XOQAkaSq
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38aa699ce1cso6912000eec.1
-        for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 08:13:49 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BRhnjgUq
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38d387cb0a3so776772eec.1
+        for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 15:08:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798301629; x=1798906429; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dEp6wez0e1ifmZBSA+pFyCDHwVATblIBPfoJJUS9B20=;
-        b=XOQAkaSqqp0rBWdvg5BfVCJxC1V3AI+hIhXWAk9sqqHW/QEiHWCNC76fm53fWPKADd
-         gVL8Vd0pYmoHxVeN82n5nzY30x+EGyILukuFeCD+ThhJGTHe8EJ9SgifE+mlR1DsHg3y
-         0Sloo6teiQd+zYymafBUFRGB3VofmjnkEm7hL5DJk1TDJM+YPFeFOUEzUWahxqAhU85u
-         z10lSy4UcmFmdlIXGLz+zpfTdm0HcQfuFFjfLCyqzFIvZ0jLunqSW9CUZk52ABZwatLQ
-         ZFCUQoTF6huv+Tt1Xh4qJ+jjKrUCFA2NVOtaXaaJLWdRguLFufYpCGnN8Azuk1IGk4uz
-         uxdQ==
+        d=kernel.dk; s=google; t=1798326511; x=1798931311; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:subject:from:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oCxoP6/YxKhkRLAGaJQeHiSz67fWypi/mHLxkc/ADlk=;
+        b=BRhnjgUqcVtJG9TNKOX0S2oKfksgb5N2gKluYcwyP7POFYaznIhhrk6GI1WRaEYNLL
+         QryJtx+B9iFCdDdDUt+YcdwoIqcGyN0gKfSYBNaZiu9Y4f+1pVufXdkNblijHU4ik3Lk
+         UW+m2sbVacSUKxdnaLnqZvCl6HDWrQNNbK6u3fIai5zmJT7tqLPf7cdmGmIQ/srFMQP0
+         cp67Ovf+YAlHEGh54OmbsxqifbLM5/IO8xm8zm9MCHMaZRC+/JFNdClcbh52Gtrt4+6l
+         D/6NHitcjAvOEgeWtv4iKcL+u9lRn02Ak2lV47otQENZbfceBd0+giJdi5dLkBT4mhr4
+         Kptg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798301629; x=1798906429;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dEp6wez0e1ifmZBSA+pFyCDHwVATblIBPfoJJUS9B20=;
-        b=vIap2CM17zQXyctwh0ElVV/O4x7bTgcZvi/sSldvd3D/CRy0TIkBET4Qcgn0BAu5mW
-         /J9huIc0/lj7nKbCraHsIS60bEITVs5+VwA57N6Yzv/DRK/+2nrif3aJCHVJQm9W6lft
-         pmX67Ts3LvcYhy+wTDsLZMUYE5MM1qVszp16tHdddd/aYPe5Wt2WKX3mnnR0mmdSwDdm
-         MpEV4yvHwnRxuzgeprDCnNzGfeQ/ADHOXFXwhvjVI8iP397jvJZFYQq5B1YZS6C34FaZ
-         ZP6nc2vGbkIsCrXJHT3+Rlg1jOArpV/3uMm+54GkdluJLduaMeGWZe3SXKfQVxRhG39O
-         L/sA==
-X-Gm-Message-State: AB4q+uFOyE27Lk3l3leSCTOiTI0CkBA9jHuI/Y5TkOFzh9ILrdV9kPjb
-	fDSaAcKUECbguWMHcDO6N1pycd1ep6e4nLEzE9XHsParMAybYsnz9sF51eEFhxW0lgM=
-X-Gm-Gg: AZFdTZcfaVR+teJcOKSBOMNNCnM03t+l3wRWbgehea6cO9o/Ed5QEp949dTCIDNYf3G
-	oXggZH0bNw4FUCSDrtVbJQ6X2WqP6gd6nR8ir12acZZl/FOHBJz8cjWwKvzboLsjqx2OI6NcWVy
-	U3in8cDelZjq4qM/DhZ0PZJhV3l9hsmxg2ZptKzd3hz0/wr9TDvwZSjVBkZQCbqrQhPQKnbtuUn
-	B6jngr1sOuLvZgAhS/vKn2qHS1ESswxJ8Ixoy/1bhM0pyGecuAWh5XNpK3/IzkDyGjLkHMNNs0p
-	VdV8lTg8bD/28YEpPhSzPj+8S9Ek/082qGhGzUpGcuZJekACXi5e9xTVGBMWsH2ZLgH1UcksH4H
-	4P6rb4gFS5Cb8RzVsg3aAhda+dJSXvb6zFZXpLpBX3Bhn0bdLcjnDSSayH8PwqkNLYe0GT67Z1X
-	b8c6qlIAFwxbNkeF+NygOXYBxzqSgX+mGyanE+5+n1qK2ddCgBmWeUiIni6aGeoUtXWnV31D5LH
-	sR5+PiKoqx0GQdCoJS8zZEziTbWtDUcQRR+zpoEKXYuertRCNVnBah/huv4TMwAmQM8BaaXdiwy
-	ouVVeqZXLGujaOgYAsVmItgWYZ1ngKbWFJLp3SilJ7r4G2q3RU0j6zQz/NGSHZYrZOiP5sYLySu
-	CNsfxOmVtXQZHsaqbpFrOj82VeEXAa/8h+0/PUqo8Z4aZJUn0P9nk56e3wW6b8gn96vYA1hFn
-X-Received: by 2002:a05:7300:181f:b0:386:3e56:d039 with SMTP id 5a478bee46e88-38b2783ccdfmr22236462eec.9.1798301629008;
-        Sat, 26 Dec 2026 08:13:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798326511; x=1798931311;
+        h=content-transfer-encoding:content-type:subject:from:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oCxoP6/YxKhkRLAGaJQeHiSz67fWypi/mHLxkc/ADlk=;
+        b=UTefxJh/uqnjc+O9dUq3cORBzxBxB+H5sdJDf9+Z7p8Cdml6MTaA0MQY/cTYaQZ4jC
+         UiBy5cXVIgJT/KH68uAQjeoFIEa7zlQJuJresUc8W58lBit30jPAHjf02Iflc/XOSjqD
+         /OsNp+IIlTsEDnlV2eNtPQ+37W5ZcbKKQ6FffC8x9iZZzi0b0CI6lehybqU1gGBLQexG
+         WFBSwP9qB9UCF/zpYZ22Iiw/5kOd0TTgqpXHGSlw3RekpuX5gx/3I7w68t2PfRMz1gKp
+         rnqTPaxA201mfnZnDaELNkEpKb6mEY9SipMKDG3Li5OR3O+MJhJI4gy92UeW2HGR7aHn
+         Xx6w==
+X-Gm-Message-State: AB4q+uHK+4+3jnMW4//pQApgV1W1QPlLG63TCkjvqkl77iUxndV9aT3P
+	a9MNFb9M2wr3B681kYNS2CnKtE2DZAL17BdyWdzR26DKkTPrFl5Hjsg0AnbFBvZVcK2NcEVb9L0
+	C8s12R30=
+X-Gm-Gg: AZFdTZd/la0oiFGI4LF12N2ZgFJq77XQH3cjvxuTPJutZZ4VmGMHT2ufLPHS89C4An4
+	5WiER54VTaOnUuu4oDRQBuoDGARjp17zzdAdE4TBs/oGrNEhMTF1acxes1YYOgXe6gPpOvtjMlV
+	m3iVqMvV+THwUlXgmQJm6nzAZle+7U118tcZEQIdx5UIRrhrBndCGv2h5TFbJJcPlp3HWrN/y6+
+	yqwKqG8c7xgafaBZWczfHBwsAk7ylIvmc44Rcjup6jFkGr6xFfQWpJNrDfxE8yljReUuCcpkIwv
+	3p6+OkbUgyi1ricwn9Kii6DuqhFUBn9oVJjnULWmCRh7bTOPYEcLC5krRBFtxHhcD66JTqd26hD
+	cPuw3aX5O1CboLt9UqVX2ujW6yMfmRG2107qsOg1FY1e5IXQDJ9bQO3r9ks+UvMHKJXLLhv11+K
+	FlRqwWn6RjFFfBkxMWbuJm9nDGe8otaQRqjNxngj/f+kPqh5arnxXWNaTKTuhXIbirgRdwIJGlm
+	zCyI6OK+tBTuAuYWV9gd5IABsBNTug/fGAqRnUMvXzQAmHzsn2JU6MRMVbTdtmx+Sh9mWxMbZkO
+	mcj7VW75VTpW7bhvANLrmwzZxY5WpBgE/z18p2LD+qKTbn58Ihe2mDb9q+u6LNAAbfgDD93tUZz
+	hLGpZ/RFEjqKDK5fkpC7cOHMHgyQFrvuiRvV3DwjEwveyDGI4Nqo7bdTly1hTnO875PaYOv0/
+X-Received: by 2002:a05:7301:607:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-38b27a6d4e2mr25320594eec.11.1798326511189;
+        Sat, 26 Dec 2026 15:08:31 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm31787471eec.12.2026.12.26.08.13.48
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm89846075eec.24.2026.12.26.15.08.30
+        for <io-uring@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 08:13:48 -0800 (PST)
-Message-ID: <abdcdc5e-af9e-49ea-9d2b-ea87d2a2e56d@kernel.dk>
-Date: Sat, 26 Dec 2026 09:13:47 -0700
+        Sat, 26 Dec 2026 15:08:30 -0800 (PST)
+Message-ID: <2ac2c7bd-8fd4-46de-af77-130a1030db79@kernel.dk>
+Date: Sat, 26 Dec 2026 16:08:30 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -92,44 +93,225 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] io_uring/timeout: avoid redundant scans on timeout
- lists
-To: Cao Kai <ck@hitmux.com>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261226130103.486775-1-ck@hitmux.com>
 Content-Language: en-US
+To: io-uring <io-uring@vger.kernel.org>
 From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261226130103.486775-1-ck@hitmux.com>
+Subject: [PATCH] io_uring/kbuf: add consumption alignment for incremental
+ buffers
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/26/26 6:01 AM, Cao Kai wrote:
-> This two-patch series removes two unnecessary O(N) list traversals under
-> the IRQ-disabled ctx->timeout_lock in io_uring/timeout.c:
-> 
->   1. io_timeout_update() currently locates the target request via
->      io_timeout_find() and then calls io_timeout_extract(), which runs
->      io_timeout_find() a second time while ctx->timeout_lock is held
->      continuously. Cancel the hrtimer directly on the located request
->      and reposition it with list_move_tail().
-> 
->   2. Sequence timeouts and non-sequence/multishot timeouts currently
->      share ctx->timeout_list, forcing sequence insertion in io_timeout()
->      to walk backwards past all armed non-sequence entries. Split
->      non-sequence and multishot timeouts into ctx->timeout_noseq_list
->      while packing cq_last_tm_flush next to timeout_lock so the timeout
->      block stays 56 bytes within a single 64-byte cacheline and
->      sizeof(struct io_ring_ctx) remains unchanged at 1536 bytes.
-> 
-> Verified with custom timeout/update/multishot/exit tests, cross-CPU
-> -EALREADY race tests, liburing timeout regression tests, and pinned
-> KVM microbenchmarks showing ~44-50% latency reduction for patch 1 and
-> eliminating the O(N) scan over armed non-sequence/multishot timers
-> (~1.2-1.5 us flat up to N=4096) for patch 2.
+With IOU_PBUF_RING_INC, each use of a buffer starts where the previous
+one ended. For a stream that's what you want, but for datagrams, where
+each completion is a full message, it means that every message after
+the first starts at whatever offset the lengths of the previous ones
+add up to. An application that wants to parse a message in place, eg
+by casting it to a struct, then has to deal with unaligned data or
+copy it first.
 
-Both of these look good - patch 1 is a recent thing, patch 2 goes back a
-while. I'll toss some testing at these and get them properly annotated
-with Fixes tags.
+Add an inc_align field to struct io_uring_buf_reg. If set, it must be
+a power of 2 and the ring must be registered with IOU_PBUF_RING_INC.
+The length consumed from the buffer is then rounded up to a multiple
+of it, or to what's left of the buffer if that's less, so that the next
+use of the buffer starts aligned if the buffer itself is. cqe->res is
+unchanged and still holds the actual length of the transfer, the
+application rounds it up the same way to find the next one.
+
+The padding is only charged to the buffer, not to the transfer. A
+transfer that spans multiple buffers only has its last part padded, and
+a buffer that's used up by the padding is retired like any other fully
+consumed buffer, without IORING_CQE_F_BUF_MORE set. min_left is checked
+against what's left after the padding.
+
+For multishot recvmsg the header is placed at the start of the selected
+buffer, so that's what gets aligned. The name, control data and payload
+that follow it are aligned as well if the application picks msg_namelen
+and msg_controllen as multiples of the alignment.
+
+A bundle receive that filled what it asked for is retried, and appends
+to the same completion, if the socket has more data. As the first part
+is padded when it is committed, that would leave a gap in the middle of
+the data that cqe->res doesn't account for. Don't append to a receive
+if consumption from its buffer group is padded, post the completion
+instead. From io-wq the buffer is committed at selection time and the
+buffer list isn't known at that point, look it up again in that case.
+
+Link: https://github.com/axboe/liburing/issues/1657
+Suggested-by: David 'equinox' Lamparter <equinox@diac24.net>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+
+---
+
+Been sitting on this for a while due to lack of response, but it makes
+sense regardless so let's flush it out.
+
+diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
+index 6dbefdee8ab8..8111b8ea97d8 100644
+--- a/include/linux/io_uring_types.h
++++ b/include/linux/io_uring_types.h
+@@ -624,6 +624,7 @@ enum {
+ 	REQ_F_BUFFERS_COMMIT_BIT,
+ 	REQ_F_BUF_NODE_BIT,
+ 	REQ_F_BUF_MORE_BIT,
++	REQ_F_BUF_PADDED_BIT,
+ 	REQ_F_HAS_METADATA_BIT,
+ 	REQ_F_IMPORT_BUFFER_BIT,
+ 	REQ_F_SQE_COPIED_BIT,
+@@ -714,6 +715,8 @@ enum {
+ 	REQ_F_BUF_NODE		= IO_REQ_FLAG(REQ_F_BUF_NODE_BIT),
+ 	/* incremental buffer consumption, more space available */
+ 	REQ_F_BUF_MORE		= IO_REQ_FLAG(REQ_F_BUF_MORE_BIT),
++	/* incremental buffer consumption was padded for alignment */
++	REQ_F_BUF_PADDED	= IO_REQ_FLAG(REQ_F_BUF_PADDED_BIT),
+ 	/* request has read/write metadata assigned */
+ 	REQ_F_HAS_METADATA	= IO_REQ_FLAG(REQ_F_HAS_METADATA_BIT),
+ 	/*
+diff --git a/include/uapi/linux/io_uring.h b/include/uapi/linux/io_uring.h
+index e232fa264e82..c3d0745ad5e6 100644
+--- a/include/uapi/linux/io_uring.h
++++ b/include/uapi/linux/io_uring.h
+@@ -973,7 +973,16 @@ struct io_uring_buf_reg {
+ 	__u16	bgid;
+ 	__u16	flags;
+ 	__u32	min_left;
+-	__u32	resv[5];
++	/*
++	 * For IOU_PBUF_RING_INC only: if non-zero, must be a power of 2. Each
++	 * use of a buffer then consumes its length rounded up to a multiple
++	 * of this, so that the next use starts aligned. cqe->res is still the
++	 * actual length, the application must round it up the same way to
++	 * find where the next use of the buffer starts.
++	 */
++	__u16	inc_align;
++	__u16	resv2;
++	__u32	resv[4];
+ };
+ 
+ /* argument for IORING_REGISTER_PBUF_STATUS */
+diff --git a/io_uring/kbuf.c b/io_uring/kbuf.c
+index af375f7b3efe..69fca03cef24 100644
+--- a/io_uring/kbuf.c
++++ b/io_uring/kbuf.c
+@@ -33,12 +33,16 @@ struct io_provide_buf {
+ 	__u16				bid;
+ };
+ 
+-static bool io_kbuf_inc_commit(struct io_buffer_list *bl, int len)
++static bool io_kbuf_inc_commit(struct io_kiocb *req, struct io_buffer_list *bl,
++			       int len)
+ {
+ 	/* No data consumed, return false early to avoid consuming the buffer */
+ 	if (!len)
+ 		return false;
+ 
++	if (bl->inc_align_mask)
++		io_req_set_flags(req, REQ_F_BUF_PADDED);
++
+ 	while (len) {
+ 		struct io_uring_buf *buf;
+ 		u32 buf_len, this_len;
+@@ -46,6 +50,12 @@ static bool io_kbuf_inc_commit(struct io_buffer_list *bl, int len)
+ 		buf = io_ring_head_to_buf(bl->buf_ring, bl->head, bl->mask);
+ 		buf_len = READ_ONCE(buf->len);
+ 		this_len = min_t(u32, len, buf_len);
++		len -= this_len;
++		/*
++		 * Charge the padding to the buffer, but not to the transfer.
++		 * The mask is 0 if no alignment was asked for.
++		 */
++		this_len = min_t(u32, ALIGN(this_len, bl->inc_align_mask + 1), buf_len);
+ 		buf_len -= this_len;
+ 		/* Stop looping for invalid buffer length of 0 */
+ 		if (buf_len > bl->min_left_sub_one || !this_len) {
+@@ -55,7 +65,6 @@ static bool io_kbuf_inc_commit(struct io_buffer_list *bl, int len)
+ 		}
+ 		WRITE_ONCE(buf->len, 0);
+ 		bl->head++;
+-		len -= this_len;
+ 	}
+ 	return true;
+ }
+@@ -71,7 +80,7 @@ bool io_kbuf_commit(struct io_kiocb *req,
+ 	if (unlikely(len < 0))
+ 		return true;
+ 	if (bl->flags & IOBL_INC)
+-		return io_kbuf_inc_commit(bl, len);
++		return io_kbuf_inc_commit(req, bl, len);
+ 	bl->head += nr;
+ 	return true;
+ }
+@@ -650,7 +659,7 @@ int io_register_pbuf_ring(struct io_ring_ctx *ctx, void __user *arg)
+ 
+ 	if (copy_from_user(&reg, arg, sizeof(reg)))
+ 		return -EFAULT;
+-	if (!mem_is_zero(reg.resv, sizeof(reg.resv)))
++	if (reg.resv2 || !mem_is_zero(reg.resv, sizeof(reg.resv)))
+ 		return -EINVAL;
+ 	if (reg.flags & ~(IOU_PBUF_RING_MMAP | IOU_PBUF_RING_INC))
+ 		return -EINVAL;
+@@ -663,6 +672,13 @@ int io_register_pbuf_ring(struct io_ring_ctx *ctx, void __user *arg)
+ 	/* minimum left byte count is a property of incremental buffers */
+ 	if (!(reg.flags & IOU_PBUF_RING_INC) && reg.min_left)
+ 		return -EINVAL;
++	/* consumption alignment, must be a power of 2 */
++	if (reg.inc_align) {
++		if (!(reg.flags & IOU_PBUF_RING_INC))
++			return -EINVAL;
++		if (!is_power_of_2(reg.inc_align))
++			return -EINVAL;
++	}
+ 
+ 	bl = io_buffer_get_list(ctx, reg.bgid);
+ 	if (bl) {
+@@ -712,6 +728,8 @@ int io_register_pbuf_ring(struct io_ring_ctx *ctx, void __user *arg)
+ 	bl->buf_ring = br;
+ 	if (reg.min_left)
+ 		bl->min_left_sub_one = reg.min_left - 1;
++	if (reg.inc_align)
++		bl->inc_align_mask = reg.inc_align - 1;
+ 	if (reg.flags & IOU_PBUF_RING_INC)
+ 		bl->flags |= IOBL_INC;
+ 	ret = io_buffer_add_list(ctx, bl, reg.bgid);
+diff --git a/io_uring/kbuf.h b/io_uring/kbuf.h
+index 3073b686f9fc..c8d9a4fd2c2d 100644
+--- a/io_uring/kbuf.h
++++ b/io_uring/kbuf.h
+@@ -32,6 +32,13 @@ struct io_buffer_list {
+ 
+ 	__u16 flags;
+ 
++	/*
++	 * If set, the amount consumed from an incrementally consumed buffer
++	 * is rounded up to a multiple of this mask plus one, so that the
++	 * next use of the buffer starts aligned.
++	 */
++	__u16 inc_align_mask;
++
+ 	/*
+ 	 * minimum required amount to be left to reuse an incrementally
+ 	 * consumed buffer. If less than this is left at consumption time,
+diff --git a/io_uring/net.c b/io_uring/net.c
+index f9acced32e9d..0444516a5fb5 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -216,7 +216,7 @@ static inline void io_mshot_prep_retry(struct io_kiocb *req,
+ {
+ 	struct io_sr_msg *sr = io_kiocb_to_cmd(req, struct io_sr_msg);
+ 
+-	io_req_clear_flags(req, REQ_F_BL_EMPTY);
++	io_req_clear_flags(req, REQ_F_BL_EMPTY | REQ_F_BUF_PADDED);
+ 	sr->done_io = 0;
+ 	sr->flags &= ~IORING_RECV_RETRY_CLEAR;
+ 	sr->len = sr->mshot_len;
+@@ -971,6 +971,7 @@ static inline bool io_recv_finish(struct io_kiocb *req,
+ 		 * append to this one
+ 		 */
+ 		if (!(sr->flags & IORING_RECV_NO_RETRY) &&
++		    !(req->flags & REQ_F_BUF_PADDED) &&
+ 		    kmsg->msg.msg_inq > 1 && this_ret > 0 &&
+ 		    !iov_iter_count(&kmsg->msg.msg_iter)) {
+ 			req->cqe.flags = cflags & ~CQE_F_MASK;
 
 -- 
 Jens Axboe
+
