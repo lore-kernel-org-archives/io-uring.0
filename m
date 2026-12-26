@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798254908;
-	b=1iyh9i4Kc50AISBeLUnroFOr4JaSuUIHpyDCowh7gQy/FVNcz5M9SkC3XUJKHUW/L7VH
-	 WyTiGB9/PNXIzR3iZXgpZ7NuqeoyaVErhG+zUN49ObqnqFDwlfDYifvIBM8ew7yLoUFNN
-	 7aPdgdWY+cBpllYY4FofhLrTqOCX4GLViWy5RqRJ8Vhad8w4F7t5IDE/PoJRzYpkSpI6b
-	 M8qTCm6Us0OBpk7cgX8LB3etKSse/bFP/42XMWbG6+ijh0b7xRuMv1uPe/FfIcHxVogoq
-	 SUPati8O2twrOs4hJaP2gbS9qBdFuey6e0RY46Snzokb93dRYa6VFn8U93j5Hl53PSQ==
+	t=1798254910;
+	b=ipOnbHxQrF7X8BX5D6vV5r5cmDiQtf5lew+qPcA4SLQV2p9QcG6GC+AlH6T+SRihV8qH
+	 oAOF85XApx+k/lg3r6NCs2lxbKz64tEZhzpv2VNU2eWr3PXaDVPM5AO4f19xKlFltydoT
+	 0/IY7gNiJz4j0w02QxBJ9R/tZB28mw5+AOhgUm4GE7T7NGur2/+rPdo6n1fslPP3EgTf1
+	 k1lWL/5VhkekVAJ4lU3sXvS0HwEenlf9OGf8xGLovqsJsKV4S//LHVWMCPtdkgdqhABGv
+	 +LecoL71xjS6gAbo9ARk54oPG0Q9+LeRAG4D7zbPcgos8LbvYR52Ja15H4XZ++omvPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798254908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254910;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=POCm7txS+eR47I6jue5bERDgsfykygZqgpo1moeNLEc=;
-	b=iGOy3L2eusi8+Uc2e3G/ND0JOr2m46oZM21B6EqPgbTQsZ7Y/0GcxbbX9+XzwHl4tLaf
-	 CXMe/qBM1AU83UA3HUZJ/6NNvES9PtJxoe2LDq9dwmIHmB8ppNS66Bu6QJPD5FlRg6JLE
-	 BcCE/OvVtPxEcgxxLd8RMfmCg8VMwLfz5h01862gPI55U1/IglfNQq0eUsJkRVU7Kvfdr
-	 IUW2eCi62EoftGNSXzxeRSF+SRebGlpc2YnVi6AE0/GBzqF1RrQ51ram1Tu/kbUphuolR
-	 2mw46Re4RY3sLOqKL0yMIxsQ5SiJSfKP2ooo+fSmi+jly3ZJPNQW0Ni7ZGg3Wzw1xiQ==
+	bh=b+24nFVSm6PQso0s6G8lJVFkK+UTFO8MvzB5Em96Wxw=;
+	b=ZdXgqvpBNX9KHd/oMKF3/YGHZnNsrnN4EhNaucg7lgiwjhpQFLFTkjvYntig/9BaG8K+
+	 sAqRxZIBGjnO1fyh0L5LdKDSw+59rp+nFcLYJFEQDyMVIA+vw9LuuRr330pcREZbccFKe
+	 105/kNp23nKKgblE1LZ+4kjouzM0yRsYFiUv3GjkZeO8AgWo2BI48wIxNJkYvM4fUT38h
+	 PY/AIYcj90GxUyRAJUWuQO4IyYJfZTU/swMCFq86MuWUyaGQUDKzYk4NvysGHE80YDpJG
+	 EYqmS50Sg/qI/AjNxHa4twZdOazerjnKggK/OhEqNGqXvHgux4RbYvIYSet5sxsSNqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="FzPe/R8+";
-	arc=none smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FKsBtgeH;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE68606A324
-	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:15:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE68606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9FDF606A320
+	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:15:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9FDF606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FzPe/R8+
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-8661bde0190so2687494a34.0
-        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:15:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FKsBtgeH
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-866744e30b7so2385891a34.1
+        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:15:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798254907; x=1798859707; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798254909; x=1798859709; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=POCm7txS+eR47I6jue5bERDgsfykygZqgpo1moeNLEc=;
-        b=FzPe/R8+xjJIcNGg6bKYgCIU3FBu/tUgrl/PGXSNUpgJUd73W7oHZrr6VED6Ujk2h2
-         VFOYqAWzSZhFmi73SvdFpFHgaX/ZdNYH2rNriohFDqopslZ5VgtABQ6IvgWMaoOFbde9
-         jdsOzEYAfiYj/EoZGeHoAv+7ucqGKgcF8cCRVvDxlBjSFpJZRe4yamNfLeuTSCUXgkT7
-         DlSPV+LdRevzNBvuuTIojQ9LrbIg/H8SdUbofIJaRoUe2XaQSq0GvH0T3oY/0KpC0tm6
-         1SIk8XGpzuI657PKlIzntpt+Oj1KJGr01zQ/K+M0QJxm0HM3YgB4PuMy5CPInXAzbeJg
-         Dsmw==
+        bh=b+24nFVSm6PQso0s6G8lJVFkK+UTFO8MvzB5Em96Wxw=;
+        b=FKsBtgeH+0JfkVrWomWCoUNFcpajyi1W4/HXqccY352wBospzfC73zRRiGVgG0gZms
+         C2XN/JFwrYv6J3v3rMXl4eVP8VLzY6cH31WdtJ5uVyyXznQNyU3DrXnPue1WlYgxAowf
+         arryt7sRn+s5siFnTG25kj+6MbpEiQmERWP+drkk15t4IXmVTWiIkvbhXlelzCBEeEJQ
+         85AdPiXz5PKMQoNCAx1ifvguVgTtOTFLs8OPb/bmHUYlJcQGdzSFJ1GKKUqYGdTzs/PI
+         0qiy87HOZPNIJl83Wsl4cyc9rrjtcRWK7ZszL3qcOaTA5ezPZUMIWhK1Qr+BGAo7C6ya
+         eU1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798254907; x=1798859707;
+        d=1e100.net; s=20260707; t=1798254909; x=1798859709;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=POCm7txS+eR47I6jue5bERDgsfykygZqgpo1moeNLEc=;
-        b=z09EL2vIaQKpUvbg8t6RfaOsEFW6OU0rGS6jwPSBqtmDLqCqQnZPtGlccAeH2cW417
-         6oGh38WiBpk1BQ70ZkSjPjpxQbqhlKDVBHcy9TBC6VJ1xEjjt/TpJYlyJ+9W0GITm2vJ
-         ct62ZfrZt+IegCX8wtKCuAWT88J7vyxinZVqnVkntbpBrjgROyaD18rXIKsh9ZK1cRHA
-         WPVrqKUl4JCbo2v54tKnd3u5fezhyNcnjupE64t95eOcE3P3ilnGGRrCgtPHuxnuvwwF
-         Y3GZ+MfSAcbhiXNMur0U1GCqeYJEZM5Z58AVzIZfv8fLEA366JGpjOrYNVumBmmCvzXl
-         XyVg==
-X-Gm-Message-State: AB4q+uFYTt65PnKe9LcHBMhP4lpRSURsMKVNwJQg6ze+/8qaCg0Upz/X
-	2kWwXwOCbTQGkL3pJKVxiRbYdhsYP5U5H0I6z57ylsJlLNk7BVT8WlmV4jjtxDfUg6DdygPXnCl
-	V6rgbYR0=
-X-Gm-Gg: AZFdTZcCegwpBm/S/QKZsdr0IP0NSUmLVvngt/CHFxxnsmY0kkVHHH7ImkmALQX5/92
-	9UxPtZ7OFPAOLej3w5nn4LZMWbioUmnht1Nc73dFVELWDzEj6wUWe5BY0eVT/Hw094M/HGeORRG
-	brtQXzYEGXSQyolwFIfIOIdf1gWveEKNO2UHf1taUh9FXxZumEOAOUYALcoqGVdnQi+YnFCJU1X
-	RLpvalcD3zN3e8fQd3sdtwt6q3jtcOS7Xiq+RyPy04j7sTheHCQf+5XcECpHhrfDldPGMNUdLN1
-	fuKYH2hLRdyr6Ixnmu149GsjPJticq8vvUYrj2rOuP6z4y+o2/C1j2SulnkfnkakX2+Zwrl4gSx
-	cNLvvEg/qQGt5jaoQCH3sBdeRGNWWNWQYGh9Iw3aU5wH8fXam+7U71pxC0uDMrmzuaOqn7t5zoe
-	gdKc4lr25zXtr50AKEL0pJeCLsQNIMzQ0bLB6X4GPZJLhqyMHf7nwnqcMxFw3Bx+wBhBc6H4yOW
-	thabvWrQxj3BWLi8G5s59vC1M6TtlFOW9Azh+6+qMHiY3TWG8SAEjxW+SzWbJl2STNLviKWh/x2
-	eekZSfKUgSCNNARHAmgjSLw1BOcfRueUSAzSur0wY/zcPmMmmiTWhJEbT3LKR1LTjzS6x045/Af
-	vSynPO6ZhxiZsosnL+aqqK/V83Jq6JSiDUnrqceJ57o6lZI7XEdJLzU+l9A==
-X-Received: by 2002:a05:6830:7199:b0:866:781b:4816 with SMTP id 46e09a7af769-86683ee3543mr13136568a34.1.1798254907170;
-        Fri, 25 Dec 2026 19:15:07 -0800 (PST)
+        bh=b+24nFVSm6PQso0s6G8lJVFkK+UTFO8MvzB5Em96Wxw=;
+        b=sukvK1ar0bKh7w4j9HoC/hPvF4RiTZHrYRoIlpo8PcxNTF4WMjNah8GhO5z/dt5F84
+         Bh754OgVK99ZFq/TacJvUDtFF9GSzRZUmfP8XzU1+qfGRKPxrrSiHrJzl2/lQlv8+sk8
+         RxC/W5OQr8lmS4UrwXeZVRpZa+DtcytKQcbQ+DQxIRFidqUibwqCLEuJQctvE/mLPI/A
+         v4yF1SB30D0mEUqa84F2kt7AYbyj6JNlS9bhGIu8poxyF83mDjN9s6Oy0r9uQxRf4dSL
+         u+Ry65+JccW+cMPWly0GHqqUiWOgcJSkaiw1GWK2F0LetW1BuswTKzEvUv7zT87TByKv
+         FZ1w==
+X-Gm-Message-State: AB4q+uEBW+9FZpTq6HfgihqXOBeGUl/GyR1yUiZ9dczQiK/8Uy3ZbTyY
+	3N0SZ4GBF/jTQcYZgAQvoAm/LpoYtvigaZHqPvj0hUtANawwsozfEPS3tC2ftlwrm8qjCpfMkKI
+	PsTiduu4=
+X-Gm-Gg: AZFdTZfCB4vNQP81eubu1mBc/HSH2gA1mFh9f02ko6cxWEmy1FE7h/+tUnYNz8S3MGQ
+	WbEVkUKwnvUrZOb2tije8sT6UVdoBxOY9ZxzPswFpcdr5g3cBxok4gGto/NqDgBd/IynLJKav/S
+	oA82IgYpwGkuDBkr7tjlsGGZxQtaHuL1Kejg2fzFOx5gRfIn5hqsIr1ZfaG2LyV4LOLrFyXD2jJ
+	Wisjs1qm9vI8rARDcn0Ha9K1kljX+Hracdb2EST3wCKcpb5aI6Jyo9bwPwEAXolu4sP2y3nabTD
+	k3N+GttDGq9jQ3KWSO0VylExgyPWtRQD0s7TdTsll6kMpPiVcvryt1otCt7SUPPlG318jvvsav5
+	99TsS8q+Q6OwZfhruon+k6DuSYId+yCnfCr2X0loNZNpyJe35p9+PIvPW0h81v9PwbmvWaUZrG7
+	4b5crnK1AG2UiUbMcrf4gyfwG5OamLDdI1/ZBvcZfHYgH/w7j24p3LyXSdJ7163lHOVxACTfA/F
+	RQMsbWRcoifK+qKo6YKlSs2qlZdIY4s91HPcD/OiGwjMItA+B+TRTnh2vsRmV478PhWfE8JIB3s
+	h6yU898pE58yhMrrjsIIdDqPanH2Q4dJxWRKRZyw7QN7eY7jfRzJpytA7pJFsgoLr9/wM9fRQxM
+	ijkJSIKPnmiP2bRCN4wDa4sfx7vwqKU6WrkaDqe9XjrChyQsTUXEu7xbMFA==
+X-Received: by 2002:a05:6830:4407:b0:865:c65:42b5 with SMTP id 46e09a7af769-8668404a145mr11401137a34.27.1798254908790;
+        Fri, 25 Dec 2026 19:15:08 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866689ddabdsm16958206a34.24.2026.12.25.19.15.05
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866689ddabdsm16958206a34.24.2026.12.25.19.15.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:15:05 -0800 (PST)
+        Fri, 25 Dec 2026 19:15:08 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 16/21] io_uring/net: cap a non-bundle multishot recv per invocation
-Date: Sat, 26 Dec 2026 03:14:28 +0000
-Message-ID: <20261226031434.3144574-17-axboe@kernel.dk>
+Subject: [PATCH 7.3.y 17/21] io_uring: clear REQ_F_FORCE_ASYNC when reissuing a request
+Date: Sat, 26 Dec 2026 03:14:29 +0000
+Message-ID: <20261226031434.3144574-18-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226031434.3144574-1-axboe@kernel.dk>
 References: <20261226031434.3144574-1-axboe@kernel.dk>
@@ -100,69 +100,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+From: Yun Wang <arsenova@a7snv.com>
 
-Commit 9a5e16fbd705578606d123f576ac8e5c9731594d upstream.
+Commit ebb178754d2d0c7dedf06571fd9c1d54f7b43c4d upstream.
 
-A non-zero sqe->len caps how much a multishot IORING_OP_RECV receives
-per invocation, but only the bundle path sets IORING_RECV_MSHOT_CAP to
-requeue the request once the cap is reached. Without bundles, the
-request keeps retrying while the socket has data, up to
-MULTISHOT_MAX_RETRY times. With sqe->len 1024, 4096-byte buffers and
-four TCP sockets with data queued, each socket gets 33792 bytes in a
-row before the next one gets any.
+When a read or write is reissued, io_free_batch_req() clears
+REQ_F_REISSUE and queues the request to io-wq, but leaves
+REQ_F_FORCE_ASYNC set. For a request submitted with IOSQE_ASYNC on a
+file that implements ->poll(), io_wq_submit_work() then issues it with
+IO_URING_F_NONBLOCK again, so the retry that should be blocking is
+another nonblocking attempt with IOCB_NOWAIT set. io_rw_should_reissue()
+allows a reissue after a nonblocking attempt, so such a request is
+still reissued forever when its completion keeps returning -EAGAIN or
+-EOPNOTSUPP.
 
-Count what the invocation has received on the non-bundle path and set
-the flag once that reaches sqe->len; one receive fills one buffer, which
-may be smaller than sqe->len. Also clear the flag when an invocation
-starts, as io_recv_finish() leaves it set when the cap is reached just
-as the socket runs empty.
+REQ_F_REISSUE means the nonblocking attempt has been made and the
+request should now be issued from blocking context. Clear
+REQ_F_FORCE_ASYNC together with it, so that io-wq issues the retry
+blocking. The request is already being queued to io-wq at this point;
+the only other effect is that the retry no longer sets
+IO_WQ_WORK_CONCURRENT.
 
-Fixes: 6a8afb9fff64 ("io_uring/net: allow multishot receive per-invocation cap")
-Cc: stable@vger.kernel.org # v6.17+
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Link: https://patch.msgid.link/20261207063659.2460527-1-hang.zhengyang1010@gmail.com
+FUSE regular files implement ->poll(). With a FUSE server that has
+FUSE_ASYNC_DIO and FOPEN_DIRECT_IO and answers every READ with
+-EOPNOTSUPP or -EAGAIN, an IORING_OP_READ with IOSQE_ASYNC is still
+reissued until the server stops failing with the previous patch alone.
+With both patches it fails after two attempts.
+
+Fixes: d803d123948f ("io_uring/rw: handle -EAGAIN retry at IO completion time")
+Cc: stable@vger.kernel.org
+Reviewed-by: Anuj Gupta <anuj20.g@samsung.com>
+Signed-off-by: Yun Wang <arsenova@a7snv.com>
+Link: https://patch.msgid.link/20261215180229.100214-3-arsenova@a7snv.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[axboe: 7.3 has no io_free_batch_req() or io_req_clear_flags(), clear
+the flag in io_free_batch_list() with a plain mask instead]
 ---
- io_uring/net.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ io_uring/io_uring.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index 7678bc8961df..5299a723753f 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -1242,6 +1242,7 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
- 	int ret, min_ret = 0, consumed = 0;
- 	bool force_nonblock = issue_flags & IO_URING_F_NONBLOCK;
- 	bool mshot_finished;
-+	unsigned int mshot_bytes = 0;
- 	size_t len = 0;
- 
- 	sock = sock_from_file(req->file);
-@@ -1256,6 +1257,9 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
- 	if (force_nonblock)
- 		flags |= MSG_DONTWAIT;
- 
-+	/* the cap is per invocation, the last one may have left it set */
-+	sr->flags &= ~IORING_RECV_MSHOT_CAP;
-+
- 	if (req->flags & REQ_F_IMPORT_BUFFER) {
- 		ret = io_import_reg_buf(req, &kmsg->msg.msg_iter,
- 					(u64)(uintptr_t)sr->buf, sr->len,
-@@ -1328,6 +1332,13 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
- 	else
- 		io_kbuf_recycle(req, sel.buf_list, issue_flags);
- 
-+	/* a non-bundle receive fills one buffer, which may be below the cap */
-+	if (sr->mshot_len && ret > 0 && !(sr->flags & IORING_RECVSEND_BUNDLE)) {
-+		mshot_bytes += ret;
-+		if (mshot_bytes >= sr->mshot_len)
-+			sr->flags |= IORING_RECV_MSHOT_CAP;
-+	}
-+
- 	sel.val = ret;
- 	if (!io_recv_finish(req, kmsg, &sel, mshot_finished, issue_flags, consumed))
- 		goto retry_multishot;
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index 180f61938769..3cde25ac500c 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -1173,7 +1173,7 @@ static void io_free_batch_list(struct io_ring_ctx *ctx,
+ 		if (unlikely(req->flags & IO_REQ_CLEAN_SLOW_FLAGS)) {
+ 			if (req->flags & REQ_F_REISSUE) {
+ 				node = req->comp_list.next;
+-				req->flags &= ~REQ_F_REISSUE;
++				req->flags &= ~(REQ_F_REISSUE | REQ_F_FORCE_ASYNC);
+ 				io_queue_iowq(req);
+ 				continue;
+ 			}
 -- 
 2.55.0
 
