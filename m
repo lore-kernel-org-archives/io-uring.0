@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798254963;
-	b=xnGaS0WGyreTTy+SR73A9fZEJhmezZw1NfO/o6xFPrVqhNdOkDxQvLR4W3bbG426H5c8
-	 Ode6mglaQ4F3ndO87NaGTNnTYdV/IXKTMafxl6P5d+x6woX3dNaSuWNPPfvOAsdv30lso
-	 FjXt+jnqIvKQ+krtclW7y/7tormI6OWUXqlmbeAKAJPkedXMLbX9wSFd+nkdpDGBbSQOh
-	 E/FDaEQnnoIc/tBPryVRc5f179WTH66rVmn20EBXcjnBmzipdzL7yw3D2tC5EYtFiJQIN
-	 0CUY67P4qnq7aNSFtc5LityET+K1PqP5OjrVCiNcEgSzr+cfEXWQN4+/Y2UTqg50MDw==
+	t=1798254965;
+	b=y/FjhjNoEsmpalBRlg93x/Cmh6o0ouYHJ5VsMt4u3xMH9gRQ08pUAb5RR9kABqgxPHAM
+	 4+H7mMnHp624Ret9MgScKGPiSr3OOnT1LJO9CiKuHcB+PzIsYv8MG4pzkwSyrp+Pp+Hs1
+	 7B0iHuHYYjlCbCASE4y5CY5tOWEKh5XzhGkdgIOr6yUefE5sCf0SNPUKgne7ANbsKXa67
+	 Av0zuTar4MCg6oLYu4tIFJOifsihFi1GgjcJ6bs8Nray56OgjrLcWlKV+11K00lJGzpTJ
+	 dBiR7+GRTHmQuIv5DkRHBmB9wmCUEYfkLbUgwNIYPHGIcQNdaX2inIgW1vY7u256AhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798254963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254965;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=QcShl4vo2zFBURMldip0Q4Bom2gS6bvE2rs1SD0goHQ=;
-	b=ITS+RSOa3Rqvut+R1Mvbi8jS8ByifPXieLgXKEF/YnS6y59xvCBk9ToCE1hsZhNfiqhE
-	 J1upXUBmn5mrGOGTY5Ei/VwpZMiV9blQ/6uWPddEbQhZHCHOXKEVV4JyXwU5JAsFANeZD
-	 pW4inzAtBdCpd0nFAjvRbfFGREm8qLEu0AFS81ykOuoqyiCmwRqcqwwncMEYnl3JirEuS
-	 HVMfH7y22Vxz7otIEBcWNsbLuO96ExeMTx/Po5A8gzdUUfX/2UxWYD5BDVN7Lw6mxT/Zq
-	 u4uqk2nl9eRYPTs0AXpJjrW4QOkKxavlhldd1/76JMgEPj21x/j9g1GPGB+DYEFOaNA==
+	bh=DNyJ9KIqj7miohkNXuc8F/WUO3VenefSu7cedD5xrtM=;
+	b=MT75A/pRNxGNzn2AcQ/rwfe9//w078i4rJTaFp1JJuksM84r2Fw/awIXHXQXXRYzKh9k
+	 Dptruy5q2+/5IFwnQlt+9xP7v+Y/k85bzzgynGFKQuFNTWFv3cYcJNRBrb1N63XhJLnGh
+	 u1aHFUrZKTAcjCa78s9VUCzCjKqdWdkTumxzZl6iVF2Srkobej2h3r8TVsCsyxLaSuA91
+	 UsclrZauDhCxqYEButRRXFfQDc8AjKLJabjcl1kZ2ZWpubXyrM3xjK0vUq6lNEg2EZI4r
+	 v1smFymeZEZZEalNoluf4qq3t4NmuABqaBMCzoEZmmilzt8UKUWW2qpn/W9d+NscB5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OGqaiFuT;
-	arc=none smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=sWfIFaSE;
+	arc=none smtp.remote-ip=209.85.160.43
+Received: from mail-oa1-f43.google.com (mail-oa1-f43.google.com [209.85.160.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23248606A31A
-	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:16:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23248606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 768D2606A322
+	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:16:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 768D2606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OGqaiFuT
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-721abbc688fso1194891eaf.3
-        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:16:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=sWfIFaSE
+Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-483a66818edso1970974fac.0
+        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:16:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798254962; x=1798859762; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798254964; x=1798859764; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QcShl4vo2zFBURMldip0Q4Bom2gS6bvE2rs1SD0goHQ=;
-        b=OGqaiFuTi242ToWma5rhP0cXG7o2Nzgu2uJLRn/1zvaq7RJw+ncTvhA/b9gxoGqJBN
-         omtS6S8k0YPBTMebbwbXpJa8MugekPUHeZsexIOpOEYyWqUnyYg1CSkTOMRWjw6wph5+
-         +mxiAxozr4Be5kBhFyueDTuKplEgiI2exkYdu1Ka08xMgv/IWtHDHdIo5NHwW8Hjdv6c
-         heoQuUvIUv7Y2KMtQLTIrdaxgwRCG3uV9pPcEndpsxXKm5sNO7i2P0YkD8V22kAZpRAG
-         EogEHcLPCjNGOCIPPPDw4Uhje6VRhrk5qhCC1MtDmOsPqCggtqaGtTk+G3t8opy5laR5
-         O/cA==
+        bh=DNyJ9KIqj7miohkNXuc8F/WUO3VenefSu7cedD5xrtM=;
+        b=sWfIFaSE+wnod+CgQpLcFyzqFBEh2AB8G3sqzIpO0lsbGRH5IkHJIWR95MgkFLI8zV
+         VCt1sfow/aZimdMwVruxP9Iv5ljEEaVIdV2bSA68+peE7BTEmOip6DCQf8/sbnG4mh5m
+         HZDnYoesCzgh44DrtaP6mIr2Enahivwhx8iJZdCRD5Dq59+l89rHd6J+5YBkKhIf+fMI
+         RfIjlp1fA1IfszRiHP3gxoJRdp4WES6S9/6js85Qmn/d0JLQOcfy8QHXNHuuCP9/4vHW
+         lupJxNLW9b4JMXEdcYPwfhfyxwJsB8J9N8MaBcViIWZaO5mXeS+8sVY2AlT1JGnEEq7J
+         aYiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798254962; x=1798859762;
+        d=1e100.net; s=20260707; t=1798254964; x=1798859764;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QcShl4vo2zFBURMldip0Q4Bom2gS6bvE2rs1SD0goHQ=;
-        b=BoYqSZ/dlsiwSnD6KZUD893vU6KYN20nZEEDfcozP7h30ilh7r436PYLvHXb2wyGUI
-         jLuan6UtwNkpQKdHZzzqy35+dTxVwbmBOrhLk2KXxnv0G309rTflogpw3grgp7rzzcv6
-         uLqO3RmriakHWBxIJcdN0aUYFPdMM89IME5tfyw50SQHGN0RYN8LTKJWVF13BXvkIiOD
-         XkPixxhLF4Rg7CMZF09DL+Bg3FOLQxb+mxou0edE5nIFfm3auBQXq+U8YJ/LEBmldeRi
-         O+XhfGXnJBgEDuANRVWriUGa7eS6+zW04HSPNBKI+w2aBSf8Fcxw40gmU0kHA39U67TG
-         arqg==
-X-Gm-Message-State: AB4q+uFNHdas+My45PpL0dafvNw9LnNql3DULvK+YmntPB07GXPmgRhF
-	iRrFVQur3hnpnAkAdWviS9i7eov1+VsyHpek/9ZVDwNOMaMbNh+eWQUxxRBhMJpgbgA=
-X-Gm-Gg: AZFdTZdE1rVgBHQjLpiO6K9keWDB62OHkil45aHmrRJfBa+fvbZoUzvpGbLgaWGDdM+
-	3ogx+8a/7IKBH0bwmC5uqzWSt/E/ioiLgUAYB5mI7V/Ymt0gY4eIIcIOxvThSMboPSmDKJOPXjS
-	IpNdeAVl0xkh5GRJg3gWUm86tANJdtbt9mmydFh1AuRDUYYCTv/rKkgpgvEtbwAs/ipoYt56l/E
-	EOCGDsglvZbvG/L9B8EnfnC6hyN8Kbonu1a5nhH5s4tk9rrd37djYFN3/1ZIMs1HXBk9xDWvaP7
-	oR58kuu9ab4Zf12FXGtTkyqySauJ9vGGX2ep0teVzqEYxt/woIKqO+gktpOiMv/sOkdVr0pU9Vq
-	nR4JsaL5SkkntoaXrm8Ow0lsunc0ug7xuBNZbHqygsoN8WCfDFtH8yR2VPU5nMamCK4dgxZaDbt
-	Wk6Dp6pScb6JyOaxsyATb3Ry2nOnDipaLDIrpve3PTtWKZ4MgLAyy9uT/DNQuGyBqCWEWrMJBQm
-	sb0DL7hF/wYXSv6TWgbV0SM6jDo2Pg9AsOwUy3RTyAn/uFvtsPu6lZaStkYC/Nlvv5DuKvFbsDq
-	Mn6uYK8D9OMuYDStODEU3QBd9SjBJwXmNZR+3kYgKglnBj/FYevQHH0cBV+btaidCIquwsJIUzS
-	vn2TYVkeGwSWoaP0KgvG2bwHL+/xtSVSUya3xrn5i3LoUUkmBu+5eFpyIvw==
-X-Received: by 2002:a05:6820:6ae4:b0:727:4770:d327 with SMTP id 006d021491bc7-73ac6e2f0dfmr10302148eaf.49.1798254962169;
-        Fri, 25 Dec 2026 19:16:02 -0800 (PST)
+        bh=DNyJ9KIqj7miohkNXuc8F/WUO3VenefSu7cedD5xrtM=;
+        b=Th/sEEaKWwVlYxP8RfK5WWy3aecpTGyxeBMP612lqc73nYOOKd0nbgAPF6pRXUqueL
+         VI26o8mYDRJBaVa58nUXkoTRW/gQTQEX7sMN5XrSavhBd9VCivkRPqBFIz9JrDGFh9o7
+         8QXb0bfmWFpOtrtPRE8rk7clTY7EOTBV5ZwJx/STofx51XttNTUOSk+0viOsfC7Wv73N
+         3xdkwZj3xB9FdoXCb2n1toTKAMfZAT1v9KweL4ll+WIiUotB9hJnaODlNu1sJUbHWYSW
+         EhvLMrs4wyD6WEzr4bi+n2RFJ8+KwQBuByqsK5CJ/LtqxWIeYCHgsQnWi5pAL+qNZqF6
+         fTxg==
+X-Gm-Message-State: AB4q+uGi45j3rwomdI6Z0APqU7MOdy3GytNGcLa2pCZw2T8FxEqmH8tH
+	IDcaxG4MuGwx7O1dlcUSJH1jKP99axF8g+3a+rmVcxMqgA0gTT0mEyVEhtvYGNFLTxM=
+X-Gm-Gg: AZFdTZd1b9+zCIUFZvqXLk+p8VKR34xRyb16m/nExmg+nGkm2kJj9x3hGp7rcp0CDtP
+	ngC/aJ1bOhezFuNP9zB9l5fkKonqxk3eX+PLf1GYite6oW5NlCBtjMIRhxkrahvK/HcrR6hMNrB
+	W5aygruUEIKYUyKa5Z7Z5GglwGQGNL4GwTe8io8F/kNIR8Tk+zkNK9dsMp1l6drUpUugXbC+k0D
+	8MrTF8KjQpDjygCcE3aK8DHRb8RXb5zfZ15S1WDQH9JMlvObMj5xac/Qgq2RbShfjMqD4csCwiF
+	m9TBaDckbP3qKU8qdDwjvBm2js+M0pieHUhyG8cHBkobv/uFYM9XYmth3yxYGar9BphyHnh5zBU
+	RVT/GQ4ErJpmk93OzPhJAFj3vjGUWG6kMEyKfILw/7g77v7MXdO5xeJ/pIam7sXf23ijV8ZvJJU
+	5SZAS7DW/G/D7eAlfz707ffilzCR0B2yXz/bXKmcBfHj5T0gcdofEyJ18yagVc9iXFU7g2imNTM
+	pJIKUgc/aOPIuApM3ISI/roiXRSDptNeWMIS1JUU9+a3R06Rv6bpJ5jb8IweBQ2PzSU6GMq2vBN
+	21uykKmyuxy5Ea5cOILMiMgeqriG+Lqh/yW/7NyYKKp4rxe71wulsCfwR76pgLWy8Fuys/vIB+u
+	SLh2sJB7UO0R3CqnOWjIyKUEKNGOWRFAVKAenLFMGk8VitcbBDbkWpPmJRml60ihujqXGN42Ghh
+	R5+C4=
+X-Received: by 2002:a05:6870:5cce:b0:494:a340:b2b5 with SMTP id 586e51a60fabf-51a76637b5amr12247075fac.15.1798254964428;
+        Fri, 25 Dec 2026 19:16:04 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm770588fac.1.2026.12.25.19.15.59
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm770588fac.1.2026.12.25.19.16.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:16:01 -0800 (PST)
+        Fri, 25 Dec 2026 19:16:03 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.18.y 16/17] io_uring/net: recheck buffer exhaustion before continuing bundled sends
-Date: Sat, 26 Dec 2026 03:15:18 +0000
-Message-ID: <20261226031519.3145372-17-axboe@kernel.dk>
+Subject: [PATCH 6.18.y 17/17] io_uring/net: don't retry MSG_WAITALL receives on SOCK_SEQPACKET
+Date: Sat, 26 Dec 2026 03:15:19 +0000
+Message-ID: <20261226031519.3145372-18-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226031519.3145372-1-axboe@kernel.dk>
 References: <20261226031519.3145372-1-axboe@kernel.dk>
@@ -99,41 +100,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Forest Huang <foresthhys@163.com>
+From: Samridh <samridh@modal.com>
 
-Commit 9d846c814d90a97e98cc3e20e9b2b1be00293ac9 upstream.
+Commit 7f8ecf0eea7b8508bc0abe0d9460f9da9663ca2c upstream.
 
-A bundle send that stops at sr->len in the middle of an incremental
-buffer has REQ_F_BL_EMPTY set by io_ring_buffers_peek(), even though
-the commit leaves that buffer at the head of the ring with bytes left.
-io_send_finish() trusts the hint and ends the bundle after the first
-chunk, without IORING_CQE_F_MORE.
+io_net_retry() lets io_recv() and io_recvmsg() retry a short MSG_WAITALL
+receive on SOCK_SEQPACKET as well as SOCK_STREAM. On a SOCK_SEQPACKET
+socket with records a short receive is a whole record, and recvmsg(2)
+returns it even with MSG_WAITALL. The retry appends the next record to
+the buffer instead.
 
-Validate the hint against the committed head with io_kbuf_is_empty(),
-as io_recv_finish() already does.
+With records of 50 and 100 bytes queued on an AF_UNIX SOCK_SEQPACKET
+socket and a 120 byte buffer, recvmsg(2) returns 50, while
+IORING_OP_RECVMSG returns 120 and drops the last 30 bytes of the second
+record. If the second record is 70 bytes it fills the buffer, and a
+linked request runs although a short MSG_WAITALL receive fails links.
+With one record queued, the request waits for another record or EOF.
 
-Fixes: 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties the buffer ring")
-Signed-off-by: Forest Huang <foresthhys@163.com>
-Link: https://patch.msgid.link/20261217080740.1878908-1-foresthhys@163.com
+Only retry short receives on SOCK_STREAM and AF_ALG. AF_ALG sockets are
+SOCK_SEQPACKET but have no records. An skcipher or aead recv(2) waits for
+the rest of the data, and io_uring needs the retry to do the same.
+
+Sends keep using io_net_retry(): kcm_sendmsg() can return a short count
+for a SOCK_SEQPACKET message and continue it on the next call.
+
+I wrote this patch with help from an AI coding assistant (Claude Code),
+then reviewed and tested it.
+
+Fixes: 7ba89d2af17a ("io_uring: ensure recv and recvmsg handle MSG_WAITALL correctly")
+Cc: stable@vger.kernel.org
+Signed-off-by: Samridh <samridh@modal.com>
+Link: https://patch.msgid.link/20261217-samridh-seqpacket-waitall-v2-1-8b677b928ef8@modal.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/net.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ io_uring/net.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/io_uring/net.c b/io_uring/net.c
-index 0dfb17f2a8da..8dd38bdf331b 100644
+index 8dd38bdf331b..090b9d52fcda 100644
 --- a/io_uring/net.c
 +++ b/io_uring/net.c
-@@ -542,7 +542,8 @@ static inline bool io_send_finish(struct io_kiocb *req,
- 	 * Don't start new bundles if the buffer list is empty, or if the
- 	 * current operation needed to go through polling to complete.
- 	 */
--	if (bundle_finished || req->flags & (REQ_F_BL_EMPTY | REQ_F_POLLED))
-+	if (bundle_finished || io_kbuf_is_empty(req, sel->buf_list) ||
-+	    req->flags & REQ_F_POLLED)
- 		goto finish;
+@@ -159,6 +159,18 @@ static bool io_net_retry(struct socket *sock, int flags)
+ 	return sock->type == SOCK_STREAM || sock->type == SOCK_SEQPACKET;
+ }
  
- 	/*
++/*
++ * A short SOCK_SEQPACKET receive is a whole record. Retrying it would append
++ * the next record. AF_ALG is SOCK_SEQPACKET without records and relies on
++ * the retry, so leave it as it was.
++ */
++static bool io_net_recv_retry(struct socket *sock, int flags)
++{
++	if (!(flags & MSG_WAITALL))
++		return false;
++	return sock->type == SOCK_STREAM || sock->sk->sk_family == AF_ALG;
++}
++
+ static void io_netmsg_iovec_free(struct io_async_msghdr *kmsg)
+ {
+ 	if (kmsg->vec.iovec)
+@@ -1124,7 +1136,7 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 			io_kbuf_recycle(req, sel.buf_list, issue_flags);
+ 			return IOU_RETRY;
+ 		}
+-		if (ret > 0 && io_net_retry(sock, flags) &&
++		if (ret > 0 && io_net_recv_retry(sock, flags) &&
+ 		    io_net_kbuf_can_retry(req, sel.buf_list, kmsg)) {
+ 			sr->done_io += ret;
+ 			/* msg_name and msg_namelen are filled in, leave them */
+@@ -1285,7 +1297,7 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
+ 			io_kbuf_recycle(req, sel.buf_list, issue_flags);
+ 			return IOU_RETRY;
+ 		}
+-		if (ret > 0 && io_net_retry(sock, flags) &&
++		if (ret > 0 && io_net_recv_retry(sock, flags) &&
+ 		    io_net_kbuf_can_retry(req, sel.buf_list, kmsg)) {
+ 			sr->len -= ret;
+ 			sr->buf += ret;
 -- 
 2.55.0
 
