@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798254943;
-	b=K65gcuzvwahdvoJ75vqWJBCwrn2oJ3BqKJZMad7ihoDBY8LG5CGShUjjW1T4xXHEb3+3
-	 hQ8baO0+EQexJ3V735jiE1PdA4+BcZpsR44MjiWSCrTk8auuw/bEK1m6HIr/31ZOUWdCO
-	 4oo3UqZZVk3VFrJ2qDDTgbpL0vbRanavIWRvwY3pewggPYmxy2Vf0CGmiUoXImrlZfHe1
-	 Gk0Ul6IYnkpBSUIEy36gQ92P48FjceRZRndW7b+OYesH8ZK9g3bHsvZeism+HWe/Yi6wT
-	 lQUfHzGZb5BY7rHr2Nv6o/hkmn4lLfZTvGzbSvMUuFvyVcRSAqVrPA/or6fdQCtijUg==
+	t=1798254946;
+	b=nkd/tQS2i6vUK6TTk8dvtCd9LY5R9rAtAS6Fd7nJD8Iedw4LSC37J968PO8w3FTXG2++
+	 Jpm3Cay0nZk9pO3jynRJoEV2VPK3/qOEZ1KpPnPJuRsGHhWaciBrytkrwuxD2B01HZuES
+	 tNI2tWEUu6SR6Dfaa0vMdl9/OfWzuc0gd7gQ7L58SNb/rRuoyeP8vfpKp+YMZw/xHnTUt
+	 Kl8d458gmIMITqooIgS0TjQIMDZRi09Gp2cIrmQ37kDDmQmELXxSXIhWcfEL4q1UPuBzi
+	 YYbKCZPAZg15jRSeHT9xVk+DD2vh1tfaPEBQwofzLXGYnu0mLD5jOweUfS+25ThjXoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798254943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254946;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=HXmxaeZLXUUiJklyYPHpO+nlUJEKgePO+kpV4K3p+qI=;
-	b=ABYnPbyBtAU8NQnM1/ifyy+bRVU9EFxG3tmxi75EtYUUzQZwlbIMu8Eqwy3CAhcExcUZ
-	 3ov+qWnvKOZLT8j0m+tXGjc2dgtV4Yu3pxPEZ/A1HWbPrSPggOf5lzRWBKQJMfCOwhRal
-	 CeG/biUzGs+vLspFgfBT3G3Mi/iwNWULkxEGMBTXoqzVzG8NjQaocHZmwIYAXd4nEL/SN
-	 7PAyTbrb9IjeAyxHKGkQkIC4kuwEhQoJDO/O6VvdsPtqPrrdDNQBeqzjX8W4hYO2xSeZv
-	 1IxvLq7zHdn4i0dFiaNzo/xvuceGIkQqihCBbWrV4SbRsLV6HcOAFLwQKdERM1upirA==
+	 Content-Transfer-Encoding;
+	bh=zle2SshBCzhBm+0gk10UCU4QmUWOX8FMARUs2wc6Mgc=;
+	b=q+fqfGxQ+VhGMD9C1+ZAWF84ilPfJqgCuLlJRLK5IzsmRxhbpGPZOlXAT+r41q/Fvn7O
+	 7rttoFzuzDYKfW6pV8OA/eie/uUnak0iiQQ5gYUr/ma+jvgkLT/XVXcqBdMz9b5hewgCe
+	 OVrtYYiLoLvZB0Q68Qk0uqTx7AzcIWOYnZRVB1q2UoTIjfLRmonFvJUMgwUyIRnFYSYyt
+	 DJuCFGknf/5PhGDkwo7hHVy6oaUrv8WYWXqsW8G83bUca7/gfLgMGxmrfBWNIvNp0zwa/
+	 Fh4iFo1uS3HksLT7FrJW9T06HrisIoqdCB1zEywlIK0mr1jNtn/2CWv9OuBdYDiNS1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=TLYmbZGi;
-	arc=none smtp.remote-ip=209.85.160.41
-Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=pzETc1cy;
+	arc=none smtp.remote-ip=209.85.161.50
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E18606A31F
-	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36E18606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F40606A31F
+	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:15:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1F40606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=TLYmbZGi
-Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-483a66818edso1970930fac.0
-        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:15:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=pzETc1cy
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-71dfc4c7511so3386995eaf.0
+        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:15:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798254942; x=1798859742; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HXmxaeZLXUUiJklyYPHpO+nlUJEKgePO+kpV4K3p+qI=;
-        b=TLYmbZGiX/wiUDbXscf0txpDlMfsHbpF91tbTVz4ALCaPUCBOEFcz4K5PZIHuFK4Jz
-         fPKJHFzCVJP9z5V2q6dMl4pLtTv+BH/83lPM4SMRUODZvpncGCXvgdTQnUF+F5f9p3KO
-         IFhWpN2+ErLcBCYOi+XcLig7T6/h/8vcYtyKwNl2QzSwypMEbEB+O51Rm2Nfq+LzW/gI
-         voqO0lMsb92wu5BjRFnCGC/UprDGvC4efZHPtS7nHnpZUcJYjLdBQkrABwGdkD5sEyDu
-         QENHOIv8MdeuH3SLZAcCXTvC0Czcp3BhNZxisYeA+ByiowR8w0QAHWBp5mdKmgJ/oD75
-         rhAw==
+        d=kernel.dk; s=google; t=1798254944; x=1798859744; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zle2SshBCzhBm+0gk10UCU4QmUWOX8FMARUs2wc6Mgc=;
+        b=pzETc1cyg2cf2w3MSpTUOtMIARNWEUhjFl4wz4ei+5kBiL1zq15wPnlySY2cKLJZVx
+         zUYCGkL47SbII4ckKb4fOppXylyFs60vB5DzKzJ5QwW7J4sK1W9gBfkcOInsZplU88jW
+         JpS23ooid0y6rAWEPsp+aQaBuuJdcFhmT5TuzpQhlJ/5oeW+m3FsPeIO0KEuayFzfmBj
+         KILjUhJ9v1HXvCIgu34I3Q0HTNqMMu4sDAkXLfTMqvHCW1Jp+6NqS/YNWUTGlOKIQQnc
+         TwyAaR1FJBwAnhsCeMs/d7NrxaXmPkMfWzwO0cdGfOUvJS1Uf9+UMeXfcKhFnPA4ea4N
+         XxFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798254942; x=1798859742;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HXmxaeZLXUUiJklyYPHpO+nlUJEKgePO+kpV4K3p+qI=;
-        b=yA+dmbS5k61x7Ab7gQiWYbFxWeQRYsJ/fozQe/Zd7HnX5KmJGpIVYvZqyMqAAVS2JY
-         v7xYVpI8OmCzCoYyoy1JJmRlJ2Z6caCqibeFgGnWjRVCmtLc7XXxzPytg9aerW0cb8gr
-         WomwHttkru55scnk9Y7dSeFfILylsjtCJNyp+H62YO/xIXvF7wPJDsR0a0wvSKVQn5Yv
-         V8S1GLwNTyP+NzUiYQZrbFSVnzE934LF+8nS4Y8SKjqecg3/iGlWQKFexMi0cD0vduYy
-         ukFbmljQccSsOUjDv3HLoyA1MrZnpsbQkCfSHCXTick/XXkH69Js/f4Qhh7c3mLXtxNW
-         IMiA==
-X-Gm-Message-State: AB4q+uGEX/VLHNossv8dToIw+Fux6lxqGOFZNAZrJY5PIKO8QIMQu95l
-	VQIcX7qrie1TrhskNT4nfqNModNY0aTGbsH4NZ6Cqfdd31RqAWIX1rBWxy4C88ISb8I=
-X-Gm-Gg: AZFdTZc4wAPDvQ1E57c9nL1Xb8m05NZY/foClqdeyIvEbg9a/D7uYdbHnYrOBSzCxnh
-	fZM6q00gyGmnustaZCplpXuziufS0GrXnhEASSz4xaWC4f/rsB6plFOkESBciBMtsX9gX5WpH3s
-	F2bmnQI4F71D4b0BCWSI1qBNd03Vt8B5fguxeJo1FtWHsKiOLoFk9rr6CM9RrjVP9nJo76xWec9
-	Bmgos6H4ZqmoZOzY78aKajxZFixCtS8hTSOAIvlsOfsXOgQFVYx3oNldvMV+PZ7S9od9NpCu7EZ
-	1sAXvlQ1ULmmIeA7mp9ZGgYw5V8DpHbebeLC6IKD9fZeQjLi6ixNV+lfRZD8epObs3wCyZUM372
-	4qPn6ILRLpcCo35HMQywUSmdhfA+2X6AKFKrCfwgtVlNLP/OhAMcCyDNvBWOzEfiCvAPZKx+xzC
-	hHm8lMqMFL01tRrsRedYhqqN9VZE2KXvC20n8Ci0xRks9xDi1l+W/rqKJ4+bTTDLAkQcKqhAT4p
-	4TosZCuHHjICRUGY9UrwYyDupvjK00SY+VLx8CQayLefkiq5n1H5t0tyLWYF6CSdaDnfJbwIz9I
-	mwxcugtEjzdECqGcXTbxsSI6sHPlvJ0zpJJR8sXqz59xJQu0copO+bZTXBA9a7c5CEo+XTqxein
-	fvR3Gl2+0T6oKWKWAoiaDPo1nrgFjAb1QkmPv87VN9jHbAhGDqFIVKReDgA==
-X-Received: by 2002:a05:6871:441a:b0:518:7dc7:fd42 with SMTP id 586e51a60fabf-51a787d87fcmr11383553fac.49.1798254942171;
-        Fri, 25 Dec 2026 19:15:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798254944; x=1798859744;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zle2SshBCzhBm+0gk10UCU4QmUWOX8FMARUs2wc6Mgc=;
+        b=FxIEKx7ot5wHjOSAGMs84PPUZkdb2IbRcoxywSPjSykjxkQkOQDpGYJdo1Kj9kCbuq
+         hw+Am2mOFkOtD3eI+bvaX81Jjbgyc3+1WBfB1eYofdoLrGQSILVyEacOz2dELlfmYTh2
+         USFmBbQB4OknWnNWqaeC1wJ1R/VqF//BNMzoHPygnR4CsqCgGK1tk6+mLNBcQA3ohxdi
+         WSJzTIEre1ARa0U1aAq8gbng165VKeKwGSkBbDhSxWWoU6UU4MJl9vvSPwsmqyOFWfVs
+         TohZNjaBG9aOKhR5wlhP5B4O8BTJkzP7SG807Sq3wpJownScfvIBCwB2tRIdDipvr3Py
+         MbEQ==
+X-Gm-Message-State: AB4q+uHx8k1PrWWQrTCnIrOnvDF7kI1IbY/tGJIbxECe9ByoKrZ8vA+g
+	wM0R3XMdBbvHGgmSOp1k9tmthGTC/92d0H1ms1hrroE+hKkq2biMDdMAguyF7Uzyvtc=
+X-Gm-Gg: AZFdTZeg4D6fytm6A5xa9p+jjAjxQvDOqLQInJWLuYpyDATP8oXeOGPofu/Ieo/hHqY
+	yPbg+LW5Wa9Ooxn/FaN3cfTOkJBFhBtafZErYgP3LuqFvUnCgYjr+1CuhGiWr7QheO+rleYb2AA
+	SK/mMnZCy6pH4AZs4DEpAmEGhL5VyPjBg//PAt0/TlrOdUhbuhc+z9AsA3o6w8nlZzzKubIKl+/
+	o8Hr5vW+mk4o2LgUAgs0CRbtzuV1ymbgEtK23Fb3ATMjrIfbFpH/tcrHYVPsAsWD87/SfptrJ/s
+	/nkiMT3Q5NJM63k3w5lRv3L49TvN77fkXVJxopgNn3fmfXMaXRrwo+N3lEDPXzT20v0Rrd4QQ8S
+	hKeS4jsywOEpL3UhPajNL8ioEAyJ4ncCHTFsCVxzhPPgHTm7eGXGiq5LXAQPGbQigPd61TTPgZ+
+	S1xEB5pyKo1HlPw2eH6RMuSDpZ3lOmXSe65DwOuGSTNNWEaQz1yO91X7KJ4cj9Jm2gYQKK2BohQ
+	0vYzX7e+vffPXkbmhcmwrBSqoBvGLedGIXJFPqGtPO64PoXF2/9Ig+D9OGeGHgWKckWQgcxoOvK
+	4q0kl31CJmRSmEffz63m94R2ZsFwRfyn8EKqGkJ6s+cWzskAKlql2WO6/d92hVZCrSJKeE9LVc3
+	A5OPBjYQzRmdn16p1YU04Lhzo9z2cAchbDGeryoJ1GsMv5Rzn9JASnMsptw==
+X-Received: by 2002:a05:6820:16a5:b0:727:5cf6:5fe1 with SMTP id 006d021491bc7-7396a440df8mr9132911eaf.12.1798254944604;
+        Fri, 25 Dec 2026 19:15:44 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm770588fac.1.2026.12.25.19.15.39
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm770588fac.1.2026.12.25.19.15.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:15:41 -0800 (PST)
+        Fri, 25 Dec 2026 19:15:43 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.18.y 08/17] io_uring/waitid: don't copy siginfo on cancellation
-Date: Sat, 26 Dec 2026 03:15:10 +0000
-Message-ID: <20261226031519.3145372-9-axboe@kernel.dk>
+Subject: [PATCH 6.18.y 09/17] io_uring/memmap: give ring mappings the kernel's cache colour
+Date: Sat, 26 Dec 2026 03:15:11 +0000
+Message-ID: <20261226031519.3145372-10-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226031519.3145372-1-axboe@kernel.dk>
 References: <20261226031519.3145372-1-axboe@kernel.dk>
@@ -98,144 +97,67 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tomás Senart <ts@perfloop.ai>
+From: Colton Pawielski <colton.pawielski@gmail.com>
 
-Commit 6a2bf82d9143a219769b077111cf948a151c3f2d upstream.
+Commit cf36347b28964970ab03c4441678da55af26ef65 upstream.
 
-When an io_uring fd is shared across processes with separate address
-spaces (for example via fork(), SCM_RIGHTS, or pidfd_getfd()), canceling
-another process's armed IORING_OP_WAITID request with a non-NULL infop
-pointer via IORING_OP_ASYNC_CANCEL or IORING_REGISTER_SYNC_CANCEL writes
-24 zero bytes to the submitter's infop virtual address inside the
-canceling process's own address space.
+io_uring_get_unmapped_area() gives the architecture a NULL file and
+MAP_SHARED so that, on CPUs with aliasing data caches, the user
+mapping of the rings gets the same cache colour as the kernel's
+mapping of the same pages. The colour comes from pgoff, but pgoff is
+only set to the kernel address on parisc (SHM_COLOUR). Everywhere else
+it is 0, so architectures that colour shared mappings by pgoff (sh,
+mips, sparc64, arm with a VIPT aliasing cache, ...) always place the
+mapping at colour 0, whatever the colour of the kernel address. This
+affects every region mapped through this path: the SQ/CQ rings, the
+SQ entries, provided buffer rings and zcrx regions.
 
-io_waitid_cancel() calls io_cancel_remove() with io_waitid_cancel_cb(),
-which invokes __io_waitid_cancel(req, true) -> io_waitid_complete(req,
--ECANCELED, true) -> io_waitid_finish() -> io_waitid_copy_si(). That
-writes six zeroed 32-bit siginfo fields to iw->infop in current->mm (the
-canceling process, not req->tctx->task), and __io_waitid_cancel() then
-immediately queues -ECANCELED via io_req_queue_tw_complete(), discarding
-even any -EFAULT.
+On an SH7751R (32 KiB 2-way D-cache, 16 KiB per way, 4 KiB pages),
+whenever the colours differ, the kernel and the application use
+different cache lines for the same memory: io_uring_enter() does not
+see the SQ tail the application wrote and submits nothing, and the
+application does not see the CQEs.
 
-Skip io_waitid_finish() in io_waitid_complete() whenever ret ==
--ECANCELED and free the request state via io_waitid_free() instead. This
-matches the existing no-copy cancellation paths in io_waitid_cb()
-(tw.cancel) and ring teardown (NULL tctx), removes the now-redundant
-copy_si parameter and cancel callback wrappers, and leaves normal
-completions unchanged since __do_wait() never returns -ECANCELED.
+Pass the kernel address as pgoff on every architecture, as the comment
+above it already describes. Nothing changes on parisc, which already
+got this pgoff. Architectures that do not colour shared anonymous
+mappings ignore pgoff when there is no file.
 
-Verified with scripts/checkpatch.pl --strict, W=1 builds on x86_64 SMP
-and UP configs, and a paired QEMU test covering cross-process
-SYNC_CANCEL and ASYNC_CANCEL cases alongside normal waitid controls (a
-reproducer is available privately to maintainers on request).
+Tested on an SH7751R (I-O DATA LANDISK). Before, NOPs on rings of 4
+and 64 entries did not complete in most runs, while rings of 256
+entries and more happened to work, presumably because their memory
+comes from higher-order allocations, which are 16 KiB aligned and so
+have colour 0. With this patch, rings of 4 to 4096 entries complete
+batches of NOPs and an IORING_OP_READ with the expected user_data and
+results.
 
-Fixes: f31ecf671ddc ("io_uring: add IORING_OP_WAITID support")
+Fixes: 32832a407a71 ("io_uring: Fix io_uring mmap() by using architecture-provided get_unmapped_area()")
 Cc: stable@vger.kernel.org
-Assisted-by: Perfloop
-Signed-off-by: Tomás Senart <ts@perfloop.ai>
-Link: https://patch.msgid.link/20261214-byhh-waitid-cancel-siginfo-v2-1-37fe34ef9997@perfloop.ai
+Signed-off-by: Colton Pawielski <colton.pawielski@gmail.com>
+Link: https://patch.msgid.link/20261213-upstream-io_uring-mmap-colour-v1-1-6411733081b5@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/waitid.c | 28 +++++++++-------------------
- 1 file changed, 9 insertions(+), 19 deletions(-)
+ io_uring/memmap.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/io_uring/waitid.c b/io_uring/waitid.c
-index 986fb46639e8..de130a586141 100644
---- a/io_uring/waitid.c
-+++ b/io_uring/waitid.c
-@@ -126,7 +126,7 @@ static void io_waitid_remove_wq(struct io_kiocb *req)
- 	}
- }
- 
--static void io_waitid_complete(struct io_kiocb *req, int ret, bool copy_si)
-+static void io_waitid_complete(struct io_kiocb *req, int ret)
- {
- 	struct io_waitid *iw = io_kiocb_to_cmd(req, struct io_waitid);
- 
-@@ -138,7 +138,7 @@ static void io_waitid_complete(struct io_kiocb *req, int ret, bool copy_si)
- 	hlist_del_init(&req->hash_node);
- 	io_waitid_remove_wq(req);
- 
--	if (copy_si)
-+	if (ret != -ECANCELED)
- 		ret = io_waitid_finish(req, ret);
- 	else
- 		io_waitid_free(req);
-@@ -147,7 +147,7 @@ static void io_waitid_complete(struct io_kiocb *req, int ret, bool copy_si)
- 	io_req_set_res(req, ret, 0);
- }
- 
--static bool __io_waitid_cancel(struct io_kiocb *req, bool copy_si)
-+static bool __io_waitid_cancel(struct io_kiocb *req)
- {
- 	struct io_waitid *iw = io_kiocb_to_cmd(req, struct io_waitid);
- 
-@@ -166,32 +166,22 @@ static bool __io_waitid_cancel(struct io_kiocb *req, bool copy_si)
- 	if (atomic_fetch_inc(&iw->refs) & IO_WAITID_REF_MASK)
- 		return false;
- 
--	io_waitid_complete(req, -ECANCELED, copy_si);
-+	io_waitid_complete(req, -ECANCELED);
- 	io_req_queue_tw_complete(req, -ECANCELED);
- 	return true;
- }
- 
--static bool io_waitid_cancel_cb(struct io_kiocb *req)
--{
--	return __io_waitid_cancel(req, true);
--}
--
--static bool io_waitid_cancel_nocopy_cb(struct io_kiocb *req)
--{
--	return __io_waitid_cancel(req, false);
--}
--
- int io_waitid_cancel(struct io_ring_ctx *ctx, struct io_cancel_data *cd,
- 		     unsigned int issue_flags)
- {
--	return io_cancel_remove(ctx, cd, issue_flags, &ctx->waitid_list, io_waitid_cancel_cb);
-+	return io_cancel_remove(ctx, cd, issue_flags, &ctx->waitid_list, __io_waitid_cancel);
- }
- 
- bool io_waitid_remove_all(struct io_ring_ctx *ctx, struct io_uring_task *tctx,
- 			  bool cancel_all)
- {
- 	return io_cancel_remove_all(ctx, tctx, &ctx->waitid_list, cancel_all,
--				       tctx ? io_waitid_cancel_cb : io_waitid_cancel_nocopy_cb);
-+				    __io_waitid_cancel);
- }
- 
- static inline bool io_waitid_drop_issue_ref(struct io_kiocb *req)
-@@ -221,7 +211,7 @@ static void io_waitid_cb(struct io_tw_req tw_req, io_tw_token_t tw)
- 
- 	io_tw_lock(ctx, tw);
- 	if (unlikely(tw.cancel)) {
--		io_waitid_complete(req, -ECANCELED, false);
-+		io_waitid_complete(req, -ECANCELED);
- 		io_req_task_complete(tw_req, tw);
- 		return;
- 	}
-@@ -252,7 +242,7 @@ static void io_waitid_cb(struct io_tw_req tw_req, io_tw_token_t tw)
- 		}
- 	}
- 
--	io_waitid_complete(req, ret, true);
-+	io_waitid_complete(req, ret);
- 	io_req_task_complete(tw_req, tw);
- }
- 
-@@ -354,7 +344,7 @@ int io_waitid(struct io_kiocb *req, unsigned int issue_flags)
- 		 */
- 		if (!io_waitid_drop_issue_ref(req)) {
- 			if (io_wq_cancel_seen(req, issue_flags))
--				__io_waitid_cancel(req, true);
-+				__io_waitid_cancel(req);
- 			io_ring_submit_unlock(ctx, issue_flags);
- 			return IOU_ISSUE_SKIP_COMPLETE;
- 		}
+diff --git a/io_uring/memmap.c b/io_uring/memmap.c
+index 5948a295b944..f816423ccc1b 100644
+--- a/io_uring/memmap.c
++++ b/io_uring/memmap.c
+@@ -385,10 +385,9 @@ unsigned long io_uring_get_unmapped_area(struct file *filp, unsigned long addr,
+ 	 */
+ 	filp = NULL;
+ 	flags |= MAP_SHARED;
+-	pgoff = 0;	/* has been translated to ptr above */
++	pgoff = (uintptr_t)ptr >> PAGE_SHIFT;
+ #ifdef SHM_COLOUR
+ 	addr = (uintptr_t) ptr;
+-	pgoff = addr >> PAGE_SHIFT;
+ #else
+ 	addr = 0UL;
+ #endif
 -- 
 2.55.0
 
