@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798256600;
-	b=FvhomLExIn+dt6KzmLmb5FeVzqA/24/3R2DykB4pFVKFKeFNTUzQddjggaYZUkck5crr
-	 PqDKR6EKenE0JGJgFaWHoPZhfjePcPw18PZ1Xb2mRFGPiJWqlkf+GV0qgeqUzIYXUb87M
-	 8H2JF80EzjXW3zADtWpc9D+ZlNj0Mj5Pp0QSJSIymFlfhRk1He0NTAGWl4chKDboolE+7
-	 LIF0PEjFSjeh1Xyw4O42n3PJQ2pa7hxv2bOggl/eHGCU1jdLPChG9GtgYbXOsfvpEaI0j
-	 Tj18Tc15Ux77T6ipISWzER9mHskz4cKfdDtpZr2ZCfANjTrXVuEZP7aG7QrrRwrQrnw==
+	t=1798290082;
+	b=kakgT0+K0vf7ZpFtr76MoJ/h5HFSZWYyPVijITfPaG1kr6KlL9Y6GaaQuhYcZ1hZg59I
+	 cmyYVQtes28VFtLy5RbG9QGkF27hSuwnKStF7F7U6jxGJVri/PVwsg0CsIBE9xpq/U0lO
+	 o8zN7RkG2xCqizN2E5zzBCHSf+5Zd8zTCWytClvr/eTP2VdH0PzPpekEfStHC0g7NcBG3
+	 JXwxh3FJfG1VxfJjq1dNbAMot93PwkvFeysTsrQRE+hbPTHEfbs+y3ok2GGGS0944vJXu
+	 sSAZLeaLt4a6p4+zdNdnf7dpiLCiMQVlXiQjLbWHxCICfawFlSaClzpRi7HFQxF5JVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798256600;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290082;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Kwd7h0r2OfErgNzV4/WI4h8Imicpm4rdH+bOoQupn3o=;
-	b=Bu2h8G6VHXRBkZAtRQBQmo/P7Itvd2Wqs+I1pSTY2Dw51A8pnC8yYoSfzkIEvlqyhguV
-	 DjYRF9+EIuWmMja3TiCaxYnKrRJJi4sSs/YnooKV0OeAhsqMr9pDqZqIXldfKPFEHitXN
-	 0yeYbQhWdTFAF9YDb9lVWtXRAnHd5G5VfouF+uTMa2I5blFXJKmvE8mf1gWBb2+2SCFEt
-	 RqRQ3PjVKmJHDcIvwFBBSEl4sspHHofRlv2PEzMD02iMcKu+QkUh7pcZ/kkUvNsRCaHCn
-	 XE/JZSm8+UL11kZ5llz7OW3OWABmUF1fGZ6eeV1VxLbekvNZXfr4GxTbOIKUZmfL55A==
+	bh=0noYHwRHKQUbMfVPEh9C+LGipR1HUuLqwSp4LG8cvsY=;
+	b=sk2v0WYwSZgJ5rpO/0uE95jUAdA4cIFLsVlyFWkemx6nyrl7NejCtvn8tCL9wnbgJ+oA
+	 oGz13wDBMmFv+iXqysEL/Ofu7DYGHWCSwsRRNyaPRU1lQ76w/6jGfTX7PQzK3u3fcyH+h
+	 iErJGpKqcT8/c2PzMM9nB8YOhrK3l/Fx1g3Vp1mg7CUZaUfHT9AslXXZM1EOeanwEkf4t
+	 6bm3a+VoV+T5EOL835T7eKR2mDvxt/VnBR6V/rI28oxrZqa9YnDPdv51nZeplA8jTasdq
+	 j/TZlhuTUclEcYXTut+4DJ4nm7yd7B84QBGMe5HI0lrhcmXR8CkalfFPOTxFnvwkejg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=c5XJbVhN;
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=hitmux.com;
+	spf=pass smtp.mailfrom=hitmux.com;
+	dkim=pass header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=dZ2dJbZN;
+	arc=none smtp.remote-ip=115.124.28.204
+Received: from out28-204.mail.aliyun.com (out28-204.mail.aliyun.com [115.124.28.204])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26D8606A31A
-	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:43:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B26D8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09567606A31A;
+	Sat, 26 Dec 2026 13:01:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09567606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hitmux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hitmux.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=c5XJbVhN
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-732d3364b75so2144810eaf.3
-        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:43:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798256599; x=1798861399; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Kwd7h0r2OfErgNzV4/WI4h8Imicpm4rdH+bOoQupn3o=;
-        b=c5XJbVhNss74FBLZ6WDRcb0EdvNQl1emHLoI2W9dtBto+Hena/QX0vnVw2xnNqjKEI
-         K+V/JjNmr4Rh22TCwBsPj+EH+k8XI4KLDZj5wkRqArVIwJtvNhkX/Erb+mnWhfn1jInG
-         fDmSjcDBmkFRipVr5dPQlz016ejd5gRt31CaRxGelO9NStVyp1xKjEy+gzMCsYL6Em4J
-         df+iLq4/ufROKCd0o3lN9gEnHdvzCw26yRJBk53kbwYnKkSGzF9S+KzvYA/FlmpNnDI+
-         eu2+Velt4jNtWA/CkZwj2OE173sp4PbulMMugbUzlCEnNYBC+fiT8SxA4AhSmucCn28L
-         ZOCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798256599; x=1798861399;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kwd7h0r2OfErgNzV4/WI4h8Imicpm4rdH+bOoQupn3o=;
-        b=fo4FmUGuuWSJjeMCCfS/GycL1FUZRLkcv4nmg5xFbLbWIJjQfFlFiHQNQ9fMoe597k
-         qNR8P7wdTKN7XWvpZwW3ZXCSbAwrKmP9u1aMyvvjMdz8w9H2A69GOMy6iKpHk3Kc8mwe
-         d4HTrKNfUp0I0pO6lOixl3VNu/idJHy+FJgeKM9pHr9zHsPzumVAR4Sgt343LucEtbTn
-         bskyDPOCc6fgmEBxXZvlEx0CRMADk2Jswu/ek4K77ooOEjqZJv8+dXID+HJuBDffXwrA
-         mCCOfdO1sGZf9cYTQYjDw7Dp/i7S17Gs5SWwgg5K2j44vKfFBcl7pxYIJvZkzAMLPHrQ
-         lgew==
-X-Gm-Message-State: AB4q+uFg++t4jfzJvVLaihN5h0wDfKlhVCDgA/HZo4VwjzdzHLa9T+cA
-	+px0iTaqRTMYuKeVV7z+HpwP5ISX73Pu+xISUoeM9z/1H261GOSEbhdT2yaaqGAg3Zo=
-X-Gm-Gg: AZFdTZdycdcYXjSIwvL8fP81N4nPIdHKDCgSdEdkfvjGgsncomrLrTySMqBD31/AhXQ
-	XvD0m8njX9jzYkSQfgRoozzZoD29Z1YUZwGf6zXMEkIN/mihLNgkSrx47x7mDMAkuhw6YeF/4v+
-	+KidEBcIwlrW2GS+ARkBdxDcM+9clXHzFdVFlvwzx8Rwonb3TBacfaCeCtLd08CGo+4xI9L6omX
-	a8H0JeSS5ds4fG8mJfaLQB2RHgxa1Doe2Wt6yd8B5Y8JzrSIrOCvLqMxG28qrWEO6pGVTT+us17
-	AD5wanMfzaknmbZFknSdHmQBdS1Jye3Mc/iVqqF/9XmvbRvnwfGx/Yiqkc30W15eHN/4Q/gYUMn
-	tNw41n1mM65YNItDSx7APTS5P7wZSEYw0m3DJC8JTGsztGcy/2YkYFejuMyZUlcZgxMGy7ktcwM
-	/pTA0hj+6O0Jb/yCMrc1pz0uUVHcTgQwpyJorxCxGlsjI2SM8QT01TqaZoq1oToSMZkgyvmuaPT
-	C/4FNcWv1D/ZcRDbVHQRHow8rAaXvGIzGpoGgqn68bFbbG27STeEDbsF9ivxjCc7V4aeq8iZ2q/
-	Lq3F61zHo3t9TD/XLU7YSKAJnp2cLOr8JKhnNJV1VPhNCRgTTxX9idXV7AG8/S7jb1hDyFbAuJI
-	+ZBj/dMahUIkM4hXv/QVGfXjjYazJg0IcwoHO1UPmUk7G1uPRNkY23Ov9LQ==
-X-Received: by 2002:a05:6820:3387:20b0:703:4a6a:5111 with SMTP id 006d021491bc7-73ac8ee70a6mr6693835eaf.89.1798256598808;
-        Fri, 25 Dec 2026 19:43:18 -0800 (PST)
-Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8684b9773f0sm125966a34.13.2026.12.25.19.43.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:43:18 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: stable@vger.kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=dZ2dJbZN
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=hitmux.com; s=default;
+	t=1798290073; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=0noYHwRHKQUbMfVPEh9C+LGipR1HUuLqwSp4LG8cvsY=;
+	b=dZ2dJbZNWDuaUwNMH3mZq2vTCwpwSaUyJr/xTce8g0If7eQJ/ZuyQcPwlspWZKHmv760S+QA8i/83XxoohpTjh1P6aIC5H/v0F72XqzYMRINlghHEuroh3Nyt+QVXg5DqVQp3TcchqriWrO509IYCBPS5r0mQcxuheVfSeQGdNqzCz+wvigzb5HAFNxgQgWKmJ1eIEJUpRWrdXm43mo8fLmUsAJz+KlesF4nr9doesI+HTDkuWhFq0unwaycWycEX1UeSKdS8q1R2So0sABCMCjST0pEehHBqr5Fsrrou4Gos6/x1A3WaJ1j26178QMkEBrfbePdVmeaczQ7tMChow==
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436785|-1;BR=01201311R851S28rulernew998_84748_2000303;CH=blue;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00203909-0.000188547-0.997772;FP=13426792521078035671|1|1|1|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=ck@hitmux.com;NM=1;PH=DS;RN=3;RT=3;SR=0;TI=SMTPD_---.kWbegOx_1798290071;
+Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kWbegOx_1798290071 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Sat, 26 Dec 2026 21:01:12 +0800
+From: Cao Kai <ck@hitmux.com>
+To: Jens Axboe <axboe@kernel.dk>
 Cc: io-uring@vger.kernel.org,
-	gregkh@linuxfoundation.org
-Subject: [PATCH 7.4.y 24/24] io_uring/net: don't retry MSG_WAITALL receives on SOCK_SEQPACKET
-Date: Sat, 26 Dec 2026 03:42:31 +0000
-Message-ID: <20261226034232.3326424-25-axboe@kernel.dk>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261226034232.3326424-1-axboe@kernel.dk>
-References: <20261226034232.3326424-1-axboe@kernel.dk>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] io_uring/timeout: avoid double list scan in io_timeout_update()
+Date: Sat, 26 Dec 2026 21:01:01 +0800
+Message-ID: <20261226130103.486775-2-ck@hitmux.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261226130103.486775-1-ck@hitmux.com>
+References: <20261226130103.486775-1-ck@hitmux.com>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -99,83 +63,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Samridh <samridh@modal.com>
+io_timeout_update() first locates the target request via
+io_timeout_find(), validates the update flags, and then calls
+io_timeout_extract() while still holding ctx->timeout_lock. Since
+io_timeout_extract() invokes io_timeout_find() a second time before
+cancelling the hrtimer and unlinking the entry, every timeout update
+performs two O(N) traversals of the timeout list under the
+IRQ-disabled raw spinlock.
 
-Commit 7f8ecf0eea7b8508bc0abe0d9460f9da9663ca2c upstream.
+Because ctx->timeout_lock is held continuously, cancel the hrtimer
+directly on the already located request and move it to the tail with
+list_move_tail(). Also defer computing io_kiocb_to_cmd(req, ...) until
+after req has been checked for NULL and timer cancellation succeeds.
 
-io_net_retry() lets io_recv() and io_recvmsg() retry a short MSG_WAITALL
-receive on SOCK_SEQPACKET as well as SOCK_STREAM. On a SOCK_SEQPACKET
-socket with records a short receive is a whole record, and recvmsg(2)
-returns it even with MSG_WAITALL. The retry appends the next record to
-the buffer instead.
+Verified with custom timeout/update functional tests, a cross-CPU
+update/cancel race test exercising -EALREADY, and liburing timeout
+regression tests (8/8 passing). In a 4-vCPU KVM VM pinned to CPU 0
+(warmup + 11 runs, updating the tail entry among N armed timeouts):
 
-With records of 50 and 100 bytes queued on an AF_UNIX SOCK_SEQPACKET
-socket and a 120 byte buffer, recvmsg(2) returns 50, while
-IORING_OP_RECVMSG returns 120 and drops the last 30 bytes of the second
-record. If the second record is 70 bytes it fills the buffer, and a
-linked request runs although a short MSG_WAITALL receive fails links.
-With one record queued, the request waits for another record or EOF.
+  batch=1:   N=256:   4.64 us ->  2.38 us (-48.6%)
+             N=4096: 155.0 us -> 77.3 us  (-50.1%)
+  batch=16:  N=256:   3.96 us ->  2.22 us (-43.9%)
+             N=1024: 23.3 us  -> 12.0 us  (-48.3%)
+             N=4096: 120.2 us -> 67.6 us  (-43.8%)
 
-Only retry short receives on SOCK_STREAM and AF_ALG. AF_ALG sockets are
-SOCK_SEQPACKET but have no records. An skcipher or aead recv(2) waits for
-the rest of the data, and io_uring needs the retry to do the same.
-
-Sends keep using io_net_retry(): kcm_sendmsg() can return a short count
-for a SOCK_SEQPACKET message and continue it on the next call.
-
-I wrote this patch with help from an AI coding assistant (Claude Code),
-then reviewed and tested it.
-
-Fixes: 7ba89d2af17a ("io_uring: ensure recv and recvmsg handle MSG_WAITALL correctly")
-Cc: stable@vger.kernel.org
-Signed-off-by: Samridh <samridh@modal.com>
-Link: https://patch.msgid.link/20261217-samridh-seqpacket-waitall-v2-1-8b677b928ef8@modal.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Cao Kai <ck@hitmux.com>
 ---
- io_uring/net.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ io_uring/timeout.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index e166da2d6433..0eecfcc57341 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -159,6 +159,18 @@ static bool io_net_retry(struct socket *sock, int flags)
- 	return sock->type == SOCK_STREAM || sock->type == SOCK_SEQPACKET;
- }
- 
-+/*
-+ * A short SOCK_SEQPACKET receive is a whole record. Retrying it would append
-+ * the next record. AF_ALG is SOCK_SEQPACKET without records and relies on
-+ * the retry, so leave it as it was.
-+ */
-+static bool io_net_recv_retry(struct socket *sock, int flags)
-+{
-+	if (!(flags & MSG_WAITALL))
-+		return false;
-+	return sock->type == SOCK_STREAM || sock->sk->sk_family == AF_ALG;
-+}
-+
- static void io_netmsg_iovec_free(struct io_async_msghdr *kmsg)
+diff --git a/io_uring/timeout.c b/io_uring/timeout.c
+index 46c01704b..6584ac14a 100644
+--- a/io_uring/timeout.c
++++ b/io_uring/timeout.c
+@@ -496,7 +496,7 @@ static int io_timeout_update(struct io_ring_ctx *ctx, __u64 user_data,
  {
- 	if (kmsg->vec.iovec)
-@@ -1126,7 +1138,7 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
- 			io_kbuf_recycle(req, sel.buf_list, issue_flags);
- 			return IOU_RETRY;
- 		}
--		if (ret > 0 && io_net_retry(sock, flags) &&
-+		if (ret > 0 && io_net_recv_retry(sock, flags) &&
- 		    io_net_kbuf_can_retry(req, sel.buf_list, kmsg)) {
- 			sr->done_io += ret;
- 			/* msg_name and msg_namelen are filled in, leave them */
-@@ -1299,7 +1311,7 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
- 			io_kbuf_recycle(req, sel.buf_list, issue_flags);
- 			return IOU_RETRY;
- 		}
--		if (ret > 0 && io_net_retry(sock, flags) &&
-+		if (ret > 0 && io_net_recv_retry(sock, flags) &&
- 		    io_net_kbuf_can_retry(req, sel.buf_list, kmsg)) {
- 			sr->len -= ret;
- 			sr->buf += ret;
+ 	struct io_cancel_data cd = { .ctx = ctx, .data = user_data, };
+ 	struct io_kiocb *req = io_timeout_find(ctx, &cd);
+-	struct io_timeout *timeout = io_kiocb_to_cmd(req, struct io_timeout);
++	struct io_timeout *timeout;
+ 	struct io_timeout_data *data;
+ 
+ 	if (!req)
+@@ -507,9 +507,10 @@ static int io_timeout_update(struct io_ring_ctx *ctx, __u64 user_data,
+ 	if ((data->flags & IORING_TIMEOUT_MULTISHOT) && mode == HRTIMER_MODE_ABS)
+ 		return -EINVAL;
+ 
+-	req = io_timeout_extract(ctx, &cd);
+-	if (IS_ERR(req))
+-		return PTR_ERR(req);
++	if (hrtimer_try_to_cancel(&data->timer) == -1)
++		return -EALREADY;
++
++	timeout = io_kiocb_to_cmd(req, struct io_timeout);
+ 	/* for a multishot request this isn't a sequence, keep the repeats */
+ 	if (!(data->flags & IORING_TIMEOUT_MULTISHOT))
+ 		timeout->off = 0; /* noseq */
+@@ -517,7 +518,7 @@ static int io_timeout_update(struct io_ring_ctx *ctx, __u64 user_data,
+ 		time = timens_ktime_to_host(io_timeout_get_clock(data), time);
+ 	data->time = time;
+ 
+-	list_add_tail(&timeout->list, &ctx->timeout_list);
++	list_move_tail(&timeout->list, &ctx->timeout_list);
+ 	hrtimer_setup(&data->timer, io_timeout_fn, io_timeout_get_clock(data), mode);
+ 	hrtimer_start(&data->timer, data->time, mode);
+ 	return 0;
 -- 
-2.55.0
+2.47.3
 
