@@ -1,91 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798254992;
-	b=aRvxVppMpC4aG/4Z/zSMOuzUVwNnOkquqaAL/0q4IUK2Pn9SZWK12wwL7sTJWtG2LrpD
-	 WyzzITGpP5ByF6WU6aF9BGWgoaWWmZCZXvWK2cIMdYKf3TbfgcE7Qpkikep0k1D5eHc4b
-	 4WD+F/qM3+QTBUvZv+eH2L/ulGiMmOEVfo/Qj3X/NyeHY+yfZOuoMvDRnOPVAr7eNjer3
-	 /53IUlLm9W03jBjNyTGdq0jpWOJwgemPy8OUow/yQ48TvcfX1m2axwMsuybuyXY09FgGW
-	 atQnFEBBP9j03qW60FuEnlkW3HU+CJ2fMMWMgS/ONXzM/4ily7f2Ib2rnJlyhX/wODA==
+	t=1798254994;
+	b=js79S8zzbQZIKiExVmdlNbHKabnoBWSweOgBXHGiH7UP8iwNF60i9fKhwj7NStEOZTQ4
+	 rKPpwyYT9uYc+AGTsCJU3T2zKmNtZIavdMhDK7nGL+fh8elt5hkTQVh29DeWgzXS1i/BU
+	 HMBOmUBDBjKOJjcJZOAb7KXWH5AcXv4ijvcKqdyUtt9pWan7cvK8y1zfn9qi7rNFpRYYU
+	 pb+KYF4gtkzFtpYLU/00frnFkOQeSsuoNV/xYgPkayR8w6X+5UQf+xheaFj9ANgvg3rv8
+	 b9d+MkcoppQTxrHufSDB/ir5NVkQniXRmyNfTrpLPEH3RxVJqXoSatYnTHnyTuSkpAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798254992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254994;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3n+K7XPHvw/FzL84K64uvuGK72l6IcdvQYDn4FDL9Ak=;
-	b=qjOEYFQrMEScxM1/I6HE7dL+aXj4Syi61CkEb7jB4091vt2zvoXQS3xDrfxDqn1D0KAd
-	 jaObNH4kUifKRo7AIfiT/ohZsMqg4my6VwxvZfzi8FxRhai5r+ZRG0ViwmkUsE6nKYrUr
-	 1tkQobvsK3c3vgvz6PQwJCwIr7o2uoamS46NoQ+p7PmMFnr3hXMO5bGoRowMzsllfGN+O
-	 f3pbEp/KUJWVd9POWjBL/J9RXj0cp4x1Dhfal+NxFY8r9OmhMVFBv8i8AI3qKpqfzedY9
-	 qQUqmNr/q2Bf0pPNi5csysPKaLymJnnqeeIz3QCNcmW0fWB4g2KJJu+90thaexAn6Hw==
+	bh=b79dRdeec5SPmLfBFpqT0qVz5bhZBWCbW3CCVtBIVrU=;
+	b=kniCGRRBqcjHsz8tHqIb5PEXoAcvSnNKWcail2qqVKaNkCBtBBpvTX/znNawR+83a/I1
+	 WArRbGkOpfbUQMFid7QEB3WkTdtnUVpTszi5eoJ/Cb2FVoLBpa6ux9gvxQhSMi7IXI3YH
+	 ebMvp5j9RPiApH+jCWBPej29ms/4bp829UWQ81huKlXoB0mrS+N8SRhjKBuA5I4bdXHUj
+	 0krWeRQ5/15FxT9CF5jC62Fcbl0Lpy+eC8pNuXrICL/iIKjIhk0ZRaaj1+ct2zvyMdd4x
+	 exg3aXNLW2B2WYIZMKMXHpVfgPwgusyZZOIAbYzrsEyk3+wiYM66q2DU5KOy9h+yUXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=sD0PM38E;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zhfUgEsn;
 	arc=none smtp.remote-ip=209.85.210.42
 Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07781606A321
-	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07781606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3064C606A31F
+	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:16:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3064C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=sD0PM38E
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-866709790c8so2068236a34.0
-        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:16:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zhfUgEsn
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-866a9a463b2so1357249a34.2
+        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:16:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798254991; x=1798859791; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798254993; x=1798859793; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3n+K7XPHvw/FzL84K64uvuGK72l6IcdvQYDn4FDL9Ak=;
-        b=sD0PM38E2MA4ZsLaqgXe20JtOEKmSEDbLmIAq14uSUAkfvKHDb5d86prNwHGG5Vz19
-         ig3eCKfXYhjkhXXQ+I3wEcPstQqoGAV44SiYks5UVAi0VkGUoFP1bSMHjKtMn52CdiIe
-         b5HzvJbs9jxw1kh8SGB0O9Ze5u9L9bkX4r3p+FCLbqOaC9nF1W0cefWEsVRlf0FnLpjf
-         tKYFFwR92IKQn8eQADIhIU1kbtbLQY9VNutcbs+wRSMVTiJAQ0yf3SigLqtuoo1LwnEy
-         fENF5gA8odCpnd2d1camwJt2pAECd1pKKPe/ggfQUHU2UdzWY5+YQB/O8V3pWamm9kkB
-         hlkQ==
+        bh=b79dRdeec5SPmLfBFpqT0qVz5bhZBWCbW3CCVtBIVrU=;
+        b=zhfUgEsnysYBNnCplE6Y3aM75OZyw6iDjOdbrDdFKo2MLcjPzIVUQVbvuA1WgHBScX
+         xFKc+Ml0EfHUwlwc7GKu0v4mg4E7ThlGsvAnMRAwS+i1Ck6iNafr0oNZfETGk2SQMe3H
+         H/ixAza7s4ZadljwZs1sKgAlYfKvde+yJVbQy0OqT8fXPmvzds0eN54qpQP24KAje1hm
+         Gxdl5qlmwG/qPaLRX5SPkguD1snTs57IWD6gEuQd1QcTwvlouHG5ErzDZ6iS97bTLX3w
+         HnkkOouL5sPb5X6OUZJIOnFf/oIqBLVu1jyhEwAkem86KLkNcB9ya8EWtonbgenwePE/
+         921w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798254991; x=1798859791;
+        d=1e100.net; s=20260707; t=1798254993; x=1798859793;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3n+K7XPHvw/FzL84K64uvuGK72l6IcdvQYDn4FDL9Ak=;
-        b=PlHb9meq7r++v0iMrqlJuKPQurKh9x+ANDg5/XkACMEoKe2dyqKxO4yUsQrTEHUQE/
-         ZLXDBHfB6KMI4d1b5Iy8JOpczArKweQ6JlgtTdOmxZqUxxZ/1NLPXNOygztb5ODotaaM
-         v6Fd0vVBzPAoMKoxPBSq96AyvBS+FeV5J/LdG4nr6vKg+Ow0i0koMwjwaSOvvu0yHZNV
-         h/a/5aFrkxXrbhNP5QMdM1thaba3ai2UYakNLdcmjcNL5ao4HFaFDIpMbg6rxNXxIiZC
-         KkReD+dgy2IOZX+VMceneHaMi1s6cf0fLgCGypO4ZYRPpsIP/0BptbCj5kCSKEWENHEZ
-         5Myg==
-X-Gm-Message-State: AB4q+uEb2OmSpbmcjFWt4tSYFSB2/zhJYrXtMqsLGVIh7ssx/84ppNCC
-	yncpGtGsKA+EJsV+fADFhcOma7SU+xWfy+YSOJ8phBn8sgz/HX2VxnPpMcKQ2BZ9CFs7fRnXwu+
-	uV6DCAYk=
-X-Gm-Gg: AZFdTZcjlp2QGjOt8WkKpYHZO30bg9zG8P8dL99DcPkAForwpk7fYm50A52HZ8Wc60y
-	2o0qBsKSP05AH1XM21h19SJzm6S9WAYi+8xVIdONp5uu1fLqnM6++OGKCVop80l+mXktMsuNLtg
-	M9Ww4FBYn/Tmh4WYWrZJWa1ceMVrvKGj7RW8YRkYgt9C++BIA/TMjsPKm9Qw4G2YUHQQYiYZqiE
-	Q7pt47Y86rBkhkR6tgbgeFgGWVGWAMwgaxHB8OZnur3XMrtCEBSO0J/PGcsiF83ZToCjKjJ9DVQ
-	ehQ2BwPElQ1do3aAW5nNm6UXfnKTfZAJsnHOFeXT4LkzL3QimiObvBT/uuIHZekaGYf1AT77pN5
-	BBCumpc9ofPupIRk1u5Pgg1JvcHVBA36Zph6Xh8iJln3k0FiYGjFz8ustzXDrIktVummUMZr8TW
-	umourd5HyBKuLkSQ9E1+97IQKg/PgGlPu2k0U4L2xPC5iQVdGx1m36ua1+c66PURc8VWec0gsnb
-	CF8Rhsajv56p/fKAZUSZm+8QDKe4X/F0DRNZfeyBC7A7Tk4txJxQugVT7GOm5EAoD0n6PL+3d01
-	2WuyQAZMIFg2Q4oBg8Jt7qM0ZgowPqkOkBnb5MfThFhAtYD5Bx1zFDzcSrVn85N6rls9OqEg+PZ
-	Rhd4JHLkfg4Xy7t3xZsPPAGZtiy2vUYUrSG++1Fa7s6Zh1bEveAyJtcXSng==
-X-Received: by 2002:a05:6830:440a:b0:866:9034:3ac1 with SMTP id 46e09a7af769-86690343c41mr10127898a34.24.1798254991118;
-        Fri, 25 Dec 2026 19:16:31 -0800 (PST)
+        bh=b79dRdeec5SPmLfBFpqT0qVz5bhZBWCbW3CCVtBIVrU=;
+        b=JxgjfoDfRBhHiW9Ezt/o4Rbt6Pl/RyZ7W6APUeawi4JAzqTNmZf6pASBZnG4y3fZn4
+         +0XgEO58c6RLEPl6fvkQBQlLLf9uRH6EXzAFAY0hmosa6J5/voYKx9XogkuXiDoPbWuD
+         U5CSKxRlNPW6oACmrKB+OzYuonu+PPz+T4/hmmnssj2YnwPFooxuny2HJJKptJgPbEkh
+         ZcU8ENLFPyve54WwZvj7HDY0jtcHxDSDey91CmM7SCSbUl03D94qZ25BTqNKEA8nrLkJ
+         f4KIaO+Wb60C1V5HxTTHPiC5IhF0U/KVV8IBgEgSSfT3s9f6wLvX8ZYl6yg1DAwXKusm
+         YVFA==
+X-Gm-Message-State: AB4q+uEKP6VGL5JZnW+iGsOX4ynrXnaARqxjGNpBef/iF8TCdkHp0AHc
+	nD1AQs7/AY1Rwr5J596OPPWt7CuAk6gcpIuoaBX3T7sylpfuJ4f62LNTKSLow4cE+tE=
+X-Gm-Gg: AZFdTZe67Kw74jEh1+fYJwHWnq2Dufum/rKgBBP7L3dLiGz9AFcErb8j8ENsPzG4/H8
+	jNkdm4XHtkLZwHDscZB1/5/FiHS4s9P7aThYHysnsTExwmNjyTNiPxSlEcBIegfFOShbs8yXcfo
+	/jFfQ5RSo/SxgdA7AZkkDs0+I1WqUVg7FaF7A7Vy+VGuE3l/4+haHWiox4x7kHAaQVibFE8z9J7
+	oofvtLAyaZVGgEpoDuxLEUtFWaZd/LvClTRsOOcJkUwGkh7tWpOJ3yhXwDgS+un7FRnlA1JnRiV
+	05Hd2dQlckq3wouthc+wz2mOakbQd+SmD6Kj6FXD7SR5YdKmWqBBIw9NpyQDA8+LxLWWNJ5KLhx
+	wF6CgQAEHIhpW6PQ0X19KW7JnIj8it35jdZMRsu2XUah595w41z0xWiS1JPGTwaSucx33Q3pTsy
+	mI6PZ4tGw9x72eFPrD3BoX6iC5XMSmyMP9Xh9m2HjUMbHGRPPUrHZJoYI0L8fbsxVCY6IKO+XJx
+	x6BIGYsE3a8cZeqFtUzJ2pn7Ge6uAfhg9s+XZ8Pl98O6k8oSUSZw+yWtwkwtSyF+951IMz9uqks
+	Y4aktHPXkOBEfjNEo1roFw3dYRYHgyrg5XOavfGG7GnEWB1qmFk6aj3B1Mnu7/ZCKjCeUWcLdHS
+	Tv7y+tPGFOI9TjP4rGUg5dBPU+uzC41ylkH8B77nwYg12lHYuFfcNiHk1uQ==
+X-Received: by 2002:a05:6830:2302:b0:81e:a323:f3bc with SMTP id 46e09a7af769-86684008460mr11904375a34.13.1798254993210;
+        Fri, 25 Dec 2026 19:16:33 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b03053asm18859627a34.10.2026.12.25.19.16.29
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b03053asm18859627a34.10.2026.12.25.19.16.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:16:29 -0800 (PST)
+        Fri, 25 Dec 2026 19:16:32 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.12.y 11/13] io_uring/memmap: give ring mappings the kernel's cache colour
-Date: Sat, 26 Dec 2026 03:16:07 +0000
-Message-ID: <20261226031609.3146085-12-axboe@kernel.dk>
+Subject: [PATCH 6.12.y 12/13] io_uring/net: recheck buffer exhaustion before continuing bundled sends
+Date: Sat, 26 Dec 2026 03:16:08 +0000
+Message-ID: <20261226031609.3146085-13-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226031609.3146085-1-axboe@kernel.dk>
 References: <20261226031609.3146085-1-axboe@kernel.dk>
@@ -100,65 +99,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Colton Pawielski <colton.pawielski@gmail.com>
+From: Forest Huang <foresthhys@163.com>
 
-Commit cf36347b28964970ab03c4441678da55af26ef65 upstream.
+Commit 9d846c814d90a97e98cc3e20e9b2b1be00293ac9 upstream.
 
-io_uring_get_unmapped_area() gives the architecture a NULL file and
-MAP_SHARED so that, on CPUs with aliasing data caches, the user
-mapping of the rings gets the same cache colour as the kernel's
-mapping of the same pages. The colour comes from pgoff, but pgoff is
-only set to the kernel address on parisc (SHM_COLOUR). Everywhere else
-it is 0, so architectures that colour shared mappings by pgoff (sh,
-mips, sparc64, arm with a VIPT aliasing cache, ...) always place the
-mapping at colour 0, whatever the colour of the kernel address. This
-affects every region mapped through this path: the SQ/CQ rings, the
-SQ entries, provided buffer rings and zcrx regions.
+A bundle send that stops at sr->len in the middle of an incremental
+buffer has REQ_F_BL_EMPTY set by io_ring_buffers_peek(), even though
+the commit leaves that buffer at the head of the ring with bytes left.
+io_send_finish() trusts the hint and ends the bundle after the first
+chunk, without IORING_CQE_F_MORE.
 
-On an SH7751R (32 KiB 2-way D-cache, 16 KiB per way, 4 KiB pages),
-whenever the colours differ, the kernel and the application use
-different cache lines for the same memory: io_uring_enter() does not
-see the SQ tail the application wrote and submits nothing, and the
-application does not see the CQEs.
+Validate the hint against the committed head with io_kbuf_is_empty(),
+as io_recv_finish() already does.
 
-Pass the kernel address as pgoff on every architecture, as the comment
-above it already describes. Nothing changes on parisc, which already
-got this pgoff. Architectures that do not colour shared anonymous
-mappings ignore pgoff when there is no file.
-
-Tested on an SH7751R (I-O DATA LANDISK). Before, NOPs on rings of 4
-and 64 entries did not complete in most runs, while rings of 256
-entries and more happened to work, presumably because their memory
-comes from higher-order allocations, which are 16 KiB aligned and so
-have colour 0. With this patch, rings of 4 to 4096 entries complete
-batches of NOPs and an IORING_OP_READ with the expected user_data and
-results.
-
-Fixes: 32832a407a71 ("io_uring: Fix io_uring mmap() by using architecture-provided get_unmapped_area()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Colton Pawielski <colton.pawielski@gmail.com>
-Link: https://patch.msgid.link/20261213-upstream-io_uring-mmap-colour-v1-1-6411733081b5@gmail.com
+Fixes: 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties the buffer ring")
+Signed-off-by: Forest Huang <foresthhys@163.com>
+Link: https://patch.msgid.link/20261217080740.1878908-1-foresthhys@163.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/memmap.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ io_uring/net.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/io_uring/memmap.c b/io_uring/memmap.c
-index 6d151e46f3d6..ecbc2d66cc9a 100644
---- a/io_uring/memmap.c
-+++ b/io_uring/memmap.c
-@@ -306,10 +306,9 @@ unsigned long io_uring_get_unmapped_area(struct file *filp, unsigned long addr,
+diff --git a/io_uring/net.c b/io_uring/net.c
+index b14dda95aa9b..66dcc0aa4c14 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -544,7 +544,8 @@ static inline bool io_send_finish(struct io_kiocb *req,
+ 	 * Don't start new bundles if the buffer list is empty, or if the
+ 	 * current operation needed to go through polling to complete.
  	 */
- 	filp = NULL;
- 	flags |= MAP_SHARED;
--	pgoff = 0;	/* has been translated to ptr above */
-+	pgoff = (uintptr_t)ptr >> PAGE_SHIFT;
- #ifdef SHM_COLOUR
- 	addr = (uintptr_t) ptr;
--	pgoff = addr >> PAGE_SHIFT;
- #else
- 	addr = 0UL;
- #endif
+-	if (bundle_finished || req->flags & (REQ_F_BL_EMPTY | REQ_F_POLLED))
++	if (bundle_finished || io_kbuf_is_empty(req, sel->buf_list) ||
++	    req->flags & REQ_F_POLLED)
+ 		goto finish;
+ 
+ 	/*
 -- 
 2.55.0
 
