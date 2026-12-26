@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798256563;
-	b=lzzyVRPOMImZFPEpXuNzjZK0dQlyiIQA3COFVGQpp+URxWZQXJ6DS8VWWxTYu2KMxQp2
-	 kW5O8H88gZ/qXLMfiYoA8zpHP2bUK+SSTbzuDLLxUChd5tpdfCfUOfova1fjvb+w54uH6
-	 oUQU5hr0A9js1GLaXrXqAJTaSUtPY+DIN4+YZ1bnIGdvJWhI3UCBsL9BcSNyD6Ii9oGoo
-	 DmQQ+xJXFg3lfzebJPZ2CL364cX+N2EyEYsf+EPvuy9qC/4KW1uEfWB+RWsQ/CVEhZ7td
-	 55RuGm0szck1ZS+EikRf1T6tdTaPUjiDCWhlsaSQUfIth+Ltt77iqZevym2bJLqCLXg==
+	b=hrX6kQBG7/VPhy3LcH0ISgsrh8fjiz6It0LJ8fwx4ZCiQAVgPH4gBItjdswZOo/jsrNP
+	 9YG6t8srU2JPk6ZdopFSgv1Zw4udP0vfIf4o9HjgAjfDM8tKogATH7M/0wEjrGn851YKU
+	 Av5q5em3lRTLMroSxTdV9cF0WOiLyzFi2GeH16H5MPFnjZrVp6dR/kLXfX2iwYMXa8NOe
+	 4rlFv+BGm45PPyevCAoelcXuVFmE3ISSPVnrq8NhsGgGi63mcq/hsPaK27TaUad+PgmC3
+	 tfRCZrkA3XVsXmWuREnEivxbxTCkNO3nRayA8moqyHxvwj9011WaxAKwQAhkQg/MlZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798256563;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nsrAv6+s0zBCivZOuXa8evue47X7UtGGWAU4+vWvZmg=;
-	b=yGTdnD6M2bpbi1j1yhYKv3/8FvwlexbAg1+9sxOu6Wyn3uiFx4tot1/IPyzASN2rBVT7
-	 Hg9RNneD6fYvvELhHCdUz8igME5GO1XBjV5UZjfw0Gf5oZPOJXKhBrQp4Mt5zPcbCpRDf
-	 yoj0a+cYNYzwCELwIpIH1HUwrv3JzKm0GLTJ3/9kpSLbAmACQz1gErhIBZ6prUX2FcppU
-	 078qm5JWknTTOiH7oqCqxayTwiFQtN4UT68tyOO4ShbSzef+lrKi7hDN1IWRrNOqwVeK0
-	 ZRjVMYfaPWOIcmCoo5u6K1LESDlra3XvLRXJJp61BtswHPg/SrZSl4Hz0X4leimQHug==
+	bh=IpUFZpn9tzO1MXF89tGGE6/EIrIQ0M4xYcC6kXklZCU=;
+	b=pFQSf38WseBWAsswbwo5irvdJyFstzicx+cRBNqUp+yK4a3NjkyBxvNZUj5iJaqSsBOW
+	 q5NUje3773kmw3FhsD20Ij7wf7ZIGTSE2IZ2K4NGfF5c0JDtX/m7eY9q0lrcVY4S5HgQ1
+	 1nylNXJDh+9sqYpbLKMoo77EJqUsfz4uajzP+VjRSMLH+w7brAXt10MajaaDMu0JHJn2R
+	 fSvsKKJBuLuWk+6PgD++lJz/B7PLlF5RbYipJj3/E05JuiG5PzIqOdsBTFrECU3U+eFYb
+	 a9aKm02xrgo1E6htKn++DCyhVBYuaRuQwg9GKELpqRXhVD/hn6SjFQv99tsKHK05MtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=JLhoY1Np;
-	arc=none smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=GMVZqO5i;
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 027D8606A320
-	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:42:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 027D8606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B82606A323
+	for <io-uring@vger.kernel.org>; Sat, 26 Dec 2026 03:42:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71B82606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=JLhoY1Np
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-866bde3393eso1191189a34.0
-        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:42:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=GMVZqO5i
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-7255d0d41ccso2012149eaf.0
+        for <io-uring@vger.kernel.org>; Fri, 25 Dec 2026 19:42:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798256561; x=1798861361; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798256562; x=1798861362; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nsrAv6+s0zBCivZOuXa8evue47X7UtGGWAU4+vWvZmg=;
-        b=JLhoY1NpAlS22UVdP8micNfZ5hLkvBlvvVKc12TiCVDukfibSHZ60ENnmlfgumfA7C
-         o/y1TL9yqg+3cmZr4d5s5LKOgyqPVy+7jzboc5TVXqgPXsgA0wxXhNj1OGlmjZKey3zr
-         Q4MWA/MOlju6CWvKqITH6pVo4UQRfLdaFwXjid/qp/jONYNIyUGLiO4MhVDw9HlKiYye
-         hOBbcLfL80bL0aoyfQZrbk2XL35xjvDuCDWyv1HKlR4UJvaywWI/ewdMBJilxaa0PJdI
-         lHRVLvNjoKSygJgsJd7DrhB0O19r4Ucvuc4nmqbQZpixurDaagRz98IQep7qq2ORZp8N
-         NK2w==
+        bh=IpUFZpn9tzO1MXF89tGGE6/EIrIQ0M4xYcC6kXklZCU=;
+        b=GMVZqO5ipDu1OB0V4/JQenbJAFmCTRoklckV5AWF84t4RV6o8hPEqcL3XaUxDrEQXF
+         gPU3I7BTzSlnLbDFyxmVz/3cnybk6qBo9Jv7s09p52Y15fm4Maq9TV25oR6KSFt8XS9Y
+         M+X83x+y0u5T3YqaEx4ZFfCoXMP8q6BPH1fp/rmozfuEqnb2xBlXt3DgwVAmYX991XzW
+         B++26rs/WiRZSuYZy0GU7pxx5U+9YllqKh0op4SLRtP8cZyyxvEC0qR6ZDJNHW5IPTz1
+         JTSbOLslVMpO17LtfDgqWUz4hHAK71n/DWNj3NxodsuGUmCp+0A7oULCrdfi5YDYGLtm
+         1+OA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798256561; x=1798861361;
+        d=1e100.net; s=20260707; t=1798256562; x=1798861362;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nsrAv6+s0zBCivZOuXa8evue47X7UtGGWAU4+vWvZmg=;
-        b=cJOJG7xlJmm5i3oeue5HPaUZtKjkpXWtfXaHFaVBDtPD3JjpFZ5VYfTpmLrzyp5Bjw
-         ev0z+CDzvKQxVx5TOBtZgqtKllc7TBVYy7r6IaMmHAOIyErc/ELMRX+I6WRlNcyiqav7
-         hSOCQ5/utYQ1fBKaZE+/y+Paog6bABO3Jk0UbECsmG7CHfbygt1PUlm3zDH75zwCKYgH
-         Hm1nLdJR29W/BTatg/vM830mpPIuwM/MwDZ2Fz6uX+H8H99oED+Mt76tv1AFTG4DBJr4
-         tS/8V6gop7kpeWMjI0FqNPgNiPa86WZvFdkPC+krvD/ZTPCRGUzEHwP2PTtD3A4wnPz9
-         g3Jw==
-X-Gm-Message-State: AB4q+uEI0xLm7ihBkE5zx26Iw7D1DzW868LOUagG82i85DJ91J7NIf+r
-	gPl3AswlhYQN2QzBrzKw1Bt56QuSYAkaMflOBQv7CkUxbu+di9P920BYAwqoY82sVN9mS4Lqfov
-	RhkVh/RU=
-X-Gm-Gg: AZFdTZeAMi6eTSN6wbeowG27StrNG1z53oNfVlN8KXi50HWRj6C6IkfsLh7KUQnqqYg
-	CXQkGgqsfTx471CZvylL/gy2pWlay3oD2wUb26mKTgiC9vvAhDrIA76bZUX/G0z+C7xmYsoSYf3
-	M8nU2wqUM4axk+r49H9K1Sal2Xb/BQMwICroZWi4jOskagGvzJvFfEK0LqD9b910bpcpNAVtDyx
-	x4qlwRhdCjzJBWCQtFhObP8y4P3/pH/9EdaY4Juz1AMu6399G80NAdli8wCBfYbjSZ26AJqVHhr
-	CqYY5O5iEyth/18Ac18y1uB9uDnY2ltIXBv6K/saSeUaufZiAzTeo3sv4fXIVzULzGpDDM4IuxK
-	YgmNWmoMPCtiFSntDWKj7eFCJxYHjjlWdwgt6NhFVyzMsEgajrUX19cn7drkoqOG784JtCbS5uU
-	asAB0xnQwzb7sL4FiOJFZpa4de3JmlHfbIQZLJVEfUwVCXFfb8BO1yUByANYyip7qcJUN+Q6pKi
-	WOcPM980hADRNGB+br6FoI6WTA9NGGmrv8AkRd0AQMBbAbzgTPJZsh/2B6J8Ggb4kQHULsDDbAF
-	O/Jf6UriOzCXBOtKUpYRa60XEwXFomt4gzHfVuvux1N4VDbS+kmyAOrBKDek+7gEd35Pd2p/O1C
-	DIQyN+nFSQLp3nPUz7Ews0XPAOgCcrDJX4FMfQmVKq/17nn1SsvmJSjZFfg==
-X-Received: by 2002:a05:6830:270b:b0:866:5447:78e5 with SMTP id 46e09a7af769-86683fd9596mr11462449a34.6.1798256561082;
-        Fri, 25 Dec 2026 19:42:41 -0800 (PST)
+        bh=IpUFZpn9tzO1MXF89tGGE6/EIrIQ0M4xYcC6kXklZCU=;
+        b=eZmYUKHqSUpTmsYPzcSvYyM2FPzF3B+3bAlZW0yC3g6phBnNJaPTry/8vmnO2O/IS0
+         dW+0wu+kGBjTFR8/Uh+tOyT/QrbWsIDQ6msznReVDbW3/YtACP6lFTeprXvVOnI8giXk
+         33WEdrFBooebVjaVzO/3UU9XLKBNwc1h7dPOiM6ng7eYrd++dJlO7a82sCuH0GU9aCZ4
+         geGnekSBc27MwcgrOIHtw8S0ILBOFDASPPeUIcS8GJ+g8IuT0S+Ic5W9S1Fy+uVgQ5/A
+         aUZy7+jzGGP6CxqIvNa1RNwu7Q5TDbNEPnkyuxyH3JuQm3cAZ+4eYYRMQNPGFPrz+VYP
+         HjVQ==
+X-Gm-Message-State: AB4q+uFRm4NRqvgy3qTjMhA/g0RjRsC/v10xs5PsFK5OXndHOBZiMxLP
+	CfLrQSfwmM/2THsW1X1t4//VmHMVOIWyaweXD5LeuWPihgZuaOZCEH9RX+iREn02dovxOmT9ZYk
+	VLZcBW0w=
+X-Gm-Gg: AZFdTZdOAq65e99yT8aLnfYTO1Qwtahcyfi2wiD1U3QiSiTwbCCo+PzcMhVWJq2svrR
+	Z4OA6QRnwlp+veGPqH1/lPrwybHKo6StAEudl0sAgw7KoJkmg5Dy3M4ps0HvzQ4Rn0TcZDmqoc9
+	xTxOwy/jCjGpFFHz5L0kdLnnE24tanr8M1On71qpUkVT4si1hoQ/ZXRa662MQe7PyS59iCVwGcM
+	K2TAcRqOJH7QdQWQUWAKlwzyqBv+4635zAdbWk2C+B53Yl7ePuws/RQ6iOgcwgyUerRyE/qHH+A
+	AYVDxjdAJ7c0OXsrJ9IQrqz1Pto+ebESTPlfvMVcdiBWJE3JnBzUknX1K7l5N2JJlMef7GVsXUz
+	YQHUac+GjsZTdYEwdKE5wWaNUKnDDDw6FHsePbmssRpnXclFwSNFpQzepXeiQxK6yBzKDe7BZkz
+	KtWOlD+8hnDprVRKR+AivBNm9NFA2AfOLcD94ftfoeTf2BpkUfL8xz7snoQ6TSgXLYZpwIvzG9V
+	IBf/6r6YrqreYu1qiUdFr2cZJzBefM/q526hHphHUCsw6XPZg5ZejeqA1it3PEz3OzgXrzCOQhL
+	JifjlDQupsQvwrwac1OkbeJw5hVUGm40QzXHBPkLJjHMkr3kl4MwUOsc5bJjSN438AZKm+HN6HT
+	34ZY/BHGZ+aPeh3sN6GJLjA1l4Nav0XOvc5swIehNzEm77NL4IdSPBRtS5A==
+X-Received: by 2002:a05:6820:2014:b0:71c:5a3c:7d35 with SMTP id 006d021491bc7-73ac76d80bbmr10491835eaf.71.1798256562548;
+        Fri, 25 Dec 2026 19:42:42 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8684b9773f0sm125966a34.13.2026.12.25.19.42.39
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8684b9773f0sm125966a34.13.2026.12.25.19.42.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:42:40 -0800 (PST)
+        Fri, 25 Dec 2026 19:42:41 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.4.y 03/24] io_uring/fdinfo: don't skip the SQE after a 128-byte one
-Date: Sat, 26 Dec 2026 03:42:10 +0000
-Message-ID: <20261226034232.3326424-4-axboe@kernel.dk>
+Subject: [PATCH 7.4.y 04/24] io_uring/futex: don't fail a cancelled futexv wait that got woken
+Date: Sat, 26 Dec 2026 03:42:11 +0000
+Message-ID: <20261226034232.3326424-5-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261226034232.3326424-1-axboe@kernel.dk>
 References: <20261226034232.3326424-1-axboe@kernel.dk>
@@ -102,36 +102,58 @@ Content-Transfer-Encoding: 8bit
 
 From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 
-Commit 16f74d61bdf2293e61a482e9599d4d3f051af579 upstream.
+Commit 0ec58253028f932b478a218298e02808f5aac8db upstream.
 
-For a 128-byte SQE on an IORING_SETUP_SQE_MIXED ring, the SQ dump in
-fdinfo increments both i and sq_head, so it moves on three slots instead
-of two. It then skips the next SQE, and the dump goes past the SQ tail.
+Commit 9a7cbe50dd95 ("io_uring/futex: fail soft links when cancelling a
+wait") marks the request failed in __io_futex_cancel(). Since
+commit 7faaa6812aba ("io_uring/futex: ensure partial wakes are
+appropriately dequeued"), a wakeup of a FUTEX_WAITV can still mark one
+of its futexes woken after the cancel has claimed the request, and
+io_futexv_complete() then replaces -ECANCELED with the index of that
+futex. The request completes with that index but is still marked
+failed: its links are cancelled, and with IOSQE_CQE_SKIP_SUCCESS the
+success CQE is posted while the CQEs of the links are not.
 
-The i++ was added to stop the dump at the tail, but the sq_head++ that
-skipped the second half was kept. Drop it.
+Mark the request failed when it completes, based on the final result.
 
-Fixes: b59efde9e6c1 ("io_uring/fdinfo: fix SQE_MIXED SQE displaying")
-Cc: stable@vger.kernel.org # v7.0+
+Found, fixed and tested by Claude Code, I handled the review process.
+
+Fixes: 9a7cbe50dd95 ("io_uring/futex: fail soft links when cancelling a wait")
+Cc: stable@vger.kernel.org
 Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Link: https://patch.msgid.link/20261205104854.1207958-3-hang.zhengyang1010@gmail.com
+Reviewed-by: Yang Xiuwei <yangxiuwei@kylinos.cn>
+Link: https://patch.msgid.link/20261206042101.2023015-1-hang.zhengyang1010@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/fdinfo.c | 1 -
- 1 file changed, 1 deletion(-)
+ io_uring/futex.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/io_uring/fdinfo.c b/io_uring/fdinfo.c
-index 46e64b041360..bd7f80474144 100644
---- a/io_uring/fdinfo.c
-+++ b/io_uring/fdinfo.c
-@@ -125,7 +125,6 @@ static void __io_uring_show_fdinfo(struct io_ring_ctx *ctx, struct seq_file *m)
- 					sq_idx);
- 				break;
- 			}
--			sq_head++;
- 			i++;
- 			sqe128 = true;
- 		}
+diff --git a/io_uring/futex.c b/io_uring/futex.c
+index 615eaa9104b1..10cd09712b5e 100644
+--- a/io_uring/futex.c
++++ b/io_uring/futex.c
+@@ -47,7 +47,12 @@ void io_futex_cache_free(struct io_ring_ctx *ctx)
+ 
+ static void __io_futex_complete(struct io_tw_req tw_req, io_tw_token_t tw)
+ {
+-	hlist_del_init(&tw_req.req->hash_node);
++	struct io_kiocb *req = tw_req.req;
++
++	/* a cancelled futexv may still complete as woken */
++	if (req->cqe.res < 0)
++		req_set_fail(req);
++	hlist_del_init(&req->hash_node);
+ 	io_req_task_complete(tw_req, tw);
+ }
+ 
+@@ -107,7 +112,6 @@ static bool __io_futex_cancel(struct io_kiocb *req)
+ 	}
+ 
+ 	hlist_del_init(&req->hash_node);
+-	req_set_fail(req);
+ 	io_req_set_res(req, -ECANCELED, 0);
+ 	io_req_task_work_add(req);
+ 	return true;
 -- 
 2.55.0
 
