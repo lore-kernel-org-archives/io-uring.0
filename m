@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798394773;
-	b=C/3bwmFBR9Ed6ZuFFIEPWnbkTNW9tFTzdzEyFsx+Y64ON0YLQaF7pg7izKn7e6f8t7oZ
-	 qPDRLy9TzJ5gwzO3Q+TaHxlcR5lEZ0mzZuP3J2JWjIhD9PN69+mX5mFXCHPZmh0qpE3fN
-	 Wzrqaz/dzgbSLEFtRZ4BmUSi0gUbNVu2TfMmXfhLfVxFkYM0aKGaleUdkG2l4Qh2NKE7B
-	 RrvLkM7Tb8buCy4jnAX5liULVRTR3o3e/DqfRwe7C791B7/aSP+jjhpde3465txPQpb9V
-	 KhSfZRDOTB169xWMOJu9WJ5WmleqNjTnJSvOwZ7e0ENKwFKhKU93jr4whrJ0hRsP7CQ==
+	t=1798394804;
+	b=Nu11/X87yn1T1Wq4bUCyc23ERd0YYi3t/0Gz2tqci8MVT6mRbamivDgQU/hxZrHeLv03
+	 UA93uCHWczJxdbri2LxFealPa8irvpy25TfGR6hUATe+GX8yBb+NFI8Zvo0zdOnTBeuJM
+	 detFEW1Rtul+huVmy1ifPrxeIf7nRE1sK6oDyxAX9yN9JQHp/cSpL1uHgVf2mkUgLRMrr
+	 3Y2/CzWASBH7xRRsm+cIO32B0ANyHZIkKm7Diolg0LW4pvoLM/o7ZmBpfWymhy092eu8k
+	 UALFsI52JQU7LrUTkeSWdLk0LlvW40Gzdsnwdj4sRpTN7QVCew2o8aGgcLpPmbBdWuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798394773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798394804;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Info-Out:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=NPhlZxDfAY+/rjR/pbx7SWKYbdfhWfUazjpRk+g+DRo=;
-	b=l94Dy6giTDNlig1igM34JieFcrQ/Sz+zfyNkjrjMs/M99an9LzADjgQMB/Jw4J8mg/V6
-	 lb6kbIF2184aT1Ev0LtAfHi8OeX8fOcin9bDa9BK15Oh35ZBDzhb18EWn7GjBehwg3x44
-	 dUSz89KUjQ08K4b3FYMC5nuEOq41EocWjxsH4WDRL/sZ98NwvyFRP40i/5pDul7w411LK
-	 Ylvu9mzLimKg1JNV0YHi6FTUrJVP2JWdmSQPMqgWLWBISyJvHitZKsnEUu+KWoFrbu+vq
-	 tW6ECBxLf+sJ+a4h8czjE8hZBhh/xdM28j4ixwvUtZwzZd2l/ifgRWgYGkWId+lKK2g==
+	bh=WdxNQYoCtdRYVotz6Ho/srs8q+3TsBEpfTLFP75zcr8=;
+	b=3FhhYl4MNgcfWYVN8Wg8wfjxrNT06d+Yg9QBaiGvFu7gt5HcxD5JDgJnWsHo1tUGQnnK
+	 u1YwYlQTlN6fo38Ze+pS8mqPoV4XJvjRCNsHEayRQpSPmcvg8dGyzUeVD2hzVIj2DYAFg
+	 Ig4eLB/45YauaJm7ew7JPjqKDHJyyhhq3g+YuAeAMtgjDXiGD8uxjIhvjM5eJIZQuo7iU
+	 4+0m8Vr+ZXTY7Ie0VBwqcvaRO+n/dOi4n1WYza5kSLSJ2x9joRcfy+WOFXUjSQpiy7ye1
+	 Fn5vVxBoSEBZ4KjDmYLDOogYbX0ZIllMKiNFUlJ3AD268uWQPQGR0ct9Ip/abyBxikA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=icloud.com;
 	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=WbaKpjo7;
-	arc=none smtp.remote-ip=57.103.77.161
-Received: from outbound.st.icloud.com (st-2003c-snip4-11.eps.apple.com [57.103.77.161])
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=GcHxiXM6;
+	arc=none smtp.remote-ip=57.103.79.54
+Received: from outbound.st.icloud.com (st-2005d-snip4-1.eps.apple.com [57.103.79.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75124606A31F
-	for <io-uring@vger.kernel.org>; Sun, 27 Dec 2026 18:06:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75124606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B16606A31A
+	for <io-uring@vger.kernel.org>; Sun, 27 Dec 2026 18:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B16606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=WbaKpjo7
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=GcHxiXM6
 Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-2 (Postfix) with ESMTPS id B822A18003B3;
-	Sun, 27 Dec 2026 18:06:09 +0000 (UTC)
-X-ICL-RepId: 01a2b8ae-70a7-7add-b5bc-6811480a6988
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798394772; x=1829930772; bh=NPhlZxDfAY+/rjR/pbx7SWKYbdfhWfUazjpRk+g+DRo=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=WbaKpjo71wsOnFcCH0QDRB6THpmeSPT8I7cDWbCJuIOvrv6O+sFVBEoYVZoHWPUnPTRsxlU926ah3ROQ20u91J+mSNYIdDX5HjKJ9C2c/2boJb5Gp8z56OgoAx+y9A0wlBjmCPpO+v0aPQveU2GTXmfLJT/MqzUhZJweBuUW9xvlUE64aBMMe3TZ0XGQ/aLGo/OrHAMINqcpe//Q+QYN/kdiZmylDgXz8jTFwUHJ7cFArRcK6e1rcg8h8etaNCnTGwAVAVro0MdVJcq5LdTifCkRqyiSPYJupzN7231bDc/OwQHYs+w+3piOAnGophyQIp/q5Up03BgCjxq7NpnbdQ==
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPS id 8CB93180028F;
+	Sun, 27 Dec 2026 18:06:42 +0000 (UTC)
+X-ICL-RepId: 01a2b8ae-f13a-7417-a35a-baae65be4c4e
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798394803; x=1829930803; bh=WdxNQYoCtdRYVotz6Ho/srs8q+3TsBEpfTLFP75zcr8=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=GcHxiXM6DAyjCrM7r1zUHfjX2FZZ5/kvoUiHK4TXw5kNbn25QoNZy74D3hfArInvc+Az0iDPTivid/Qlj/uGHZdpJ4iMBtTv7OrvOBfSkI2qOPvQTxDqUWCryPg38lkjIT/uyOo/O9Z2b2ycE5PMaE3FtGrzzohZVnaTmm1xXRcccqmyI2VkpZ+E6pPkxdb9FAVF+DDfVrY6YSrMCcD/O9HuDsby1glphk61DnUpSvNeKCEW0auEqPgJIF7Tsu9bSXdUhk//MNiW8CcnjHdir5Rsi7jQobl+Mq9i8JeyJfZuK5LwKyoEvXxvPXkxXmBe/X2tQYUGndKPPRNMfZ0oiA==
 Received: from localhost.localdomain (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-2 (Postfix) with ESMTPSA id EE27A18005E2;
-	Sun, 27 Dec 2026 18:06:07 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPSA id 1E0141800159;
+	Sun, 27 Dec 2026 18:06:41 +0000 (UTC)
 From: Dominik Frisch <dominik.a.frisch@icloud.com>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: io-uring@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
 	Dominik Frisch <dominik.a.frisch@icloud.com>
-Subject: [PATCH] io_uring/net: keep waiting when a connect retry gets -EALREADY
-Date: Sun, 27 Dec 2026 19:05:45 +0100
-Message-ID: <20261227180545.76213-1-dominik.a.frisch@icloud.com>
+Subject: [PATCH] io_uring: start a linked timeout before a blocking io-wq attempt
+Date: Sun, 27 Dec 2026 19:06:29 +0100
+Message-ID: <20261227180629.76244-1-dominik.a.frisch@icloud.com>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
@@ -62,85 +63,96 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Info-Out: v=2.4 cv=PN+aavqC c=1 sm=1 tr=0 ts=6b315392
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA3MiBTYWx0ZWRfX5r1dxr5vT5Lq
+ 0jPk5JNz8BZy6s4ySL9vuaQd2x8bFMdGcb/n9jyuvYTPJQSIMhladLmUqqn9sK/II/w9SnrQQd6
+ k8NyBmHQekn3Zhsdmsx3CIzyQkLenJslFq9kzqxxCsNNWkrNdr/IhK5eiV9oZd7mpK79tF0xCZn
+ WZPD+L7zyJQ90/By07DhkrwRJknrX2JNrypVVdy+G0brKGt5v3RmOjgePAcWwETnK7CTHkY73nU
+ aHHs2Drda9ZesHU0XOYfRJKil1CsfF/4q2sO1eD/H1QI4Vv2HjQsbYDQ5RtPge3yvMTXFdFUQIu
+ i7f2Fa5bbvehyvFaM7ZkzeckT+TN868UhGnDem8aXQ1THPJdFRIeIFsFhCu09I=
+X-Authority-Info-Out: v=2.4 cv=KJTPn1Fo c=1 sm=1 tr=0 ts=6b3153b2
  cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
  a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0kMCx4jyGeMA:10 a=VkNPw1HP01LnGYTKEx00:22 a=4Xuvw5ty44FKcjjuTMQI:22
- a=K53Jce9BwCDhHY5M3ake:22 a=v3ZZPjhaAAAA:8 a=iZmk95xsRvUsERdmbeQA:9
-X-Proofpoint-ORIG-GUID: wwRPsxujwxBvaQ_fIrFe5I5YAyufqaV9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA3MiBTYWx0ZWRfX29bzquj6w/Rt
- 1x8rgB0fLbyuh7iVUKdG6IHPgvx6aO9WL6qB3yfI+NpdSz+1rEat067ieA8V4yV/07Mx4bonWKs
- 5JDNM3+LXZ1hD3gXC8OGwLNAGE7eVoyRFaUu4xSptaRL1zAX2CKJ6800UbuNc48t3nN/2s9xvmu
- XQGYfKmcC9nVvlyxQYG/QnLcCWxxxXvMPc/jweTtUI0f2tC2HWc6P4w9glIJ9e0uh68SzMjZIDV
- iJ00hZiSs120pGb2ijbHypZbVGBtMXNYO5OqaCYSe1tKodlgrvA6hwKR1xFCupaK3GJZb/1bID9
- JOrfVQX/lVb06FxgPsCX0GMYWpQqYHVrNMSB1NC+KxQaZ2q+uZE4EI0PB4GH4I=
-X-Proofpoint-GUID: wwRPsxujwxBvaQ_fIrFe5I5YAyufqaV9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA3MiBTYWx0ZWRfXyZft+zXsdowm
- czsd8xJH0Yazs6+KwShPKIF98Lo1nuUWCwRNkI2Pi9nyLACC/ySQMYCOuiq+5kSgDbAiOW7kjoF
- 4pt4ffsJ+isbhcpum0o7JWm7hZVzJgQ=
-X-JNJ: AAAAAAABWk6BSW2c4t/Q2fpBA2x6xnXBcYVkK4dKX+2DESMMMxKr6aUMN2n/MmDpiU84N1
- IkP+EGLNalBz2clOwsxJqHnA72CLhSjKClBIBbiovzYHdwLiVlJZ0n76uiOvch8NjUzHlN
- ANUUuaGON8PV3brPvHgY6xSwiP1QWMNTvhx/k9NB8Dl8y2Zp5eBd6EUiJz7PzUR/IP2K/V
- n8EdPRIJIlxyKE30jbt99NSQWMqk3TiNY6NzboufV+0U7MRxAy0RNwTp9JsKs/8kWyxvvE
- AlsyuGCK9CMkWKq3z1GJvdwHMh3mWZ9J0oQMs+o3DDeb7nHkQSOmFK5aHR8aWtYyWMcI/C
- 8q2A3OJpm59ewu9CtTAqhkkWALu/OrHiMnPn9DxqDc7K3JjGg16IuFtM1+6gKyPxkf2ooX
- wdA7yPu9xg3QCWTvZhC6oESTZhs9FC31Otb4kONP0lWljQp3oBK+W1mpnc5evn/pLe1Nfx
- p1U+bA56MPTJOrPIcJc44ulSvZzLKuVWif1pDXzui1fC0ydnHv3P7tlJ75fvalSed1JtuT
- OkB3xgGCNibxKZPJ+684VJ+OX1HkFAenrOILfkrxhysh9BKQmLpHLm14ndTZ4qV7+lztCW
- JvLofNkcBQ5cdEbMxuX+LSDlFPmNsJlGrf+G+SVkItCZ5n8XNTiI9YHshAtUvHuwxDt2/Z
- ar5R5BSuXxYVU4WNwhic4HQmNhUvbwLVhp2MKYRJab5RcI2Mnan8AGUgxB5HJEEe+bFFUx
- tFQYMDb3FGdeRTRKZwxDWrqbVecLTRbum2/hxtZ/x14ejgKcd6MnX7M3nlggsnQzzbLivE
- yScKQkgdO4DuY4qk/zjmZP2/prgyRpcFEFhFyD5iaCzmgbej/evoyZZezSZ0qnncxC/26y
- IqSFhMG3W1S19wSiTEch//3HZtO1g9fl57v14SiJl3YNJOA1n5EBrbbxsB+naDU+j9E+CA
- PsZ/2wKK66kbPeR+9HbNYB4lkU3oauNX/V6+qQ6EGvaa5GZ65YhQskdjDIHQXgrmU5h+Is
- Rz7eTXqj+TGJsy1kiCupc82CeFZLqOpgmSl0l5yoPn4nw2DWct8Bt2aXScJu00no0Z08HH
- morwNc26SGi0Og9FFMnWh0w8RpZ2mBd8Z99H7eq4kPj4/ELw1efmIF7SD7HYLw==
+ a=0kMCx4jyGeMA:10 a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22
+ a=VVJ28YZw67JHBSQwrKnE:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8
+ a=qRBN1ryAo0hCJOArMOAA:9
+X-Proofpoint-GUID: 2b65KVsrYjwK73MsthWjPlWd8W9JefNX
+X-Proofpoint-ORIG-GUID: 2b65KVsrYjwK73MsthWjPlWd8W9JefNX
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA3MiBTYWx0ZWRfXwMdRADztQ5Jh
+ Qoc3aMOd56BwHfHUMUE2GbExCVI4pwqlkxnnsfaBqqaZXSPlV25Q7gLT2AxwAK2WpD1tfJXSIv0
+ mxC9qR52/h9CkKLag9DOXm2qvbt1ZbI=
+X-JNJ: AAAAAAABU048QLhrz1u/JR76l3CdVwXdxxGBkI/ZVtOeVLbENjx1d5cc89JEuO+9kGsx8j
+ 9i8xXoMmPZNkwrqHmySC7LndnuUTcr4lgMt/uA78TvKeGE0k5FPtAcihIB/nxrAHE5qW3k
+ t7VtbuKARLoN7MWLoWSnbjGJ8Z/QM0qn/bIfvsdk7DsftEuGAq9pmr/DzscSlZ5w+lnhV0
+ WPDCGlTJXCFJKtJaldpFD1cu1ZJjxJij8au/VlKZN7usu+bqKbK3ZthB4q0HbCFwJThydn
+ v8k4siRm+5ahCOOYLss6uTtSaEyPrEHwHntfyhoZRqz+ameY2JGseE+2PwMjFXA/nZ59V7
+ HP7C2370hg25Z0s35n6UTDR4eBKNtSgtxk8+zjwuunkNoYi+6ozJLEy+Tn8/zWu9WAzOV1
+ +smnCP7o2fa1B3jGdiaFqZXYY6cacP+b3pc3z5UzG7thVPt6KhUEWda8ec5MrmQhAqkb1c
+ gj9kIruAU2UsQVBBBVyq3jTn7Jcuqu0Wp7zS+dxd2mdXTfH/nZyHVx30Q7GymT5sJcTQUb
+ GCAerBqRc2AkFKr7SAx+CH6vpQVX6L5J7WRlA4bxlHqZFhdO4N60GcTQUvgzXgtkQJdFzI
+ riOU7i2YFUhCDQVUlNKluYWuMnJq0jSi5T4Ptza7wOR9/0vLBV+jT98pTRepjeqDohh05F
+ KOlD9JdYNQmkX4f1phUs3x9k93u8EhRcgYGTm6YBPLbzUZbF/FN/w9vb74j/sIYSqPyWLS
+ mjd8BjMDadTVW6HQVT0vwSc7nYeGeDjAeJ3DHOj8du7pmo4/2x3uskyIDZwcnEHiGpu0ls
+ Fs6ZgiN5Fe56TkZe3tFvQb5W53yZdB9ZT7HyIJV/Z+S/4VZ0xecqeWgMVVK14CoSxpKrCV
+ qOZot7xuwkES78f0aDputt9AeEaPcO/16gGUBKe12N86m816hqhg9lhcY8T5+IU9EMwM2H
+ r+czz/W3kKEGnNpI4qwxDiNXev7ePQIb2qqy3vYpULggPX3uA2DNV1MW1y8r07wdOci/5j
+ iTLvbxe4qc7xaHPvP2JITCUm06QiB7/BF3o0ws74n43rPyaeWfD+0WuOzdeSNR3HA/fT2E
+ fFRJjCKe7uRDJJx9z5WZB78rfSrVz/KxkB/7my9MxSFBSML4Js4O+gggt2+N8DJmHn7E
 
-A connect that returned -EINPROGRESS is retried when its poll entry wakes.
-For AF_VSOCK that wakeup is often not about the connect: freeing the packet
-that carried the request wakes writers through sock_wfree(). The retry then
-finds the socket still in SS_CONNECTING, vsock_connect() returns -EALREADY,
-and io_uring completes the request with that error although the connection
-is established a moment later.
+A linked timeout has no effect on a request whose first attempt already
+blocks in an io-wq worker, such as a splice from an empty pipe. Neither the
+request nor the timeout completes.
 
-io_connect() already handles -EBADFD and -EISCONN on such a retry. Treat
--EALREADY as -EINPROGRESS if this request started the connect, so that the
-request goes back to waiting. A connect on a socket that something else is
-already connecting still fails with -EALREADY.
+io_wq_submit_work() and io_queue_iowq() used to start the timeout without
+waiting for the attempt to return. Since the commit below, __io_issue_sqe()
+prepares it before def->issue() and queues it only after that call returns.
+For an opcode that is always forced to io-wq, the call is the blocking
+operation itself, so the timer starts when there is nothing left to time
+out.
 
-On x86-64 with vsock_loopback, four processes with 2000 connects each got
--EALREADY for 7849 of 8000 before this change, and all 7849 connected
-afterwards. With the change it is 0 of 8000. The same loop with epoll never
-fails.
+Queue the timeout before the call if the attempt comes from io-wq and may
+block. All other attempts keep the current order.
+
+A splice from an empty pipe with a linked timeout of 100 ms, three runs
+on each kernel, x86-64:
+
+  parent of the commit below   both complete after 100 ms
+  the commit below             nothing completes within 2 s
+  current master               nothing completes within 2 s
+  master with this patch       both complete after 100 ms
+
+As before that commit, the timeout itself completes with -ENOENT.
 
 The bug was found, and this patch and its description were written, with
 Claude Code, an AI coding tool.
 
-Fixes: 3fb1bd688172 ("io_uring/net: handle -EINPROGRESS correct for IORING_OP_CONNECT")
+Fixes: b53e523261bf ("io_uring: always arm linked timeouts prior to issue")
+Cc: stable@vger.kernel.org
 Signed-off-by: Dominik Frisch <dominik.a.frisch@icloud.com>
 ---
 The test program follows as a reply.
 
- io_uring/net.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ io_uring/io_uring.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index 5753d2727..08bf382d8 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -1964,6 +1964,13 @@ int io_connect(struct io_kiocb *req, unsigned int issue_flags)
- 	file_flags = force_nonblock ? O_NONBLOCK : 0;
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index ce264b385..5926fdd49 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -1540,6 +1540,15 @@ static inline int __io_issue_sqe(struct io_kiocb *req,
+ 			creds = override_creds(req->creds);
+ 		if (req->flags & REQ_F_ARM_LTIMEOUT)
+ 			link = __io_prep_linked_timeout(req);
++		/*
++		 * A blocking attempt from io-wq may not return before the
++		 * timeout should have fired, so start it first.
++		 */
++		if (link && (issue_flags & (IO_URING_F_IOWQ | IO_URING_F_NONBLOCK)) ==
++		    IO_URING_F_IOWQ) {
++			io_queue_linked_timeout(link);
++			link = NULL;
++		}
+ 	}
  
- 	ret = __sys_connect_file(req->file, addr, connect->addr_len, file_flags);
-+	/*
-+	 * The poll wakeup that led to this retry may have been for something
-+	 * else. AF_VSOCK, for one, wakes writers when the packet carrying the
-+	 * connect request is freed. The connect is still pending then.
-+	 */
-+	if (ret == -EALREADY && connect->in_progress)
-+		ret = -EINPROGRESS;
- 	if ((ret == -EAGAIN || ret == -EINPROGRESS || ret == -ECONNABORTED)
- 	    && force_nonblock) {
- 		if (ret == -EINPROGRESS) {
+ 	if (!def->audit_skip)
 
 base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
