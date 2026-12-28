@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798456881;
-	b=qTxnA/LQhUydB1q7rufFTR9X5gW/BYHRPLOCVYU+j5xNZrIQNHfSik7Sn7cp1ZwXfNl6
-	 vZXk6SkmvptohWV9pRj+1WHAiF3bBs4YBHhwJgsRE2EUWYedyJubGXxwdYjT9kGS31igo
-	 ZIYhTJTmihW6vw3RsVMt3b6wmtji/oUDQATE2VBBJtj5gubo9JpZtwdG3oRQI8Octh/gA
-	 BpHjmDniYwHZp/REP5k+VhBVtiPhq4QzzZ1SulsTbMyVkNrkMjoWAbLLOW8l52X774W6N
-	 2zVKRxvLVPvk4tKW/QxuTVlKXa/1O1Pw7HuSwrLK9imu7FVujtoTwqX5bJN4Wnyok+Q==
+	t=1798470812;
+	b=MYOecmQs2Ng2x4XIkAtHQddr8khcHV67rEvXWWVF/Fj93Vqhu9D6zE8t9CPMtXeOnE8a
+	 AUJgPr8og/H/XfPUaAnTOyHBWfO3CUNPB89DPxsZtbfqO2vv3HrxItXiqx1qC36lmGByP
+	 913qBQ+rl3cchiAkjGpdpOPMoaCnV0lbOD9fTAHGijnRXUzPkAhZ2lTNDkz4y4mqwRBPk
+	 48I+ZBRwzudDjQsdFUWcUpVT4b0lVxZJtHJD1iUTUDPMKjOJE5JxVaA5bvHEoN49vUkVu
+	 GuCBM/yr6wKDi6PqJrRCMkk/IWMSaKDl2ziV+vyx2kxF/PcHKnRPYdlvIzAT64FQazQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470812;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=gzTOJ59N09bflqnnPiMMtG2WP7b7cgrg4Oep1CwiSvs=;
-	b=ploLp5Df1INy3L04RQ5wlL6dEw3S0fBb/r1Yjk+2Yroq9cBA902b/AUO4zJJ2TQEPYn9
-	 T9dw/7ZnEYw24Yo+dSBlgq67cBZdwwhZs64RX7wsBRVGeHUjhl2hdiAGL6VfmV79AXoYI
-	 8ccsWnVpCKnR8qCZJsAHZogT+6hQlmryECTLRwsciymij4WXdocYhwaL4gHy+iirwB3H0
-	 XEYH7g8inRZ9yPk+YEX5/YxCnx0mXh0Zg611Oq4F9fQkgLZvRoxSoms/zgaFHdJuAt/FG
-	 nGP58OXedciDVivKWfBLLaq1d8AqFPlT9SAa9CBbCOjxXCYTxPduwsXnMJqy6hhlX3w==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZFWgTYWs65vct07su7RcDTRnMOFBv+OfCm5GwCOZ/hQ=;
+	b=XxG2k+kS70s/2qXPfvI7MVzuCu27PMS9uqVD6Luh/u/bUoM/ULsGwYbxZ/n3tfb6SiCf
+	 HLr6izKY96ltjBZANSO9zSC+4HqPy3XURm99dsRl06jNZ3SEWrPIq2/NIXNXpbhmc3zJz
+	 4npic2plAE6XoSTKauJa2f2jr0KlotiBfS0JrH6S9HQA3IeuAPdD9vieDDB8nENR5TD5x
+	 XE9H1crwZH3rJgRPpIPE4n77YNmpRIEzkTQVMD14hgAVHZSbd0dzTeGEq2N4cCBuBPHpG
+	 B2Aj+OCkPFt+dGnCzPmhrrHkloIJ3jDyBkCZBFaZQSBCYbMctbA7TA1ng2Puc2nEL1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hBE6x6qy;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hthOYvEr;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74423606A31F
-	for <io-uring@vger.kernel.org>; Mon, 28 Dec 2026 11:21:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74423606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54AC6606A31F
+	for <io-uring@vger.kernel.org>; Mon, 28 Dec 2026 15:13:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54AC6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hBE6x6qy
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso36870175e9.0
-        for <io-uring@vger.kernel.org>; Mon, 28 Dec 2026 03:21:21 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hthOYvEr
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38abd922fc3so8264967eec.0
+        for <io-uring@vger.kernel.org>; Mon, 28 Dec 2026 07:13:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798456880; x=1799061680; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gzTOJ59N09bflqnnPiMMtG2WP7b7cgrg4Oep1CwiSvs=;
-        b=hBE6x6qy5E6Uftjc4tbVp/TJNwxqNJfvkdWjdr4OX9PPX/xa/3AYSfZZtGU/efpbyL
-         mfueY3SpD9zRUBu0Jay2JO0gup6tpy8h2vMaHEOBZ9zQd9PE/oD9YPZjbSl6fDj6crh6
-         ciXWkaNKbt+3oga1DeItAIqd8Q1sKazTHwOD34qJB5RmcvLzk/Hsw7eZ+uSNA2NekDey
-         BviSwSfSLiNwHsTs1jtEEMo+faaFJg3CbZb0QuentAELz8VVOYGc5AckF/QZwlgO/XB1
-         mE0sPjuPKpqbc/PaAXN3S8ySuy1l/UmLc66miiog3He1HQbZAbH/CtMyQLZ+Yc592nb0
-         kEBQ==
+        d=kernel.dk; s=google; t=1798470810; x=1799075610; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZFWgTYWs65vct07su7RcDTRnMOFBv+OfCm5GwCOZ/hQ=;
+        b=hthOYvErcfI4aFOjksok9imfvN22az+kqI+BL2mI2sjIZeuxBAfTstkXO0ISatzIaY
+         RG6ulvKtPAA3Ix6dOBe3kk4VX/OqlpZwLeoy+noPY/FBJm3HCnjLOhjkYU7g8ShKv59U
+         Wrr/xQe7o9EmBnl0KBgeeL/dj9VBUojOw1wfdlUVKFuljYk+0/qs9TtKoxYPVIYNPWsp
+         x68I2l7l5ZOyij8m+twy7qCW+Dl4GeMakjJkaRNlHWgbsIOAi4nl+s0+ddGuJ07xhM6T
+         Oqv3y2cG3znahx3EhECtB1FFoCabQXSUqhRxv4ffs5UEaqxBLwdtKa+Vx98IlR/XVDqi
+         ErWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798456880; x=1799061680;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798470810; x=1799075610;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gzTOJ59N09bflqnnPiMMtG2WP7b7cgrg4Oep1CwiSvs=;
-        b=Uwb2D1j+NjN6Ih3uXSpmo/T6+4CZ3RmCJTSn3Quu/z+J+wrt5c4bYeQMlz1Ylo80KE
-         ldVxycgRy6tarnttN11ZQpjWRhgE6r/asA+hszY7S3PoAevGKn4PAO3RQAn8DNYQYOpe
-         6EyI4wApeUAwpK8pQE1ZqeRaL6pOdAHOS+VMUHwLKQVFn2B28p+pA0Y1G9O+/GglADR3
-         /nl2cIb8UYFXytRsKDxEdkNL9EIxuu3wq1hWS84SBnV/e1gI+uXlhtmH1p+v9uKRYT9a
-         eQnMIAkoyl5qulRZHm2JNtmtG0RWV3TokYm3hSowq9T6sDoKMBKepzuBQ5e4On6l1z+G
-         LhWA==
-X-Gm-Message-State: AB4q+uGAaw6F68oexldMkRzKZf9tiMv5ZOqxIm+VNN9zjAnors2odasQ
-	98IdGHUAeb/BEFC079IgfrAkaQcqveGDGSSCN8wCpyPNVjzeJ9e4wvKc
-X-Gm-Gg: AZFdTZeurgbCN7mVL6NC+Zf90cK60AWehm5jfXOOtfyEQ/YWIpi6Npe0+fRtG0D9t0q
-	e6C2Ks3MuTqHRIMxjs9B6/PBtVVKzMcPnifXDTPX9I2oncmVdFsvFDRZiDx2iC0x3yMJiyAnQyu
-	SQ/npQ0zu00UsuR4y+dzOF7mKJ8FCHFjDkc/Xn8KDYI7V19d3DwFySzoy4/b5AW2wQ7v8Qn8N2V
-	xqttu8YB/SGnMh24U3KpbrOvRQIWXqmaNWOylIMuStuS5tA2ABHAs+Px051yaD6oTyNBmoMlyGA
-	0Jo9RzFvK5I2eH4xATtZ+e3BBtZIqYJbUaJ8ys4p0TGVo7NPp9t4WqD4sl8UF2icMv0Iwj5DyhS
-	LozMyYac3gplRSsN5O+rxlAsYfMasgBVJTVmkEWsRc8sdhVkGPwruISzUaA0d12wbmpYP5+v5r3
-	opGq3Q7I/YvgSjUPvgUbl0ecmIqFDxdJAfWPdBRo9Ji500MJvcxVUorrvvEkm65uR9UKUeAuI8B
-	mkrFWru/a69MLFAY5lw8ci2r0KRrzKrqyAzU/hzKN02hga+jbYRl/4n2U8F9BDwA0+dvLzVUeyx
-	4IPrEa7keiFQ/uBG6W/F2gnue/xhRnFLmPfByYkqnlPCENQZ/aMNv4kKUn/JYoPVmJcFZQuLld1
-	MBva97zIVOxA9OGEw/zDfHxC7HHhe9zsceJ85u/MYv1ryD3ELCaR27if6HuBeMM54o1z+2yVr/S
-	Ac7hIHh/0UZEuP/ttkkCcG5ZzVMCS+hMQSnyxDBRlXk64MvA==
-X-Received: by 2002:a05:600d:2:b0:4a3:59c9:a754 with SMTP id 5b1f17b1804b1-4bdcf8b1a52mr229636575e9.22.1798456879699;
-        Mon, 28 Dec 2026 03:21:19 -0800 (PST)
-Received: from ?IPV6:2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c? ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bddfe1fc2fsm247819305e9.0.2026.12.28.03.21.18
+        bh=ZFWgTYWs65vct07su7RcDTRnMOFBv+OfCm5GwCOZ/hQ=;
+        b=Hb9wT+OchqrcGKIYLEKwivotmICYd9efW/oCEze5eYfeiAKthevrXbBmErgZ46mtgk
+         3TuE8Y79L01ishznOAYF1SaIGsTR0NnbJlgsFnIQSFpXNsgoR8uSFvAAAUQF9AeFg5Uk
+         piFjfX09US701N2PFSm4dguqON4+Ec8U466I2zZBxYpjrrtKyiiTez0JsobMjAESjPAQ
+         ijqAH8O2QQv46c1HaopjXKO6sO2NvIjS0bK9KSTpDpaDc6rDj0dujt0J6UseTc0dhFN+
+         JgdiNV+/FfaehEphrLigzTFW0wOi1NKf4hg40s+sfxnV7NUvQxp3AWKjBDQdmwffr2NO
+         ejhw==
+X-Forwarded-Encrypted: i=1; AL+hErEfNzyFp5jVG+7RyuWSwPU4l30SiX2gYhDIBtHTu0Xuh5uaEnykaewsgmOBfkljte8v0+flYjVHYw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzGbMwFEKkBWOQfXG3jPxycQxzMWOEOxbYYRoBlg3TMuldnYC9
+	PW4Bd7QxrfSXoTmTGnx9j3ZJn5s/kP2AGUGaPfBHAycUPRakFMIeu4Ut6Ig18m+tSZ3w9FpUX0Z
+	0OLEZcjE=
+X-Gm-Gg: AZFdTZevxBxlAWQcd/h7+endr7yuLoNAMBXrrV0/KV4W4torsYIY4HUGZnBU8DptIXn
+	qd/y918rVabqag6VdaS7bC399UAgSYAByz+X/w/onvVjy92N+7FbRaJJn3RzRlvcw2thpkuM+U+
+	rO6CkN0KsYrf8o7LnW5uXrzWHr6jxAt+CTKhhztrF7ulI7XU78No5m1Nn45fqclpKwMo7wuhcFP
+	8e/6xBnCUDXlbv1t6rBzTcdtXoogH/2+DHzQw9V8W6F2V9ywp5GBmSgS3EzgIJyWSoXMu3eigd9
+	dpucXYx4VDHEBLFf9xML72nlhIfumuIUsk7c8KpDUeQHdxTFkD1H8MhxPk9vZ+oB2M0VTni2Tc4
+	4mnJKkvlxyC9L68rq2K8Fe5L96FcQP4T7geVBwBlK/Bq8Nlj+AxHCqOiVxp7qcUqEpetNeMbqdZ
+	Keffa5SELwzhfOrZY+vZjAzh4TqVesoFnZjMcwL+3c9lQ/IfNis745bTiFFqbo1XYI8KjO0Xfw6
+	IVywBHxyl11KPxBoQ1jsqSXKBqxaUIFYfDu+Nr4xVfup+sM7hcDuMKjhzdVY8COxXnIIZVngPro
+	vG2QRH7g2JV9jlsa0bzuYptNKAUcdJzJlv7mZK5HxCAMBNAveCK6Qi+f1ZePd6rvhJisu75q5Jr
+	WP5P2eFOFChfaNS0PZ7ZBJO6rUxgP7lu95ZgqdcqqV4BzqOH9NFmatVImD0MHFUfUd1gRhZej
+X-Received: by 2002:a05:7300:2d07:b0:38d:1698:8bd7 with SMTP id 5a478bee46e88-38d16989053mr23704596eec.23.1798470809852;
+        Mon, 28 Dec 2026 07:13:29 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm52903357eec.25.2026.12.28.07.13.29
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 03:21:19 -0800 (PST)
-Message-ID: <2c859296-7591-4c89-93db-c07a0d4008d0@gmail.com>
-Date: Mon, 28 Dec 2026 11:21:03 +0000
+        Mon, 28 Dec 2026 07:13:29 -0800 (PST)
+Message-ID: <bc192b85-04aa-475d-9d9f-6f76f332e647@kernel.dk>
+Date: Mon, 28 Dec 2026 08:13:28 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -93,65 +93,84 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
+From: Jens Axboe <axboe@kernel.dk>
 Subject: Re: [GIT PULL] io_uring updates for 7.5
-To: Jens Axboe <axboe@kernel.dk>, torvalds@linux-foundation.org
-Cc: io-uring@vger.kernel.org
+To: Pavel Begunkov <asml.silence@gmail.com>
+Cc: torvalds@linux-foundation.org, io-uring@vger.kernel.org
 References: <b0cb0386-6583-416f-be1b-48bf870cdece@kernel.dk>
  <f5ad8e7e-d0e4-40b4-8641-89937bb49fca@gmail.com>
  <59a42eeb-bfc8-4650-be01-ae4fbdc7c286@kernel.dk>
  <e4a8b271-22aa-44fb-bee9-91142847a214@gmail.com>
  <9acbf5bb-520d-49e0-878d-010e4a5ced16@kernel.dk>
+ <2c859296-7591-4c89-93db-c07a0d4008d0@gmail.com>
 Content-Language: en-US
-From: Pavel Begunkov <asml.silence@gmail.com>
-In-Reply-To: <9acbf5bb-520d-49e0-878d-010e4a5ced16@kernel.dk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <2c859296-7591-4c89-93db-c07a0d4008d0@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/22/26 18:01, Jens Axboe wrote:
-> On 12/22/26 9:04 AM, Pavel Begunkov wrote:
->> On 12/22/26 03:58, Jens Axboe wrote:
->>> On 12/21/26 3:00 PM, Pavel Begunkov wrote:
->>>> On 12/21/26 20:41, Jens Axboe wrote:
->> ...
->>>>> - zcrx fixes: reclaim returned fallback buffers before failing with
->>>>>      -ENOMEM, and check the DMA address alignment of large rx buffers.
->>>>
->>>> I don't know what went wrong here, but this pull request contains at
->>>> least two commits that were not signed by the designated "maintainer",
->>>> change user visible behaviour and/or user api, and were explicitly
->>>> flagged as something that should be improved first. It's also
->>>> concerning that a fixes tag for one of the mentioned patches was
->>>> altered to nonsense, which tells me that it wasn't given proper
->>>> consideration. I believe it's not the right approach to hastily change
->>>> uapi, which right after will need to be worked around.
->>>
->>> It's not hastily, but when it's production issues and a vetted fix, then
->>> it goes in. We can't keep waiting weeks on responses and fixes. If you
->>
->> There are many production issues, not all of them require a kernel
->> change. What concerns me is changing user exposed behaviour without
->> properly assessing what the issue actually is and whether there is
->> already a solution. The zcrx patch in question is not a fix. It's an
->> attempt to improve performance for a use case the interface has never
->> been created for ("zero copy" is in the name), while there is already
->> a way to deal with it. Merging changes bypassig the maintainer that
->> will tie hands for optimisations for the main path is what I object.
-> 
-> Then be a bit more responsive in dealing with some of these, if I don't
-> pick them they often just get lost on the floor seemingly. Like I said
+On Mon, Dec 28, 2026 at 4:21?AM Pavel Begunkov <asml.silence@gmail.com> wrote:
+>
+> On 12/22/26 18:01, Jens Axboe wrote:
+> > On 12/22/26 9:04 AM, Pavel Begunkov wrote:
+> >> On 12/22/26 03:58, Jens Axboe wrote:
+> >>> On 12/21/26 3:00 PM, Pavel Begunkov wrote:
+> >>>> On 12/21/26 20:41, Jens Axboe wrote:
+> >> ...
+> >>>>> - zcrx fixes: reclaim returned fallback buffers before failing with
+> >>>>>      -ENOMEM, and check the DMA address alignment of large rx buffers.
+> >>>>
+> >>>> I don't know what went wrong here, but this pull request contains at
+> >>>> least two commits that were not signed by the designated "maintainer",
+> >>>> change user visible behaviour and/or user api, and were explicitly
+> >>>> flagged as something that should be improved first. It's also
+> >>>> concerning that a fixes tag for one of the mentioned patches was
+> >>>> altered to nonsense, which tells me that it wasn't given proper
+> >>>> consideration. I believe it's not the right approach to hastily change
+> >>>> uapi, which right after will need to be worked around.
+> >>>
+> >>> It's not hastily, but when it's production issues and a vetted fix, then
+> >>> it goes in. We can't keep waiting weeks on responses and fixes. If you
+> >>
+> >> There are many production issues, not all of them require a kernel
+> >> change. What concerns me is changing user exposed behaviour without
+> >> properly assessing what the issue actually is and whether there is
+> >> already a solution. The zcrx patch in question is not a fix. It's an
+> >> attempt to improve performance for a use case the interface has never
+> >> been created for ("zero copy" is in the name), while there is already
+> >> a way to deal with it. Merging changes bypassig the maintainer that
+> >> will tie hands for optimisations for the main path is what I object.
+> >
+> > Then be a bit more responsive in dealing with some of these, if I don't
+> > pick them they often just get lost on the floor seemingly. Like I said
+>
+> The normal way would sending a ping, or letting reply when Juanlu
+> reminded instead of merging after 4 minutes, and even then it was
+> communicated clearly after. And all urgent fixes were attended in
+> either case, it's not a timing issue.
 
-The normal way would sending a ping, or letting reply when Juanlu
-reminded instead of merging after 4 minutes, and even then it was
-communicated clearly after. And all urgent fixes were attended in
-either case, it's not a timing issue.
+???
 
-> in my original reply, just send a patch against the current tree with
-> reasoning. It's merge window time, wanted to ensure it wasn't lost.
-This approach of patching in a rush during the merge window instead
-of designing well only creates issues, bugs and friction. Please,
-consider cooperating instead of merging code that other people are
-responsible for.
+The patch was posted 11/23, nothing happens until it gets a ping 2 weeks
+later. I then take a look, ensure the Fixes tag is there, and get it
+merged.
+
+I have a finite amount of time to care for mainline, I use it when I
+can. Whether it's a timing issue or not to you has little relevance to
+time on my side.
+
+> > in my original reply, just send a patch against the current tree with
+> > reasoning. It's merge window time, wanted to ensure it wasn't lost.
+> This approach of patching in a rush during the merge window instead
+> of designing well only creates issues, bugs and friction. Please,
+> consider cooperating instead of merging code that other people are
+> responsible for.
+
+There's no merge window conflicts here, all that matters is 7.5 release
+timing which is obviously a long time away at this point.
+
+Not going to keep debating this. If you want to fix something, send a
+patch, simple as that.
 
 -- 
-Pavel Begunkov
+Jens Axboe
 
