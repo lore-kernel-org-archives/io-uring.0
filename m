@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798565007;
-	b=47BnDiNHVWCCLve3hgP9c1xQJ4qNtvRC3TsKXan6AIYfdjCveN7rFe8X/7k3am4Uszgd
-	 KUu21whkibJbuyeEKUpKFpn3L4E6upFX+N8ASCny9VOhnVwMXrzAsJ2CxVkzbRrZutKm1
-	 6gLv15fqT0d5gBIvqBeyJSa9J6VE0pu3v8YxTGo32+dDrJrDv04D0IL6f2ShMj7SbzX+4
-	 Z3Nz5098F8TJpiZmdEZMyIymShsMKWFqUCFTQJ6AuaMuc6+NhqimJdEkda/SO6j89P3Fp
-	 LX9zRe00A43TMpViNkw7aYWptncci6LcwbM742kmHSOcEnIaMPFFxo6Z/7rRUI7Mq9A==
+	t=1798570042;
+	b=IegrIVTCnEYmnTd8HvXFY38YLMWg7eyvwLoMkQ5GZa4+S5K5vXgzK9IYmtwb8EGuH7bd
+	 XNsaADCFNn7bElRDAGxM0x+YT9v2f4bIPBd+H35rn2L0RLCOUGyKb8hURqslTVrBDn0sH
+	 Jg18c2P8fcJNOmisRwQxfBFHytwxSwyCiuNjTu6+VqeY99kd9lZ2cw5R9WZga9u8sTBWT
+	 Y4N7Mi48lS0x7DWjt8f+PM/zLtntAN8ABKypSszx+PwvuyFEP9VRDHuSV9qpXTyqmw1eS
+	 1f5JsEBzkS1JU0MM5b3nkU+ePE79gjmB1mVC2PQKCrqAVuiDO9CqgBGjTcltBz2pzRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565007;
-	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
-	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:
-	 Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
-	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
-	b=ZBwJSSujcKfO0UTUBNLMH8u+H52KM531eBoOgNpjLqBy/YCSlBdkF49urc5cXnL5Iq7u
-	 8zjZskNtOjfsI7sygoyvYXccmXDB1+qQCjGb9YH6Tt+gSow8JbWghJFOVeM6srLJ9TlA1
-	 fI+Sov9BWb4zw7mQp/OW1FrzFasr1G08nEi00RPFHdwU7lGQHu9fKi3Nq2DF1sZFkSw+H
-	 1FRRCIy4dcahPshaKuIBqKqHs5wHJg7MWgx9XxA2WpM72p639bFHA7m+CLN9ovcrd3zbY
-	 eINIYa8UajTWhBU/rvruyiktCnq0PiZard2dljbFE3e4C+HvvmN933W0ufwKjpt5XGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798570042;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Info-Out:X-JNJ;
+	bh=Wy8mcEdFB9LkY3P/39JJiK7NYpZB6LJsFeX2O0pzhR4=;
+	b=l+FY/Mc5iKDOzf/uRRWk81XjpET9q7wsuYZxKAxtt6JO5UJSHjsBsyO2sSTz3dMVlH5/
+	 OpaXchcSZoB3rD6iJCxcE+mR7PSja7REHcSTRNOec/4Mclf0NcNe70+7nEVMZiJOZZXVl
+	 tteFA7ShUENLYvRoeg64Da464vAQ9Oort3jfke7Qo+8Bj9DJ6r5RAnXUG7oOe8wxrcDvz
+	 ldL5FhNc6YJAwKRrAjR6OWsPc/Hkb+4TSfnZrHA2QQpmHzvh3GIyTcZCGGJfEI/XN15fy
+	 5HyAgiH3JkZY1gtkJ6EAMIcXGkD5a0nViI4znqvCJaPhBncit0iPUcoZ9XwRFgcpzJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA;
-	arc=none smtp.remote-ip=195.121.94.184
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.184])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=NW1rVfCU;
+	arc=none smtp.remote-ip=57.103.78.18
+Received: from outbound.st.icloud.com (st-2002b-snip4-5.eps.apple.com [57.103.78.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E9E606A685
-	for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 17:23:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2E9E606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47709606A335
+	for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 18:47:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47709606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA
-X-KPN-MessageId: 88c29857-03ac-11f2-98aa-005056994fde
-Received: from mta.kpnmail.nl (unknown [10.31.161.190])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 88c29857-03ac-11f2-98aa-005056994fde;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
-	by mta.kpnmail.nl (Halon) with ESMTP
-	id 88c0649b-03ac-11f2-92cf-0050569977a2;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=content-type:mime-version:subject:message-id:to:from:date;
-	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
-	b=Xf+TGJhAyMZcZegn5d2MGDsl9eIUtBlKdzcu2Sv4Q+dmEr6HJQ1M76Y+fGF4qez8jKTHnNV4KRS3G
-	 VPKt5hOCi59YHreRicSSTh4TJCp9VrQnAIDlkunFaC1XI09it1ydoyapVa8JFYCcV/x3sK/WJRhvPr
-	 hvHjZOuwf8vvPGC7atKkuIUfF7S8ngOqCfGakPw+iaQ39X1mkHUBYiVE5QPhIJceJ0ZSYmt+BmnhWz
-	 fjwKZu+UWXakB2bIWsblEo3ut8XJ0iRV0MiV/PPcOK3q9F76laginY+Lsv7rKL9F2b4OYFbb9Wxy8D
-	 zYp0wqIFfMdN1y6ha1oRSQvgiqJA2/g==
-X-KPN-MID: 33|e+KvAZffzj0dJxWFY3tIRVqHYJGoVXbNjjzNhps9x4tUqoVlfWSkjjhA1MBPrp1
- dinwzEWCm3d6WOMHuPJiqaXxeFW8v2rwE/kZGW1qfUJI=
-X-CMASSUN: 33|hyDJhy729468WSqmaWJxA9Fdj45HEmULnSmScvRRz0/cqGW01Nsw3RVFg9ooC2H
- gSwnX7BF2D89DWFEP9VzHiQ==
-X-KPN-VerifiedSender: Yes
-Received: from cpxoxapps-mh05 (cpxoxapps-mh05.personalcloud.so.kpn.org [10.128.135.211])
-	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
-	id 88b3de4c-03ac-11f2-acfd-00505699eff2;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-Date: Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-From: Jori Koolstra <jkoolstra@xs4all.nl>
-To: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>,
-	=?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Eric Dumazet <eric.dumazet@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
-	"linux-api@vger.kernel.org" <linux-api@vger.kernel.org>,
-	"linux-security-module@vger.kernel.org"
- <linux-security-module@vger.kernel.org>,
-	"keyrings@vger.kernel.org" <keyrings@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"io-uring@vger.kernel.org" <io-uring@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Al Viro <viro@zeniv.linux.org.uk>
-Message-ID: <420594150.2520986.1798564996462@kpc.webmail.kpnmail.nl>
-Subject: Re: [PATCH RFC v3 04/15] fs: add F_OFD_SEAL_REOPEN
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=NW1rVfCU
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-9 (Postfix) with ESMTPS id 9B8CA180100F;
+	Tue, 29 Dec 2026 18:47:19 +0000 (UTC)
+X-ICL-RepId: 01a2c320-d8fe-791b-8d3e-96a8e3e7ffb2
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798570041; x=1830106041; bh=Wy8mcEdFB9LkY3P/39JJiK7NYpZB6LJsFeX2O0pzhR4=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=NW1rVfCUi5p8f9dV1Kw2TCUNjP+hV8StAVN/nnkIowzrGV5aClQrAzoUInzXtTb7OmSomgyEh1FmKGEWrCzayUSgnpXFH2Uv6e52KtF1YTQxYpobSthkN7Fcq4zFTNhyn6sB4PCLmsmanEg0NW2eCDdksfIkPC2deDf8j8J61B2xuZNkzwWBzMMLqP+gELngVIS7DF8Qf6NYT1pCwVHUHsX+wvYaAZH+gcVvi97ta04wTkmAgtFq1vijaUTsUhTudrDY/RCERh/Wa2ASa3jqyrJiBadvc8a+b38l+KwlQlrn1SKNhkwW6ABS53mauGJ/8wy+bwhu/gfKF6Up8PMX/Q==
+Received: from localhost.localdomain (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-9 (Postfix) with ESMTPSA id C5EFC18000A2;
+	Tue, 29 Dec 2026 18:47:17 +0000 (UTC)
+From: Dominik Frisch <dominik.a.frisch@icloud.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Yun Wang <arsenova@a7snv.com>,
+	io-uring@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Dominik Frisch <dominik.a.frisch@icloud.com>
+Subject: [PATCH v2] io_uring: start a linked timeout before the first attempt in io-wq
+Date: Tue, 29 Dec 2026 19:46:41 +0100
+Message-ID: <20261229184643.98541-1-dominik.a.frisch@icloud.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <4b7a155b-99e4-453d-bea5-cb261cd54d33@kernel.dk>
+References: <20261227180629.76244-1-dominik.a.frisch@icloud.com> <4b7a155b-99e4-453d-bea5-cb261cd54d33@kernel.dk>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -104,64 +65,125 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: m6c0HxqWKoop-Favov2R2Hsedum1o6Vu
+X-Proofpoint-ORIG-GUID: m6c0HxqWKoop-Favov2R2Hsedum1o6Vu
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3NCBTYWx0ZWRfXzjUmMM8x2+8Y
+ qIG7mtOh1nZ1oQiJNkprc0oy452EjaTsk0Ix5Xvclw37N++3+cO40BdOkZGp29Nfh2D/KIudprM
+ DXpO9+rdfyQeTbUc6cO3LoSbF3PI88gphHQMRaQrqyERdGBSBwC6KNsSTCFsR4NhxLl8hhapK8Z
+ 4K5eH+jaPOedrECz3/e7RhIYKu1Blnw7VXXpxPCVNBFu0SJNFB9Q4vdfIS8eVUSGhuLL+Ojy8zd
+ DgnLE6WQZn96q6Fe4so3MyTJq/m0tHc902gBfJ4C470LQ6Zaq1dcaADa5rN7rIn7lprXJAa6iNe
+ tAPid5nVjGj+/MQtHnDAreJ+D7NgC0kAQBg0VQhyA/Iz0UaG/rfGUCUKWg7ZUc=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3NCBTYWx0ZWRfXx0Na1l0O//G2
+ iEgCJOtmI9tTG6DnH9nJFeBWmaan1r/XrUmi0K+ztq0lMRk38DQKIVWnlmjTalSH3SDpOfV/deY
+ zqOhdjuIjqSI5nA3R9JcH6DCrL5amJY=
+X-Authority-Info-Out: v=2.4 cv=Zsh4uN7G c=1 sm=1 tr=0 ts=6b340038
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=diqOeE_tZd5x2ABf:21 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=0kMCx4jyGeMA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=AZoGnDOZhPiq548KR6q9:22 a=RKZYdrCfCo-aMvuV6FxS:22 a=VwQbUJbxAAAA:8
+ a=v3ZZPjhaAAAA:8 a=JqCWBdD6db2_DUCl7HIA:9
+X-JNJ: AAAAAAABCKirTSbP9Es0waxCd+2hpcYfRQF02rZzwe3VTyG+dCHLXUQHM8D3xjbkFsWzOU
+ psxszty1TU8txQ0cFla865jrClp8jYVy+HKo0/bTUV63Ry6bUkezQ3eMt4Nll2uln5XQ3G
+ InwkIfJe30inGSsO87QRswq2nOphs0VedavoGLdtf0Q9zzGoISS5qp26NDXtbfCrafpojW
+ JSnA9fiR0tlup7/H3DyQYQ7Wn+1tDaf77TWtUtEbeg5FjBB7mytRvXd2XFGEFv//BBDcBx
+ DUIV5oN998rh4SBj3/yqP3RkBkV4NKDh7sqYSzdppxhMxeDbMuswV8gQweYAfFARqylMBS
+ JOKTNV+rS5S445kkS61/uisis2NJKajM2sL3b44qe/SEzINulPw8/MggMi4/xqVVlwUoY7
+ GLVtevdEYo2kHDuzWtVoF3CBA0dC+kYhwMNrHwNXceUMktX0M22s44G1KyLtOQRuaWbxVl
+ QG6BMQimuavlxKRMU0gMshCwIDpG3rgq2TSRhFflqQur2EuBymBkUFOhqE4+SRfnANB6I0
+ iT5Q4GONfCwfwCQ9oI7M6faa8qKjgVm/G8vZBq/OjBF7R52FzFBYll6DkfEsnOKDGoyD6y
+ Jtird8OOzA076P3N2ODnE2poHLt0gAHR2SZqeeJwlO8seTcGECosmdvECitqFHNHEFULp5
+ mkyoMwwk2riHCC2NU7Ygu20ATh/Jf+jhoKnZUwv1rJLxrsvwqzX0LcB62QhX58kEqngpkm
+ jVP0Wyu+u2Do1LEVSZGzSMNikudDOohCBE5v27UCfj6xW8oWTbcEuXe0N6egGjszWJSHK3
+ md058UZSCwWqHjRFRHTvEP1g2qXd1jA31vBnsdiV3Np8gfnOQQ5ocmUC0ZmAD9uisoTbvY
+ 2LZUuU009FEWdkfk2jti478oOw96bHAiEW1FER3P9kVMzkusbA8vXjodIZ7SQyPUitYqRB
+ XuxTyOR7SwJCbTntGFA0FM29CQew6aHer/raBLsXkCEHTikIlNPty0gnwtOlBKy9rpVksL
+ /8SJrCHUbHK5pGHNoNuIcsZT2HsHlLU9UqPHxOGyoRgsGS2Jqm4DNHLvRE+EdaDfndrfiW
+ poHTlOAIKtDrMRy0d2C6Hl+7cno0cHb4BdJbCUuY6OHJqcf/HkmO7fym+eZplJ7kvODKpz
+ CtAtCfEKEdcWR3V/FNv2h/nWNsagWDAOHMARtsW59WJvvDRso1NYklOAslSVBSb9x/h16M
+ MsP1Y/wt7CRUSsNBH+jMYiZDJXzNVjmairfv6SWSrK/bObg=
 
-On Fri, Dec 18, 2026 at 03:09:37PM +0000, Josef Bacik wrote:
-> Whoever has a file can open it again through /proc/self/fd or with an empty
-> path, and only the mode of the inode decides how.  So the read end of a
-> pipe can become a write end, and a file that was passed read-only can
-> become writable.  The new open file doesn't have the seals either.
-> 
-> Add F_OFD_SEAL_REOPEN, which makes that fail with EPERM.  If a lookup gets
-> to an open file without walking a name, nd_lands_on_file() checks for the
-> seal.  stat(), readlink() and access() with F_OK still work, because they
-> pass LOOKUP_INSPECT.
-> 
-> move_mount(), FUSE_DEV_IOC_CLONE, SIOCKCMCLONE and PR_SET_MM_EXE_FILE don't
-> do a lookup, but can also lead to another open file, so they check for it
-> too.
-> /proc/pid/map_files still works, it needs CAP_CHECKPOINT_RESTORE and
-> tracers use it.
+A linked timeout never fires if the first attempt of its request is made by
+an io-wq worker and that attempt blocks or only arms poll. Neither the
+request nor the timeout completes. Three kinds of requests are affected:
 
-Presumably, when you open a file read-only, you also want to block any
-kind of write action on it, not just through a reopen.
+- opcodes that always run in io-wq, such as a splice from an empty pipe,
+  and an IOSQE_ASYNC open of a FIFO
+- a request that follows another one in a link, if the worker that finished
+  the first one goes on with it, such as a read from an empty pipe after an
+  fsync
+- an IOSQE_ASYNC multishot accept or recv, for which io_wq_submit_work()
+  arms poll without calling io_issue_sqe()
 
-This specific case has a long history on the LKML. I gave a talk about
-some of it at LPC: https://lpc.events/event/20/contributions/2604/ , if
-you are interested. One of the issues is that there are just so many
-ways that an fd may be used within the kernel to circumvent the
-intention of something like your F_OFD_SEAL_REOPEN restriction.
+io_wq_submit_work() used to start the timeout before it issued the request.
+Since the commit below, __io_issue_sqe() prepares the timeout and queues it
+only after def->issue() returns, which is too late for the first two kinds
+and is not reached for the third.
 
-I only took a quick look at the code so far, but you also have to deal
-with truncate(2) and you can do things such as
+Start the timeout in io_wq_submit_work() again. __io_issue_sqe() then finds
+REQ_F_ARM_LTIMEOUT cleared, and nothing changes for requests that are first
+issued inline.
 
-  char buf[64];
-  snprintf(buf, sizeof buf, "/proc/self/fd/%d", fd);
-  mount(buf, "target", NULL, MS_BIND, NULL);
+Fixes: b53e523261bf ("io_uring: always arm linked timeouts prior to issue")
+Cc: stable@vger.kernel.org
+Suggested-by: Jens Axboe <axboe@kernel.dk>
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Dominik Frisch <dominik.a.frisch@icloud.com>
+---
+v2: Use Jens's diff, which arms the timeout in io_wq_submit_work() and also
+    covers multishot requests. Describe the linked requests that Yun found.
+    I left out Yun's Tested-by, since the code is different.
+v1: https://lore.kernel.org/io-uring/20261227180629.76244-1-dominik.a.frisch@icloud.com/
 
-or
+Tested on c67911f7fb42 (io_uring-7.5), x86-64, in a VM, with KASAN and
+lockdep. "hang" means no completion within 2 seconds:
 
-  int mntfd = open_tree(fd, "", OPEN_TREE_CLONE | AT_EMPTY_PATH);
-  move_mount(mntfd, "", AT_FDCWD, "target", MOVE_MOUNT_F_EMPTY_PATH);
+                                   7.5    v1     v2
+  splice                           hang   ok     ok
+  openat of a FIFO, async          hang   ok     ok
+  read, recv, send, splice after
+    an async nop or an fsync       hang   ok     ok
+  multishot accept, async          hang   hang   ok
+  multishot recv, async            hang   hang   ok
 
-where fd was opened as read-only.
+With v2 the same requests also pass 500 to 3000 loops each with timeouts of
+1 ns and 50 us. Read, recv, send and splice requests that finish before the
+timeout pass 500 loops each. The liburing tests at f81af56, 274 programs,
+show no failure that comes from the patch: zcrx fails with and without it,
+iowait fails now and then without it, and sq-full-cpp did not start for
+lack of libstdc++. No reports in dmesg.
 
-And worse, fsconfig(2) takes fds through FSCONFIG_SET_FD, so you'd have
-to be sure none of those options suddently break your seal.
+One note on ltimeout-iowq.c: here the FIFO and accept loops with short
+timeouts sometimes hang, accept also on the unpatched kernel. They stop
+doing so if each loop uses its own user_data. The linked timeout cancels by
+user_data and stops at the first running match, so I think it finds the
+request of the previous loop, which its worker has not let go of yet.
 
-This is not saying it can't be done (and LLMs make this easier), but
-just to provide some context for other readers.
+ io_uring/io_uring.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Please CC me on next iterations, I am very much interested in this work :)
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index d710c2232..963089f1b 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -1698,6 +1698,18 @@ void io_wq_submit_work(struct io_wq_work *work)
+ 		goto fail;
+ 	}
+ 
++	/*
++	 * The first issue attempt may block, or may only arm poll for a
++	 * multishot request and never get to __io_issue_sqe(). Start a
++	 * linked timeout before either.
++	 */
++	if (req->flags & REQ_F_ARM_LTIMEOUT) {
++		struct io_kiocb *link = __io_prep_linked_timeout(req);
++
++		if (link)
++			io_queue_linked_timeout(link);
++	}
++
+ 	/*
+ 	 * If DEFER_TASKRUN is set, it's only allowed to post CQEs from the
+ 	 * submitter task context. Final request completions are handed to the
 
-> 
-> All the other seals are going to add this one as well, or it would be easy
-> to get around them.
-> 
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-
-Thanks,
-Jori.
+base-commit: c67911f7fb426df888ebe51d4375303151e3b549
