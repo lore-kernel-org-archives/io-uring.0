@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798559872;
-	b=lPnzyBP18B/JCyaW1IPo0rOort2Q243aBTa10sFk9cCV7W67gQxIKdKD77/7iQGwZCM1
-	 spCSKYPqJadOcJG72lEmbHS2VAchLgxA1BMp0z3kN76LXZtYSoxIaRiwJZd3/nDQZHU7B
-	 FslqOsUXiDAjDUj/0YXI+vJxxM6l209vPrs3KPq8biT1Xcx0y0xI04adtuAjd4a9hwAm2
-	 gL+myKuJvxP+NJixorkaYbnmHu9LeycEbgF8Adiq+Oot3PNC+Ctctwt/axecI2oyQ745J
-	 voVPrBRKLHaqsD9ir6GH9Z3VbRR+6+3CXXEEtTgyP3SbmwkxBZy+72p7h63++7I3yow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559872;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
-	b=Eh4YuVHppYrx8EbMUDwk6xEpxGZNUqjuXjTFA4La3xQ2dpwta1EDDHTbTtT7p4GXfig6
-	 T9SIeH3T6tAM667ZTuedVuf+z3B58WCjG+M2NOPwk12otiETXqomA+7zNqm2tYijCdeeA
-	 6RrxjAbau9Stm8Bu0HIm/+Eh3cRU+8AsRp8haD+X2guXNxpJgfP8WTnpBG1JoDUjgijeR
-	 eVhbcnS6s4PmlB1hIJh6uYbSuHKKmyMGTR/s2nIsLFYsZ0Uhjbvl/phXrpbG7mLgNjaQk
-	 uMsSgxey9EVmMPsSGvKLyD2HWQPj+rAK6ZSFjb6TqLapBNlo1ZSQp09SZitxnk6aRyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVGlHGbj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741C7606A31F;
-	Tue, 29 Dec 2026 15:57:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVGlHGbj
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798559872;
-	b=Kf9MrmbbVJ0UUnKrPuJZ57qCXXx5RK/Xq+VeRRbGMk1c3aN8/jjYQyPCrKT3KsQC4piv
-	 CJoMhgiP/dEpMHKQ6QBKk4DmuaQhnJOjt+0Xh2KFYYN+DmR/kXR9GMEYsucO+G9Xo6+hk
-	 hZklcrw6hQYCO//NVeK4QieoOOBhj7eWeWpUU2u9rTLPqWOzFdsApggO+wSOwwHvh2EYM
-	 Z41QAqY31Szu80HQL/8EvivD9pM7WzEgAyD/3BHXkiDIfY7Cas8ABrUnGCjRdH6Jou2Bx
-	 lwKq9DQqIQ9x31X2ZjuPrJocs15FjjHTI3h7kClcJ93IIxTuzmM9oc5ofaLyEQ3Hg2A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798559872;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
-	b=a6YpCqf6d3kqAS3TOlvnKps0bLq2GcVkpQQtlmQNPun0Ls2eIJEpt5M4HjmerIgpJ8my
-	 YS9NYp5VZTwMac5kowmXjmY5+TX+6skdTC9RBPr0tc/52tqOcj2wKfp4LQEjwM+I0I0tp
-	 WeZcnIVMYUlpq8ojQlpdTtSNWlsNZv729OT5r69YcWzd3EFqbPnrZuvk2BP611fboWFMT
-	 1Yt3MJ8AsYWiNOgGNV2t2wm4ykK3p6bYWa1bDVnMlsgquwMOTsuNqMj93rPFdkL6YaIMZ
-	 rBNxaDHmXbzQEQiCsxzRgZY9HDqszCyJ/1PQu+QVfeqEmDdtePh0s3ne1XkHjTWV2+A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798565007;
+	b=47BnDiNHVWCCLve3hgP9c1xQJ4qNtvRC3TsKXan6AIYfdjCveN7rFe8X/7k3am4Uszgd
+	 KUu21whkibJbuyeEKUpKFpn3L4E6upFX+N8ASCny9VOhnVwMXrzAsJ2CxVkzbRrZutKm1
+	 6gLv15fqT0d5gBIvqBeyJSa9J6VE0pu3v8YxTGo32+dDrJrDv04D0IL6f2ShMj7SbzX+4
+	 Z3Nz5098F8TJpiZmdEZMyIymShsMKWFqUCFTQJ6AuaMuc6+NhqimJdEkda/SO6j89P3Fp
+	 LX9zRe00A43TMpViNkw7aYWptncci6LcwbM742kmHSOcEnIaMPFFxo6Z/7rRUI7Mq9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798565007;
+	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
+	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:
+	 Message-ID:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
+	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
+	b=ZBwJSSujcKfO0UTUBNLMH8u+H52KM531eBoOgNpjLqBy/YCSlBdkF49urc5cXnL5Iq7u
+	 8zjZskNtOjfsI7sygoyvYXccmXDB1+qQCjGb9YH6Tt+gSow8JbWghJFOVeM6srLJ9TlA1
+	 fI+Sov9BWb4zw7mQp/OW1FrzFasr1G08nEi00RPFHdwU7lGQHu9fKi3Nq2DF1sZFkSw+H
+	 1FRRCIy4dcahPshaKuIBqKqHs5wHJg7MWgx9XxA2WpM72p639bFHA7m+CLN9ovcrd3zbY
+	 eINIYa8UajTWhBU/rvruyiktCnq0PiZard2dljbFE3e4C+HvvmN933W0ufwKjpt5XGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA;
+	arc=none smtp.remote-ip=195.121.94.184
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 89A721F000D9;
-	Tue, 29 Dec 2026 15:57:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798559872;
-	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QVGlHGbjT/rFYKqNzCgTJG5m8CeXo6d6f0XjM1bvjP71Gcg5rP/7hucTKLxNAnRjf
-	 ml6Xus2UfTuU8o1PF/8ECkWZMNvkUaMtP0LrfCgGVbLsafWr77NwuyK63yw4AmkN0z
-	 fK/i0/xa+PAe31nJIXJOvD585y1mMiJp1Wh5pG039vcosqzp344qeaQQKxTY90436L
-	 0Ci/RXfQnSgREFSvWNJNVEJ/FTPOgpWl3OZPlwv7dSh0Pkt1dh3Jcf7vnHKNg+SWeH
-	 ZiPSB+JHH/oLY1cMDdZx9EgHW3JcUK+W8EHGm6LUy0f5oL+mMIVM9m6kWmqZBNalWX
-	 iaKIBIws476og==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF4D95871B;
-	Tue, 29 Dec 2026 15:57:50 +0000 (UTC)
-From: Ardit Dulemata via B4 Relay <devnull+a.dulemata.endian.com@kernel.org>
-Date: Tue, 29 Dec 2026 16:57:42 +0100
-Subject: [PATCH v2] io_uring/sqpoll: fix unused SQPOLL thread spinning on
- 32-bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E9E606A685
+	for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 17:23:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2E9E606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA
+X-KPN-MessageId: 88c29857-03ac-11f2-98aa-005056994fde
+Received: from mta.kpnmail.nl (unknown [10.31.161.190])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 88c29857-03ac-11f2-98aa-005056994fde;
+	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
+Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
+	by mta.kpnmail.nl (Halon) with ESMTP
+	id 88c0649b-03ac-11f2-92cf-0050569977a2;
+	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xs4all.nl; s=xs4all01;
+	h=content-type:mime-version:subject:message-id:to:from:date;
+	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
+	b=Xf+TGJhAyMZcZegn5d2MGDsl9eIUtBlKdzcu2Sv4Q+dmEr6HJQ1M76Y+fGF4qez8jKTHnNV4KRS3G
+	 VPKt5hOCi59YHreRicSSTh4TJCp9VrQnAIDlkunFaC1XI09it1ydoyapVa8JFYCcV/x3sK/WJRhvPr
+	 hvHjZOuwf8vvPGC7atKkuIUfF7S8ngOqCfGakPw+iaQ39X1mkHUBYiVE5QPhIJceJ0ZSYmt+BmnhWz
+	 fjwKZu+UWXakB2bIWsblEo3ut8XJ0iRV0MiV/PPcOK3q9F76laginY+Lsv7rKL9F2b4OYFbb9Wxy8D
+	 zYp0wqIFfMdN1y6ha1oRSQvgiqJA2/g==
+X-KPN-MID: 33|e+KvAZffzj0dJxWFY3tIRVqHYJGoVXbNjjzNhps9x4tUqoVlfWSkjjhA1MBPrp1
+ dinwzEWCm3d6WOMHuPJiqaXxeFW8v2rwE/kZGW1qfUJI=
+X-CMASSUN: 33|hyDJhy729468WSqmaWJxA9Fdj45HEmULnSmScvRRz0/cqGW01Nsw3RVFg9ooC2H
+ gSwnX7BF2D89DWFEP9VzHiQ==
+X-KPN-VerifiedSender: Yes
+Received: from cpxoxapps-mh05 (cpxoxapps-mh05.personalcloud.so.kpn.org [10.128.135.211])
+	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
+	id 88b3de4c-03ac-11f2-acfd-00505699eff2;
+	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
+Date: Tue, 29 Dec 2026 18:23:16 +0100 (CET)
+From: Jori Koolstra <jkoolstra@xs4all.nl>
+To: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>,
+	=?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Eric Dumazet <eric.dumazet@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
+	"linux-api@vger.kernel.org" <linux-api@vger.kernel.org>,
+	"linux-security-module@vger.kernel.org"
+ <linux-security-module@vger.kernel.org>,
+	"keyrings@vger.kernel.org" <keyrings@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"io-uring@vger.kernel.org" <io-uring@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Al Viro <viro@zeniv.linux.org.uk>
+Message-ID: <420594150.2520986.1798564996462@kpc.webmail.kpnmail.nl>
+Subject: Re: [PATCH RFC v3 04/15] fs: add F_OFD_SEAL_REOPEN
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -83,64 +104,64 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-sqpoll-32bit-spin-v2-1-23cecf4eb849@endian.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0JmbQ0dKUFX3MOwgHaQMdhiB4mGc
- HcB9y5f8v77MwhFJoFLMkOkiYWDXwEPCdiu9jdS7FYGTDHXiGclzyH0vTphw6OSgb3SWteErs2
- dMbDuhkgtv/fmtfqxvJo72XELbUbHMob42U8nvXn/+pNWWjVFZtPCoDVtVpJ3XPujDQ+olmX5A
- h8rtUfFAAAA
-X-Change-ID: 20261229-sqpoll-32bit-spin-111ae2df6d55
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
- regressions@lists.linux.dev, stable@vger.kernel.org, 
- Ardit Dulemata <a.dulemata@endian.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798559870; l=1028;
- i=a.dulemata@endian.com; s=20261229; h=from:subject:message-id;
- bh=eZZ9xeFpZuolrqgqnqIfDY7JCI5mZ+8DNFPfVB+pvlo=;
- b=6NRdgVdRYMSbw3swKV1LFO4BY1whXoTS+dchb+SuuEj9U4hOSACP9pmT2/0cLJwKBs84C8Wq1
- IgvAdOrfNT1ARqHhYRzB7KN/x7tGPLietQV8EVg9zWuc+F+MFAlNRIf
-X-Developer-Key: i=a.dulemata@endian.com; a=ed25519;
- pk=4iHuIIZA5p/nOXAozNIc6mjZwVRwjMCLWIXMfo8oS+Y=
-X-Endpoint-Received: by B4 Relay for a.dulemata@endian.com/20261229 with
- auth_id=2036
-X-Original-From: Ardit Dulemata <a.dulemata@endian.com>
-Reply-To: a.dulemata@endian.com
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
 
-From: Ardit Dulemata <a.dulemata@endian.com>
+On Fri, Dec 18, 2026 at 03:09:37PM +0000, Josef Bacik wrote:
+> Whoever has a file can open it again through /proc/self/fd or with an empty
+> path, and only the mode of the inode decides how.  So the read end of a
+> pipe can become a write end, and a file that was passed read-only can
+> become writable.  The new open file doesn't have the seals either.
+> 
+> Add F_OFD_SEAL_REOPEN, which makes that fail with EPERM.  If a lookup gets
+> to an open file without walking a name, nd_lands_on_file() checks for the
+> seal.  stat(), readlink() and access() with F_OK still work, because they
+> pass LOOKUP_INSPECT.
+> 
+> move_mount(), FUSE_DEV_IOC_CLONE, SIOCKCMCLONE and PR_SET_MM_EXE_FILE don't
+> do a lookup, but can also lead to another open file, so they check for it
+> too.
+> /proc/pid/map_files still works, it needs CAP_CHECKPOINT_RESTORE and
+> tracers use it.
 
-io_sq_thread() starts with timeout = 0 and only sleeps once jiffies is
-past it. On 32-bit, jiffies starts 300 seconds before it wraps to 0, so
-an unused SQPOLL thread spins until then. Start with jiffies - 1 instead.
+Presumably, when you open a file read-only, you also want to block any
+kind of write action on it, not just through a reopen.
 
-Fixes: 7d41e8543d80 ("io_uring: remove indirect ctx into sqo injection")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ardit Dulemata <a.dulemata@endian.com>
----
- io_uring/sqpoll.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This specific case has a long history on the LKML. I gave a talk about
+some of it at LPC: https://lpc.events/event/20/contributions/2604/ , if
+you are interested. One of the issues is that there are just so many
+ways that an fd may be used within the kernel to circumvent the
+intention of something like your F_OFD_SEAL_REOPEN restriction.
 
-diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
-index 4e31474121..e783576ffe 100644
---- a/io_uring/sqpoll.c
-+++ b/io_uring/sqpoll.c
-@@ -304,7 +304,7 @@ static int io_sq_thread(void *data)
- {
- 	struct io_sq_data *sqd = data;
- 	struct io_ring_ctx *ctx;
--	unsigned long timeout = 0;
-+	unsigned long timeout = jiffies - 1;
- 	char buf[TASK_COMM_LEN] = {};
- 	DEFINE_WAIT(wait);
- 
+I only took a quick look at the code so far, but you also have to deal
+with truncate(2) and you can do things such as
 
----
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-change-id: 20261229-sqpoll-32bit-spin-111ae2df6d55
+  char buf[64];
+  snprintf(buf, sizeof buf, "/proc/self/fd/%d", fd);
+  mount(buf, "target", NULL, MS_BIND, NULL);
 
-Best regards,
---  
-Ardit Dulemata <a.dulemata@endian.com>
+or
 
+  int mntfd = open_tree(fd, "", OPEN_TREE_CLONE | AT_EMPTY_PATH);
+  move_mount(mntfd, "", AT_FDCWD, "target", MOVE_MOUNT_F_EMPTY_PATH);
 
+where fd was opened as read-only.
+
+And worse, fsconfig(2) takes fds through FSCONFIG_SET_FD, so you'd have
+to be sure none of those options suddently break your seal.
+
+This is not saying it can't be done (and LLMs make this easier), but
+just to provide some context for other readers.
+
+Please CC me on next iterations, I am very much interested in this work :)
+
+> 
+> All the other seals are going to add this one as well, or it would be easy
+> to get around them.
+> 
+> Signed-off-by: Josef Bacik <josef@bacik.io>
+
+Thanks,
+Jori.
