@@ -1,59 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.70.83
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798497398;
-	b=tkZCTaffDKRpYIUZtYNYFDafpBImu9BabVFgHr4kIjT2084s1Wb2c+tamimNH4WgI6d0
-	 Eijsp2uBQfpgjnW4Oh+6bNLJpPD2fm0O9XIy/lyqQI4ZRXUnSbHTvOaGjAAW/HK5WTzP9
-	 qXTNc760CS1U+fKhgJIn2lJtUS1c9O9vcoGqmQ8Q0fuvodqMy7h6SqtbzKby2pfiolo7o
-	 3z6704nCmmNUr3t6hJOOQZKZ5qSch+NeN7hRi4u0FgwIcN6qU6/E87zmOiXsPkJ64dde4
-	 xTuSMJNn8gIkwCmuIM19IqIPIEzRit7oMa5SvgcDSvqVQjEvC3iuyVwAIfOmXgkDC2Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497398;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Info-Out:X-JNJ;
-	bh=OYPdZlMVysQpZQIgtudQ5VBze0MU5YIYQfAcWsW7sxs=;
-	b=D1vLTtagyquZ6d7jHu53ANi57MaQtulKNGearmdL/+AD7PDHKs+HNs4NBBCo/fZUDZdg
-	 Ni66hsfLWVBE9/i+a2+5OVOJxPgMj/ixFb8CBcT/6hhPj4A+3dX+vsZo+hkle8fUtOr36
-	 H+WyRm9ReUR38CmdFthfRbuNozXK6qnkrexrvTkYvbX2XTApx2seZRxrhf6mZNcP2ggax
-	 2mIbFo1t1FO7mbKOGjjajdplsYbplTPOpPt9khiKbc9jaEN9QROoSfEQ47QgvZQuyZkr3
-	 g3Bjxw+ZHcwwcBZj0fvKAqMZ4e7M0QZYjyiqoUaLutYrJgsV9CuDqSwswHpGN0iQVSw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=SKyOOiYN;
-	arc=none smtp.remote-ip=57.103.70.83
-Received: from outbound.mr.icloud.com (mr-2006b-snip4-11.eps.apple.com [57.103.70.83])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798525568;
+	b=c2F/OCMbDD5flmWXwAi6YEadf6R5XYJJK2+BKKMUgMzJP0sZKI0ia/vdyj62mBhxfvaQ
+	 w/bILHH8U8AefXWxDVj70qh3xUQAalPXSlWGIqQNUIi/KboqSXi56K35+2iF0KDbSVVIR
+	 67yHP8iSQ5Tc7WC+gSa50TIkG1sT4QcKoPkTEJdzeUIDjp2x5AIWLJ7oRnQTBeOz43a3p
+	 ArV/oNUfDnSMw/agK5tkb3tJEMLecPSaBIRhOHWiPRxmXRgcjCw1PryWVqXIl7dCMmT6j
+	 Bkvju5/3xTX99RxQ7xQKFHWJSLh9/+Zfp9LwOdsPG0LvO5ieIc5c802pUE5Qj2u4XgQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798525568;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=fFkVCZVmCYkeZ86RaYNLn0J8KCgfgXLldErgGQF/XFQ=;
+	b=dKd0MpCYdVBuWkK/NWQSNrwomdNRk+VJxUa4KWjDoZOCni9jl3CtIfM49duKY3yLG8WV
+	 RfLJkN7uhvYATUFfJGwhhADJmeM1oJ0qPmHQJ8EOX3Qee1oo5pqG0tXQMLMbH8sRE3pM2
+	 0m66FVe1Mj/DuUTErUKRhns1ATSphbO3B7Q8j8KVaivQ6+0DZStGcDks0cSn51QRLAh3Z
+	 24XsRu3woyOTmphWzgbmYsUQXVUcj4ij8iDSRutUFZC/O0p0bQYZKbTTtG6NZmh7WoLI1
+	 IlR9eyWgk3FpPL/C2q8cVMN5eFm/PgTx1UTscbAsFAjel+/CWj0oG2tAnJHVEnCsMlQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4Mmb618;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F217D606A31F;
+	Tue, 29 Dec 2026 06:26:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4Mmb618
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798525567;
+	b=QNcz7hFMSJOpdTXuy46DK2Q3M9GzXm62uMWhwNNoSnGIkU495mz5DMy7Qnlmrb4PbRN7
+	 DQpl7+RzUn/egopK+c7ckowEv4yqICmj9IufTcLEG4HrARjtlYwAnjrRxDie90DhSrfOl
+	 dkKputShPvHwDfGc3RurIVhYQAiQYn9b8zjmzZUG5dqKXUXSf3z8KL9vQ4a7BGUotMmjz
+	 rWtCk7GNq/AqXkUMvEk+Evd2NWLTusBtp57XkdglBWSLCbHkzYU5nrF+Yc+tvrkHD1H/a
+	 sqz+QC9LJO8NABQFVOGxb9c9z2NFZI753zPNA3KRzlEu1IDxIRPdXdjTdRDf5yvhqiA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798525567;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=fFkVCZVmCYkeZ86RaYNLn0J8KCgfgXLldErgGQF/XFQ=;
+	b=rPq6QpxBgUhyjs5A+UsgKlCEFzzb6ZB5ZuMfx15dp+4WuCx/XPiAljjkNMUjeHtE7zsf
+	 UxTV+FmFmqhsF/FKW5dJvK245yVW1N6mCH0BQhRv6vgWrn//VpA2MVIvalRd9bXzYySKn
+	 lFk1et0dKgtN5eobRryJKPI2VYRw3BWdjZAZOLwU9durjjfjRpHfgekLt5dFQDSTS2WD+
+	 7e8LSs7P/FT3R9GfK842eAMzMSSXSxcPGTkT2STfsul2ePytQNJpc/cANVpRYznSSPUSI
+	 T2R3omtzwazFSsDThTa/rw+8jtPzAud+EsMQX3K8u+jiWI0YHuYxMWvsb2DUK6G05iQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE26606A335
-	for <io-uring@vger.kernel.org>; Mon, 28 Dec 2026 22:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBE26606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=SKyOOiYN
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-20-percent-2 (Postfix) with ESMTPS id 247ED1800255;
-	Mon, 28 Dec 2026 22:36:35 +0000 (UTC)
-X-ICL-RepId: 01a2becc-653b-72ef-aa83-0ad75afa0a70
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798497397; x=1830033397; bh=OYPdZlMVysQpZQIgtudQ5VBze0MU5YIYQfAcWsW7sxs=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=SKyOOiYN9rFO7lkK1z0bAGtFhlK+kcrcmskQrVaH38p4UmrCVgrhPD6vZtLs2nOwQf/cMHC1ZSNluhzFCpBe3WlsYvgL5j+FSYijrj46kcscj9dnfMcTB8o6ofaAm+nXr/fUYbR3TafVXtsT2iG6+Xnz7KC5bImHzF9DdsfSlLTGsitG85NmHJ6csHdzDx3w1J97qAVMMa+5U267uI4WdLImwf3tqYwZRU7sZQK4WgQN5eFt92AtpFtqUPtV1q8H3zP1mFlIrUJivoKUfnccdhWEWDfJ+ZE4R6ZFeSFsmTMXSTK/GWMdagYLjfA5yFRQKFJEwitJlyHkYFfvLMZ3vw==
-Received: from localhost.localdomain (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-20-percent-2 (Postfix) with ESMTPSA id 78B901800135;
-	Mon, 28 Dec 2026 22:36:34 +0000 (UTC)
-From: Dominik Frisch <dominik.a.frisch@icloud.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Dominik Frisch <dominik.a.frisch@icloud.com>
-Subject: [PATCH] io_uring/poll: don't reissue a request that is still queued
-Date: Mon, 28 Dec 2026 23:34:57 +0100
-Message-ID: <20261228223547.67226-1-dominik.a.frisch@icloud.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <2a513ec1-3130-4180-b39b-13451d327b1f@kernel.dk>
-References: <2a513ec1-3130-4180-b39b-13451d327b1f@kernel.dk>
+	by smtp.kernel.org (Postfix) with ESMTPS id 161481F000DA;
+	Tue, 29 Dec 2026 06:26:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798525567;
+	bh=fFkVCZVmCYkeZ86RaYNLn0J8KCgfgXLldErgGQF/XFQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Q4Mmb618avepM54MTMNn/YzjmaSYwohk3FLZwkI8mbdd4i0paKCwT24r8YBLJEGje
+	 sHS5V1SaPuarJ8Gus7gWP4wpYoPUxCbWdBJ1J+gLQR1yqbTlXnXpBIWR2NsHNxHO3x
+	 xKI+ChVMMMt5e73+epGAyrDTe/6fDyxbci1s+C94w8Um8+mculJ9x1wj42dvVXos0g
+	 6XstsAwf5zItoUh59Iul3oUTE/Vhq1v5sVBj2sN77PVebgrq6npkQAFxGkykOtCfY3
+	 cHy7dSpQOJSGZMjOx780yz9yVbgPo82cQvqwsDHCexGeGluQ3FWw5F+4iDL/iw1R/2
+	 QUHf5ezFMrwSA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9E35B5857D;
+	Tue, 29 Dec 2026 06:26:06 +0000 (UTC)
+From: David Zhuang via B4 Relay <devnull+i.dz.ax@kernel.org>
+Subject: [PATCH 0/2] io_uring/net: fix MSG_WAITALL receives with MSG_PEEK
+ or MSG_TRUNC
+Date: Mon, 28 Dec 2026 23:25:51 -0700
+Message-Id: <20261228-iouring-waitall-v1-0-102f3c6ab40c@dz.ax>
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -63,118 +84,90 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA4OSBTYWx0ZWRfX3aHzi4Sa5XFy
- 3Chg58eKoafxIXBJwg5Z2ZH2L147j79gziC3eyRVgJa2PDvK1AkxMwM/h8u90JR93KuX+nMoDyH
- 9t0uir+CRGfBIHe4cpiv+mho5ISx5A4=
-X-Proofpoint-GUID: 2O_HYqQjvJhmZ8r1E9ZII-ZHyPSoYlHx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA4OSBTYWx0ZWRfXyIkwGTjBrsaL
- YK8opGySK/k6ZWYllfOiLosBR0ezX/nuh3ixP36AcDwWR2S0S7SvaebbEOHEE9RgmgEP6vu/Jz8
- dgWX3BRD5By/frc6NhBaxkustNH6tObClmhSeOM7ZVNUCjRNZiD8vrdcrQ6q1ExDgzywxfxSVPU
- pCWFX0mnjiZrCNjAoUR9Vx5UMP9BoXL7Fb+FldbiXnld58hdAQ3876Nsc8fMTSEqtHulx2YG6Gx
- boAHVVBQoTQNY4WFJHzpjpvx6dhP2di+GB/THXl9CaTnrq7CLw3njutSb7AxhAQ0lel5cXLPixf
- qcxq36hIwF13euDSU7FdYaBlAmKldauKLXqlhgwFQh/stFrjuPH0My75N4oO5w=
-X-Proofpoint-ORIG-GUID: 2O_HYqQjvJhmZ8r1E9ZII-ZHyPSoYlHx
-X-Authority-Info-Out: v=2.4 cv=BLsmP1QG c=1 sm=1 tr=0 ts=6b32e474
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0kMCx4jyGeMA:10 a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22
- a=RwuFXZ2R_MmAvR3-S1nW:22 a=v3ZZPjhaAAAA:8 a=dG0V9GtIPE2g-LDQd-sA:9
-X-JNJ: AAAAAAABZXzEQ6+DhW+fzMpZcNVYvaueW+h5vgwO+KDi4k9Hlk9RpzdH3nsytw34ejeIJS
- uekReYcEMDHzhWOdAb8DbCz2qhNCh5Lps6yx6vx8d48drSE3Uf8lquDMsg56FgxDwrnXMu
- YH1uHRosJvYD3gVE5NLvzAr2U+G6WWZ4FpmtN0O/x295zsg4LwwnhvCHTzisz6W4LfBpRQ
- /EtFcrFD+5fspW/636zllZzs9YMGDPMgW91TrCR/g25R01Wb9CA2RuAsDrmCsVAVSRtae6
- cEw5aFRxyuIII2DUqrpdnPNXWDXo1pGaw0f1+dYoJrTehiybE/K+mQm4NQ9E/APatFWGno
- wnKKPBYZO6MAlHuiOFDEx9WNrnaigb9djU+T2U4BeIH7h6q3ALIdT6/76E4Uaotw97imiD
- 7ugEC5Jy2RQNOXwBVgJfRm44Kykc1Txh/lfpofDRxXvsBB80YMNYrqNHhmSSD3CDJ6WBT1
- GyPM0AVKccOkfTZpyc1Pw74THMI5tNBEC8YF2Xdxxs8BQZIo/lIHmdfQppPKqL8GBzzhBu
- s2gHfEjACFjUplFdWib07ZctMhWXFgEZwX/rzXKmJt6FO5oVkXiO9hs4OR/3DPaIc0dTrR
- L7GaFbHya9GEwynfyxoQtD5Y9yix2C1Ukf0DXfeXDtl0jKZvV02+bwF1PuT/cliK7BT0QO
- Qxo3ldyNV4qrGIUW5mgWLG4RVyYrF/NmmhCVT88AE24/c8Opufcnk5uIJ5x+09GPu8/jEU
- AZh73aeHFlCCMTFj+SxswzvqMcolS4d6iSLV8SX8tA3LiucPgHZjir5oq0ZMzISAnMhHXy
- NWgD3tfnFx7w9FJdQZaanEsKsGOcArH5G2ndXVgtGZkqyIXiuyx/5vkzsCoTF+fCHKC7Pj
- IJdV5T9ITM1kOvUhyyajCVtFqDw2zI4x/rt2jW3PN2A8Ggj1Qv+VzMXJwWGCHHw+51v1ue
- gls0YlLQF6m0oftac4OBIGkwYq8tsN4w9GGc9jU0e77UaCOyj6ShZD6NvtXxRHwYYnGx2h
- BnxMhMZ9n2FQY34ypKJRmjI/9wWyAbHVnUjD8Q2KeSThdXs0l/zwZOrkvQJE5lUAMv1JwU
- qcs0PmR71aseseKKtAFf2k4vLaVdwZOjpfzH8psw6MQhC+3g/LbAxG97/NvkgmFQt6oom9
- dF71Q8j6D/ED/b4RWxyVSaacsFkP2rgrsABwXWNdij2T0Co9v2cpAqappwHyzd6dbUBYuM
- 5JZYPkTR6w==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAG9SM2sC/yXMTQqAIBBA4avErBPMKKyrRAuzySbEQvuD6O5ZL
+ b/FexcE9IQB6uQCjzsFml1EliagR+UMMuqjQXBRZkJIRvPmyRl2KFqVtUxyrUteSVXkEmK1eBz
+ o/I5N+zts3YR6fTdw3w+uSWSccwAAAA==
+X-Change-ID: 20261228-iouring-waitall-80cc6098a538
+To: Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org, David Zhuang <i@dz.ax>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798525566; l=2920;
+ i=i@dz.ax; s=20261229; h=from:subject:message-id;
+ bh=1Yvc2AoNIO0E2s7wfEclUTxN8j9eeyBb3zlQ1Xft0dI=;
+ b=0gFIb4QBs3zoEbZRzkood3cjRDStuP5zKui/muJ82YPs7y9AwoLE+kbDdxkjk9Em462S9BeqQ
+ MGgog1kIwxvAqtfFjR79Pc36kNEvWONYweJ8IM5TfHzZlEQo6nCwgG5
+X-Developer-Key: i=i@dz.ax; a=ed25519;
+ pk=TtanTREq5cWOG+6e8sZXtulzH2BkVckrxTxQ7i9Wna4=
+X-Endpoint-Received: by B4 Relay for i@dz.ax/20261229 with auth_id=2033
+X-Original-From: David Zhuang <i@dz.ax>
+Reply-To: i@dz.ax
 
-A read of a nonblocking signalfd ends with -EAGAIN after 127 signals that
-the signalfd does not want. signalfd_notify() wakes the waitqueue for every
-signal and without a mask. io_poll_check_events() then finds no event and
-reissues the request, and each round uses up one of the APOLL_MAX_RETRY
-attempts.
+If a MSG_WAITALL receive on a stream socket comes up short, io_uring
+retries it to get the rest. This goes wrong with two other flags:
 
-The reissue is for a request that io_poll_wake() removed from the waitqueue
-and that nothing would wake again. It only removes a one-shot entry if the
-wakeup has a mask. After a wakeup without one, the request is still queued
-and can go on waiting, as a multishot request does.
+ - MSG_PEEK: the retry peeks at the same data again and appends it. The
+   request returns bytes that were never sent. (patch 1)
+ - MSG_TRUNC on TCP and MPTCP: the retry asks for the full length again.
+   It discards too much data and may never complete. (patch 2)
 
-Only reissue if an entry of the request is gone. A wakeup with a mask whose
-event someone else took is still reissued and counted, and so is a file
-that reports an event but cannot make progress.
+Example with an 8 byte IORING_OP_RECV on TCP. "AAAA" is queued, "BBBB" (for
+MSG_PEEK) or "BBBBCC" (for MSG_TRUNC) follows 50 ms later:
 
-Fixes: 6e5aedb9324a ("io_uring/poll: attempt request issue after racy poll wakeup")
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Dominik Frisch <dominik.a.frisch@icloud.com>
+               recv(2)            before                 after
+  MSG_PEEK     8 AAAABBBB         8 AAAAAAAA             4 AAAA
+  MSG_TRUNC    8, leaves 2 bytes  hangs, leaves 0 bytes  8, leaves 2 bytes
+
+With patch 1 a peek can return less than recv(2) does on TCP, where
+recv(2) waits for the full length. Polling can't wait for that, because
+the socket is already readable. A short peek is what recv(2) returns on
+AF_UNIX, and links fail as for any short MSG_WAITALL receive. If you would
+rather have it wait, for example by going to io-wq, I can look into that.
+
+I don't know of an application that uses either combination of flags.
+
+Tested on x86-64 in a KVM guest, on the base commit with and without the
+series, with KASAN and PROVE_LOCKING enabled:
+
+ - The two reproducers fail on the base in 3 out of 3 runs and pass with
+   the series in 3 out of 3.
+ - A local test compares recvmsg(2) with IORING_OP_RECV and
+   IORING_OP_RECVMSG on TCP, MPTCP, AF_UNIX and AF_VSOCK: inline,
+   IOSQE_ASYNC, poll first, provided and registered buffers. MSG_WAITALL
+   without the two flags still collects data across sends, and so do peeks
+   with SO_PEEK_OFF set.
+ - The recv and send tests of liburing that I ran, recv-msgall* among them,
+   give the same results with and without the series.
+ - No KASAN, lockdep or other kernel warnings.
+
+Not tested: other architectures, kTLS, SMC and older kernels.
+
+Not fixed here: a bundle receive with MSG_PEEK also returns the same data
+twice, with or without MSG_WAITALL. That is the retry in io_recv_finish(),
+not the one changed here. I can send a separate patch.
+
+I can turn the reproducers into liburing tests if that is useful.
+
+Use of tools: AI coding assistants (Claude Code among them) were used to
+find the problems, to write the reproducers, both patches, the changelogs
+and this cover letter, and to build and test the kernels as described above.
+
+Signed-off-by: David Zhuang <i@dz.ax>
 ---
-Hi Jens,
+David Zhuang (2):
+      io_uring/net: don't retry MSG_WAITALL receives with MSG_PEEK
+      io_uring/net: fix MSG_WAITALL retry of receives with MSG_TRUNC
 
-Here is a patch, tested on a79543c10b20, x86-64, in a VM, with KASAN and
-lockdep:
+ io_uring/net.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261228-iouring-waitall-80cc6098a538
 
-- The program from my first mail: the read ended with -EAGAIN after 127
-  signals. With the patch it passes 1000 and then returns the wanted one.
-- The liburing tests at 70289d9: 273 programs, no failure that the
-  unpatched kernel does not have. accept-cancel-wake and zcrx fail on
-  both, and sq-full-cpp did not start for lack of libstdc++.
-- A stress test with default, DEFER_TASKRUN and COOP_TASKRUN rings: reads
-  and polls of a signalfd racing with wanted and unwanted signals, cancels
-  after such wakeups, and another reader that takes the data of a FIFO, on
-  one and on two waitqueues. No lost wakeups, no reports in dmesg.
+Best regards,
+--  
+David Zhuang <i@dz.ax>
 
- io_uring/poll.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/io_uring/poll.c b/io_uring/poll.c
-index ccea952e3..79dc5be9c 100644
---- a/io_uring/poll.c
-+++ b/io_uring/poll.c
-@@ -241,6 +241,19 @@ static inline void io_poll_execute(struct io_kiocb *req, int res,
- 		__io_poll_execute(req, res, tw_flags);
- }
- 
-+/*
-+ * io_poll_wake() removes the entry of a one-shot poll that it got a mask for,
-+ * but not one that was woken without a mask. Must own the request.
-+ */
-+static bool io_poll_still_queued(struct io_kiocb *req)
-+{
-+	struct io_poll *poll = io_poll_get_double(req);
-+
-+	if (poll && !READ_ONCE(poll->head))
-+		return false;
-+	return READ_ONCE(io_poll_get_single(req)->head);
-+}
-+
- /*
-  * All poll tw should go through this. Checks for poll events, manages
-  * references, does rewait, etc.
-@@ -303,8 +316,12 @@ static int io_poll_check_events(struct io_kiocb *req, io_tw_token_t tw)
- 			 * should be safe and attempt a reissue.
- 			 */
- 			if (unlikely(!req->cqe.res)) {
--				/* Multishot armed need not reissue */
--				if (!(events & EPOLLONESHOT))
-+				/*
-+				 * Multishot armed need not reissue, and neither
-+				 * does a request that no wakeup has removed.
-+				 */
-+				if (!(events & EPOLLONESHOT) ||
-+				    io_poll_still_queued(req))
- 					continue;
- 				return IOU_POLL_REISSUE;
- 			}
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
