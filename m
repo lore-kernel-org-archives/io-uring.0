@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798525569;
-	b=XRYwdGDhAAingZE6BGAW4vbqqDKj8CREDGi3sO58cAP7u49Cwho/Yc3xDZQUGa7SBL+h
-	 5HwjTSo2i8GZkJ9zbGou2kllmxvI9XXoo4/IAafwYAknkOGPFYjkBy+yeldvXFt2/0bRs
-	 n68PCY5bbUy1iFmGNsuL7jb+DxkmgAZXYx7aivVlC8/R+gWVujDT5uvFOGqN2GIZbz/JQ
-	 rdVsA2hjW7XOCGIbQaDpDt/HYKYgO76AuQShDq27OaSD1+98W4RFXoqgShnv/k4LJFYNq
-	 mJn5sfoG6MpgwE41gDNgChDLtYRwKw3J+gQBLFI7Pp4HulOgdYMjyUWR0mhlw567Rig==
+	t=1798538312;
+	b=oSOTelaQHbOMVMFl/yH5NJg+kSSdWOAE6cIeJUXFkCcKuL6Zp0hQx1NfwEWJqyWPjxrl
+	 7eb7vpxEwd9pQQe/fA2jvHk3xent2haQL2YaM5e0GNTVWAAY9al67Ez6Q1Vw3c4uKXdjM
+	 eOELqqKLLdlKLqO54aqFXbsSCdvzrAAP7dOz8167J7iW9pTzGntE1N18k/5P6Js/AVJX4
+	 6vY/AaXFb/LSumVP4FdUcgi2qulzMXXVZKy4C7MiURHlZ8k5pB93Em+BokHZcJQZwx4Hv
+	 fvOfBOEcchod2jCZ6yzPXJmktWBgb7kSBy5UpF1yYKsgKg7ficOTuYPKpPcp5U3F2UA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798525569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798538312;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=87szzXF06KobXpQKMVkVcwo9bCb/diKKTfhqjrgddEA=;
-	b=2DxNoLOWUTGqrN+Z9A1VqCSyyqDKZbLZIf61wdg23dS7e/j2SsMJSVO9hhdktNE9GakQ
-	 3WsDZJKgABglkscOEoFIV25PmdHOjZjcSiyX/MuFCbVXxGPzO0mbnU/LrIwHhxhVY6/f4
-	 VPRCnamnwMIFIJNF0aX3HMKhwhMJDlp6QxSb0YT/Hq0sMvDcS2EsCToAvDJMnFJsAAGGP
-	 1SK6SOwWZllEqSly4Rfm9AjLkAhph+6iDhtuRxaLtt2hBJh3Zg5qGlIMCdUXZ+JOCAybd
-	 nTZ/u+8eNnKBdRCLv7xi9YjJkafbcpQHZmJ37gndEBgmIuDK57JnYNaRnz7LwaD02rw==
+	bh=KgZBTO+XM8DY0aGfvbgAmWXkrK3PbCWusqby6mT+OVE=;
+	b=iQc5vwHZLIpt3EgBFJ+HA+vumOjvvSv4+jOu6oqmdJjsigkW4UqFtCmyQ+8wg8D8Az2I
+	 bwaT+uFyW3DqdrtEgHLuU3YEtiDkrq/z5flp7Ewy0S+UXFQkvSG2vANbkZqxKsYKrRAlE
+	 zw4rfGVGQ/9OKOR1cqpVCsgCqTZrig3Y0FrpBomf4+NbmePoY+McpYJU+fBaSR0isJkLm
+	 R+tAruAsSqQGXj5kbkj9sY3ErCP/N5PnVKU1iL+eJc9/1pZrgJ6GWte1EPVQaN8Vlz9f/
+	 bp37O2IUG5TXg8oHU6w7hudDJVA9vZKtsVBAWz4St++CkSkLiIsGv4bm0obU1ueYcYA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eL8so739;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YLg/vWnS";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F055606A683;
-	Tue, 29 Dec 2026 06:26:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E30606A31F;
+	Tue, 29 Dec 2026 09:58:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eL8so739
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLg/vWnS
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798525568;
-	b=h+BM1A5Y6Zw50cSpJcBtWtwNxkjezTIdrhktbgS3PJtwD51+7oddTUE+Jl6My6isb0az
-	 +vAT5qHWv4UauID49UpP0xq0sgkRLIGgXKctgzKCjefedk1Uh2peMDzeKX8EAAEC20mHh
-	 Y4iD3L66RTQMhAaAZoYymO0+zBLwNdhS2fSQkLjTVrHFRSBKD+fuqYgQwDCXheWh1NoMU
-	 0T4wjofG+IPhAn1gfEB0VU9k4KfmUbsHXHeDTnUxGyl/2eipqmJ8z7MnmjBF1JWlgZGZJ
-	 cthWg4XeQG3BMftJcIjplyd3JplJAvrvLlEM8XJ1Jq4LLkWBhghlLC3mXDb8Dsdx9nw==
+	t=1798538311;
+	b=QZPYoR/a0xkXRdy0Cv4ZGJ4jLZ+C0gIzZWFzSOh+XCMjVPc6tSQUoNLOODzE8H3a2FU4
+	 tFSo9/laItA1w7hNGkBnESW7UT1aFyE5nOuDPctLyW+eaTWorNOMpNZIit5Imtpa3H6TB
+	 4AVfm6wYnfoTvpQsAOEbaTj2juBydQ/KgujQpI4cNYFyDg1oJ7VinX0iDYW7CffTWTyB4
+	 dRjiYgqWlJ3/bGI7p5cSLWJGJWzLpA8PeoJzSuKeCzfMHYFyN1CpzKFHZNkeB2MxES550
+	 m3Xn2GFzRyK2oSFQ0a2izNlW6sanCGAq0Kvxz6EYK1sD3wyr4l2YQCkRsJ/xPMHq+rA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798525568;
+	c=relaxed/relaxed; t=1798538311;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=87szzXF06KobXpQKMVkVcwo9bCb/diKKTfhqjrgddEA=;
-	b=j+dvWcREOrFDaQhu2MX5AtGoRshZfZfJSTkXEldx25rRybKUKu9NOz4SlRyp5M2DhqiY
-	 bXOQ+LLDqz0l6/sPZk7XXpEG7nu3eJEv7QeOm4/c7/74xYHIBiE0a/rOxvhrDftF1oErm
-	 MYgFRC/Dr/J1SBihSGr7kzzwLsx5A5cr0ZdkJ0/cFoZFuWZTEn4RPIrHTb0KdA5nLk7hp
-	 RCLKRGHrk+YqBMWc2Qrl4oaoHGSNeRuAvKMR+7YZyPnL1aHMdDYPHVf4A9T+06YrEbh1n
-	 MASfPiSg7mCuQtJ4ADtPHVe//D0ij3j+kBL4SLyUy+esEz6QV1HmEhgaD9u8uwB0mJQ==
+	bh=KgZBTO+XM8DY0aGfvbgAmWXkrK3PbCWusqby6mT+OVE=;
+	b=2d73+lIstKVF1xXrALPoDMauXT//YdQj4YFt3ZJBfZujrhN7LlQIbYZPRR52fdOjNNoQ
+	 PWbXbCNTPYWrllk+LwZfQzKBqfwphuhOHy47QBbBVbCtun7Ba9Tt3KORB/PfhJHbLhrGE
+	 T5hnovXeP5+K8y9R1AgaTppiE3Liqogp7eEKyOvBu9R6M09ROJ3BshEdztNrduzCQY2Xx
+	 RPPRYvkpHgttqFVn3HQdo02ibnUgyxuBy9Si+EDZ/xzLCoAeanMQrPG25MGbzFaz0kzju
+	 ukD4wFQt1ey6Lsf7lqQABXpj4sWU50hW1fLtgK63Slln8tH4SxsGaYyfSqDdiXecwqA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A0ECD1F000DC;
-	Tue, 29 Dec 2026 06:26:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 227341F000D9;
+	Tue, 29 Dec 2026 09:58:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798525568;
-	bh=87szzXF06KobXpQKMVkVcwo9bCb/diKKTfhqjrgddEA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eL8so739GJ3nQWmdAMYi9yHg5SpYOuFDfJgnj9LovKV82s1/QDlfKvQ1lMBr8yRJ+
-	 RV2/jQm+pEZRwVmVw7l89au7V7gCZlRPOHcjsCBs9C+k2ZDfqd4+sN++50Sn8dDcYS
-	 XJKqAJBaqhb0KG07p+EPsi5txrm0U22hn7qCqY7ccEvog81v1cduDNDrN9npI8+H3o
-	 D2GBvxcYaa4xIFgM3RWasfVUYUXYLoU7RprZPV0via3GerDEEV7REn27KCfT+U0uVl
-	 Szcj5syjvG7xiVWx+7YV+GuDpqzKdWNbSxFN7Dk05JxHodXIS340DaMWIVi4uIyIyT
-	 3IRhKGs1CzhjQ==
+	s=k20260515; t=1798538311;
+	bh=KgZBTO+XM8DY0aGfvbgAmWXkrK3PbCWusqby6mT+OVE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=YLg/vWnSP6YnAPuVCS1WFcmv+HiyACyNbM1NqaXkIwBhAAMWTEykLdf05q2jwXxr7
+	 wz+rDaP8Vp5wIPzss3Pc43oF7Gg0EwZWCnxwUmNlmNN84S6xAsQDtoOl8GFjUpak8M
+	 08S15xcf1QaZShRm9T7NWo0xBUhmgnKg2wusnILUZiCqywf3vaX2GWf+Bc6ZnMMo26
+	 Rn3B0wFGHks4RdikmkrdRVWZbCyLMwQpky/po3Zs3caZor/LVPru9vWrY+UCEKbiT4
+	 t3wN9AMj+OcthJCxJfXMir6FV1ohFl4jd7QpxwBdqCMO70GACvGuV7HkY9G2h8PkRl
+	 ez/0NOJMpZ87g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 353E658581;
-	Tue, 29 Dec 2026 06:26:07 +0000 (UTC)
-From: David Zhuang via B4 Relay <devnull+i.dz.ax@kernel.org>
-Date: Mon, 28 Dec 2026 23:25:53 -0700
-Subject: [PATCH 2/2] io_uring/net: fix MSG_WAITALL retry of receives with
- MSG_TRUNC
+	by lkml.kernel.org (Postfix) with ESMTP id 7B8F5585F6;
+	Tue, 29 Dec 2026 09:58:30 +0000 (UTC)
+From: Ardit Dulemata via B4 Relay <devnull+a.dulemata.endian.com@kernel.org>
+Date: Tue, 29 Dec 2026 10:58:19 +0100
+Subject: [PATCH] io_uring/sqpoll: fix unused SQPOLL thread spinning on
+ 32-bit
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -84,104 +84,104 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-iouring-waitall-v1-2-102f3c6ab40c@dz.ax>
-References: <20261228-iouring-waitall-v1-0-102f3c6ab40c@dz.ax>
-In-Reply-To: <20261228-iouring-waitall-v1-0-102f3c6ab40c@dz.ax>
+Message-Id: <20261229-sqpoll-32bit-spin-v1-1-b84c0852c5f4@endian.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1gaaiIJepbhQJ9YUGacTWwTx7
+ o52+Rb/72ASVQyabIcoPzVdfALlGQxT51+C6pKBH1wRc432Ccs8Y8G9rmhBPRJRJ+zGypUlpC5
+ EGXW7n8/2b/v2bxnWawTHcQIRIZbzdQAAAA==
+X-Change-ID: 20261229-sqpoll-32bit-spin-111ae2df6d55
 To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org, David Zhuang <i@dz.ax>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798525566; l=3043;
- i=i@dz.ax; s=20261229; h=from:subject:message-id;
- bh=c5lXiMTQkzOhW25LUu7Q67Ruwry8RDsifF+v+hbzYdc=;
- b=2lfrSYWJNAVDEIR43hHBgPoJiuLdytUmDTjqPzAwwxYMgxdWFoEhapU1HpK72klIRadeV6i+R
- ndF20u/Ts4TDsBMfMUyi0EyKLeU1KRejo8/G1AmQoneRGLVziAuB8WU
-X-Developer-Key: i=i@dz.ax; a=ed25519;
- pk=TtanTREq5cWOG+6e8sZXtulzH2BkVckrxTxQ7i9Wna4=
-X-Endpoint-Received: by B4 Relay for i@dz.ax/20261229 with auth_id=2033
-X-Original-From: David Zhuang <i@dz.ax>
-Reply-To: i@dz.ax
+Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
+ regressions@lists.linux.dev, stable@vger.kernel.org, 
+ Ardit Dulemata <a.dulemata@endian.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798538310; l=2851;
+ i=a.dulemata@endian.com; s=20261229; h=from:subject:message-id;
+ bh=6IjkvDe33j4CRpYDZcBwoYrzJgYl6YmQaOvqhuR8q/4=;
+ b=RBNRLlvmYpGDv97C6KQkWcWxXswT95Zrmi2yzsN01UF4A8EsjI/8vcUiG3kDL0+H3Rh0ah+OT
+ 7aimdFHRFWOCBu0jpl5dN1TTaQpZOwJiqrG8+Vq/Q87FzHC7OsutaIE
+X-Developer-Key: i=a.dulemata@endian.com; a=ed25519;
+ pk=4iHuIIZA5p/nOXAozNIc6mjZwVRwjMCLWIXMfo8oS+Y=
+X-Endpoint-Received: by B4 Relay for a.dulemata@endian.com/20261229 with
+ auth_id=2036
+X-Original-From: Ardit Dulemata <a.dulemata@endian.com>
+Reply-To: a.dulemata@endian.com
 Content-Transfer-Encoding: 7bit
 
-From: David Zhuang <i@dz.ax>
+From: Ardit Dulemata <a.dulemata@endian.com>
 
-With MSG_TRUNC, TCP and MPTCP discard the data instead of copying it and
-don't advance the iterator. If such a receive also has MSG_WAITALL set and
-comes up short, the retry uses the iterator as it is and asks for the full
-length again, not just for the missing bytes. It discards data beyond the
-requested length, and if there isn't enough of that, the request doesn't
-complete.
+On 32-bit, an SQPOLL thread created in the first five minutes after boot
+uses 100% of a CPU until those five minutes are over, unless it gets work.
 
-With 4 bytes queued, 6 more sent 50 ms later and a length of 8:
+io_sq_thread() starts with timeout = 0 and only sleeps once jiffies is
+past it. On 32-bit, jiffies starts 300 seconds before it wraps to 0, so
+0 is still in the future. The same happens again to threads created after
+2^31 ticks (248 days at HZ=100).
 
-  recv(2)               returns 8, 2 bytes left in the socket
-  IORING_OP_RECV        doesn't complete, 0 bytes left in the socket
+Start with the current time instead, so that a new thread without work
+can sleep right away, as it already does on 64-bit. Adding sq_thread_idle
+would only make it spin for that time first, with nothing to do.
 
-Advance the iterator before the retry if the protocol didn't. This doesn't
-change receives that copy the data, as the iterator is then already where
-it should be. AF_UNIX and AF_VSOCK stream sockets do that even with
-MSG_TRUNC.
+This is a regression. Commit 7d41e8543d80 ("io_uring: remove indirect ctx
+into sqo injection") removed the code that set the timeout for a new ctx:
+v5.11 is good, v5.12 is bad. In 6.6.y it shows since 6.6.164, which has
+the backport of commit af5d68f8892f ("io_uring/sqpoll: manage task_work
+privately"). Before that, unrelated task_work from the scheduler happened
+to end the loop.
 
-IORING_OP_RECVMSG has had this problem since the retry was added.
-IORING_OP_RECV got it when it began to keep the iterator across retries.
-Before that, each retry set it up again with the remaining length.
+Found by our kernel regression test framework, which compares devices
+before and after a kernel update, here from 6.6.108 to 6.6.166. On small
+x86 boards running a 32-bit kernel (AMD GX-210UA, 2 cores, 2 GB RAM,
+HZ=100), four idle SQPOLL threads kept both cores busy for the first five
+minutes after every boot. With this change they use no CPU time (confirmed
+multiple times).
 
-No application is known to be affected.
+Then reproduced in a 32-bit x86 VM on v7.4, with a program that only sets
+up an SQPOLL ring: the thread used 298 s of CPU time, and 0 s with this
+change (three boots each).
 
-The problem was found with the help of AI coding assistants (Claude Code
-among them), which also wrote the reproducer, this patch and the
-changelog, and tested it.
+NOTICE : I used AI to help with the patch.
 
-Fixes: 7ba89d2af17a ("io_uring: ensure recv and recvmsg handle MSG_WAITALL correctly")
-Fixes: 4a3223f7bfda ("io_uring/net: switch io_recv() to using io_async_msghdr")
+Fixes: 7d41e8543d80 ("io_uring: remove indirect ctx into sqo injection")
+Fixes: af5d68f8892f ("io_uring/sqpoll: manage task_work privately")
 Cc: stable@vger.kernel.org
-Signed-off-by: David Zhuang <i@dz.ax>
+Signed-off-by: Ardit Dulemata <a.dulemata@endian.com>
 ---
- io_uring/net.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+To reproduce, run this as root on 32-bit within five minutes of boot and
+look at the CPU time of the iou-sqp thread in "top -H":
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index f3a72b635..0474471bf 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -176,6 +176,19 @@ static bool io_net_recv_retry(struct socket *sock, int flags)
- 	return sock->type == SOCK_STREAM || sock->sk->sk_family == AF_ALG;
- }
- 
-+/*
-+ * With MSG_TRUNC, protocols like TCP discard the data rather than copy it, and
-+ * leave the iter where it was. Advance it for them, so that a retry asks only
-+ * for the bytes that are still missing.
-+ */
-+static void io_net_recv_advance(struct io_async_msghdr *kmsg, size_t missing)
-+{
-+	size_t count = iov_iter_count(&kmsg->msg.msg_iter);
-+
-+	if (count > missing)
-+		iov_iter_advance(&kmsg->msg.msg_iter, count - missing);
-+}
-+
- static void io_netmsg_iovec_free(struct io_async_msghdr *kmsg)
+	struct io_uring_params p = {
+		.flags = IORING_SETUP_SQPOLL,
+		.sq_thread_idle = 100,
+	};
+
+	syscall(__NR_io_uring_setup, 8, &p);
+	pause();
+
+6.18.y and older need a small context change, I can send backports.
+---
+ io_uring/sqpoll.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
+index 4e31474121..8a3a6c5dc0 100644
+--- a/io_uring/sqpoll.c
++++ b/io_uring/sqpoll.c
+@@ -304,7 +304,7 @@ static int io_sq_thread(void *data)
  {
- 	if (kmsg->vec.iovec)
-@@ -1192,6 +1205,7 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
- 			sr->done_io += ret;
- 			/* msg_name and msg_namelen are filled in, leave them */
- 			kmsg->uaddr = NULL;
-+			io_net_recv_advance(kmsg, min_ret - ret);
- 			return io_net_kbuf_recyle(req, sel.buf_list, kmsg, ret);
- 		}
- 		if (ret == -ERESTARTSYS)
-@@ -1365,6 +1379,7 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
- 			sr->len -= ret;
- 			sr->buf += ret;
- 			sr->done_io += ret;
-+			io_net_recv_advance(kmsg, min_ret - ret);
- 			return io_net_kbuf_recyle(req, sel.buf_list, kmsg, ret);
- 		}
- 		if (ret == -ERESTARTSYS)
+ 	struct io_sq_data *sqd = data;
+ 	struct io_ring_ctx *ctx;
+-	unsigned long timeout = 0;
++	unsigned long timeout = jiffies;
+ 	char buf[TASK_COMM_LEN] = {};
+ 	DEFINE_WAIT(wait);
+ 
 
--- 
-2.47.3
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261229-sqpoll-32bit-spin-111ae2df6d55
+
+Best regards,
+--  
+Ardit Dulemata <a.dulemata@endian.com>
 
 
