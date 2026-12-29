@@ -1,87 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585847;
-	b=Kaj1vSf+G6WIn54LPu7+ro7OCQ/DPLh297hWLYtEBPHCmmlpIxPN4yWwdFl3GmSd4kmM
-	 h7PGG4Jffil/dd8P01wqBfQXZnfs8Z6s2MFdSKKQpkJ560tOUzghjtK4NwwkO2BFwMxNO
-	 jAXAyUpRvFbGMqlES+Ysw1VmvZgFjDmm9ILHHurKuiliffsmaOXI1RxEcStcOotBBaRvz
-	 yfstiqWXbV5qboHnn5Bhg+stmdzJlpIaHHNGwPoy1gOAGFR0kHX70Tu0pWeZpLiRXE3ng
-	 ZFWJ0p9OAgcE98EG+b8g0ytw5G+eadRJ53tNXcIRjso81lsq5bPflRG5pzj405mtrjA==
+	t=1798588428;
+	b=sh0Cu53sLv5271umVXUEPZNR50PAFEp0R1GN22qaX5XGIcBkxc0ze2tlPG+BRosIOvB2
+	 SSPcqUURmQMY+ByU6qPEWbwjTbzapBHL4Y6qiacOU70DUUxKOJnYwU36mfin7pXrvUk7x
+	 kfiW3GSpEy/D3y5FFu70GdRoQ6MOTxMPGsCkeLf9nfD+lAKm9eq1JpxA2UFFVmyNYfn/8
+	 QKGSEMm25Xa883nPboswCy1Hy46WkvcHFtls0f6yXB61zBu/JgojqLD9A6iTShau24YyI
+	 rzZjXc+dvCxxVN7FxtSIO4jhfF30rrATcp60wuW+vdOUSQNX2/XUMw48Vqm3XztGiUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585847;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+VO9tAscP7jiu/vZcaj4SuFG29VA1jd6464I1wDkOcw=;
-	b=leTPlzLiQIvgwkDrcXHg7cI7h70UVWroY7rLxFs7hSvwG/pKQfiGS7KK98f6u5UUW41r
-	 TH1sjf5Fp3Y3GyEt/qTwlL4EzMjQ/sunAISoFGtZPktKzDLHHw1RJND30FY0B0h/v9Ia5
-	 c29lmMdhXhLPw2cD6K7ACsQ95ZJIvw96aUmkwSnmtPjO5VhzU6cUaZtWBZFer1DW4VeXl
-	 AziFo0KK1v54dUu/luuUkFhXezJ11Vt2yX64WAxBFb2XEf0SMTqjKDFcRRK9Pefkw6mG5
-	 YWPrB1mxEbgabrMXVA5ywcwzgOnAAFUObJb2ycYRM9HPca6dqrMZvRu0S29Zw3r4q/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798588428;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=PdtUa93kzFtXuV4ORHltE/f4Ni59anS/eLQcW9iF8Lk=;
+	b=YhHFhXiGQXEDlPEGXTsvheZkSFSBiZOezOch0kSKCH7iubcfekvnI0Pf3ZN4ReuId2ZK
+	 bZaamueapPegTJzWsN2+XRTEtDG/XR5zeMH++9R+EAEVk51BIs+BwtuT8pk5+5ykUGMhq
+	 nW846GZfHeUg3tWDmvE5LdcfF38+YwahXIVQewqeRrmYklTLQvIdM1pktxFMnbXMmUXkP
+	 B+pHkK+b/gaCglrlESERN+Ttpyh69q9vMTbBTgD9RCxzyZbnyCG/gDjAIljm92Uz6U8ij
+	 UPzp8hpWvgVHeMfpAhsrxULzLzvbTjzKCKSRlZP6OGUA2sfihDG4zMDnZNYeEHYDTZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qZn+BRLo;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9977606A335
-	for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 23:10:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9977606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=qZn+BRLo
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ab58f2d41so15816765eec.0
-        for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 15:10:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798585846; x=1799190646; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+VO9tAscP7jiu/vZcaj4SuFG29VA1jd6464I1wDkOcw=;
-        b=qZn+BRLo8ZcB+5rQrRhV95rQI501B2XzmgNKaxS/FeYSwen9JQ1EEeewO1pSw2fTWj
-         Ox4GNdIHnxowlNxy2adLDUuvVlg/YLhLGdDtHPm0isyAqC/j7/SatSj1CLIOe0b6Cpja
-         JoycFLA0z2P9Yv1jgoGakSfVw7XeA03m9HLUBcL7XBINKBeZWS1LQoyuxAz4+LN1KjVm
-         NppWWVgCuKZdZEPN5AnNW7j2vf81lRo+absyvpw9arSXZWmuX4bSQ22OmxRkciLrRv4r
-         hBQrPJ9JPUe8nyYGiKDYmD6vjav9Z4kDLpu+xb9pZKzjVM7V/kY/TDJt1huG97L1dB+m
-         QsAQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE285606A335
+	for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 23:53:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE285606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8687237fdbdso970952a34.0
+        for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 15:53:47 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798585846; x=1799190646;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+VO9tAscP7jiu/vZcaj4SuFG29VA1jd6464I1wDkOcw=;
-        b=p30y6YsHyi+vhbnIDjXklmTMV+0b7ss//Cm3yXl69TcFFm859ok+oWWA7mSVp0e19R
-         XewUfGrMotDyh4Df4Q8ZOrHi8f3yxshiBLdMV6AUAdZFz/btwOMIXHvPpIKEUBYMN8sW
-         wwyO7IM2NR1/EogAwqrngWpmRPGQvcoQ49HL47dnZg60yyhUPnkojdgigcH0r8g8Uyx0
-         Sw8IbhmLgYvBo9E04DsVG1u/2MaYVikP4NKJXpvYub0y9OR+wzA70yGSg6ZseasE335h
-         js8o/aAvUaJBwdL/H0tW9+jXl8U3KJxzV893VbzGBX4/67h/7nSlEudu+V4muExVfji5
-         llVw==
-X-Gm-Message-State: AB4q+uEA20w8sAxmdKmSfqj3gYjAPugJfDqyzef6l6StQN0Tu6EdWE/K
-	lGBhVlxFYhkS/pWYhFyHcxK96iekpvWs3EDb57xFy51mvE6XPjUUIhLCkJVVrBNC6sc=
-X-Gm-Gg: AZFdTZdvodPKZGan5WMUo8NmzY5U+ia/qXtMH/xBmpCCAGbDOkSiZGAaG/MqHcnoD6s
-	C3KXYtMQTeg7FYaq76BZvi3Ug0Ovw6BxtSoelun7vltoQfG1zgt5iWrxXxvYcqJjneefPyIzUUR
-	X0XpvXP+eD+xqcczHim8WKMTXYiM8zHw7a81aXOJU7xAzJukMnAiFcC/ZVpsewhPTJBdp0A1WA6
-	NHImuyHgl3PARmfK0FzOellIMU3hFDNqjRn6G0yLrGWkXH7bcUUY2XTSqLSeCID62a7UvIzU6H+
-	VzE+dc/d8Wag6/Ml6Yyhu9zBz99NROXG0CkRea8O5QqcpbLAGUPjc5EGvF+Gwl048b20FfOrbXN
-	wEITe8areFW6aPgWhAgqt1TM4M8XTIgRe+lDJMRmAo2aYmM3hfGc9XQpIihKxcPdZ5/eHshCA91
-	aLQjQ/TfWSl4FqhRUSZYFgMezJqsgh58dCRSyyYQNkOOJplvT0ABqwU5X5d4WvJItKUMFmr/lIk
-	bf/4HnFQsVl0AvwcMpyfXu86qwkmAreXQzmO6YDAC6tOhDwSDoQo5EXe2G12t1l3yj6/bw1OmGe
-	40wOVgHOjHbfLLcHPC2nb7Zqvij0V3zWIMscxyUG/TFWCdVBsSX36OVOuYm7aomkRUBLZ5rhEpj
-	hgDEofrVOzNudm5fA5cuNd7fx4MCYxh/GPRPN5Bpq8gXqsFoVvUZt6kz7PjQr9VniBg5Srl8E
-X-Received: by 2002:a05:7301:9e44:b0:38d:48fa:be6f with SMTP id 5a478bee46e88-38d48fac1ddmr15194471eec.20.1798585845970;
-        Tue, 29 Dec 2026 15:10:45 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm47880758eec.13.2026.12.29.15.10.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 15:10:45 -0800 (PST)
-Message-ID: <8b81d526-e94e-4358-aa69-cab85cc3f0f6@kernel.dk>
-Date: Tue, 29 Dec 2026 16:10:44 -0700
+        d=1e100.net; s=20260707; t=1798588427; x=1799193227;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PdtUa93kzFtXuV4ORHltE/f4Ni59anS/eLQcW9iF8Lk=;
+        b=w2V3Pc6TffjIb4CSacnivaHoaTRs+rg4RfqQfm2XE1aZlnBqUZWcxzT8G93qmJATiI
+         49ggfXN2Si/d26Sri3wU/vyQZajOjArny78KvqpWJZ6uzVPDZjhUOYL66/ogXmnDEP1i
+         HiIXYI3p/Jzraxd124PlvhfOxzNsJF+VctldH1yxG9cHcxEkzF9/JEns5zpG74x3iHjN
+         FcwcAovuwmbjwE4neZhL0JELjplKmjiLqq+3rSAyO6szdL9GsBcpSyXY4GfGUYmkSfmv
+         V9qwmyj9hAfoUR0VH2sV3gx6siV0pmrAmC1P4o1X3zyltpRIJTA3nb2e9WnulH3pTe0L
+         Tr0w==
+X-Forwarded-Encrypted: i=1; AL+hErHPUB3wVMgrMZXoWld+BcKGQ240Xz76TW9jf6iiqiOar1M7bytUXcPuP1d+XSQAA467nLR1In9L2g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF20ah6ln2mtHthked3lRDAxdLpeUk4rXyDRLqL/NdU9eoyDICu
+	QhqqDqYiuMivplx+kY+sTorlt7u3snSkj2Es0fTJg4NKtrfphaJ2no+67yQe/XyhdiRGoYal40q
+	q1A88tFq1Hq+KNdF+IYI5idoAlH5Y4x4WpvdZJpOIAAqCDe2mpfegjQnmczs=
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -91,40 +58,106 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] io_uring/net: fix MSG_WAITALL receives with MSG_PEEK
- or MSG_TRUNC
-To: David Zhuang <i@dz.ax>
-Cc: io-uring@vger.kernel.org, stable@vger.kernel.org
-References: <20261228-iouring-waitall-v1-0-102f3c6ab40c@dz.ax>
- <77c0739f-8cd5-45ea-ae88-65b778966f18@kernel.dk>
- <CAKK0itdMW6M3976e5bvyu+rW=J3hisBdiBfRSJXGDNtEhnuOkA@mail.gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <CAKK0itdMW6M3976e5bvyu+rW=J3hisBdiBfRSJXGDNtEhnuOkA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:3c48:b0:4f4:f5b9:8c74 with SMTP id
+ 5614622812f47-589971a7fb6mr19094683b6e.0.1798588426816; Tue, 29 Dec 2026
+ 15:53:46 -0800 (PST)
+Date: Tue, 29 Dec 2026 15:53:46 -0800
+In-Reply-To: <20ebd96a-e82f-4643-a3fe-79bf3a64df1f@kernel.dk>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b34480a.cb0b2b3a.6cf20.0081.GAE@google.com>
+Subject: [syzbot ci] Re: io_uring/net: pass on the wakeup when a polled accept fails
+From: syzbot ci <syzbot+ci88b9ba5a4ca115e6@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, io-uring@vger.kernel.org
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/29/26 4:00 PM, David Zhuang wrote:
-> Hi Jens et al, 
-> 
-> Thanks for taking a look. That Sashiko page is currently showing "Embargoed"  for me so I have to take educated guesses.
+syzbot ci has tested the following series
 
-Ah right, it'll be out tomorrow, there's a 24h embargo on it.
-Basically just to discourage quick respins when the review is out.
+[v1] io_uring/net: pass on the wakeup when a polled accept fails
+https://lore.kernel.org/all/20ebd96a-e82f-4643-a3fe-79bf3a64df1f@kernel.dk
+* [PATCH] io_uring/net: pass on the wakeup when a polled accept fails
 
-> Since sending v1 I already caught a couple of issues in patch 1 that I
-> have queued for v2:
-> 
->   * Keeping the retry when SO_PEEK_OFF >= 0 still loops inline and still duplicates data on paths that ignore sk_peek_off (kTLS, BPF sockmap ingress, TCP MSG_OOB), so v2 drops the SO_PEEK_OFF exception.
->   * AF_ALG ignores MSG_PEEK, so skipping the retry there truncated multi-part reads; v2 preserves the retry for AF_ALG.
->   * Mentioning SMC alongside TCP/MPTCP in patch 2 (no code change).
-> 
-> LMK this is what Sashiko is unhappy about - and happy to wait until
-> embargo released if that's easier.
+and found the following issue:
+general protection fault in sock_from_file
 
-Jut wait for the embargo to end, and then you can do a v2 with your
-fixes and the sashiko ones too, if they make sense.
+Full report is available here:
+https://ci.syzbot.org/series/0ed69de2-363f-4c2d-8f22-7a56c57aa8f9
 
--- 
-Jens Axboe
+***
+
+general protection fault in sock_from_file
+
+tree:      axboe
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
+base:      3ef2b935f9cb583f7d01718962dcb6e136f76335
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/061caca4-4fec-491f-af27-3032b12cae5c/config
+
+Oops: general protection fault, probably for non-canonical address 0xdffffc000000000b: 0000 [#1] SMP KASAN PTI
+KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
+CPU: 0 UID: 0 PID: 10156 Comm: syz.2.1102 Tainted: G             L       syzkaller #0 PREEMPT(full) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+RIP: 0010:sock_from_file+0x26/0x70
+Code: 90 90 90 90 f3 0f 1e fa 41 57 41 56 53 48 89 fb 49 bf 00 00 00 00 00 fc ff df e8 25 04 e1 f7 48 8d 7b 58 48 89 f8 48 c1 e8 03 <42> 80 3c 38 00 74 05 e8 be 1a 6c f8 4c 8b 73 58 48 83 c3 48 48 89
+RSP: 0018:ffffc9000ffdf520 EFLAGS: 00010202
+RAX: 000000000000000b RBX: 0000000000000000 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: 0000000000004000 RDI: 0000000000000058
+RBP: ffffc9000ffdf5c8 R08: 0000000000000000 R09: 0000000000000001
+R10: 0000000000000000 R11: 0000000000000001 R12: 1ffff11020dbe580
+R13: 1ffff92001ffbea8 R14: ffff888106df2c00 R15: dffffc0000000000
+FS:  00007f340047d6c0(0000) GS:ffff88818bb36000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 000000110c39085b CR3: 000000010edb6000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ io_accept_fail+0xf2/0x210
+ io_req_defer_failed+0x1fd/0x410
+ tctx_task_work_run+0x853/0xd10
+ tctx_task_work+0x3f/0x60
+ task_work_run+0x1d9/0x260
+ __io_run_task_work+0x368/0x4d0
+ io_uring_try_cancel_requests+0x584/0x640
+ io_uring_cancel_generic+0x769/0xd20
+ do_exit+0x390/0x2430
+ do_group_exit+0x22d/0x2f0
+ get_signal+0x1214/0x12d0
+ arch_do_signal_or_restart+0xbb/0x860
+ exit_to_user_mode_loop+0x10e/0x770
+ do_syscall_64+0x336/0x540
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f33ff5a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f340047d0e8 EFLAGS: 00000246 ORIG_RAX: 00000000000000ca
+RAX: 0000000000000001 RBX: 00007f33ff835fa8 RCX: 00007f33ff5a9c99
+RDX: 00000000000f4240 RSI: 0000000000000081 RDI: 00007f33ff835fac
+RBP: 00007f33ff835fa0 R08: 3fffffffffffffff R09: 0000000000000000
+R10: 0000000000000001 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f33ff836038 R14: 00007ffe795a7e20 R15: 00007ffe795a7f08
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:sock_from_file+0x26/0x70
+Code: 90 90 90 90 f3 0f 1e fa 41 57 41 56 53 48 89 fb 49 bf 00 00 00 00 00 fc ff df e8 25 04 e1 f7 48 8d 7b 58 48 89 f8 48 c1 e8 03 <42> 80 3c 38 00 74 05 e8 be 1a 6c f8 4c 8b 73 58 48 83 c3 48 48 89
+RSP: 0018:ffffc9000ffdf520 EFLAGS: 00010202
+RAX: 000000000000000b RBX: 0000000000000000 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: 0000000000004000 RDI: 0000000000000058
+RBP: ffffc9000ffdf5c8 R08: 0000000000000000 R09: 0000000000000001
+R10: 0000000000000000 R11: 0000000000000001 R12: 1ffff11020dbe580
+R13: 1ffff92001ffbea8 R14: ffff888106df2c00 R15: dffffc0000000000
+FS:  00007f340047d6c0(0000) GS:ffff88818bb36000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f26a23fe2f8 CR3: 000000010edb6000 CR4: 00000000000006f0
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
