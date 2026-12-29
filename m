@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551281;
-	b=QciTgwtaPKdL7Nqeq3Ui+Uza3X8SqbMbm2PFVo9jNCZTAj8SphA5adnVtZtiBlc3Vm8Y
-	 PCiVw8WvdB2ZKSGG5gAB9CkkTSPWKUb1rGXf4bSPijgr3dlpHKA3RFfRlJFIOy9IQFIjw
-	 PUn0jDaxDMltSCbhTvCeeH9ptTMjyQHqjT8MsDYfIxApdcSiIRfWVuaZBDtoHXj77UhQr
-	 3KTq6yMRRmZVuyXPxmna6bm2ykIIoqKVoe2JpmPcFOb0W+hA9CcShvI3JD95tKwvSPHmQ
-	 2bdwHgn5Uk6M0+BSir8gTQNEl9QW1hKJraLjmwhp59RZF9ftByL0Ox1GDLyIBWW8hXw==
+	t=1798551282;
+	b=TmJJ6aDaI6U7DyF+m8knldoPwpW+de3VUit4MIvhM1NrjKkeGL1Y61rLbU3V2rW/V87k
+	 tg2ePHMhbfixvB8O3yEA7XFFG8gKJ/XG32uVjrYTKzw2wN6joPkuIbxQtkOaqO2Z2Dlg4
+	 g+94aFQFGmy4DvK1gAqBO99BDlj+2C53Bw4TgZVfizXdW8HOM2wHdoY+4N5dGA8YvH04e
+	 uQwjE8slr5t5TRccU+MGA7O5YsG0YO37oxhJWpiZOZpIAuPyRRpHumQYfMJXrbhBv1x+X
+	 jD8HRSrnkRGjfG1qWpAF3YE1hUT6P0dFtH5Kx1TV6UMVr47wZSZ4i57266INCmdLL2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551282;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
 	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer;
-	bh=1EWKpLzaxbv6kvOq1Nga1fihEStpyXNXrjSEdVEhDoY=;
-	b=Xya1k7NrhJGQyzuz5sLFJikIMtTWNWTJlOYvgPm9uAvprS5OMowdIdG6LaphXuI/+uvy
-	 D6D3axQ/EG6R9yNJCsZKpDCIfWfVuLdKNuptAwHDotT2DYmMQerhFmFDQyvzraYojdvei
-	 GATNilJ+LkodkDnoeYgbuGrcSO1Bu8aQi3f3ohBbavhU/U6eEgneH/E+9dn+l+asKXbQ6
-	 Md2NN4cettr0UiCwRdbKvxJ22yNMObCKmx0ss6epxTXXdu8WmIiaVvFWO4NJRNVeMmstK
-	 npqvlMnS8+Dw9EJDKODva5ymFhp4Z+I98b/HqFIyQZWlCBoi17jdjmvrdt39RqAdzww==
+	bh=zA/8aRF2zrfUBRc2qlyLY4kBMO7UBK+oQk6N9E6M1H8=;
+	b=SDm1ufzCzu/8hpUxLYF4BP4T4OrvWbjsUvObRnYKen+spQQG+/WkjMSwfWQpxQb6jga7
+	 bxBx/ONSi/sOWqRfaTc0n5GeCsWGfmIa+aO4GGZ/BxpKWIVJqh0JZRSd2FE4yF/QfaiZF
+	 dsRZKKF96GN0QSRpey+3WTPkWfutN8odAxxfYOynf1Crne87TV0Djfjf5cAE2m/ev7rKg
+	 jIjCPCbhTuZhw3A3F81uKebbNo9SrJdGFrNOLPAgefqy0LehCdIHcB02ekRIcuUXP7ZDh
+	 TbK/3C9nrhtp0uVlcXAYZUpAbPrhDl1UE2RSaUVvvkB9g6L02wslCUEgPHMW0+8240A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OX4WV+V8;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=IzV3oLaC;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB3D606A682
-	for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 13:34:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFB3D606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07874606A684
+	for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 13:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07874606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OX4WV+V8
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38adaf3b69aso6643054eec.0
-        for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 05:34:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=IzV3oLaC
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a3a7cb097so11720227eec.0
+        for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 05:34:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798551280; x=1799156080; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798551281; x=1799156081; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1EWKpLzaxbv6kvOq1Nga1fihEStpyXNXrjSEdVEhDoY=;
-        b=OX4WV+V8Wd+phTU89cmTXgWxKdqnkwZDwlj1cWB9cJ3y+DuGBk9oNZmYjZHcHmFnSX
-         JevzacWLTDgJEBatLeRGScn9/6Nh1YajGdoOd7eM2C3chXphu6YcusubcDlI6vC8V4lZ
-         +hRBzbrltaei3ZkZp4j0WZMjWbWY0C5ktIKfN8yENMfXSQ4lckTFMdB+b5/kZZnrAG93
-         SpYyDKH1M22LrZcfGmambTKazgMhg5K7xvT8td5+SFgH3pdWA1qnPcBDjPDo01ZXeCW5
-         h6Inqw3eN+hwzBVzsidKT6oZbi0oykSNHsNwd3QXTPDyCDus8sP16enK8GQdFsUeGfa1
-         suiw==
+        bh=zA/8aRF2zrfUBRc2qlyLY4kBMO7UBK+oQk6N9E6M1H8=;
+        b=IzV3oLaCB+WLMQm8KYViL217s1cTy+vwvFa+QFQlnmieZ2ch/7TC3V9p1C8SOgNYNH
+         bQFOgJHE0UXF+1jaxr1o7C8UO8hJvbdPiBuGQCDB7SQhIFtHQw2G5TEZ7sHqNMBN3c+V
+         d7wscoDT8oNadb7fG2SQ97u9meYmt9nucCVoZPE1rbAAXBLtTXhGfziJH8YL2O1S7k0J
+         7UTX+gT0BGYrgt9lczbgBvtbPJB92OMMRlH58N/Qxo3sR1CRaSvAmZ//Ob4KL259T3Km
+         Pnmk/LaRiKDBdmL5fbT1eoFr/lsIoBDo7jex86KQ0umhyvoK92Qz1SzDr8MvVzT64+pW
+         H4fQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798551280; x=1799156080;
+        d=1e100.net; s=20260707; t=1798551281; x=1799156081;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1EWKpLzaxbv6kvOq1Nga1fihEStpyXNXrjSEdVEhDoY=;
-        b=I8oMU41Z/35YWENBDOdqhy0EZ8zr57Sv/erRnQI+vTWGIedpQrn8sO0JkEwahVScYz
-         mXUTzBr/fP0va3PlgkBxZATQG9mJ5nnZlKCAW+vY7Dz5I9d7EwWrqRF7X9i2ejJ6zGFA
-         X6SyxWIHwCnmQIy8FCeGxCBYexIvfhaOQw6IhPsXU7IA52jI19yKfvK8/EYU+W0uPXbj
-         HoJuC3HZ1VT4ZczO1KqgLIpAAtby+VmfksDvKYr6fwYcDXN+xNeXuiDmwFHvRrub8jya
-         kn7EV2k3mi0r0CrTMk/2ZOs6M0Z4cBSZ3Tf+YTYimvUHn56X0vVHsVNJJX0Q7JWmhEWD
-         Yvxw==
-X-Gm-Message-State: AB4q+uEgnpZRowZzicnEC6GWZSO0w+PdVLt2uP7nK/V12uYz8S7OfpUB
-	w7iu9AGouXq3GHzBzi0a48+NaXNBCEvWVf5W90EqhZnjJ3pNkhRpYxdI5RuQz1ULq28=
-X-Gm-Gg: AZFdTZfhM3sZ3+r8yQPG4JelGrgtweaojIeLy8LFL+10GjSKsl7VkR5Wk80klAhTQhI
-	XEvbUGOnFZ02pVXJ6UBbOG+JR6rh+ne275kY2AKPDlC5oZgo/ljkArXmK5aDOh4fiizmVfe+G+X
-	EkXgiaHwocydWchMY53DvolgJHcWMrVWheqwMJwn6SLH2w9SXr5bkmETnqfCHZz1Sm/ATTUDlph
-	doMvL7a0FZFBk3M2CzNlmwviGGorvxVSN3XiRlfCbfyo3DjKx+uFCXgwfc8HNtdGzFCujM3/62v
-	iJaqqdER3hWDb0KgwUiyo859HR03f4o68f5O5GyIRSsbaP4ReEmvRkwbK3aIQcj5I9I8FcKDudI
-	3L4GnZme05GMp7lD+vi4/GYOBF7VWafxwzSew3lapha+GxWN/KEFlbS+SrcE5sv9VF7UZckfnia
-	vGpLObqHCKi9W9Ve96f9hMeH9JsmboeNjeaty3BBAAfRR3M/alZK8ezVzKiUrPR4k/an9dZ0o8C
-	Ez1rFjbYfHy5J9Osnk7Tr+4LOamLyZpj08Cgq1DbNZSeVfXZbyltPrm7cYLhdzepd3i86LX6xoG
-	q36Kk1U1Wm1/XODFx83DFzbv9MB2UtsFTfcLf+L7c1yvUpJE5V+0vZ2uO69HWn8JGup5h5or6/B
-	SLx591aMANXEjrjIxyCv5iAc6uopbzJUOVNxVSw1urhzbqDi+3EzlXvMNKwmtzeTnMfgUXGTB/Q
+        bh=zA/8aRF2zrfUBRc2qlyLY4kBMO7UBK+oQk6N9E6M1H8=;
+        b=CAx1VDSUo8lGcBOa81wvBRNgpUP2QxZpVXF0RBi9GvQhC2PhU28JCsFhgBKP465ki8
+         35zVYuykEPk+gAGWEZ2Ql0k01wtKVn7As0J4Esc33npps0bQMtItGYly8OXIjzcUfaGS
+         fY9+AlpF7tktKjKkULm1eJ5a2he7g7ST610h51YdD+S2KvZOWuK6JO5kgg5NVs3GGtOt
+         PHHJA46bZBiaAvgmYhwE+U3aYWalNmp7fwqsydrKVtlp5m8Qpw7QAioP2Z2gt+YIfsDj
+         gdOdIFAy9E5pPFFgvLA1lFHaO5nlyD0JaBBqVLo2abE1u0KoxFvMegEPV2LLrCK/47c9
+         0G+w==
+X-Gm-Message-State: AB4q+uELk2QDyShNKkSYZGHEDYV6gDx81Qft7vmDkhAdpuZ5Wa3C5NXS
+	e3Xw3CDIluLYKRwApCqWe+dni+Ms7gMSJwgJJgASNu5Qgiu6ldVU7NRjJL+KNPHm40E=
+X-Gm-Gg: AZFdTZdYnlmxlzs7tvfafAeM7CQyrqmhTCmurbccIIv5SyMX60HeenB31CG6Vamau8P
+	MbDJTgMLFVCFeSE6e4q2JUbTvwDlvxO6AzZKevwnn/spxdyRVN5l1r/Lg0tCNtUVCLCckSm7Myb
+	+3e0oveSN7wkeexznNfS6W+EqZSsWtGOQbR3kx4FCe9pMfisAPDHmG0BZQ3T1eqixFAR8miNlTv
+	XCMzZmJzE68wtp743P7c3OTghlKkHjtYk3ECnWQk/6OubUod2isqFqSuGrOk/gjWulEEj3bo2QN
+	4NH+IB1wzesITWBBarAQXUfjC+fYSd0cMJ76SL0Ihno217jrfsOURliDgN4b1iWnErEvrXL9/4E
+	PMXdpgiotV5r2b8TP5ol48YuZHVEt1l3cLEcpAJFWgX5lsZI5XygaqQRW6jcxJqarddDYl3wUnI
+	8PPI53Ilu5ePmfYvs1xn0xaBc9tk0rxhBOdTTXPMcKOUbiCYR2auEZcbi791Rzet5kJmdXsPpL5
+	BtXAdoBqswhKMN0MFy4pT8sanrDMtb3+Ep8Ce8hq1oHYHtu6ViGLRUj1OKGPeoIS3zhZb8MAVUZ
+	iO4cmoKLMh8mMqnMLJOXAiIBcyYo0W3P1QExbyvMBRf2yMd0Y5VuWlhQIwUglA7qWveLtAlGrEb
+	TenMeAiIagBCVr3CNbZViJ/kkR8Ma1l8PbEYD51R1etFXDWgCgOu0eRzGhWQDwN2876ycVC25Tw
 	==
-X-Received: by 2002:a05:7300:80d6:b0:389:d38e:935 with SMTP id 5a478bee46e88-38b24320f86mr30662417eec.29.1798551279798;
-        Tue, 29 Dec 2026 05:34:39 -0800 (PST)
+X-Received: by 2002:a05:7300:1158:10b0:38d:2282:5d9b with SMTP id 5a478bee46e88-38d22825e5bmr16162238eec.20.1798551281100;
+        Tue, 29 Dec 2026 05:34:41 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm57652483eec.8.2026.12.29.05.34.35
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm70113863eec.1.2026.12.29.05.34.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:34:35 -0800 (PST)
+        Tue, 29 Dec 2026 05:34:40 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-To: Dominik Frisch <dominik.a.frisch@icloud.com>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261227180545.76213-1-dominik.a.frisch@icloud.com>
-References: <20261227180545.76213-1-dominik.a.frisch@icloud.com>
-Subject: Re: [PATCH] io_uring/net: keep waiting when a connect retry gets
- -EALREADY
-Message-Id: <179855127531.247917.4189870394914009800.b4-ty@b4>
-Date: Tue, 29 Dec 2026 06:34:35 -0700
+To: Shawn Shao <shawnq1@163.com>
+Cc: io-uring@vger.kernel.org
+In-Reply-To: <20261229113122.3637381-2-shawnq1@163.com>
+References: <20261229113122.3637381-2-shawnq1@163.com>
+Subject: Re: [PATCH] io_uring/waitid: account multishot growth allocations
+Message-Id: <179855128056.247983.35059614649290471.b4-ty@b4>
+Date: Tue, 29 Dec 2026 06:34:40 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -102,20 +101,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Sun, 27 Dec 2026 19:05:45 +0100, Dominik Frisch wrote:
-> A connect that returned -EINPROGRESS is retried when its poll entry wakes.
-> For AF_VSOCK that wakeup is often not about the connect: freeing the packet
-> that carried the request wakes writers through sock_wfree(). The retry then
-> finds the socket still in SS_CONNECTING, vsock_connect() returns -EALREADY,
-> and io_uring completes the request with that error although the connection
-> is established a moment later.
+On Tue, 29 Dec 2026 11:31:21 +0000, Shawn Shao wrote:
+> The initial PID arrays for WAITID multishot requests are allocated with
+> GFP_KERNEL_ACCOUNT, but io_waitid_mshot_grow() uses GFP_KERNEL for the
+> replacement array.  A request that grows its wake list can therefore retain
+> memory that is not charged to the submitting task's memory cgroup.
+> 
+> Use GFP_KERNEL_ACCOUNT for the growth allocation as well.
 > 
 > [...]
 
 Applied to io_uring-7.5, thanks!
 
-[1/1] io_uring/net: keep waiting when a connect retry gets -EALREADY
-      commit: f589bf8bcd6ec0e4df2251ceb02eece29b6055e2
+[1/1] io_uring/waitid: account multishot growth allocations
+      commit: c67911f7fb426df888ebe51d4375303151e3b549
 
 Best regards,
 -- 
