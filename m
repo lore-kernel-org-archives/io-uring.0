@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551282;
-	b=TmJJ6aDaI6U7DyF+m8knldoPwpW+de3VUit4MIvhM1NrjKkeGL1Y61rLbU3V2rW/V87k
-	 tg2ePHMhbfixvB8O3yEA7XFFG8gKJ/XG32uVjrYTKzw2wN6joPkuIbxQtkOaqO2Z2Dlg4
-	 g+94aFQFGmy4DvK1gAqBO99BDlj+2C53Bw4TgZVfizXdW8HOM2wHdoY+4N5dGA8YvH04e
-	 uQwjE8slr5t5TRccU+MGA7O5YsG0YO37oxhJWpiZOZpIAuPyRRpHumQYfMJXrbhBv1x+X
-	 jD8HRSrnkRGjfG1qWpAF3YE1hUT6P0dFtH5Kx1TV6UMVr47wZSZ4i57266INCmdLL2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551282;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=zA/8aRF2zrfUBRc2qlyLY4kBMO7UBK+oQk6N9E6M1H8=;
-	b=SDm1ufzCzu/8hpUxLYF4BP4T4OrvWbjsUvObRnYKen+spQQG+/WkjMSwfWQpxQb6jga7
-	 bxBx/ONSi/sOWqRfaTc0n5GeCsWGfmIa+aO4GGZ/BxpKWIVJqh0JZRSd2FE4yF/QfaiZF
-	 dsRZKKF96GN0QSRpey+3WTPkWfutN8odAxxfYOynf1Crne87TV0Djfjf5cAE2m/ev7rKg
-	 jIjCPCbhTuZhw3A3F81uKebbNo9SrJdGFrNOLPAgefqy0LehCdIHcB02ekRIcuUXP7ZDh
-	 TbK/3C9nrhtp0uVlcXAYZUpAbPrhDl1UE2RSaUVvvkB9g6L02wslCUEgPHMW0+8240A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=IzV3oLaC;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798559872;
+	b=lPnzyBP18B/JCyaW1IPo0rOort2Q243aBTa10sFk9cCV7W67gQxIKdKD77/7iQGwZCM1
+	 spCSKYPqJadOcJG72lEmbHS2VAchLgxA1BMp0z3kN76LXZtYSoxIaRiwJZd3/nDQZHU7B
+	 FslqOsUXiDAjDUj/0YXI+vJxxM6l209vPrs3KPq8biT1Xcx0y0xI04adtuAjd4a9hwAm2
+	 gL+myKuJvxP+NJixorkaYbnmHu9LeycEbgF8Adiq+Oot3PNC+Ctctwt/axecI2oyQ745J
+	 voVPrBRKLHaqsD9ir6GH9Z3VbRR+6+3CXXEEtTgyP3SbmwkxBZy+72p7h63++7I3yow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559872;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
+	b=Eh4YuVHppYrx8EbMUDwk6xEpxGZNUqjuXjTFA4La3xQ2dpwta1EDDHTbTtT7p4GXfig6
+	 T9SIeH3T6tAM667ZTuedVuf+z3B58WCjG+M2NOPwk12otiETXqomA+7zNqm2tYijCdeeA
+	 6RrxjAbau9Stm8Bu0HIm/+Eh3cRU+8AsRp8haD+X2guXNxpJgfP8WTnpBG1JoDUjgijeR
+	 eVhbcnS6s4PmlB1hIJh6uYbSuHKKmyMGTR/s2nIsLFYsZ0Uhjbvl/phXrpbG7mLgNjaQk
+	 uMsSgxey9EVmMPsSGvKLyD2HWQPj+rAK6ZSFjb6TqLapBNlo1ZSQp09SZitxnk6aRyw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVGlHGbj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741C7606A31F;
+	Tue, 29 Dec 2026 15:57:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVGlHGbj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798559872;
+	b=Kf9MrmbbVJ0UUnKrPuJZ57qCXXx5RK/Xq+VeRRbGMk1c3aN8/jjYQyPCrKT3KsQC4piv
+	 CJoMhgiP/dEpMHKQ6QBKk4DmuaQhnJOjt+0Xh2KFYYN+DmR/kXR9GMEYsucO+G9Xo6+hk
+	 hZklcrw6hQYCO//NVeK4QieoOOBhj7eWeWpUU2u9rTLPqWOzFdsApggO+wSOwwHvh2EYM
+	 Z41QAqY31Szu80HQL/8EvivD9pM7WzEgAyD/3BHXkiDIfY7Cas8ABrUnGCjRdH6Jou2Bx
+	 lwKq9DQqIQ9x31X2ZjuPrJocs15FjjHTI3h7kClcJ93IIxTuzmM9oc5ofaLyEQ3Hg2A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798559872;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
+	b=a6YpCqf6d3kqAS3TOlvnKps0bLq2GcVkpQQtlmQNPun0Ls2eIJEpt5M4HjmerIgpJ8my
+	 YS9NYp5VZTwMac5kowmXjmY5+TX+6skdTC9RBPr0tc/52tqOcj2wKfp4LQEjwM+I0I0tp
+	 WeZcnIVMYUlpq8ojQlpdTtSNWlsNZv729OT5r69YcWzd3EFqbPnrZuvk2BP611fboWFMT
+	 1Yt3MJ8AsYWiNOgGNV2t2wm4ykK3p6bYWa1bDVnMlsgquwMOTsuNqMj93rPFdkL6YaIMZ
+	 rBNxaDHmXbzQEQiCsxzRgZY9HDqszCyJ/1PQu+QVfeqEmDdtePh0s3ne1XkHjTWV2+A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07874606A684
-	for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 13:34:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07874606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=IzV3oLaC
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a3a7cb097so11720227eec.0
-        for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 05:34:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798551281; x=1799156081; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zA/8aRF2zrfUBRc2qlyLY4kBMO7UBK+oQk6N9E6M1H8=;
-        b=IzV3oLaCB+WLMQm8KYViL217s1cTy+vwvFa+QFQlnmieZ2ch/7TC3V9p1C8SOgNYNH
-         bQFOgJHE0UXF+1jaxr1o7C8UO8hJvbdPiBuGQCDB7SQhIFtHQw2G5TEZ7sHqNMBN3c+V
-         d7wscoDT8oNadb7fG2SQ97u9meYmt9nucCVoZPE1rbAAXBLtTXhGfziJH8YL2O1S7k0J
-         7UTX+gT0BGYrgt9lczbgBvtbPJB92OMMRlH58N/Qxo3sR1CRaSvAmZ//Ob4KL259T3Km
-         Pnmk/LaRiKDBdmL5fbT1eoFr/lsIoBDo7jex86KQ0umhyvoK92Qz1SzDr8MvVzT64+pW
-         H4fQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798551281; x=1799156081;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zA/8aRF2zrfUBRc2qlyLY4kBMO7UBK+oQk6N9E6M1H8=;
-        b=CAx1VDSUo8lGcBOa81wvBRNgpUP2QxZpVXF0RBi9GvQhC2PhU28JCsFhgBKP465ki8
-         35zVYuykEPk+gAGWEZ2Ql0k01wtKVn7As0J4Esc33npps0bQMtItGYly8OXIjzcUfaGS
-         fY9+AlpF7tktKjKkULm1eJ5a2he7g7ST610h51YdD+S2KvZOWuK6JO5kgg5NVs3GGtOt
-         PHHJA46bZBiaAvgmYhwE+U3aYWalNmp7fwqsydrKVtlp5m8Qpw7QAioP2Z2gt+YIfsDj
-         gdOdIFAy9E5pPFFgvLA1lFHaO5nlyD0JaBBqVLo2abE1u0KoxFvMegEPV2LLrCK/47c9
-         0G+w==
-X-Gm-Message-State: AB4q+uELk2QDyShNKkSYZGHEDYV6gDx81Qft7vmDkhAdpuZ5Wa3C5NXS
-	e3Xw3CDIluLYKRwApCqWe+dni+Ms7gMSJwgJJgASNu5Qgiu6ldVU7NRjJL+KNPHm40E=
-X-Gm-Gg: AZFdTZdYnlmxlzs7tvfafAeM7CQyrqmhTCmurbccIIv5SyMX60HeenB31CG6Vamau8P
-	MbDJTgMLFVCFeSE6e4q2JUbTvwDlvxO6AzZKevwnn/spxdyRVN5l1r/Lg0tCNtUVCLCckSm7Myb
-	+3e0oveSN7wkeexznNfS6W+EqZSsWtGOQbR3kx4FCe9pMfisAPDHmG0BZQ3T1eqixFAR8miNlTv
-	XCMzZmJzE68wtp743P7c3OTghlKkHjtYk3ECnWQk/6OubUod2isqFqSuGrOk/gjWulEEj3bo2QN
-	4NH+IB1wzesITWBBarAQXUfjC+fYSd0cMJ76SL0Ihno217jrfsOURliDgN4b1iWnErEvrXL9/4E
-	PMXdpgiotV5r2b8TP5ol48YuZHVEt1l3cLEcpAJFWgX5lsZI5XygaqQRW6jcxJqarddDYl3wUnI
-	8PPI53Ilu5ePmfYvs1xn0xaBc9tk0rxhBOdTTXPMcKOUbiCYR2auEZcbi791Rzet5kJmdXsPpL5
-	BtXAdoBqswhKMN0MFy4pT8sanrDMtb3+Ep8Ce8hq1oHYHtu6ViGLRUj1OKGPeoIS3zhZb8MAVUZ
-	iO4cmoKLMh8mMqnMLJOXAiIBcyYo0W3P1QExbyvMBRf2yMd0Y5VuWlhQIwUglA7qWveLtAlGrEb
-	TenMeAiIagBCVr3CNbZViJ/kkR8Ma1l8PbEYD51R1etFXDWgCgOu0eRzGhWQDwN2876ycVC25Tw
-	==
-X-Received: by 2002:a05:7300:1158:10b0:38d:2282:5d9b with SMTP id 5a478bee46e88-38d22825e5bmr16162238eec.20.1798551281100;
-        Tue, 29 Dec 2026 05:34:41 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm70113863eec.1.2026.12.29.05.34.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:34:40 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Shawn Shao <shawnq1@163.com>
-Cc: io-uring@vger.kernel.org
-In-Reply-To: <20261229113122.3637381-2-shawnq1@163.com>
-References: <20261229113122.3637381-2-shawnq1@163.com>
-Subject: Re: [PATCH] io_uring/waitid: account multishot growth allocations
-Message-Id: <179855128056.247983.35059614649290471.b4-ty@b4>
-Date: Tue, 29 Dec 2026 06:34:40 -0700
+	by smtp.kernel.org (Postfix) with ESMTPS id 89A721F000D9;
+	Tue, 29 Dec 2026 15:57:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798559872;
+	bh=jP6I8qN3AsOkFWVCofHYv7Y6OKfvfMEDvuIBsaaNLWw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QVGlHGbjT/rFYKqNzCgTJG5m8CeXo6d6f0XjM1bvjP71Gcg5rP/7hucTKLxNAnRjf
+	 ml6Xus2UfTuU8o1PF/8ECkWZMNvkUaMtP0LrfCgGVbLsafWr77NwuyK63yw4AmkN0z
+	 fK/i0/xa+PAe31nJIXJOvD585y1mMiJp1Wh5pG039vcosqzp344qeaQQKxTY90436L
+	 0Ci/RXfQnSgREFSvWNJNVEJ/FTPOgpWl3OZPlwv7dSh0Pkt1dh3Jcf7vnHKNg+SWeH
+	 ZiPSB+JHH/oLY1cMDdZx9EgHW3JcUK+W8EHGm6LUy0f5oL+mMIVM9m6kWmqZBNalWX
+	 iaKIBIws476og==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF4D95871B;
+	Tue, 29 Dec 2026 15:57:50 +0000 (UTC)
+From: Ardit Dulemata via B4 Relay <devnull+a.dulemata.endian.com@kernel.org>
+Date: Tue, 29 Dec 2026 16:57:42 +0100
+Subject: [PATCH v2] io_uring/sqpoll: fix unused SQPOLL thread spinning on
+ 32-bit
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -98,27 +84,63 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-sqpoll-32bit-spin-v2-1-23cecf4eb849@endian.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0JmbQ0dKUFX3MOwgHaQMdhiB4mGc
+ HcB9y5f8v77MwhFJoFLMkOkiYWDXwEPCdiu9jdS7FYGTDHXiGclzyH0vTphw6OSgb3SWteErs2
+ dMbDuhkgtv/fmtfqxvJo72XELbUbHMob42U8nvXn/+pNWWjVFZtPCoDVtVpJ3XPujDQ+olmX5A
+ h8rtUfFAAAA
+X-Change-ID: 20261229-sqpoll-32bit-spin-111ae2df6d55
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
+ regressions@lists.linux.dev, stable@vger.kernel.org, 
+ Ardit Dulemata <a.dulemata@endian.com>
 X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798559870; l=1028;
+ i=a.dulemata@endian.com; s=20261229; h=from:subject:message-id;
+ bh=eZZ9xeFpZuolrqgqnqIfDY7JCI5mZ+8DNFPfVB+pvlo=;
+ b=6NRdgVdRYMSbw3swKV1LFO4BY1whXoTS+dchb+SuuEj9U4hOSACP9pmT2/0cLJwKBs84C8Wq1
+ IgvAdOrfNT1ARqHhYRzB7KN/x7tGPLietQV8EVg9zWuc+F+MFAlNRIf
+X-Developer-Key: i=a.dulemata@endian.com; a=ed25519;
+ pk=4iHuIIZA5p/nOXAozNIc6mjZwVRwjMCLWIXMfo8oS+Y=
+X-Endpoint-Received: by B4 Relay for a.dulemata@endian.com/20261229 with
+ auth_id=2036
+X-Original-From: Ardit Dulemata <a.dulemata@endian.com>
+Reply-To: a.dulemata@endian.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, 29 Dec 2026 11:31:21 +0000, Shawn Shao wrote:
-> The initial PID arrays for WAITID multishot requests are allocated with
-> GFP_KERNEL_ACCOUNT, but io_waitid_mshot_grow() uses GFP_KERNEL for the
-> replacement array.  A request that grows its wake list can therefore retain
-> memory that is not charged to the submitting task's memory cgroup.
-> 
-> Use GFP_KERNEL_ACCOUNT for the growth allocation as well.
-> 
-> [...]
+From: Ardit Dulemata <a.dulemata@endian.com>
 
-Applied to io_uring-7.5, thanks!
+io_sq_thread() starts with timeout = 0 and only sleeps once jiffies is
+past it. On 32-bit, jiffies starts 300 seconds before it wraps to 0, so
+an unused SQPOLL thread spins until then. Start with jiffies - 1 instead.
 
-[1/1] io_uring/waitid: account multishot growth allocations
-      commit: c67911f7fb426df888ebe51d4375303151e3b549
+Fixes: 7d41e8543d80 ("io_uring: remove indirect ctx into sqo injection")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ardit Dulemata <a.dulemata@endian.com>
+---
+ io_uring/sqpoll.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
+index 4e31474121..e783576ffe 100644
+--- a/io_uring/sqpoll.c
++++ b/io_uring/sqpoll.c
+@@ -304,7 +304,7 @@ static int io_sq_thread(void *data)
+ {
+ 	struct io_sq_data *sqd = data;
+ 	struct io_ring_ctx *ctx;
+-	unsigned long timeout = 0;
++	unsigned long timeout = jiffies - 1;
+ 	char buf[TASK_COMM_LEN] = {};
+ 	DEFINE_WAIT(wait);
+ 
+
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261229-sqpoll-32bit-spin-111ae2df6d55
 
 Best regards,
--- 
-Jens Axboe
-
+--  
+Ardit Dulemata <a.dulemata@endian.com>
 
 
