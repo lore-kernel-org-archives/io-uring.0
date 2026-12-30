@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798588428;
-	b=sh0Cu53sLv5271umVXUEPZNR50PAFEp0R1GN22qaX5XGIcBkxc0ze2tlPG+BRosIOvB2
-	 SSPcqUURmQMY+ByU6qPEWbwjTbzapBHL4Y6qiacOU70DUUxKOJnYwU36mfin7pXrvUk7x
-	 kfiW3GSpEy/D3y5FFu70GdRoQ6MOTxMPGsCkeLf9nfD+lAKm9eq1JpxA2UFFVmyNYfn/8
-	 QKGSEMm25Xa883nPboswCy1Hy46WkvcHFtls0f6yXB61zBu/JgojqLD9A6iTShau24YyI
-	 rzZjXc+dvCxxVN7FxtSIO4jhfF30rrATcp60wuW+vdOUSQNX2/XUMw48Vqm3XztGiUQ==
+	t=1798590087;
+	b=uh7V4ql29QHz0IY4CTgmJyQCaH6hylh5Sc73VkovsfHmlR+6+LsB4K9JqALTokfot6yv
+	 KKtX8sw5FcM34uo/JIUt1uxd4lbIl4uAs9X+KhvMBmdNmb9hIprdTSfV4ETuOrmoe29qu
+	 AMjsL5qY4cY8kfjMzREi1Re4QUIZP+hc1oG4yHMrg96iU5LUAwjPQ0vrtCcJISTKb8ssR
+	 Xdkn508XOX9RvIfJ7CwIbuhk+egTh44+pK/A4xp9t/cG9v4XTqzvMJExZbT2CoJejwp47
+	 F9BjaDJzH5yP/2haEmsEhsisqCZaaggJCHK4ntO8a+J38N/6jdL0P9qnTWRfv44y8KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798588428;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=PdtUa93kzFtXuV4ORHltE/f4Ni59anS/eLQcW9iF8Lk=;
-	b=YhHFhXiGQXEDlPEGXTsvheZkSFSBiZOezOch0kSKCH7iubcfekvnI0Pf3ZN4ReuId2ZK
-	 bZaamueapPegTJzWsN2+XRTEtDG/XR5zeMH++9R+EAEVk51BIs+BwtuT8pk5+5ykUGMhq
-	 nW846GZfHeUg3tWDmvE5LdcfF38+YwahXIVQewqeRrmYklTLQvIdM1pktxFMnbXMmUXkP
-	 B+pHkK+b/gaCglrlESERN+Ttpyh69q9vMTbBTgD9RCxzyZbnyCG/gDjAIljm92Uz6U8ij
-	 UPzp8hpWvgVHeMfpAhsrxULzLzvbTjzKCKSRlZP6OGUA2sfihDG4zMDnZNYeEHYDTZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798590087;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Q9NRCkTlT3eLH/QbDpBKifGTHzcDafGKsHAV5IerhGE=;
+	b=KYKzuqmitjOw/mvq85z5FTlmowh4Yx7C73sUzoRhEMTEJ24OJ/GReIXLNU+AzRT5LX98
+	 U1JInikcOdDkgThdTA/A2RdrNeEw/aSIKL82TGa+KowoEOGf2QIQ4UsuFyJRuMDb8CLIS
+	 puGZI9IpNg5tNU87YKBYGPbGzwbmkX/plX8c50Om31VLnzGfp/JurGERhkWrroYjPadar
+	 3yvKB8IuxWGd0VFNWf4+dGbcnyqvRdME3hfONrqcfMHXAlRU0RwV79fD2ujNvIuiAJ2vM
+	 sXy7AjswvhIJWXUQnDcQdH0h1VnceWB6sZTLIh34uzc9GQgdGsg+lWUL8oRd+M0piFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=LLHS+W0t;
+	arc=none smtp.remote-ip=185.70.43.17
+Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE285606A335
-	for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 23:53:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE285606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8687237fdbdso970952a34.0
-        for <io-uring@vger.kernel.org>; Tue, 29 Dec 2026 15:53:47 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798588427; x=1799193227;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PdtUa93kzFtXuV4ORHltE/f4Ni59anS/eLQcW9iF8Lk=;
-        b=w2V3Pc6TffjIb4CSacnivaHoaTRs+rg4RfqQfm2XE1aZlnBqUZWcxzT8G93qmJATiI
-         49ggfXN2Si/d26Sri3wU/vyQZajOjArny78KvqpWJZ6uzVPDZjhUOYL66/ogXmnDEP1i
-         HiIXYI3p/Jzraxd124PlvhfOxzNsJF+VctldH1yxG9cHcxEkzF9/JEns5zpG74x3iHjN
-         FcwcAovuwmbjwE4neZhL0JELjplKmjiLqq+3rSAyO6szdL9GsBcpSyXY4GfGUYmkSfmv
-         V9qwmyj9hAfoUR0VH2sV3gx6siV0pmrAmC1P4o1X3zyltpRIJTA3nb2e9WnulH3pTe0L
-         Tr0w==
-X-Forwarded-Encrypted: i=1; AL+hErHPUB3wVMgrMZXoWld+BcKGQ240Xz76TW9jf6iiqiOar1M7bytUXcPuP1d+XSQAA467nLR1In9L2g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF20ah6ln2mtHthked3lRDAxdLpeUk4rXyDRLqL/NdU9eoyDICu
-	QhqqDqYiuMivplx+kY+sTorlt7u3snSkj2Es0fTJg4NKtrfphaJ2no+67yQe/XyhdiRGoYal40q
-	q1A88tFq1Hq+KNdF+IYI5idoAlH5Y4x4WpvdZJpOIAAqCDe2mpfegjQnmczs=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FBC606A31F
+	for <io-uring@vger.kernel.org>; Wed, 30 Dec 2026 00:21:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83FBC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=LLHS+W0t
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798590083; x=1798849283;
+	bh=Q9NRCkTlT3eLH/QbDpBKifGTHzcDafGKsHAV5IerhGE=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=LLHS+W0t0s8SZluVOOxh4pdyFWndxzb317LNBl9WrHFohO07zHyW69uNzwz7KsvxJ
+	 X/KQWKgh26l4eWeRItvRj2H4zwKEch39U9InvHEJZCI1vJuVy2jltCFgfCXFDGZ0IY
+	 iO2PQjOGeMvi7ouluLVvtl5njfQnbGOqXxKh3aWbBrAjmnSYJVGdaoIBJJqAAGCquC
+	 Lp7en8ZT+bj0n7xx74YsqlQqaX4MWL80p/v4FGpJoeK+ZYddzdxfB/SNIbF4n1TD8A
+	 gyZpyoLFIKJdx3ofWhpgmxYMXtNWS3BQ2QKsHTYj+fXYygjek3NO0mumtXt3L6EBi7
+	 jCIfExYArelhA==
+Date: Wed, 30 Dec 2026 00:21:17 +0000
+To: Jens Axboe <axboe@kernel.dk>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, Dominik Frisch <dominik.a.frisch@icloud.com>, io-uring@vger.kernel.org
+Subject: [PATCH 0/2] io_uring: two fixes for linked timeouts in io-wq
+Message-ID: <20261230002112.556973-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: e8e5d3ab5edb103d5b836902b831cdc4664ecd41
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -58,106 +61,40 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:3c48:b0:4f4:f5b9:8c74 with SMTP id
- 5614622812f47-589971a7fb6mr19094683b6e.0.1798588426816; Tue, 29 Dec 2026
- 15:53:46 -0800 (PST)
-Date: Tue, 29 Dec 2026 15:53:46 -0800
-In-Reply-To: <20ebd96a-e82f-4643-a3fe-79bf3a64df1f@kernel.dk>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b34480a.cb0b2b3a.6cf20.0081.GAE@google.com>
-Subject: [syzbot ci] Re: io_uring/net: pass on the wakeup when a polled accept fails
-From: syzbot ci <syzbot+ci88b9ba5a4ca115e6@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, io-uring@vger.kernel.org
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-syzbot ci has tested the following series
+Patch 2 is for the case that I've mentioned in [1]: a request waits for an
+io-wq worker, and its linked timeout isn't started. While testing it, I
+ran into a WARN that any user can trigger, also without the patch. That's
+fixed by patch 1.
 
-[v1] io_uring/net: pass on the wakeup when a polled accept fails
-https://lore.kernel.org/all/20ebd96a-e82f-4643-a3fe-79bf3a64df1f@kernel.dk
-* [PATCH] io_uring/net: pass on the wakeup when a polled accept fails
+Tested in QEMU (x86-64) on io_uring-7.5 (7608734c1361), with lockdep, with
+and without KASAN: requests that wait because all workers are busy, because
+of another write to the same file, or because a worker has queued them,
+random links with random timeouts, and processes that get killed meanwhile.
+liburing's tests have the same failures with and without the patches:
+read-mshot-fuse, zcrx, and now and then iowait.
 
-and found the following issue:
-general protection fault in sock_from_file
+The bugs were found with the help of Claude Code, an AI coding tool. It has
+also written the patches, the tests and most of this text.
 
-Full report is available here:
-https://ci.syzbot.org/series/0ed69de2-363f-4c2d-8f22-7a56c57aa8f9
+[1] https://lore.kernel.org/io-uring/G_fvuCd1pycFa9BlcsKOxMcWxOYdYixJi4-gkN=
+xJELjIgOEJPkSqA0lUCOIbh9u3z4wilkCLoZa4koQFKNCwAWN-_Y5xPcgjf4TvGXLCgSw=3D@a7=
+snv.com/
 
-***
+Yun Wang (2):
+  io_uring: keep the refcount if the last put completes a request
+  io_uring: start a linked timeout when its request is queued for io-wq
 
-general protection fault in sock_from_file
-
-tree:      axboe
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
-base:      3ef2b935f9cb583f7d01718962dcb6e136f76335
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/061caca4-4fec-491f-af27-3032b12cae5c/config
-
-Oops: general protection fault, probably for non-canonical address 0xdffffc000000000b: 0000 [#1] SMP KASAN PTI
-KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
-CPU: 0 UID: 0 PID: 10156 Comm: syz.2.1102 Tainted: G             L       syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-RIP: 0010:sock_from_file+0x26/0x70
-Code: 90 90 90 90 f3 0f 1e fa 41 57 41 56 53 48 89 fb 49 bf 00 00 00 00 00 fc ff df e8 25 04 e1 f7 48 8d 7b 58 48 89 f8 48 c1 e8 03 <42> 80 3c 38 00 74 05 e8 be 1a 6c f8 4c 8b 73 58 48 83 c3 48 48 89
-RSP: 0018:ffffc9000ffdf520 EFLAGS: 00010202
-RAX: 000000000000000b RBX: 0000000000000000 RCX: 0000000000000000
-RDX: 0000000000000000 RSI: 0000000000004000 RDI: 0000000000000058
-RBP: ffffc9000ffdf5c8 R08: 0000000000000000 R09: 0000000000000001
-R10: 0000000000000000 R11: 0000000000000001 R12: 1ffff11020dbe580
-R13: 1ffff92001ffbea8 R14: ffff888106df2c00 R15: dffffc0000000000
-FS:  00007f340047d6c0(0000) GS:ffff88818bb36000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000000110c39085b CR3: 000000010edb6000 CR4: 00000000000006f0
-Call Trace:
- <TASK>
- io_accept_fail+0xf2/0x210
- io_req_defer_failed+0x1fd/0x410
- tctx_task_work_run+0x853/0xd10
- tctx_task_work+0x3f/0x60
- task_work_run+0x1d9/0x260
- __io_run_task_work+0x368/0x4d0
- io_uring_try_cancel_requests+0x584/0x640
- io_uring_cancel_generic+0x769/0xd20
- do_exit+0x390/0x2430
- do_group_exit+0x22d/0x2f0
- get_signal+0x1214/0x12d0
- arch_do_signal_or_restart+0xbb/0x860
- exit_to_user_mode_loop+0x10e/0x770
- do_syscall_64+0x336/0x540
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f33ff5a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f340047d0e8 EFLAGS: 00000246 ORIG_RAX: 00000000000000ca
-RAX: 0000000000000001 RBX: 00007f33ff835fa8 RCX: 00007f33ff5a9c99
-RDX: 00000000000f4240 RSI: 0000000000000081 RDI: 00007f33ff835fac
-RBP: 00007f33ff835fa0 R08: 3fffffffffffffff R09: 0000000000000000
-R10: 0000000000000001 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f33ff836038 R14: 00007ffe795a7e20 R15: 00007ffe795a7f08
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:sock_from_file+0x26/0x70
-Code: 90 90 90 90 f3 0f 1e fa 41 57 41 56 53 48 89 fb 49 bf 00 00 00 00 00 fc ff df e8 25 04 e1 f7 48 8d 7b 58 48 89 f8 48 c1 e8 03 <42> 80 3c 38 00 74 05 e8 be 1a 6c f8 4c 8b 73 58 48 83 c3 48 48 89
-RSP: 0018:ffffc9000ffdf520 EFLAGS: 00010202
-RAX: 000000000000000b RBX: 0000000000000000 RCX: 0000000000000000
-RDX: 0000000000000000 RSI: 0000000000004000 RDI: 0000000000000058
-RBP: ffffc9000ffdf5c8 R08: 0000000000000000 R09: 0000000000000001
-R10: 0000000000000000 R11: 0000000000000001 R12: 1ffff11020dbe580
-R13: 1ffff92001ffbea8 R14: ffff888106df2c00 R15: dffffc0000000000
-FS:  00007f340047d6c0(0000) GS:ffff88818bb36000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f26a23fe2f8 CR3: 000000010edb6000 CR4: 00000000000006f0
+ io_uring/io-wq.c    |  2 +-
+ io_uring/io_uring.c | 28 +++++++++++++++++++++++++---
+ io_uring/io_uring.h |  1 +
+ 3 files changed, 27 insertions(+), 4 deletions(-)
 
 
-***
+base-commit: 7608734c1361e30b96e21a0d55cb599f4c7abd6a
+--=20
+2.98.0
 
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
 
----
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
