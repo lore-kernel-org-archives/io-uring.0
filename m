@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.100
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798598556;
-	b=A0NqW2agBO0DmSbzM8HfJfLi6pfzIjaTjdlzvmhm8IWn0fMloiIihZRtm9YLETujB26S
-	 Gx8TJvvRyMBilMSowj3dT+K+JjNYbL/aAJpjkzNf8uM1RKoT4wxq8iokQzEmmCTPTWmAf
-	 pFgv8dEcyJiNZxZPeBQ1QqAqixF6gTvOwJ5oGNbSB9Oj9XrpnLs3JREmqhwkS1kr60uXK
-	 B6fRjmpejBKdZPi5U2aUKlIDFONyOA9ewe1SlLQSzaeLdg30mbPBjBCXT8pKCEdTVwnPu
-	 3e72G6sWW0EPYNWffE6iOeNXRFtxKDFksfK7kzgSzshE/SO8bxD+0jmUW2pNqknaIkg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798598556;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5P6wpN9BEXP5AEHZh5xuYc0ol5NaY7TrMQ992F4CLcs=;
-	b=r8RImrT8SwGeZqWoHUdMdEH6MlG5EMocfMf9Mm+6XcFYSY0g8PnGLKE9RL41D9Y0iCTX
-	 NqrHlsxSXrmijrg4nWMHBYinhgaC0V5LaiZdMVYAbfn4mwhYppCuyhhppT+S/4vECdQ33
-	 V7mlBWwRx2cJnKzV4kdF14U9Tvm/fQII+rYRBklH1PjvqSNvSI8JQ6+ked3LLrQFPgDuk
-	 jAwx7j+bX8uisK3pdXi6029dbC+TMCV36V+jhzbiiTo5nrZlyACjrx2dmRxrCdiLhshmU
-	 EWJyIRqQXnRrEYXPV4PzpOta1edNBggTv435R1TT9m72V1pUOfk1HtHdrT4gj7E0ZnA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=XPWM0hyI;
-	arc=none smtp.remote-ip=79.135.106.100
-Received: from mail-106100.protonmail.ch (mail-106100.protonmail.ch [79.135.106.100])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798613308;
+	b=aG1SeT2NLP14go4gD10vOdWO1N4pxWPo9xpDMVqWJgdgTw4H4XdXJL3iX7vAhaI7vOux
+	 kSv6E5DO14IQ05ojpRhp3c/5jt+P2KdtIQgaqjnfkeud3jbjBjS5272mIPjuLmBowpd3U
+	 gK7eKlRh3GnqQK2Kp3d6SLeFIRHeD6pfrypQsN38N7C38TpWmwT6HqcSGhbUzEB/2nkXX
+	 zlzmfhSLPMN1vNuUhEsv4g7nUpmIMLmq1RinZujHZrTvuKGm73N28v8/7hmOhmdrW+lTI
+	 kjXffO62wDd6G2om1u1kgbewLWdcJqtdTVXT6KL+Wp5aI37ZwXmT+3pdcHE5o2k/hOQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613308;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=r6zLYdzkrVqfw66jvWc49KcqRjfKha9xPWHqxdRucwM=;
+	b=1C4pR7ZJORqqjSZw/0MENz1WZHnz+rtcgkYDHZVY3YsHnXli91MINJ5cvrPUciyJk2hW
+	 UeWhlHJHRZz1TiDVxMDbNTcQCXAqRGxfepQG4npNXgOVgRk59un3XzjUoa/zQtl1kkq+Z
+	 HL3QQlv7LSLOy6Nn0Osi2nSwrMMjzXsZz9+lxIxuCZ+BOQ4t9hLlEPwdpmS/x6MMFCYFx
+	 bm4SS0HIA3nVRIhivVgnlyQHYBbY1g8jX0LJZDHbWcUchNzPDV25cGLl6p6ouLcNq0Y95
+	 j4BugljbCNkWI+i/4L6o8h7KvCejDtsH1Y6A/V/DBopG/lU67Aw9PnjCk0cGFVCIOQQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1kH5zYH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B053606A682;
+	Wed, 30 Dec 2026 06:48:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1kH5zYH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798613308;
+	b=1pjsJOlMoIQi6s0aZfQ1hgYo0kHVG/Px9B6VzszkGofoxFjM4QP9KJ77LupbTlRAO+Q5
+	 SxXa8ylSt8Khbj774ePL6kLDdCl2WryY2JE9qWwiJWkWJYst6929bTJ8Fq32a+KBFV8bm
+	 FendhmqIPfdqdkpCkxqURoeZxTNlvs1DTZhWKKpqDF6VNPDGmZxPu7REXf6Ep+9vui+qb
+	 YH6R/ZSDKcCd8mVBqm2Zmn7FIpJsXMCQfdUT3Uljb/f7rrZINkQwx+mBmKqdrJzP9jvYq
+	 vaeyqfcPgEiK7Ynp7+EPJHkYm+WSkJs19bNgIqhlop0oiRR8ewg3kjh6xUVqkKXcViQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798613308;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=r6zLYdzkrVqfw66jvWc49KcqRjfKha9xPWHqxdRucwM=;
+	b=UPfi5EbRwSV+lSSqdQvp6+E1rM32SI6nvUPhdvYaHXMV7re2vyQGKyTJ5Yh/9Lm+v2ED
+	 6zYs6D7oDM6bPP/Ows26CFsK24TugpE5lmBs1fWYLQ/2U1MHyea2nUnZ+Nr0cur6/Uqbg
+	 Gj4r0UnSxFnvPVQAd5j4lVc0caHGe0avFrJ6d7pu5VabWXXwEO7TpQ5Pb/WHF4xyvpODK
+	 bdfrxSJhLTjj0q9P1U7cElP2cdFQQMA2FPyQVEABE5svJUS/5jZXtyzZeG0tFMEQlyPp2
+	 s7p1hjLr3DHz18YDTT9j1IjznZvbhyBgX2K93QPe0Cs7WK0Fsnw/997CPzyuhOg9bMw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5371606A31F
-	for <io-uring@vger.kernel.org>; Wed, 30 Dec 2026 02:42:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5371606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=XPWM0hyI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798598553; x=1798857753;
-	bh=5P6wpN9BEXP5AEHZh5xuYc0ol5NaY7TrMQ992F4CLcs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=XPWM0hyIh3At0gGjEycNO1AJTKQwnnvg4v5aFsDA9lbqfQmuCCHbqzyw22iaSzB4F
-	 1hrEHLB+O6nx6SX+WbncTHsZsaGT2eaM2CmmyW8ZGNaz7rErM0YzU63T5lcl5IFkNR
-	 GqWU7/DyeVBT42ySH8Ee9D7bSRMzG7Fv53AD5wNIQQ1+msm/SPplk9Xg73ZtX4xPgq
-	 Fzv78+mfETS8Qja6pRwoXDQNEBQD2uMG9zzlGKcveMSUSDJiBHZVP+0aDJSivEazf5
-	 c7mssuA7EXz3gmM1PMYbu1zkXcZgAjN844NZ51X5KFHk7zZhhQiaDSsUut2PCgwEFd
-	 U2DNdOoZoi0qA==
-Date: Wed, 30 Dec 2026 02:42:29 +0000
-To: Jens Axboe <axboe@kernel.dk>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Pavel Begunkov <asml.silence@gmail.com>, Dominik Frisch <dominik.a.frisch@icloud.com>, io-uring@vger.kernel.org
-Subject: Re: [PATCH 2/2] io_uring: start a linked timeout when its request is queued for io-wq
-Message-ID: <Jg34c128SgctNuvqq6mmpc5ydvvox7JnLDrt8m5MfE1llVZ5EvqJLN90ue69UZFdctcN93p9zmKXiTFMU0d1t41MxfjhxvSy1E42kJvsXi8=@a7snv.com>
-In-Reply-To: <826392d9-4177-42aa-a69f-66f4ad815656@kernel.dk>
-References: <20261230002112.556973-1-arsenova@a7snv.com> <20261230002112.556973-3-arsenova@a7snv.com> <826392d9-4177-42aa-a69f-66f4ad815656@kernel.dk>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 8c656742a953aa3f1776020315447de352734433
+	by smtp.kernel.org (Postfix) with ESMTPS id A1F631F000DB;
+	Wed, 30 Dec 2026 06:48:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798613308;
+	bh=r6zLYdzkrVqfw66jvWc49KcqRjfKha9xPWHqxdRucwM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=f1kH5zYHGkEle2HG3zC4RqIE2fcnJvo9T3IMkoLBGhA+9MDX3W0/diTqoTxvwCyo/
+	 seinp90zfyiAjZgYFAxfc49Z420Youd17OVxzDgqRtsWx0xi1Nlo0YiXXCCJfX5bsx
+	 B0maW4nPIrzxnnyp1GwnYfjRR89xwVT6eyiIq+CRUggg2XmeLhDlTfw9jW9On0Jg7H
+	 wVJY59YaX/UTmB5Dv83FZt5p0bwFmy4gq62AMOqyStvzQhYK8fGvjvvOCDaO8f1H0a
+	 DaW8IaDZ0bpa8BKK/L793Wi/USPYFHCzdu0QEj+BExKwSbEIenjxRZIFajZCFpt1CB
+	 u8yhtC9ahUDeg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3006B58A10;
+	Wed, 30 Dec 2026 06:48:27 +0000 (UTC)
+From: David Zhuang via B4 Relay <devnull+i.dz.ax@kernel.org>
+Date: Tue, 29 Dec 2026 23:48:25 -0700
+Subject: [PATCH v2 2/2] io_uring/net: fix MSG_WAITALL retry of receives
+ with MSG_TRUNC
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -64,17 +83,105 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-iouring-waitall-v2-2-5f6509f55e4f@dz.ax>
+References: <20261229-iouring-waitall-v2-0-5f6509f55e4f@dz.ax>
+In-Reply-To: <20261229-iouring-waitall-v2-0-5f6509f55e4f@dz.ax>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org, stable@vger.kernel.org, 
+ David Zhuang <i@dz.ax>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798613306; l=3015;
+ i=i@dz.ax; s=20261229; h=from:subject:message-id;
+ bh=mi8zegEk7eEjo/OHHw0RZHpaJQz1kvTUiVdpxA3VoNI=;
+ b=OVa0a10TxLfAAyq348nR3b5htlii+q87FIze7Xe4nR7vwR8G7hVWyd2R4nM3Hd9L8fYFab7Iq
+ lyf6ve38PgDAgeUt8CfEmT0Uo0LA4KsF9S7eC4HslUu5zRCJMRutq7X
+X-Developer-Key: i=i@dz.ax; a=ed25519;
+ pk=TtanTREq5cWOG+6e8sZXtulzH2BkVckrxTxQ7i9Wna4=
+X-Endpoint-Received: by B4 Relay for i@dz.ax/20261229 with auth_id=2033
+X-Original-From: David Zhuang <i@dz.ax>
+Reply-To: i@dz.ax
+Content-Transfer-Encoding: 7bit
 
-On Wednesday, December 30th, 2026 at AM 8:39, Jens Axboe <axboe@kernel.dk> =
-wrote:
+From: David Zhuang <i@dz.ax>
 
-> And drop these. It's already clear that an LLM did all the work, we
-> don't need specifics.
+With MSG_TRUNC, TCP, MPTCP and SMC discard the data instead of copying it
+and don't advance the iterator. If such a receive also has MSG_WAITALL set
+and comes up short, the retry uses the iterator as it is and asks for the
+full length again, not just for the missing bytes. It discards data beyond
+the requested length, and if there isn't enough of that, the request
+doesn't complete.
 
-Will do.
+With 4 bytes queued, 6 more sent 50 ms later and a length of 8:
 
-Sorry about that. I'll take a closer look and rewrite it.
+  recv(2)               returns 8, 2 bytes left in the socket
+  IORING_OP_RECV        doesn't complete, 0 bytes left in the socket
 
-Yun
+Advance the iterator before the retry if the protocol didn't. This doesn't
+change receives that copy the data, as the iterator is then already where
+it should be. AF_UNIX and AF_VSOCK stream sockets do that even with
+MSG_TRUNC.
+
+IORING_OP_RECVMSG has had this problem since the retry was added.
+IORING_OP_RECV got it when it began to keep the iterator across retries.
+Before that, each retry set it up again with the remaining length.
+
+No application is known to be affected.
+
+The problem was found with the help of AI coding assistants (Claude Code
+among them), which also wrote the reproducer, this patch and the
+changelog, and tested it.
+
+Fixes: 7ba89d2af17a ("io_uring: ensure recv and recvmsg handle MSG_WAITALL correctly")
+Fixes: 4a3223f7bfda ("io_uring/net: switch io_recv() to using io_async_msghdr")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Zhuang <i@dz.ax>
+---
+ io_uring/net.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/io_uring/net.c b/io_uring/net.c
+index 6bd2447b3..ecea439c1 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -179,6 +179,19 @@ static bool io_net_recv_retry(struct socket *sock, int flags)
+ 	return sock->type == SOCK_STREAM;
+ }
+ 
++/*
++ * With MSG_TRUNC, protocols like TCP discard the data rather than copy it, and
++ * leave the iter where it was. Advance it for them, so that a retry asks only
++ * for the bytes that are still missing.
++ */
++static void io_net_recv_advance(struct io_async_msghdr *kmsg, size_t missing)
++{
++	size_t count = iov_iter_count(&kmsg->msg.msg_iter);
++
++	if (count > missing)
++		iov_iter_advance(&kmsg->msg.msg_iter, count - missing);
++}
++
+ static void io_netmsg_iovec_free(struct io_async_msghdr *kmsg)
+ {
+ 	if (kmsg->vec.iovec)
+@@ -1195,6 +1208,7 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 			sr->done_io += ret;
+ 			/* msg_name and msg_namelen are filled in, leave them */
+ 			kmsg->uaddr = NULL;
++			io_net_recv_advance(kmsg, min_ret - ret);
+ 			return io_net_kbuf_recyle(req, sel.buf_list, kmsg, ret);
+ 		}
+ 		if (ret == -ERESTARTSYS)
+@@ -1368,6 +1382,7 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
+ 			sr->len -= ret;
+ 			sr->buf += ret;
+ 			sr->done_io += ret;
++			io_net_recv_advance(kmsg, min_ret - ret);
+ 			return io_net_kbuf_recyle(req, sel.buf_list, kmsg, ret);
+ 		}
+ 		if (ret == -ERESTARTSYS)
+
+-- 
+2.47.3
+
+
