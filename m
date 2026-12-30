@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798613308;
-	b=SHj0/3BW2NbMT7IoMYN7IUjS+idoVaI91PTCTkye7MWk4Vl51Be05ugL/6m67SciRcKj
-	 IRUR0k9jBUE7+hce/AWteTTDHnTm4IWwk5HZeVdIa5LWDngUJRpoTpGkB+VvubrMJ08B9
-	 lvC2D4CSvHDAKYLohdVV2+JcGBxZWNeFkrn/QcBFrebrnBS4Stj88PV4Xim3tcZBPY7fh
-	 rU/PpUWCy4ATxFUM8IoElwiNnvmLtVm+1oz4PfUoB+gzGx9XoswBK8GKt9b6XCLncJE7h
-	 WESKSdmw6iZ0eF3BSF4cJtD1ScFD42+zGcZ/Zz3kuyFprP87Db+InZNCIM+pnFXM+Fw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613308;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6aOMrpsQMDM4vwBaJzxzEadt/iuR+vhqEzt3FoJY7rM=;
-	b=LO0y9uzQSPcSD+vIe+L+xw23d98ajhYL24aRXUdFS/3KCdDF9Nddkg1jELL6Cb0Q3lnI
-	 ql4F+CWRX/TTXOzG08vO6iZzBvLfqKu+sHsdlH8acNz4BqrzAUpecRonZAlRaz/G/9JfI
-	 XogkW6JvcD+HTheGBwryN0ALYbXxJETv1nKCJinnIJ2kPml/YWvco5k0yEcPSjJJ4e0+x
-	 GDj6W7A/ANS9BXeeR3hxj9vw/26BmDnHeiDF7SP3hRLNZhLSzVyU99DfWzewO2aXKZ8oa
-	 +1O1tXBpsiXrNrpztwgoMlyADouW/mj91c9aFlGgL9RER/LOndS5oBvoMdejj7QKrMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qu9sTS+b;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD63606A335;
-	Wed, 30 Dec 2026 06:48:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qu9sTS+b
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798613307;
-	b=GFrmXZvLhWU/3OL4rgSK0D4zr+1S9X8hXPS/q6aQor558fX/1Spu7g5XvKbwmSNyhNmF
-	 T1tsfNxO6caxl7IDZI70oUuEZOfn02cVhzawsUX4QHmPx4buW5Fxa5SH4MwIXW6ZAW8/K
-	 CDVytkVZbGbaUJHwCGWDGI3ey0Da/ltlBToxTEOg0P/qbzJkPhNy1eu6O/LBRyOGr0wR6
-	 /0jOcjCx892kTIWZ0sw/11lLOleuJJStfz0U4x0tAr42w9kACdbC1/o2U2eQVXqNZgqGt
-	 x6FzBCm0b7qLxNmZ0KeffzOPo6TPOvpTjFAIIZct3HoMAoSnzNzDmre0os3pmKL4H5g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798613307;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6aOMrpsQMDM4vwBaJzxzEadt/iuR+vhqEzt3FoJY7rM=;
-	b=L48kIwYQrExv3zpkzYMwJ6124RsY4h+4LjvD37ak3husS4HmeZ5YZYBjF8iuWRjou+j5
-	 s31lRLgKGb7y2W28Gw695JyWFSANVtlqssDL+qYLcniw9LuSjlU/gM3mJTUuDhLn65WWo
-	 6UcvKVav6UjnRyFOyN0hJm0eKfILZHScQ8s63SeEKcB7ILslzD8isSLecXnhioeXJ6zpx
-	 rukYHxvk0nsgtwVc1yXiD8CbRuvVMtmRo2tonYSX2FXP0GY9U7GobgBtaISIIG1tQe4Lj
-	 iPyU9h/3mkpV1b4Bf6bWp4hbtzYUk+yoBWztq5j5jKWLkfyyXzWPQgs6sarsjM7+rug==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798636858;
+	b=b7AqWP4DcB231VbDsQHtQ7OPWoZFWxH/cGlk7NGkAeH5WDFKCpu5+Ryu1zCGL/8zekQB
+	 gugV40ucQkd1J6P7r2dECTBvboxJZd/q4m90OMmOnYpc1l0ioHRBw3h8FP01jXdcC5zSu
+	 6MCFPnuB9k2bH2FzpTgOld1sGLF6CaHJXPjzFmo6kykZIoVjKYfFQOkPQdnCBx3elwb9J
+	 2MVi6jDXnIaGpA70r6nZRjixfu7xV1woyJD/hP4cHyAiwtSCvrYbs02U56Gxj8cZiUhAo
+	 aFf1WuFmafg+wkuq59V6IZXBiudZXSrd534aHEyzSBjsKFZwdI6dkIplZmUSzg/+26g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636858;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=xCZV2XnXy6qvOBzM0yQDMfKbJdOmAFgrZhylEY/WgGQ=;
+	b=fdDPHF8KCoenQpwzMF/JIRGMhsRw+h8Qc4cDSdG35bO2+wVZ8ziM/iEiOSAc0ffe35/k
+	 csrxWoEWZkp741KCuM+lst1OlqW/khUuKUIoUVBuXGaWEJ3oZlSPWR3kDMdMb7V7Gbpc/
+	 htgR7PZgE5O94uFls3ZsEaukibMRXrbxq3ADiXQ/IqW25NsUpMY4xOHAwapSgBLo5iWWt
+	 RLCHqDi6Pou2TJ23quVMYc+xIh4qze5DLoMDOzXa3593x8ei2X+dRrD0ASuBtPKsZK2fk
+	 RPUcBNaB3LrFcXbb/eCDuHpYGsVmZcvHAvHV7jQdQdqgVS6eHlqBmpLyoBFCeGqOFzg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lZg7yMz6;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 60ED41F000DA;
-	Wed, 30 Dec 2026 06:48:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798613307;
-	bh=6aOMrpsQMDM4vwBaJzxzEadt/iuR+vhqEzt3FoJY7rM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Qu9sTS+bEWSSQh4n1NrPZzGRVVqS0JPezE+aTro/cD8FzJYtKOSXcoYNeF8kykwsq
-	 OK/gxcJb+2J8vpuRQ7QLlw4wNZ+LLoTdSa83bfZ/9OjLJy1RcPZV66ZNCWVU+DtUXM
-	 7HljULkCDihqntiSmVVzUCTaWDMRaFApPyQL8/oJ3Yrvcqlc6euO2VoGOuN7aVLwYR
-	 3zJg7PMI8MiQnxBlOvr2uCNehUzf4JQx0RcmiqG3RI4vwXFuZL/o9TQXxmu3Rf0uaS
-	 quuf1Ua30NFqTJrD4Y2i9P9EzRHZeTQlNzDjdZ+WDuDPeh/K5ky/S4wSp07Zw2BdYP
-	 dw9UuzYLFCV+g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E327058A04;
-	Wed, 30 Dec 2026 06:48:26 +0000 (UTC)
-From: David Zhuang via B4 Relay <devnull+i.dz.ax@kernel.org>
-Date: Tue, 29 Dec 2026 23:48:24 -0700
-Subject: [PATCH v2 1/2] io_uring/net: don't retry MSG_WAITALL receives with
- MSG_PEEK
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077BE606A31F
+	for <io-uring@vger.kernel.org>; Wed, 30 Dec 2026 13:20:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 077BE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lZg7yMz6
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a456f1491so2797298eec.1
+        for <io-uring@vger.kernel.org>; Wed, 30 Dec 2026 05:20:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1798636856; x=1799241656; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xCZV2XnXy6qvOBzM0yQDMfKbJdOmAFgrZhylEY/WgGQ=;
+        b=lZg7yMz6Fmt5tepMwkOEi8agvzbXvRxSx6xQf+Fy4SCTaJJOIIy/lOkdCgU6IFAhst
+         93+0zchKvY/g5L3uxI6tZPFBi59URx0VsT2CSzIbfqebDoWaqO0q4OE5/GL3F+Cu8D3B
+         8/UhhxO0yOfqQteI54bZ1GJJV80HQrXOwf3KrBnICB4SLJ0LPvBLOM81rhRY8Uy2XQvh
+         zdLrZNLOZtVbBbyAg0g2FnzWbW/T0L7fbuk6YCuorLjXNDHC006TPNalN8UaAyUKSdpb
+         gm8cK2Xu9qxcRuUeC53pjWdthiM/SfjDsi+q+vW2Cyq8/JIGxVp3nCcOW+0yV+VZk17i
+         uCBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798636856; x=1799241656;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xCZV2XnXy6qvOBzM0yQDMfKbJdOmAFgrZhylEY/WgGQ=;
+        b=LRdKbiTwrV/vcm7r1L+a0YDAuY+/5+CimxvzAVpOrLz/3fvdud5E8Fd+TRQcb+Tus6
+         eZ7nHJY0lErC1xgUj6VtvF+swmuK9LeRS1TSFFghy/qgApfIlbyp7iZ4VXdibha4EpDc
+         FhR4g97HZEHsi8bY86QRwQ4st8hITgP57BtOmXRuxJAhzrnWmnf4IhbWk+Ng6caVJimX
+         ld39tgdN90CESfrfo9X8ZpeKxQ9r/f7mihFGTCejGJBiiJdgU42nUS9bkPFE7YzxHswA
+         nq+u8bmkQsVylcrazmOLSS/c2GMKnwf1nGzaskAmKJewb4dpvE9A0QkD5HjLwvii1rFU
+         Vt6g==
+X-Gm-Message-State: AB4q+uESUhcB+IpFutnfybKElW1Cd4pWBs/RIEzBYCO+ZjznGu05zpbH
+	Eg1v6oEK9V1ASAJsVFCPTjvktVh6f0yuv7YJ8mijjPYg6w5bo3YpAov2j/Rcnv4Gn3+BE1oHqXn
+	PIdGp43w=
+X-Gm-Gg: AZFdTZdfZ1yRNMAa6HtodFlF9xWMVlA6oTW2VSs4nl4SJhMc1bL/kJMGspkNgIh3LJc
+	GNqRsnSOgL4VuixTucACbLjgzSybUlSVanxIR6cJ1qo6zfnfC2IWy3XRFiaoRowk/6UhdY650xL
+	xZFED9JK0TGZ2yWo7JkKYvhAzY9DRQFEXyKo4nwRsy90p8g7K/zWnImz4Jgosok5NxXUebXqgrE
+	jxwdBEYxFRQhVj8XqXP+3UC1eyQAmWjUq02QNieTPH346HLdgtyv1aQ54/3rr62p99AK0Ir3McZ
+	7bq9/hv4jaCheCdxI5tN1ZAG3DsKYO8XC4OceOvmTGxD5wM88U6o+JS6ijE85jAcutrk+eH2yWm
+	BfU6GJB5SOAabupJBSEFgjKpzEZReA5rg1LWW1EDY1GxnA4lRZtD2m4y+dIKy3170m51bL9i//g
+	P/WFa9MHFpNxMavyXLGcg5AaZFdF3VObxpY/z+5+nWQpjRVmlITKsV4n+y/hQGHY0LuSPNSlf77
+	WIuQ0sIuHa8I6yl2u+gEvTOhB0pTt5Sanc+De8IVY4EnqzVst1P4dVsp1e6PkXQMaqQWnXt+S96
+	Sv99g/dMC5+pqgB1yIHHAtaf1U0CDs7hITFB9ITpbXLdT2k9OdlRmDNKpThqb9UmUbT5vav7IP2
+	n4Sia/chMU4REs6Dp+qN11cx3rwXia1HG62CjR37ucoAjpPoS1+q3NE7JgZ+A1/xk3tyzivzHrw
+	==
+X-Received: by 2002:a05:7300:80d6:b0:386:8d2:929b with SMTP id 5a478bee46e88-38b1fc8a879mr35913883eec.23.1798636855689;
+        Wed, 30 Dec 2026 05:20:55 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm48472232eec.21.2026.12.30.05.20.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 05:20:55 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: David Zhuang <i@dz.ax>
+Cc: io-uring@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261229-iouring-waitall-v2-0-5f6509f55e4f@dz.ax>
+References: <20261229-iouring-waitall-v2-0-5f6509f55e4f@dz.ax>
+Subject: Re: [PATCH v2 0/2] io_uring/net: fix MSG_WAITALL receives with
+ MSG_PEEK or MSG_TRUNC
+Message-Id: <179863685501.19231.14997103511237822592.b4-ty@b4>
+Date: Wed, 30 Dec 2026 06:20:55 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -84,102 +100,30 @@ List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-iouring-waitall-v2-1-5f6509f55e4f@dz.ax>
-References: <20261229-iouring-waitall-v2-0-5f6509f55e4f@dz.ax>
-In-Reply-To: <20261229-iouring-waitall-v2-0-5f6509f55e4f@dz.ax>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org, stable@vger.kernel.org, 
- David Zhuang <i@dz.ax>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798613306; l=3204;
- i=i@dz.ax; s=20261229; h=from:subject:message-id;
- bh=ZEIXgCOPoWpkSkIGv9vXQ/PqErvV/QnoBrNmUIY2Clk=;
- b=U3DqlAnrs5mP+6Tw25U/btT/bKgBSAU6ISE1bafWF0IVH5I8FMGblp+K//eG5Gk2qKwkKodMq
- QWwtj83ZnOHC8uq4POatI6vdHVmYtRruUTfrxKJXEOL/uXaVfeWjE4v
-X-Developer-Key: i=i@dz.ax; a=ed25519;
- pk=TtanTREq5cWOG+6e8sZXtulzH2BkVckrxTxQ7i9Wna4=
-X-Endpoint-Received: by B4 Relay for i@dz.ax/20261229 with auth_id=2033
-X-Original-From: David Zhuang <i@dz.ax>
-Reply-To: i@dz.ax
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-From: David Zhuang <i@dz.ax>
+On Tue, 29 Dec 2026 23:48:23 -0700, David Zhuang wrote:
+> If a MSG_WAITALL receive on a stream socket comes up short, io_uring
+> retries it to get the rest. This goes wrong with two other flags:
+> 
+>  - MSG_PEEK: the retry peeks at the same data again and appends it. The
+>    request returns bytes that were never sent. (patch 1)
+>  - MSG_TRUNC on TCP, MPTCP and SMC: the retry asks for the full length
+>    again. It discards too much data and may never complete. (patch 2)
+> 
+> [...]
 
-If a MSG_WAITALL receive on a stream socket comes up short, io_recv() and
-io_recvmsg() retry it to get the rest. With MSG_PEEK the data is still
-queued, so the retry copies the same bytes again, right after the first
-copy. The request then completes with data that was never sent.
+Applied to io_uring-7.5, thanks!
 
-With "AAAA" queued, "BBBB" sent 50 ms later and an 8 byte buffer:
+[1/2] io_uring/net: don't retry MSG_WAITALL receives with MSG_PEEK
+      commit: 4c25bd97ff9cfd044e7dfa67f0faa5c667ce84cf
+[2/2] io_uring/net: fix MSG_WAITALL retry of receives with MSG_TRUNC
+      commit: eae26529a6c2d16296a5d0f4c0a6214a57c3ce7a
 
-  recv(2), TCP          8  AAAABBBB
-  recv(2), AF_UNIX      4  AAAA
-  IORING_OP_RECV        8  AAAAAAAA  (both)
-
-If MSG_TRUNC is set as well, TCP copies nothing and doesn't advance the
-iterator, so the retries keep adding up. An 8 byte receive returned 520.
-
-Don't retry if MSG_PEEK is set. The request now returns what was queued.
-recv(2) does the same on AF_UNIX, but on TCP it waits for the full length.
-A short peek that would have been retried now fails an IOSQE_IO_LINK
-chain. IORING_OP_RECVMSG with control space already skips the retry, and
-can complete short with its link intact. That doesn't change.
-
-This includes sockets with SO_PEEK_OFF set, where each peek continues
-where the last one ended. TCP and AF_UNIX return the right data there
-even with the retry. But the peeked data keeps the socket readable, so an
-inline receive could use up all its poll retries in a loop before it
-blocked in io-wq. With IOSQE_ASYNC it could collect the full length
-without that loop. Both can now return short, with the offset after the
-bytes that were peeked. Also, an offset that is set need not be used:
-MSG_OOB on TCP, kTLS and sockets on a BPF sockmap ingress path ignore it,
-and there the retry repeats the data.
-
-AF_ALG keeps the retry. It ignores MSG_PEEK and doesn't leave the data it
-returned queued. A cipher whose input arrives in parts needs the retry to
-return the full length.
-
-The problem was found with the help of AI coding assistants (Claude Code
-among them), which also wrote the reproducer, this patch and the
-changelog, and tested it.
-
-Fixes: 7ba89d2af17a ("io_uring: ensure recv and recvmsg handle MSG_WAITALL correctly")
-Cc: stable@vger.kernel.org
-Signed-off-by: David Zhuang <i@dz.ax>
----
- io_uring/net.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/io_uring/net.c b/io_uring/net.c
-index 5753d2727..6bd2447b3 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -162,13 +162,21 @@ static bool io_net_retry(struct socket *sock, int flags)
- /*
-  * A short SOCK_SEQPACKET receive is a whole record. Retrying it would append
-  * the next record. AF_ALG is SOCK_SEQPACKET without records and relies on
-- * the retry, so leave it as it was.
-+ * the retry, so leave it as it was. This includes MSG_PEEK, which AF_ALG
-+ * ignores.
-+ *
-+ * Elsewhere a peek leaves the data queued, and a retry could return the same
-+ * data again.
-  */
- static bool io_net_recv_retry(struct socket *sock, int flags)
- {
- 	if (!(flags & MSG_WAITALL))
- 		return false;
--	return sock->type == SOCK_STREAM || sock->sk->sk_family == AF_ALG;
-+	if (sock->sk->sk_family == AF_ALG)
-+		return true;
-+	if (flags & MSG_PEEK)
-+		return false;
-+	return sock->type == SOCK_STREAM;
- }
- 
- static void io_netmsg_iovec_free(struct io_async_msghdr *kmsg)
-
+Best regards,
 -- 
-2.47.3
+Jens Axboe
+
 
 
