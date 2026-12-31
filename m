@@ -1,87 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683269;
-	b=V+WSUBaxpa1CYCaxeqHtqR217In9oZ26qLJ76e/+EfwhU6imm6e1UlvhOVZotKlJ1V1w
-	 04JJs1vu9hWPNBnS7s8LFOlVs0nqJ9lxpnHy1PmCQD/Ml6jbG7y4ggID1Qx7fXDbmH0Rp
-	 rocZ2K9md2o1a7rEV4p9wPUruMkaQ7AYHdbrLtMG2KCPG5fYGwH7Y6diim8mSE1ONcZ6j
-	 5ecE72ebbHOZZOxIRYrRlHY/JQW6X40a7qWnIF4Ii2TBcpZpo9c0dwt1XAlVUlm37v/sk
-	 LXA27xYwEUB+48JZlUi7sOBDjEi1bCxHKcJWyuxlPmWwJDH72pyxqWoG0YKzFJWff1A==
+	t=1798714643;
+	b=1LcWUHlR1deH6uXsL1xzgnXFlHEo7wd2/g6MTZHnpBd9sPz2dF7PJ21fj/XNkqPgxor3
+	 Wyi9LPJ93vBZFwAxArfqlMwT9sxihlCCvG2BdYlMNSnplMolUrLduETIf6r5D5t/zNSsD
+	 tr8W1hyYZsoaOkP0J6rOrYgvx4O04JFvli/NCz1VIdTMJrVqdvSJOWE7ZrhIxPlWZTmmf
+	 97Nl1WMjH0EJ5piMnxFHRYB7oECfrf9JdbV2Uc8pLexbYvoPIWD75xC01XmOMVJaN1ekN
+	 ziVCClvQaOfWoJN34LzKW6cj5IH7IvvcicysYAn/TU0Mq04cggwSVXUBH/cqJBChANw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714643;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:To:Cc:Subject:Content-Language:From:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KcS4axfYgE3XSZFrA2Vsvplopjd/qQuD7aKijLrE5so=;
-	b=JLRlqmnH0enq1Q05IAy+iMO+CAlVzXo0AzCQ6gyr7MgQWI9FXbdEsk5al+NA71oTNXtE
-	 XS761ApuNGuE6frAyKc5TtvtzWpYfXL2gfiyRFFK4w17anxPbv2Rp8qLtQmKapSFS26Kb
-	 BAnJpUrEZaALA5VTZw20d+ViKv8CZgj+iiCFs9b+YPju29PnZo++L52qnjwgC6OqhxFbZ
-	 ZlR2aGAYf2ijAHEpuwkFfuzOHUmFbZwQKukpEOxLkBu/+Q/y6VAVo/TUxfc72QvbYnVty
-	 rTNp1jsxeKu+KK7a2IXs0JOnHK/2HVz1GHQlQTPethfXW8Zp5E0c7fhZrAGVbpYVGvg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PBLHgrAnEX6DbjuXJJ6qOGMK4Keb59z+eEbeXfHj4TQ=;
+	b=IHMy68AP3wgWqIs3pHYxUfTdFIHgWwSsclRNhF+fcLKLikREE7zq7EaqwonSYGMyVphT
+	 AjnzulaR7Si59w+u/4SMMtjXp0nCCUwJcM8L0Z8+RiQYSUOCvrWqucojz8ukPzhedbdhF
+	 5RsxR82IXLMqqREAi6OYSQHDm4pd8C89S+RlNTfXPSSKHpw0BY+MoZ8hUV3w4nOQrHVGK
+	 fAblBMvLnVs+Zoxn6TUm7wyDw3bU1z9VV583EPTu0ETQ5eGHtCeYgwMtxcNu44FUMFAjj
+	 92T6J+EdoZ9dC1vkcok9hSlOAgpxnaQLjUNYFB3RaBNxh4yPn9VdC66N4KS1fI29LdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=IrhgHUwZ;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CBzOiO3i;
+	arc=none smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6EEB606A697
-	for <io-uring@vger.kernel.org>; Thu, 31 Dec 2026 02:14:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6EEB606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B170606A31F
+	for <io-uring@vger.kernel.org>; Thu, 31 Dec 2026 10:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B170606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=IrhgHUwZ
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1d854b2c2bbso1602398c88.1
-        for <io-uring@vger.kernel.org>; Wed, 30 Dec 2026 18:14:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CBzOiO3i
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-731aea7597eso6201356eaf.1
+        for <io-uring@vger.kernel.org>; Thu, 31 Dec 2026 02:57:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798683256; x=1799288056; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:from:content-language
-         :subject:cc:to:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KcS4axfYgE3XSZFrA2Vsvplopjd/qQuD7aKijLrE5so=;
-        b=IrhgHUwZEcJh3BlDnJesm30bua6yyFFXlsoBANAm/DIOMsbwJ2o9cUnzligDX4Lu0j
-         oHtxzgd7pwZ8KL/gvNyKZGnQGjWat0E4cw7IZ2i3kVrBx4dqrrJ4ZuWDwlv4AzqMA52j
-         23M6kZ8m6aERYPj1oFmKmHrfeuOC6nTnl21v3k/BAsd5Oft35sx/iHeE86Hh7S0QmX1+
-         T25li/TARMymrqsYtYDi1b4G7r7mdEMNV+5YqQuvfq1+g/xFMmRqIjXB5u03GEBymY3F
-         BQYC36CQS2xUCoFrxXh0b9BM07z1CBloNhAg//T8z8oQOSLKZaskK+2HbbHVU22UkyNY
-         j0Sg==
+        d=gmail.com; s=20260707; t=1798714642; x=1799319442; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PBLHgrAnEX6DbjuXJJ6qOGMK4Keb59z+eEbeXfHj4TQ=;
+        b=CBzOiO3ivMg8IHGWwr9hklXp8WKnET87d8w1UidygiyVz4ytpYv62P1wH+6RATT4CU
+         /fisq90t91H3rUzV39tbvuvkuX3SlUnyNz94NJ0sJAsSBCeKuEWGSXxbPyvOZK6cmB1X
+         RRD9e6Q8RmDmHrojoPJfPlbMeezR+aUjagNQKwe5vBxhXGSzWVJPuY1mujjV4vFl4T+M
+         OcCRP0y/pkngltbmtJJ9yVyNh2cpKxjZ3O157GSe0hT1lvcxjvcarW//PPwHCIAfnCsG
+         FhdrxBgsb9wtlnMiDo5dSMwQ5qOMEHCRASvYVcSoPnxS5K7ko7nR47sIm8NbyvZvcO8c
+         N9PQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798683256; x=1799288056;
-        h=content-transfer-encoding:content-type:from:content-language
-         :subject:cc:to:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KcS4axfYgE3XSZFrA2Vsvplopjd/qQuD7aKijLrE5so=;
-        b=Hw28fa65jrt68F7Itn+C8o8GXGNUiC7Q9fyBBIisbNNTsl8pMMbjG2z/wPJrOsNqms
-         ZRsyC7P2w22vorpaCe8PRz5K9nEr/pdToE7vIBofW1TMGwDEgNsdsgMFbbb5UuQot0k/
-         Oa8ZlPOmvb+sX4vTwdN8QibG/bfHUCBPlxj98LjpBZy1aXcPbvIhqrPt4GFLWEEMW9TG
-         09UiTmzyD8FdNkAUht6yjY0Fa6PmpUDXAcqcVnV1Xou0WoXeFr6XnrWRfvapc2CoRKvV
-         Z6V4ZqX6+wG/fxxqSI/YTyhncMxHdb9eo/+QPAIgwv4/PNR4v3dfruoxbWE1KA9aFflD
-         7/fQ==
-X-Gm-Message-State: AB4q+uEhRJi9VqG8bJfOjFnIh3tXhhP1K43wWtrUTfYRJoYnbr/LiYIK
-	PcjiSME5mlKIa8PEczyzx6lpgZU6WGLWo1Uf+Js1WBTfbpsI25iz6YhGmLvl8SxfMI8/PgNi+gP
-	/2IK4/qY=
-X-Gm-Gg: AZFdTZdSWNgvjZg3/cWgK3QgnLqlexsc2SgmTn+ek3W5GhnHlS1o5kcLiBexSQcRa5h
-	/L858wG+qO5Xf0uf6omeWHzc3KEhFl17Umafi1ZP9CTBjECNKEcQ6o7CjowrhtMwkwY6VFd0YmD
-	3OFeD2p3N6Ky4ewzhD5TNDlrx23vo9oGFjD0SNdAiQz2nWfCtdHce5Pjiymrznh0ZhgWUehhQSa
-	lsBFpqJjFqJ6iISdeXjTuBUr9SlpQDFWinqZIizwzIFqdqVIy68visj5eWM2rWosYgWWKWq/Rju
-	WHUYvYLNkMOYHft+NEnjG7KaWNPuPdibs56MTOln8CYHZUgN6kwTydF99SFaz1EHADeBSItmHch
-	s5UQRKrlHCQrzDYrDggHSknC+Jtcm5b3+FzlMdThR06p/9LwxMSWbdeSpbqC3wDJNPoQejArvLw
-	AYxHbaEzgP/tmguxvE1o11g1HyRJBtMWGWiOeLgkZx1czfEC71dywY85yZk4x1b10GL1csGQoS8
-	dcZnzPgnN+IHnYZdwwfLJJq8XCaOMXyWyCAdLotYFL9/27utb2t5RjF4NbV5yO/cF/C3/+etWpG
-	7OU+0ljAJj8Pvq77JOA8bk75sOtVGWIOLx1MBbqLIbQ3u97GAd0GJlMtPaTyIHQOwPnRrH3xffB
-	zEa5tHRwy64sLt/QYPtPYk+JmBPOPQiNKZX6RWadLhzXrWfGCEHdKS/B9t9LF7NWX4BvUlctN
-X-Received: by 2002:a05:701a:cb8a:10b0:13c:f65c:d5b5 with SMTP id a92af1059eb24-1c8b5463043mr28313901c88.3.1798683256379;
-        Wed, 30 Dec 2026 18:14:16 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm92286782c88.2.2026.12.30.18.14.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 18:14:15 -0800 (PST)
-Message-ID: <156a3c3a-e6c4-4d31-a391-5c335f0637d4@kernel.dk>
-Date: Wed, 30 Dec 2026 19:14:15 -0700
+        d=1e100.net; s=20260707; t=1798714642; x=1799319442;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PBLHgrAnEX6DbjuXJJ6qOGMK4Keb59z+eEbeXfHj4TQ=;
+        b=h2s22DKkE0JusZ2BooLUNk1qRtmSvBEXqQTxNw6GvXzB26OSykRlY8H15OfLOsSJ4s
+         /8MrWux8rcRhi4/vhJOZ4AUptD//ZKYT1evnTyz3G4RbnP/0/J0rW8tVqPCzCApzrwDN
+         7kHsOMVXT5weOO31O11C55nGHDYA4QQIGNAiXbdO95vYQd/9LcvIiKJtKT6O0yUZBc/o
+         rb3eV/aL7trirfgS6Gp2Oijh4rGzBNCcPT72KDrCE7u4aRyQq7+D6QwA5ciljHk3HSXb
+         wVe5LY5Va7XfQoLPJcmNoEeNxxMmBnlYWwnGpyZl3CNzYAZFfgao5VOF1XHplHnpe4AK
+         B5kw==
+X-Forwarded-Encrypted: i=1; AL+hErHmrXjdep+ayYt4uiOBRJOglRxZA53p8dw7Rea6dOCCUHn738QRrCidMWoIUAU8HsZou8efTstyjA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVKLUKZmMweMdDBJlfGoyACnue6gBRa5ckcb6gIypb9E9IIc5S
+	TBYlpzO6B0JDC17MvjTgaiMW9wKoePIhX/PD2gy6DZOGWr69A5OjPMM/cGoli4ysIiY=
+X-Gm-Gg: AZFdTZe8wawbr89rgSPOzNI8Gpcrxf+2sjJ5TPvYrBO39xIGlKpsw0qSw5OqabCx4Uz
+	DMWs0C/xHU3u7DSz8AjVTaopnUYC+Dy8RvNFsepBpUf0cgRtsKdlQWLTygK4V7URnwehBfficcb
+	MwkGpIcHIWJEFGMz3JwSlwsUTTBE6/mHcy3Cl5D30sKsrfavJy0LmxbbsdOWxGWh6BeWlJQPwdE
+	esFTpSBOKdwORYEX8jNoBPOHmB5r9I42cCNIW/66xj1uorPhXKgVKtssm7uPljRh+Dj202TUo3i
+	2fXc+1U0IdELiUhx49JYSPuiEQLxqHHDPrZix448q90LVOk7H8kCdJRAR/YgENjncMJZk/qYvxI
+	BQ0PCp0TWoPiRctxaM4z/nssbKHlgLfNqzR0HjMTFV/6MnTOb+1J9Jkkq6PjshYCCLdkZneyn6Q
+	1fJsyuK5VPo2imdWCFMBocBP5oEUiIzrmE9EHQqphXEgJcLGYvqqbu25kaBL4aPAtlJBXq65nl+
+	amhcNzs6OQYKPnKNdUoaGUcUOatvvC5rTGKlR9+eEXxzP+eN5XNgpAdRRQIX5jOLdxDNKoDQcih
+	Ke10CsG62A6mNRM9rA1+dDSXDGr0c4L3H/S+qUSNJpfSJ5JgYlTJYX67xO9XOyHIjDAtOEmq8LY
+	Lmq9GxC8Kqw4/8uvqeQ==
+X-Received: by 2002:a05:6820:f033:b0:71b:8238:4e3d with SMTP id 006d021491bc7-73abcd6292cmr15555804eaf.1.1798714642439;
+        Thu, 31 Dec 2026 02:57:22 -0800 (PST)
+Received: from localhost.localdomain ([192.236.166.124])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-732d3ee8ac4sm24883315eaf.8.2026.12.31.02.57.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 02:57:22 -0800 (PST)
+From: Adethya Srinivasan <adet383@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Pavel Begunkov <asml.silence@gmail.com>,
+	io-uring@vger.kernel.org
+Subject: [PATCH] io_uring/cancel: only cancel matching deferred requests
+Date: Thu, 31 Dec 2026 10:57:03 +0000
+Message-ID: <20261230185539.0fc87f79c12e-1-adet383@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -91,165 +95,92 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: torvalds@linux-foundation.org
-Cc: io-uring@vger.kernel.org
-Subject: [GIT PULL] io_uring fixes for 7.5-rc1
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Linus,
+io_cancel_defer_files() looks for the last matching deferred request and
+fails everything from the head of ->defer_list up to it with -ECANCELED.
+On a shared ring, that includes requests of other tasks that happen to be
+queued ahead, and they are never executed.
 
-io_uring fixes for this week, wrapping up the merge window side of
-things. This pull request contains:
+Since commit 044e5f30b3e0 ("io_uring/cancel: cancel and wait for all
+requests on process exit"), an exiting thread group matches all of its
+requests, not just the ones on io_uring files. For example, a process
+sets up a ring, has a write with IOSQE_IO_DRAIN waiting behind a poll,
+and forks. The child submits a NOP on the same ring, which is deferred
+behind the write, and exits. The parent's write then completes with
+-ECANCELED and the data is never written. exec has done the same since
+before that commit.
 
-- Fix a use-after-free of the ring mutex when a bpf-ops unregister
-  races with ring teardown.
+Fail only the requests that match and leave the others on the list. That
+is fine for draining, which is based on the number of allocated requests
+rather than on completion counts: each removed request is subtracted
+from ->nr_drained, so it is waited for until it has been freed, and the
+remaining entries are still issued in order. A canceled drain request no
+longer acts as a barrier for what was queued behind it.
 
-- Fixes for lost wakeups with multiple accept requests polling the
-  same listener: don't claim an exclusive wakeup without getting
-  ownership of the request, and pass the wakeup on when a polled
-  accept fails or is canceled.
+Before commit 8fb7aee05591 ("io_uring: drain based on allocates reqs"),
+draining compared sequence numbers against CQ counts, so this change is
+not safe to apply to kernels older than 6.16.
 
-- Keep the file of a polled request until ->fail() has run, as the
-  accept wakeup fix above needs it there. Could be done simpler, went
-  for a more unifying approach instead rather than keep it special.
+Found by LLM-assisted static review and reproduced in QEMU. With this
+change the parent's write is executed after its poll completes, on child
+exit, kill and exec, while the child's own deferred requests are still
+canceled.
 
-- DEFER_TASKRUN fixes: retry the local task_work pop when a push
-  races with it, and signal the eventfd and pollers when a run leaves
-  work behind.
+Fixes: b7ddce3cbf01 ("io_uring: fix cancel of deferred reqs with ->files")
+Fixes: 044e5f30b3e0 ("io_uring/cancel: cancel and wait for all requests on process exit")
+Cc: stable@vger.kernel.org # 6.16+
+Assisted-by: Claude:claude-sonnet-5-6
+Signed-off-by: Adethya Srinivasan <adet383@gmail.com>
+---
+ io_uring/cancel.c | 27 ++++++++++++---------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-- Check for pending task_work before sleeping in the BPF driven wait
-  loop.
+diff --git a/io_uring/cancel.c b/io_uring/cancel.c
+index b20c37e9c8ae..488cd82aa57e 100644
+--- a/io_uring/cancel.c
++++ b/io_uring/cancel.c
+@@ -477,26 +477,23 @@ static __cold bool io_cancel_defer_files(struct io_ring_ctx *ctx,
+ 					 struct io_uring_task *tctx,
+ 					 bool cancel_all)
+ {
+-	struct io_defer_entry *de;
+-	LIST_HEAD(list);
+-
+-	list_for_each_entry_reverse(de, &ctx->defer_list, list) {
+-		if (io_match_task_safe(de->req, tctx, cancel_all)) {
+-			list_cut_position(&list, &ctx->defer_list, &de->list);
+-			break;
+-		}
+-	}
+-	if (list_empty(&list))
+-		return false;
++	struct io_defer_entry *de, *tmp;
++	bool found = false;
+ 
+-	while (!list_empty(&list)) {
+-		de = list_first_entry(&list, struct io_defer_entry, list);
+-		list_del_init(&de->list);
++	/*
++	 * The ring may be shared, don't touch requests that don't match, even
++	 * if they are queued ahead of one that does.
++	 */
++	list_for_each_entry_safe(de, tmp, &ctx->defer_list, list) {
++		if (!io_match_task_safe(de->req, tctx, cancel_all))
++			continue;
++		list_del(&de->list);
+ 		ctx->nr_drained -= io_linked_nr(de->req);
+ 		io_req_task_queue_fail(de->req, -ECANCELED);
+ 		kfree(de);
++		found = true;
+ 	}
+-	return true;
++	return found;
+ }
+ 
+ __cold bool io_cancel_ctx_cb(struct io_wq_work *work, void *data)
 
-- Defer the request file release for task completions, as a final put
-  under the ring lock can deadlock with FUSE.
-
-- CQE_MIXED fixes: don't pass IORING_CQE_F_32 to a CQE32 ring via
-  MSG_RING, and don't get stuck on a 32b CQE in a ring with two CQ
-  entries.
-
-- Linked timeout fixes: start the timeout before the first attempt
-  when a request is first issued from io-wq, and post the CQE of the
-  timed out request before starting the next link.
-
-- Timeout list handling: avoid a double list scan on timeout update,
-  and keep timeouts without a sequence on a separate list.
-
-- Add an optional consumption alignment for incremental provided
-  buffer rings, which lets datagram receives start each message
-  aligned.
-
-- Require IOSQE_BUFFER_SELECT for bundle send and receive.
-
-- Don't reissue a polled request that is still on the waitqueue after
-  a wakeup without a mask, as that needlessly uses up poll retries.
-  Includes a followup fix for that, found by syzbot.
-
-- Connect fixes: send a blocking connect that got -EAGAIN straight to
-  io-wq, and keep waiting when a retry gets -EALREADY.
-
-- MSG_WAITALL receive fixes: don't retry with MSG_PEEK, and advance
-  the iterator before a retry with MSG_TRUNC.
-
-- Fix an unused SQPOLL thread spinning after boot on 32-bit.
-
-- Account multishot waitid growth allocations to the memory cgroup.
-
-- Point the tctx node at the tctx rather than the task, as a prep
-  cleanup with no functional change.
-
-Please pull!
-
-
-The following changes since commit 19ccdec18fd37b0d8444f1eccf231f2e344450a2:
-
-  Merge tag 'for-v7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/sre/linux-power-supply (2026-12-23 19:21:28 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux tags/io_uring-7.5-20261230
-
-for you to fetch changes up to eae26529a6c2d16296a5d0f4c0a6214a57c3ce7a:
-
-  io_uring/net: fix MSG_WAITALL retry of receives with MSG_TRUNC (2026-12-30 06:20:34 -0700)
-
-----------------------------------------------------------------
-io_uring-7.5-20261230
-
-----------------------------------------------------------------
-Ardit Dulemata (1):
-      io_uring/sqpoll: fix unused SQPOLL thread spinning on 32-bit
-
-Cao Kai (2):
-      io_uring/timeout: avoid double list scan in io_timeout_update()
-      io_uring/timeout: split non-sequence timeouts into separate list
-
-David Zhuang (2):
-      io_uring/net: don't retry MSG_WAITALL receives with MSG_PEEK
-      io_uring/net: fix MSG_WAITALL retry of receives with MSG_TRUNC
-
-Dominik Frisch (3):
-      io_uring/poll: don't reissue a request that is still queued
-      io_uring/net: keep waiting when a connect retry gets -EALREADY
-      io_uring: start a linked timeout before the first attempt in io-wq
-
-Jens Axboe (7):
-      io_uring/net: send a blocking connect() that got -EAGAIN straight to io-wq
-      io_uring/net: pass on the wakeup when a polled accept fails
-      io_uring: point the tctx node at the tctx rather than the task
-      io_uring/msg_ring: don't pass IORING_CQE_F_32 to CQE32 rings
-      io_uring/kbuf: add consumption alignment for incremental buffers
-      io_uring/net: require IOSQE_BUFFER_SELECT for IORING_RECVSEND_BUNDLE
-      io_uring: keep the file of a polled request until ->fail() has run
-
-Kavish Sathia (1):
-      io_uring/poll: don't claim a wakeup without getting ownership
-
-Matyas Hurtik (2):
-      io_uring: retry running local task_work when a push gets in the way
-      io_uring: announce the local task_work that a run leaves behind
-
-Pavee Zheng (1):
-      io_uring/bpf-ops: serialize bpf_io_unreg() with ring teardown
-
-Ruofan Zhu (1):
-      io_uring: defer request file release for task completions
-
-Shawn Shao (1):
-      io_uring/waitid: account multishot growth allocations
-
-Sidong Yang (2):
-      io_uring: don't get stuck on a 32b CQE in a 2 entry CQE_MIXED ring
-      io_uring/timeout: post the CQE before starting the next link
-
-Yun Wang (1):
-      io_uring/loop: check task_work_pending() before sleeping in io_loop_wait()
-
- include/linux/io_uring_types.h |  11 +++-
- include/uapi/linux/io_uring.h  |  11 +++-
- io_uring/bpf-ops.c             |  36 +++++++-----
- io_uring/cancel.c              |   8 +--
- io_uring/io_uring.c            |  58 ++++++++++++++-----
- io_uring/kbuf.c                |  28 +++++++--
- io_uring/kbuf.h                |   7 +++
- io_uring/loop.c                |   5 +-
- io_uring/msg_ring.c            |  14 ++++-
- io_uring/net.c                 |  66 ++++++++++++++++++++--
- io_uring/net.h                 |   1 +
- io_uring/opdef.c               |   3 +
- io_uring/poll.c                |  26 +++++++--
- io_uring/register.c            |   2 +-
- io_uring/sqpoll.c              |   2 +-
- io_uring/tctx.c                |   3 +-
- io_uring/tctx.h                |   2 +-
- io_uring/timeout.c             | 100 ++++++++++++++++++++++-----------
- io_uring/tw.c                  |  24 ++++----
- io_uring/waitid.c              |   2 +-
- 20 files changed, 307 insertions(+), 102 deletions(-)
-
+base-commit: 7608734c1361e30b96e21a0d55cb599f4c7abd6a
 -- 
-Jens Axboe
+2.43.0
 
