@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798833892;
-	b=nEQylTBGDt4pK1EwRQBR8z+WVLYvtclXFpJmDskS/3ZGClj97z1/53YlK43OgI7GzHsC
-	 CLfFnsb5xY5YDHMzax0o+dsWP6htwE94dSZtug6wD0BFa4BGELCTWhZIsmy/Hx7YR6F/4
-	 5BPTwbRsJaUnGtTU3GyVdOKpvNXNu1HtKxyGhbKuHVBL7QC/KPwik18GFw+C4WHnuR08A
-	 Rp+K28IA6obU94xwbdMM+ACRlBwQXkndLtLI1FfYbXzrh3rezF0vfH4qWdyoAHA1oyDID
-	 gB4qp5I1RyT1y+T2ss6i1eDK/BU4mnp+EhWmrFV52+fUrer20o8a5bzsMYm497g3qOA==
+	t=1798833893;
+	b=qb8vv5V+otY1wLM01kwpOujAzdMfiBdgt1fVXZxBimmvTt1mXFuDyVya9eIQrhWubNob
+	 Q6mAJyS0RMZESpWfgwEF+dRBKWVfNr8ZCpw+kRDSXgnc6cGC+NaLXAufOZSYXpxyIPJvt
+	 B/EF/pIfN8OCWDRqLI5tn6ZUIjlM8zLFI7i2FBsEGQZKneTN6MgSqCdkVy/NNlTdsOrst
+	 cXGL1gHdfSVeDRUSdhgpYjHys6WfprTLiYIOFF3nLEBsyWAhCjeL4kNQU6o/dW+uq9SrQ
+	 PzPrdOSzM7aMEAEqepj6H4wUaJyor9MkhlWbQS4D9IyqMKwvsoatBMHY1sjEto1fzKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798833892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798833893;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=S8OHV68EMtLFxHkJP5wfDSqIwUO+2Cb/7ML8qjJOSIE=;
-	b=iBa0amxZADnaG9XZWOBrtYA/kbQxF5puvBazKIlH878qsBaPx9RjlMxGQ8fdwPsrJdPW
-	 SPqPyKM7SFRs/FCFTjkEo8Hv5c0B6RDHlartZlEnTe1PkEK+2w/crrIgGcDTF+aBrByNK
-	 STO5HFM9JeyyOqZ8JjlhKkzwlB6RoeobsJjFj6l1I14UT62WjRDjfu2tCCxIq/xvKM9h+
-	 fD53LH+BkLLucktguNqsk3RFDpEAagRL3iJaI3XLqx1BK2h6ga3nemMZPtMPOXcuU0eV9
-	 FpmFAX0KkzjLSIAWevoUEdkaoUCq93vTcEaI7GQwRYV/GA50dWXOzVKhnoav6w/SC3A==
+	bh=EKt5oFH4uWiqVQnrBuSMKUWeUWABqlMi5R+IDfCwqek=;
+	b=h+wL04vR9iw0t/cAFZf2rggfYg+4szPGdcfZMW1NAOasmyzb0n8fyh+odOvVLIVb7+Wr
+	 wZ4w9c5G+S4gxWlF6O5r3bCJVOm8lzdogImweEHLpjQfwTAoEpL2Qi97WbpZhpZsxaX6K
+	 PjWaJ/KEEZa/ZghVNUR6Y0gkgTvxmDiVIFByMt8W1I8JuvZ/09Y7LE3aIbMtFCWCnjpLG
+	 Mfw+sR5kkjEEa6Z6JPbhR1nUbsRcGk+mokIFWbTFu11Ovsfz2G0jWNVKxtAkksJitLCL7
+	 CFRcwQU0YwzfuNbe5E4SkB2G7z7z64JB/GSCwcvXuWaLmqgETGisScthap98G9xH1RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=gK1FWGW8;
-	arc=none smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BAfCsu8s;
+	arc=none smtp.remote-ip=209.85.167.181
+Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5023D606A683
-	for <io-uring@vger.kernel.org>; Fri,  1 Jan 2027 20:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5023D606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F04606A683
+	for <io-uring@vger.kernel.org>; Fri,  1 Jan 2027 20:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F04606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=gK1FWGW8
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86672d0adb5so5932411a34.1
-        for <io-uring@vger.kernel.org>; Fri, 01 Jan 2027 12:04:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BAfCsu8s
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-53dbe9b8d6eso6314312b6e.1
+        for <io-uring@vger.kernel.org>; Fri, 01 Jan 2027 12:04:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798833890; x=1799438690; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798833892; x=1799438692; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=S8OHV68EMtLFxHkJP5wfDSqIwUO+2Cb/7ML8qjJOSIE=;
-        b=gK1FWGW8l++C6O8uEtaEfp5XwK5DRb86S5oGQJHZNTEEJ+8DE5Tv0wxWCCRjfyVm0H
-         ZLbQSuYAvRpBFhEhOnBFrNJWlzmJKS1lrDEGIv56VPuAgffKwh+jAWnCDiQ4OtgbLo3q
-         iWYlLdT0K73NFChU6xFUu7m49B1Eyk/Wz/iPNqWgUAwxxdKe5Zu6dKtQX3wi3JpaKAvz
-         Lx7fJb2y7k9+fipx0IDuw+8PkN05tJ0D4tTp2+zD9YDHnp7Wh70chltFrB/sjsaLGgF8
-         cpJdrgLJ5oZwZs1nLvSaMT8XRF0Wt4Z+GzWDs7suU+viPOu0Th6uZLYCybtkF4qG4QXD
-         2o0g==
+        bh=EKt5oFH4uWiqVQnrBuSMKUWeUWABqlMi5R+IDfCwqek=;
+        b=BAfCsu8sptkzBhTNZ6KVIAaGFyCPGKlQjlfzkseftD5S7I+n917JxDtd9Dqy+5lNs0
+         uYUlMiXE90qFVZIkai4JSp6oxzf0jkBvkQXp237z9C2gINnIkTQhJWtWQEoH7RYk1s5v
+         LzL3aENkpX235FmAMOOkO0UBqisFl7rzMY0DCoLutxr+PXioTdt+/ttYDkyHOSM3yzXb
+         NyCL9vfR2cfFcGIz2tbzp6RPdvkIKCg/UOqSTqtrk3xuB1eVOWjCxuBtKQwbodhLWYon
+         xucK12oWb4pehpg2UrdRV7iUhN78Th82U+GHOcssRnMbLwt70Mbz/qifuQuljs92XCAK
+         Ab8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798833890; x=1799438690;
+        d=1e100.net; s=20260707; t=1798833892; x=1799438692;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S8OHV68EMtLFxHkJP5wfDSqIwUO+2Cb/7ML8qjJOSIE=;
-        b=MCuBZRKYwoAJ1YiENHV6DwGYji3ktcCqTkNU0FT5XJbp6TNbwDY7FXJrl7TLOR3NL6
-         D1e5Sm4m+pwgh/SQr3YO9nc2emLyxqSsW6pkGmYiUg30EHESMxAqrJAd5RJLXqe7Wr9j
-         +cpRwHBFqFV2+HiXLW5zd0X+w2cCfIuAQ850pXUBPTnl37PnKOPe3nT19+/8nxZFiUWw
-         IA5Ut9lLK2/SilXZuBVOQKz1QDRe4dKzBMJXirtGKjFar/y5d6HVonzW7gGrmxXikU1a
-         SyHC/r7ubb92tfH4S5TGDTihtqK/KhQe2+vSDV45LQ9/SzPH97sPLGlzRYzku+Zr0R9U
-         X+qg==
-X-Gm-Message-State: AB4q+uHQ0/IQrtnzBAMhKgVG+PVN6+s4yXHCDL5mIY25iXqFHm6qPBgG
-	t6ictdKVCt91/ss/rKqiW75wQJDd5rkDOnn7LoM/Kr+oa7jgDZRmOFyqNdLcTL7Ly5sMjmxwe2F
-	pnr0cqy4=
-X-Gm-Gg: AZFdTZf7odIhOdQOwcgP4fDRm2gvYmmdrvOuH3usdVl3U5gpxYK79ChfwLIb7yrZauA
-	yYRZTyt8fijaI02Wl2FLjwgtMByplnT7NOgGz9iaUSwqTz4n4e3dSLJIx+TBnxHVn6SfkQBFSUH
-	cjJAAudZd6ndo5JLBOjh+vq6b4uRgZ+A0Nf8LmrztY6szZeLDYFU1O9y5TqSNyBHoO17hr2aJXg
-	cSPNtJui7Lr5nRXsZHYY6+V8hWIbHeE3AfEQYbIsDPbMbIqCkfhy4hgue5C7VdgycD1mJr6/bRj
-	XiLJMY11JheZst9LOW5z6U5DzcLcPBzmPhS/0jA13o6flPzND1eh4H8C2vYscb0A011o5YM//cI
-	bRPaIIrQ/XpxErz9QqZwcIgpP4pSW+dckD8mAXxEPuyctDMbGsjnA8kHs/H9nUPHZDamjaLS6mH
-	EdAhNt6cNp1nbO0yIV7q/+tBjR16MT4oqbMoPTsGaEN31Ic6Ks/cL5CoFXNZLEm7kR5qyxTfvsi
-	o8AtL7KgqdB4A2hSdZvgA25o1iJyw4yRRzIOJwFC2d2pkc/gfmUn7kGt+smpDXwJSYCgitoZ8qa
-	fK3gCg/oZnF2n4zx0wP0SocDlKECBWc0uQqBHRel3v3i+78rFzciqaoyQPxNcdhAYlwpF56qM/B
-	4kRXxfSZnkc04KY4uw3e73cYxKDzgJpBKG6zlfAMZFekjm5YTpz6qUhI2cg==
-X-Received: by 2002:a05:6808:1201:b0:596:f041:7fc4 with SMTP id 5614622812f47-596f041936dmr9412531b6e.5.1798833890319;
-        Fri, 01 Jan 2027 12:04:50 -0800 (PST)
+        bh=EKt5oFH4uWiqVQnrBuSMKUWeUWABqlMi5R+IDfCwqek=;
+        b=D3eSctdjOZ0VWXHZEccd1YX3MPjXo+2ASrOOdz5U8FUYmhrvW8HIyG6kK+2EVK1qHQ
+         wxdPL+eqIlVopKns82otzCznpE78/qrZcFXVVqDTqBEFPyalLGuMbN2FElOlftXxj3VH
+         cbIKR60rxDGbJK7BkUzbz4z1aNEYLwfSpfZw0p1odrKf5MhitqIBpnTsnuZ7VoAj6bIx
+         oR+cHtZtJ+z0rC6kKmj2L45k+OgEb77pi8YxY3fDLNga2teCBx0D7s8tFfPhEVSG7Tii
+         gKx4tniF6qHFnSt8wmJ5uBVcJ35m24vAoiT5IXejGxZsWZ8w2+WaZNwlyW+TwX2bSF6G
+         4aNw==
+X-Gm-Message-State: AB4q+uFeRa6qP7uX+RzIxGLe2h3MTR4CC5iVjQvp/p4unh7ONAjwJD2W
+	/PCJjpC5EMLVj+x1QWUtHybtGeR9Qfg1gQ5punLUjsz8vQ4ZQp+pLNVVKgbghamzTUPao8JKdR6
+	YMV1OUxo=
+X-Gm-Gg: AZFdTZdcLH4tbv2YZI23jaIRTXrXHb0jjPmelcNNvVtDAMZbtKqUKsTV0RkBmdM6htZ
+	RmH3w3LXgTiM9sJKGujNJenBk+sE/Vz/q5a0Tz6Pl3e/bavUOSPSZUkPkhNVGh1xmZt7fBVsepI
+	4Qx3ICaDsnc1ioTJaNN+aRAW7eJ670nTfxMrtUgST6gVU5A452MeUW5uOk1O62UwU8SJGsI0XvZ
+	NNH5loiWqRaCawxzDgn+E64W0VAaijksoN93TXhn3wElUBQ2wD0YGLl9ADbA2QtvNuIu+OXmv4+
+	8JkXOGFfJYx322oK1JvZ9ZZdAmzdw/sopUH+vy0wJt/RqIz6aGU8iaFhho1udxN6dYrWdCBxlYS
+	49WLTmu/KwCjb+45+z2ejdjRrNPN4iDLPKZ64lr58YQK1BcxMSVE8OfI+CFLdHDUoN095drFRFN
+	5Jc5Hg216ZK9h0wzoZtLa1ZXXKdUEB7Y6olFHQoaoqgJLxSkFgIVkJ68l0X0hNcmZf7K0f7HBfF
+	ZjhHsMLmLYu86B1s2tAPotun/yHbmrmcqYRA5qcZ0MyZmFEQ8RCtIfy7al3FnaQhILl7UZMO9mG
+	DNDTj6avueKKuAmiiQg8D8BRFxWoZSMcROpab9QN+6qDDGXWDXz94It/0XADKB6Wr30EHffJ2Zy
+	YA5fr4vQJDw8fpgIftwHAgFZjy72rOUoIV+cHKViFB3yrPJZ/+u0Tsm+6fg==
+X-Received: by 2002:a05:6808:c12e:b0:564:57c3:2b28 with SMTP id 5614622812f47-589a271ceb9mr19152854b6e.8.1798833891956;
+        Fri, 01 Jan 2027 12:04:51 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58942ed8d15sm24216699b6e.10.2027.01.01.12.04.48
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58942ed8d15sm24216699b6e.10.2027.01.01.12.04.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 12:04:49 -0800 (PST)
+        Fri, 01 Jan 2027 12:04:51 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.4.y 01/21] io_uring/bpf-ops: serialize bpf_io_unreg() with ring teardown
-Date: Fri,  1 Jan 2027 20:04:26 +0000
-Message-ID: <20270101200446.2885154-2-axboe@kernel.dk>
+Subject: [PATCH 7.4.y 02/21] io_uring/net: send a blocking connect() that got -EAGAIN straight to io-wq
+Date: Fri,  1 Jan 2027 20:04:27 +0000
+Message-ID: <20270101200446.2885154-3-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20270101200446.2885154-1-axboe@kernel.dk>
 References: <20270101200446.2885154-1-axboe@kernel.dk>
@@ -100,151 +100,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+Commit 94fccc794e9c9f14f4cb94902726f579bed336cc upstream.
 
-Commit 3ef2b935f9cb583f7d01718962dcb6e136f76335 upstream.
+IORING_OP_CONNECT on a blocking AF_UNIX stream socket gets -EAGAIN from
+the nonblocking attempt when the listener's backlog is full. The request
+then arms a poll for EPOLLOUT, but an unconnected stream socket reports
+EPOLLOUT right away, before the backlog drains. So the poll is ready as
+soon as it is armed, the request is retried from task_work, fails with
+-EAGAIN again, and so on until the apoll retry limit is hit. Only then
+is it punted to io-wq, where the connect sleeps until the listener
+accepts.
 
-On !PREEMPT_RT, bpf_io_unreg() can race with io_ring_ctx_free() and hit
-a use-after-free on ctx->uring_lock during mutex_unlock().
+Commit 71537ed81110 ("io_uring/net: don't retry a non-blocking connect()
+that fails with -EAGAIN") handled O_NONBLOCK sockets, by completing the
+request. A blocking socket has to wait instead, and the poll can't tell
+for how long. Add REQ_F_NO_APOLL, which makes io_arm_poll_handler()
+return IO_APOLL_ABORTED, and set it for this case. The request then goes
+to io-wq at once, which is where it ended up anyway, and a cancelation
+finds it there. -EINPROGRESS and the one -ECONNABORTED retry still use
+poll.
 
-A mutex must remain allocated until mutex_unlock() returns.
-bpf_io_unreg() holds no reference on the ring and relies on
-io_unregister_bpf_ops() to serialize against teardown, unlocking
-ctx->uring_lock while still holding io_bpf_ctrl_mutex. However,
-io_unregister_bpf_ops() first takes ctx->uring_lock without
-io_bpf_ctrl_mutex and returns early when ctx->bpf_ops is NULL. If
-io_unregister_bpf_ops() contends on ctx->uring_lock while bpf_io_unreg()
-holds it, it can acquire the lock as soon as __mutex_unlock_slowpath()
-clears lock->owner, observe the cleared ctx->bpf_ops, skip
-io_bpf_ctrl_mutex, and free ctx before __mutex_unlock_slowpath()
-acquires lock->wait_lock:
-
-    bpf_io_unreg()                    io_ring_ctx_free()
-    ==============                    ==================
-    mutex_lock(io_bpf_ctrl_mutex)
-    mutex_lock(ctx->uring_lock)
-    io_eject_bpf(ctx)
-                                      io_unregister_bpf_ops(ctx)
-                                        mutex_lock(ctx->uring_lock)
-                                          lock wait_lock
-                                          set MUTEX_FLAG_WAITERS
-    mutex_unlock(ctx->uring_lock)
-      clear owner
-                                          __mutex_trylock() succeeds
-                                          unlock wait_lock
-                                        ctx->bpf_ops is NULL -> return
-                                      ...
-                                      kfree(ctx)
-      lock wait_lock  <-- UAF
-
-Since commit a905ff43362e ("io_uring: free the ring from an RCU work"),
-the RCU grace period runs before io_ring_ctx_free() and the final free
-is a plain kfree(ctx), matching the original layout when
-io_unregister_bpf_ops() was introduced.
-
-Narrow the ctx->uring_lock critical section in io_eject_bpf() to only
-clearing ctx->loop_step, remove the ctx->uring_lock guards from
-bpf_io_unreg() and io_unregister_bpf_ops(), and clear ctx->bpf_ops last
-with smp_store_release() after mutex_unlock(&ctx->uring_lock) has
-returned. In io_unregister_bpf_ops(), check ctx->bpf_ops locklessly
-with smp_load_acquire() before taking io_bpf_ctrl_mutex. Because
-bpf_io_reg() holds a file reference across io_install_bpf() (which
-publishes ctx->bpf_ops via WRITE_ONCE()), io_unregister_bpf_ops() cannot
-race with registration. When the fast path observes NULL, the
-release-acquire pair orders the completed mutex_unlock(&ctx->uring_lock)
-in io_eject_bpf() before subsequent ring teardown and kfree(ctx), and
-bpf_io_unreg() makes no further accesses to ctx; otherwise,
-io_unregister_bpf_ops() serializes through io_bpf_ctrl_mutex.
-
-Fixes: 98f37634b12b ("io_uring/bpf-ops: implement bpf ops registration")
-Cc: stable@vger.kernel.org
-Suggested-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
-Link: https://patch.msgid.link/20261216-patch-fix-vfs2-iouring-bpf-ops-unreg-v2-1-13ef7153bbec@gmail.com
+Closes: https://github.com/axboe/liburing/issues/1706
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[axboe: 7.4 has no io_req_set_flags(), set the flag in req->flags
+directly]
 ---
- io_uring/bpf-ops.c | 36 ++++++++++++++++++++++--------------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+ include/linux/io_uring_types.h | 3 +++
+ io_uring/net.c                 | 6 ++++++
+ io_uring/poll.c                | 2 +-
+ 3 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/io_uring/bpf-ops.c b/io_uring/bpf-ops.c
-index 419a515a3a0d..dc20c7b45e66 100644
---- a/io_uring/bpf-ops.c
-+++ b/io_uring/bpf-ops.c
-@@ -197,7 +197,7 @@ static int io_install_bpf(struct io_ring_ctx *ctx, struct io_uring_bpf_ops *ops,
+diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
+index 0c5ae489eb0f..07a06484dfa5 100644
+--- a/include/linux/io_uring_types.h
++++ b/include/linux/io_uring_types.h
+@@ -625,6 +625,7 @@ enum {
+ 	REQ_F_SQE_COPIED_BIT,
+ 	REQ_F_IOPOLL_BIT,
+ 	REQ_F_DMABUF_BIT,
++	REQ_F_NO_APOLL_BIT,
  
- 	ops->priv = ctx;
- 	ops->link = link;
--	ctx->bpf_ops = ops;
-+	WRITE_ONCE(ctx->bpf_ops, ops);
- 	ctx->loop_step = ops->loop_step;
- 	return 0;
- }
-@@ -227,15 +227,25 @@ static void io_eject_bpf(struct io_ring_ctx *ctx)
- {
- 	struct io_uring_bpf_ops *ops = ctx->bpf_ops;
+ 	/* not a real bit, just to check we're not overflowing the space */
+ 	__REQ_F_LAST_BIT,
+@@ -722,6 +723,8 @@ enum {
+ 	REQ_F_IOPOLL		= IO_REQ_FLAG(REQ_F_IOPOLL_BIT),
+ 	/* there is a dma map attached to request that needs to be dropped */
+ 	REQ_F_DMABUF		= IO_REQ_FLAG(REQ_F_DMABUF_BIT),
++	/* a poll on the file doesn't tell when to retry, use io-wq instead */
++	REQ_F_NO_APOLL		= IO_REQ_FLAG(REQ_F_NO_APOLL_BIT),
+ };
  
-+	lockdep_assert_held(&io_bpf_ctrl_mutex);
-+
- 	if (WARN_ON_ONCE(!ops))
- 		return;
- 	if (WARN_ON_ONCE(ops->priv != ctx))
- 		return;
- 
-+	scoped_guard(mutex, &ctx->uring_lock)
-+		ctx->loop_step = NULL;
-+
- 	ops->priv = NULL;
- 	ops->link = NULL;
--	ctx->bpf_ops = NULL;
--	ctx->loop_step = NULL;
-+	/*
-+	 * Pairs with smp_load_acquire() in io_unregister_bpf_ops() so that once
-+	 * ring teardown observes NULL without taking io_bpf_ctrl_mutex, the
-+	 * mutex_unlock(&ctx->uring_lock) above has completed and no further
-+	 * accesses to ctx remain.
-+	 */
-+	smp_store_release(&ctx->bpf_ops, NULL);
- }
- 
- static void bpf_io_unreg(void *kdata, struct bpf_link *link)
-@@ -248,7 +258,6 @@ static void bpf_io_unreg(void *kdata, struct bpf_link *link)
- 		return;
- 	ctx = ops->priv;
- 	if (ctx) {
--		guard(mutex)(&ctx->uring_lock);
- 		if (WARN_ON_ONCE(ctx->bpf_ops != ops))
- 			return;
- 
-@@ -256,20 +265,19 @@ static void bpf_io_unreg(void *kdata, struct bpf_link *link)
+ struct io_tw_req {
+diff --git a/io_uring/net.c b/io_uring/net.c
+index 0eecfcc57341..cb1b7fa39127 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -1942,6 +1942,12 @@ int io_connect(struct io_kiocb *req, unsigned int issue_flags)
+ 			 * with -EAGAIN, like connect(2) does.
+ 			 */
+ 			goto out;
++		} else {
++			/*
++			 * Go straight to io-wq and have connect sleep, rather
++			 * than bounce N times. This keeps it discoverable too.
++			 */
++			req->flags |= REQ_F_NO_APOLL;
+ 		}
+ 		return -EAGAIN;
  	}
- }
+diff --git a/io_uring/poll.c b/io_uring/poll.c
+index 67bf39575238..84a103e8dada 100644
+--- a/io_uring/poll.c
++++ b/io_uring/poll.c
+@@ -741,7 +741,7 @@ int io_arm_poll_handler(struct io_kiocb *req, unsigned issue_flags)
  
-+/*
-+ * ->bpf_ops is write-protected by io_bpf_ctrl_mutex. Check it locklessly first
-+ * to avoid taking the global mutex when no bpf ops are attached; observing NULL
-+ * orders the completed mutex_unlock(&ctx->uring_lock) in io_eject_bpf() before
-+ * subsequent ring teardown and kfree(ctx).
-+ */
- void io_unregister_bpf_ops(struct io_ring_ctx *ctx)
- {
--	/*
--	 * ->bpf_ops is write protected by io_bpf_ctrl_mutex and uring_lock,
--	 * and read protected by either. Try to avoid taking the global lock
--	 * for rings that never had any bpf installed.
--	 */
--	scoped_guard(mutex, &ctx->uring_lock) {
--		if (!ctx->bpf_ops)
--			return;
--	}
-+	/* Pairs with smp_store_release() in io_eject_bpf() */
-+	if (!smp_load_acquire(&ctx->bpf_ops))
-+		return;
+ 	if (!def->pollin && !def->pollout)
+ 		return IO_APOLL_ABORTED;
+-	if (!io_file_can_poll(req))
++	if (!io_file_can_poll(req) || (req->flags & REQ_F_NO_APOLL))
+ 		return IO_APOLL_ABORTED;
  
- 	guard(mutex)(&io_bpf_ctrl_mutex);
--	guard(mutex)(&ctx->uring_lock);
- 	if (ctx->bpf_ops)
- 		io_eject_bpf(ctx);
- }
+ 	if (def->pollin) {
 -- 
 2.55.0
 
