@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798772500;
-	b=B3SmAm03hpTwYzunfFnwxbiKls7yAD2xJcwH9ivBktvNDf5O3uncDqgEPI1rsyOKPUWD
-	 fWvdIMRkihjwZChWfHC8xeUaXJWyHLRk+pTNb/2e+mYv/o4caaqwRy2BXf2okd9cZYaGx
-	 0kpfWSARrbuPdb6RPYore0T/DtxxNXdZXPm7PIVnzZqTlyYZOngKP0i7KfVyXHw0Beb72
-	 bXAIO4jNJReYNQa79rw6QSP7Yndzj0FVLAXvBR38f8MPJvAv9TXblcFMP3LtPfa8uHoug
-	 VmwBECKBhXVi1/OfnNHsFLt5ohua/iDlpYOyFj5kODkZIdvnCJAEvr1DGPfwWesjLpA==
+	t=1798791811;
+	b=4thuJYzAcGdCjaZK/yh0/3SDhPxfaYSWoHvymeXde+5UjlStsKBeYXgkQeaN5cSeoq6q
+	 Ia/snx48CRtEwOz/hZqK9/qr18t7izGH/8xK3owUSNb7lkU0rY2WlAnfYyxwvisy7I26T
+	 Y29pZXxfHLZs1+pUXaCjDqkdLWpitG6B8tpv6p3zxLUzUeAEZfJO21gaGXl/58AcwPmBg
+	 QTzvA/6QUXHlH1c84tzNeOhJ/UKOuOaXgzuLATYBNC5KSugFf066t5aVmVhezd54zkkBx
+	 beohTDaBUI8NiQ/C9Q2qUquUx6gp9qV8+a1mDClc9sBR4EwEaQDnMDe4DnMLTiNlv6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798772500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798791811;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=dgCBADYnD/r9C6cFZt9Nc1NpVBtOj0nZvRkYEKPkodA=;
-	b=mMveisOVnkmNS9kLGEEYmy3t+KwTeG1SdCmfpFnOssN0XT+PC74fMJEw9/5q2daMeYEc
-	 MFTExf7j9JwdYc1tAtinSvRnK3FnMvwUd+DCiuIC9IoJJFZQpLGh3byk/RaCFqradf9RP
-	 fmDOIcwG4vkD1EJYFR3QKF3JuQ24AP9t4WCEMNqpyTl6Cvyrlmn213Nv/9eyogMheghlN
-	 vx2fAHJdqKbIlwTAxlCuV/AVI+n39rQu67nJegbc2FkZOqke4Fx7IwJ0ZJApQgFxYOGcK
-	 H+kslYeq8kKvSBZUeq3G/LQ9acinsr3ElD+tOdaTdaTR/1C5bfK929ouKpSsS9up6UA==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Zm1SzDeRC7cc7GdyeIqNmI/Jk7/pX7EE3SHjwbUmnVw=;
+	b=qVbO/uw4MhYk7zLLK6RVPPT1Ovu6S8smzdC7zkV+/iljTbjJ4ec3SL8m6e2zR+VY1exT
+	 TeCKnIa7dgxlp51ZVIDNO1QE+forAOpIorjbLMnIKadYB/cgZBf0M0iW+7DlW2+Z4WyTY
+	 IW6Kr1zUjSO575Gx2/2WftcnqM3Ngk17P1V0xqgVvz++N4LR/ERvhFGx0bKHbNIvyld7o
+	 GH2ScfCK0ZynP95+rQEU5veMQFG/WDbU1guxuFP+yipLyVSQzNBJOH7bCArN5zgq7hS+Z
+	 wZBYnbHW/hym5a1uAxxtO2ObxwQM0bdYuYfXKzZ2gYGLIHGiaNr4fghWUfZ1HEoWvtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NP6SINYP;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FtOQxEy4;
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E54AC606A684
-	for <io-uring@vger.kernel.org>; Fri,  1 Jan 2027 03:01:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E54AC606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED80D606A683
+	for <io-uring@vger.kernel.org>; Fri,  1 Jan 2027 08:23:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED80D606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NP6SINYP
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f72cbf9d45so56775625ad.0
-        for <io-uring@vger.kernel.org>; Thu, 31 Dec 2026 19:01:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FtOQxEy4
+Received: by mail-pj2-f10.google.com with SMTP id d9443c01a7336-2f72a5670c5so60567655ad.0
+        for <io-uring@vger.kernel.org>; Fri, 01 Jan 2027 00:23:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798772499; x=1799377299; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798791810; x=1799396610; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dgCBADYnD/r9C6cFZt9Nc1NpVBtOj0nZvRkYEKPkodA=;
-        b=NP6SINYPT26kj5cKHik0aNWHmWCKO/xTvEqkviF00YmhYTTKPF88kifr2hWcqS2ZRa
-         r0Z2/4JdViSdBp1+FKxqBTvRAyPt9DC5pj3bHiisXVJqP86b3D4G8j1I5e2sf1LQr5P/
-         M4PL5QWFO6ci0nTh1A8KbOLDyNz1j5ikiKzKyQMFzx2fRCahUjx+7XgG16UCpYQnzN/J
-         fblz2evi6flkhkL/dGJHIC7lseoC5CH/c+n0cYeeGEzFlLuzeyBmR16TOfvaKu2ptEif
-         bwfTkYxdruc+Xb2CJ9H+qHihjY18bug75XwjwGeysUarS65N9gAOq9A7V2tXSCtXvZ8o
-         8KPw==
+        bh=Zm1SzDeRC7cc7GdyeIqNmI/Jk7/pX7EE3SHjwbUmnVw=;
+        b=FtOQxEy4V63gIJ/xo1Mfy6EYXMxCUmXuvCoy8lvhxsRnvm28/POnkj5WcjQzujSGpu
+         inlrpo2hZ52d+4TiZob4QfiZKhAkSavQyNoKUosXcS7Ksc9qrh8u6ewofP76szzttOmE
+         AasAyj6DdP+cjNbOPGcrcfqSEuIL5mg8kDig9SEqA5wa6FrAV9wMsPyWD3rIwwZGuhQE
+         g+oMlGDQnfz8AVVnBTa8chrgmNuqUCqq8ieyM1kflDe8BS2moJFfhmUoUpP0DrJPisWU
+         HnCnnjfx6qktrtHEwsMor/ePplsOVSHcD2TGEaZOlR2wFFej/P3VLM11lF74mqVv0gVP
+         fFvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798772499; x=1799377299;
+        d=1e100.net; s=20260707; t=1798791810; x=1799396610;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dgCBADYnD/r9C6cFZt9Nc1NpVBtOj0nZvRkYEKPkodA=;
-        b=SQKcfqZgLGxfkndCRnKTYyoxLaPubGQ2plDY58IOmrQWAb/gGXDF+yKjDFnMZFzPZM
-         v9bZeMCrU8wzUI5OU8bGOhhokBI3yMvsz4VuC0EdeMrXnT/f3JZoX8IclQLvbEONspr3
-         GsF1XhS6z5WwtU3UX7tnF47wtHPMzO15WuuW+g6vLi40fl1u+kn5hrGs6d5Q4UTHJc8t
-         A4NG24MqP79eokNtky+g5ODNrVyMDn8S0yUbfJHzXV+SfrED1xgzQNP1R57ehJA4ZOwh
-         LFGQdDqKl3h4GoEP7kf4TpbVY4AIR2xm91kSQN3qdvQ6CNQuG13LISPa+yTKYPiFq9ez
-         hZug==
-X-Gm-Message-State: AB4q+uGeBLUX8338k3JTjlGGVUXob0211jeFd01M3tlEhUiAITxGs8gg
-	BE1FrCAd9OholmdVz5BbDpi/hl0QzuD3oT5KPtNy/exC4g71O+oX3YeDRQSU/9hDl12A
-X-Gm-Gg: AZFdTZdphzjw4wdXNpzDmjJBeNUXzluJMaGn4iB/sS9d2w7e1Y4Wz98yrP1UXP+1NO9
-	OW5cdZzdTxATuitc4Bzf/pSuP4Hk/yqlXTe8mWwxHKSf+XaYdSNaudKk9zBgMqVc43t1ylxzte6
-	1f8s9gnauoY+VAqQBCnxmtZzr7azTOOr4deNm+CfeiWPyTptbxg27BjDo2utzwqcnraIYrkajAg
-	rGRifuN7KB139dROCx44EpZ22rMPDw0cYLUPd2ye7FigV2P/mAlm0CEoB1vIYRhRQSkonwKiLmd
-	ANkzBcnH89qdWheewO2PF87rEoKb9UprWlsYSJuIvvw+cCoZputDwxNBx2/eldUxLGnk8oheJfY
-	7Nm4dzMpMGGx1B7gUyaybc8cIle8WOzWXghZGmpmQehDJN1GdZGE8po/b8dBF+S2nYfkmLFOZCt
-	bz9G0vzRS08ytiYsrsZQTVOe16Im4a4FrDxph323GPfeEksfvKcKutqKgdsBwJZ/xKRw0Fz3Kkv
-	/sinFkkn1NZnveoeV0O9X+Pq9nya68UPZL7FbNeQopVab3bJSQMzkLkhR07QqpQ5/2knaHdC1G0
-	2FWAUWIy0qWggzZAYRmsUryAbUHlT7DKHjbVPwljmDXS9g6p9RKP0KkgemyJ+d4vj4GnimGXorM
-	G/5URhofxjg4yYGyy
-X-Received: by 2002:a17:903:1b6d:b0:2ef:d46a:aa2b with SMTP id d9443c01a7336-2f772140fcdmr219855385ad.38.1798772499099;
-        Thu, 31 Dec 2026 19:01:39 -0800 (PST)
-Received: from localhost.localdomain ([103.175.98.14])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f749003e7fsm229540095ad.64.2026.12.31.19.01.36
+        bh=Zm1SzDeRC7cc7GdyeIqNmI/Jk7/pX7EE3SHjwbUmnVw=;
+        b=jFjiXIj6TftP9zs5TfzLqbQkYCByPvNZEfTfbKt3ev2vVykhyUI1YXCzzLv+4s1Pzs
+         t1uXl7Z3aJ5WWt/2tq6xm/kjPImcir+2KIkrIoEOhyOzNigNkRli0HIDnOZ5gFFO+1gJ
+         y+sfAGQ72FRHn7NROKoBlLQEtQgfc111NnKNky0l2JGNE4vVutFil2uQiu2T4VE8oM/v
+         AhmLSZR09FoqjvbjjUuJsvgdzUC2zrPsO9IC/Zqfsb21huqA0K9F/0Q1AfqFUyrjOomz
+         GxLOIe+DCrndHZ0jpJMbh+nDRKso3r8zlNfL3jCqZpjQOZBUndkoBeDu/Jt8d7A/zBbf
+         g2BQ==
+X-Gm-Message-State: AB4q+uHRDvXIZalNtB33z9Y1FL30DJEClilTF+zXIZQlXnVFjAZkIMNY
+	EGWV0K+H7jAuuevuCU80Ynac3yBq9mnSQcnKP/8/Wyw47l+pQA/QP81GxLg1U4UQpzxBRg==
+X-Gm-Gg: AZFdTZcfhLe40q8qkIU6AeHilBCpVK2JiazQp0bna8LbbAdIfrDecX4P0LwjpO5cmLS
+	/2K0+Kgscu7Rt1qh2xeb94MM/GMSVh2jE53Khc9T48u5kTQ6bYbuoI7cCqwLWje5T2TCvPlJ/aQ
+	dBffx5FVQieFBC1mK142U8rVre+0bM+2KtnPxWRNzHkiQhAMq0WHzItq06trmRTEExWrCBcgi75
+	WuK55NSOlTOfj1PxlrHqHIE2HnAjjyw6KxvCXAZyeJRszvZWKu+hcX6OuIfZ8F5MXEKZhDkj2V/
+	0ZoF/00ef3ZZQywIhSxcULkIzcNbKcqemr6VSkkPxtLkwXF3ZYbYb8ciRpKNKG21IXl/qBYoj/a
+	b8lX+R3zq1cXAn5KzUcgusr0HbWv7ImQnvOMSOoTlu6JoK8dU1GSxARtp9ld1MWfqzorHlh2+2V
+	tJKIOokSzW6ryBj2f5pkEQV3/0TgxY+SAmm9AH2kusYi2qCvVNgz31dYCr7bBnntJYhy3SLVOn9
+	q8Jt/eQF9hh5GscTX9YEEb+XkU6gq1VATf4yNdizPd0xhjF1DpgkV5JAoKSb8NL7JLNyphSWvk6
+	Jz7TN93AfJ/WtseRQkNGTgfU8g2sZAK3Ltfl3e3+HewksXFXVJov0VytMyQ8mNO/1on6hcQ7DjC
+	fhh6r
+X-Received: by 2002:a17:902:cec8:b0:2f5:9a67:c166 with SMTP id d9443c01a7336-2f7723811camr280933235ad.56.1798791810139;
+        Fri, 01 Jan 2027 00:23:30 -0800 (PST)
+Received: from VM-0-12-ubuntu.. ([111.231.166.127])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f78464155bsm199365105ad.0.2027.01.01.00.23.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 19:01:38 -0800 (PST)
-From: dangyuyan <dangyuyan0427@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuyan Dang <dangyuyan0427@gmail.com>
-Subject: [BUG] io_uring/mock_file: kernel BUG and hard-IRQ NULL pointer dereference on sync read/write with rw_delay_ns > 0
-Date: Fri,  1 Jan 2027 11:01:25 +0800
-Message-Id: <20270101030125.77-1-dangyuyan0427@gmail.com>
-X-Mailer: git-send-email 2.39.2.windows.1
+        Fri, 01 Jan 2027 00:23:28 -0800 (PST)
+From: JT Wang <ewilde1311@gmail.com>
+To: io-uring@vger.kernel.org
+Cc: JT Wang <skyman-wftw@hotmail.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Pavel Begunkov <asml.silence@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	bpf@vger.kernel.org
+Subject: [PATCH] io_uring/bpf-ops: return -ECANCELED when loop_step is cancelled
+Date: Fri,  1 Jan 2027 16:23:20 +0800
+Message-ID: <20270101082321.3733495-1-ewilde1311@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -97,199 +98,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yuyan Dang <dangyuyan0427@gmail.com>
+From: JT Wang <skyman-wftw@hotmail.com>
 
-Hi io_uring maintainers,
+When the kernel cancels a loop_step program, for example because the time
+of its may_goto is up, the program returns 0. For loop_step that is
+IOU_LOOP_CONTINUE, so __io_run_loop() calls it again. If every call is
+cancelled, this goes on until a signal interrupts io_uring_enter().
 
-While fuzzing /dev/io_uring_mock on Linux 7.3.10, I found a deterministic
-crash (kernel BUG in new_sync_read()/new_sync_write() followed by a hard-IRQ
-NULL function pointer jump / stack UAF in io_mock_rw_timer_expired()) when
-performing synchronous read() or write() on a mock file created with
-rw_delay_ns > 0.
+Commit 8a8910aa6ccf ("bpf: Let a struct_ops say what a cancelled program
+returns") lets a struct_ops choose the value and kept 0 for io_uring, as
+it has no member that returns an errno.
 
-Root Cause
-==========
-In io_uring/mock_file.c, io_mock_read_iter() and io_mock_write_iter() call
-io_mock_delay_rw(iocb, len) whenever mf->rw_delay_ns != 0 without checking
-is_sync_kiocb(iocb):
+Return -ECANCELED for loop_step and pass it on to user space. With
+IOU_LOOP_STOP io_uring_enter() would return 0, as if the loop had
+completed. Other unexpected values still give -EINVAL. A program that
+returns -ECANCELED itself now gets -ECANCELED instead of -EINVAL.
 
-    static ssize_t io_mock_read_iter(struct kiocb *iocb, struct iov_iter *to)
-    {
-        ...
-        nr_zeroed = iov_iter_zero(len, to);
-        if (!mf->rw_delay_ns || nr_zeroed != len)
-            return nr_zeroed;
+I tested a loop_step program that never leaves its can_loop loop. Without
+the patch it is called 8 times in 2 seconds, until SIGALRM. With it
+io_uring_enter() fails with ECANCELED after the first call, and the ring
+can be entered again and the struct_ops unregistered.
 
-        return io_mock_delay_rw(iocb, len);
-    }
+This patch and its commit message were prepared and tested with AI
+assistance; I reviewed the code change, commit message, and test results.
 
-    static ssize_t io_mock_write_iter(struct kiocb *iocb, struct iov_iter *from)
-    {
-        ...
-        if (!mf->rw_delay_ns) {
-            iov_iter_advance(from, len);
-            return len;
-        }
+Fixes: 16a4ef70ff73 ("bpf: Cancel the program when the time of its own may_goto is up")
+Signed-off-by: JT Wang <skyman-wftw@hotmail.com>
+---
+ io_uring/bpf-ops.c | 9 +++++++++
+ io_uring/loop.c    | 2 ++
+ 2 files changed, 11 insertions(+)
 
-        return io_mock_delay_rw(iocb, len);
-    }
+diff --git a/io_uring/bpf-ops.c b/io_uring/bpf-ops.c
+index 419a515a3..3699f8519 100644
+--- a/io_uring/bpf-ops.c
++++ b/io_uring/bpf-ops.c
+@@ -274,6 +274,14 @@ void io_unregister_bpf_ops(struct io_ring_ctx *ctx)
+ 		io_eject_bpf(ctx);
+ }
+ 
++static int bpf_io_cancelled_retval(const struct bpf_prog *prog)
++{
++	if (prog->aux->attach_st_ops_member_off ==
++	    offsetof(struct io_uring_bpf_ops, loop_step))
++		return -ECANCELED;
++	return 0;
++}
++
+ static struct bpf_struct_ops bpf_ring_ops = {
+ 	.verifier_ops = &bpf_io_verifier_ops,
+ 	.reg = bpf_io_reg,
+@@ -282,6 +290,7 @@ static struct bpf_struct_ops bpf_ring_ops = {
+ 	.init_member = bpf_io_init_member,
+ 	.init = bpf_io_init,
+ 	.validate = bpf_io_validate,
++	.cancelled_retval = bpf_io_cancelled_retval,
+ 	.cfi_stubs = &io_bpf_ops_stubs,
+ 	.name = "io_uring_bpf_ops",
+ 	.owner = THIS_MODULE,
+diff --git a/io_uring/loop.c b/io_uring/loop.c
+index 234045916..edaee56d0 100644
+--- a/io_uring/loop.c
++++ b/io_uring/loop.c
+@@ -47,6 +47,8 @@ static int __io_run_loop(struct io_ring_ctx *ctx)
+ 		step_res = ctx->loop_step(io_loop_mangle_ctx(ctx), &lp);
+ 		if (step_res == IOU_LOOP_STOP)
+ 			break;
++		if (step_res == -ECANCELED)
++			return -ECANCELED;
+ 		if (step_res != IOU_LOOP_CONTINUE)
+ 			return -EINVAL;
+ 
+-- 
+2.53.0
 
-When userspace invokes synchronous read()/write()/pread64()/pwrite64() on
-the mock fd:
-1. new_sync_read() / new_sync_write() allocates `struct kiocb` on the kernel
-   stack with `ki_complete == NULL` (is_sync_kiocb(iocb) == true).
-2. io_mock_delay_rw() stores that on-stack `iocb` pointer into `mio->iocb`,
-   arms an hrtimer (`io_mock_rw_timer_expired`), and returns `-EIOCBQUEUED`.
-3. new_sync_read() / new_sync_write() immediately hits
-   `BUG_ON(ret == -EIOCBQUEUED)` at fs/read_write.c:496 (or :598).
-4. Once `rw_delay_ns` expires in hard IRQ (`hrtimer_interrupt`),
-   io_mock_rw_timer_expired() writes to the on-stack `iocb->private` and
-   invokes `iocb->ki_complete(iocb, mio->res)`, jumping to `RIP: 0x0`
-   (`Kernel panic - not syncing: Fatal exception in interrupt`).
-
-(As an aside, io_mock_rw_timer_expired() also calls kfree(mio) directly
-from hard-IRQ hrtimer context.)
-
-Kernel Log (Linux 7.3.10)
-=========================
-[  156.506787][ T9362] ------------[ cut here ]------------
-[  156.506857][ T9362] kernel BUG at fs/read_write.c:496!
-[  156.507201][    C1] BUG: kernel NULL pointer dereference, address: 0000000000000000
-[  156.510121][    C1] #PF: supervisor instruction fetch in kernel mode
-[  156.510121][    C1] #PF: error_code(0x0010) - not-present page
-[  156.510121][    C1] Oops: Oops: 0010 [#1] SMP KASAN NOPTI
-[  156.510121][    C1] CPU: 1 UID: 0 PID: 9362 Comm: repro Tainted: G                 N  7.3.10 #1 PREEMPT(full)
-[  156.510121][    C1] Tainted: [N]=TEST
-[  156.510121][    C1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[  156.510121][    C1] RIP: 0010:0x0
-[  156.510121][    C1] Call Trace:
-[  156.510121][    C1]  <IRQ>
-[  156.510121][    C1]  io_mock_rw_timer_expired+0xa5/0xe0
-[  156.510121][    C1]  __hrtimer_run_queues+0x182/0xa20
-[  156.510121][    C1]  hrtimer_interrupt+0x43c/0xa40
-[  156.510121][    C1]  __sysvec_apic_timer_interrupt+0x10d/0x460
-[  156.510121][    C1]  sysvec_apic_timer_interrupt+0xa3/0xc0
-[  156.510121][    C1]  </IRQ>
-[  156.510121][    C1]  <TASK>
-[  156.510121][    C1]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
-[  156.510121][    C1] RIP: 0010:do_error_trap+0xe8/0x240
-[  156.510121][    C1]  handle_invalid_op+0x34/0x40
-[  156.510121][    C1]  exc_invalid_op+0x5d/0x80
-[  156.510121][    C1]  asm_exc_invalid_op+0x1a/0x20
-[  156.510121][    C1] RIP: 0010:vfs_read+0xa58/0xc70
-[  156.510121][    C1]  ksys_read+0x121/0x240
-[  156.510121][    C1]  do_syscall_64+0x112/0x740
-[  156.510121][    C1]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-[  156.510121][    C1]  </TASK>
-[  156.510121][    C1] Kernel panic - not syncing: Fatal exception in interrupt
-
-Minimal Reproducer
-==================
-Compile with `gcc -O2 -o repro repro_mock_sync_rw.c` and run as root (with
-CONFIG_IO_URING_MOCK_FILE=y):
-
-```c
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <linux/io_uring.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/mman.h>
-#include <sys/syscall.h>
-#include <unistd.h>
-
-#ifndef IORING_OP_URING_CMD
-#define IORING_OP_URING_CMD 46
-#endif
-#define IORING_MOCK_MGR_CMD_CREATE 1
-
-struct io_uring_mock_create {
-    uint32_t out_fd;
-    uint32_t flags;
-    uint64_t file_size;
-    uint64_t rw_delay_ns;
-    uint64_t __resv[13];
-};
-
-static int sys_io_uring_setup(unsigned entries, struct io_uring_params *p)
-{
-    return syscall(__NR_io_uring_setup, entries, p);
-}
-
-static int sys_io_uring_enter(int fd, unsigned to_submit, unsigned min_complete, unsigned flags)
-{
-    return syscall(__NR_io_uring_enter, fd, to_submit, min_complete, flags, NULL, 0);
-}
-
-int main(void)
-{
-    int mgr_fd = open("/dev/io_uring_mock", O_RDWR);
-    if (mgr_fd < 0) {
-        perror("open(/dev/io_uring_mock)");
-        return 1;
-    }
-
-    struct io_uring_params p;
-    memset(&p, 0, sizeof(p));
-    int ring_fd = sys_io_uring_setup(8, &p);
-    if (ring_fd < 0) {
-        perror("io_uring_setup");
-        return 1;
-    }
-
-    size_t sq_sz = p.sq_off.array + p.sq_entries * sizeof(uint32_t);
-    size_t cq_sz = p.cq_off.cqes + p.cq_entries * sizeof(struct io_uring_cqe);
-    if (cq_sz > sq_sz)
-        sq_sz = cq_sz;
-
-    void *sq_ptr = mmap(NULL, sq_sz, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE,
-                        ring_fd, IORING_OFF_SQ_RING);
-    struct io_uring_sqe *sqes = mmap(NULL, p.sq_entries * sizeof(struct io_uring_sqe),
-                                     PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE,
-                                     ring_fd, IORING_OFF_SQES);
-    if (sq_ptr == MAP_FAILED || sqes == MAP_FAILED) {
-        perror("mmap");
-        return 1;
-    }
-
-    struct io_uring_mock_create mc;
-    memset(&mc, 0, sizeof(mc));
-    mc.file_size = 4096;
-    mc.rw_delay_ns = 1000000; /* 1 ms async delay */
-
-    struct io_uring_sqe *sqe = &sqes[0];
-    memset(sqe, 0, sizeof(*sqe));
-    sqe->opcode = IORING_OP_URING_CMD;
-    sqe->fd = mgr_fd;
-    sqe->off = IORING_MOCK_MGR_CMD_CREATE; /* cmd_op shares union with off */
-    sqe->addr = (uint64_t)(uintptr_t)&mc;
-    sqe->len = sizeof(mc);
-
-    uint32_t *sq_array = (uint32_t *)((char *)sq_ptr + p.sq_off.array);
-    uint32_t *sq_tail = (uint32_t *)((char *)sq_ptr + p.sq_off.tail);
-    sq_array[0] = 0;
-    __sync_synchronize();
-    *sq_tail = 1;
-
-    int ret = sys_io_uring_enter(ring_fd, 1, 1, IORING_ENTER_GETEVENTS);
-    if (ret < 0) {
-        perror("io_uring_enter");
-        return 1;
-    }
-
-    struct io_uring_cqe *cqe = (struct io_uring_cqe *)((char *)sq_ptr + p.cq_off.cqes);
-    if (cqe->res < 0)
-        return 1;
-
-    char buf[16];
-    read(mc.out_fd, buf, sizeof(buf));
-    usleep(50000);
-    return 0;
-}
-```
-
-Best regards,
-Yuyan Dang
