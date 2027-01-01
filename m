@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798833806;
-	b=KaNvAkSpsTgx3y9OnOxpgvOT3c3ZONf2tYfetr8uTdoIZOsuVMOUr7vdouBGxUpwutJU
-	 UV0NDCv8LcKwoxrzbnXsnzgx6Q6Z0k9afBYbwASf5hjRgOwl/FjWuG4EtCAkeNR4iL7f6
-	 xBgn00Yjur09/HiwPfnQdwA9BlKrEt1oYGnyvOUNVjH6UGBsqVznZlQg6BzHKuGNtynqL
-	 TzOX5JBTCEnvMHS+rlvE7tn33HNBn7hqrs7BsKkBS8yGwYLXzA5FkDllC6xlhVB46qtMK
-	 4Gmx0P8t3M0aSCjiKCrm2pQnGYk3rv7/ktqPukusjnLzBGhHqfIfiGxgKAwFeoddR3g==
+	t=1798833808;
+	b=h4gFvPUzoAmKRRljg1OVE41mg1M01k4kT9Losu1i89rmH/q/09Xu1i14LANQKn3yLiFP
+	 /51kjeB5hPzVQsgVwd99jIdACf5QvLpe8fKiNiX97h/kNSZfi/ihpnGVXlqFABvxW+gPv
+	 kMbid+x9Mp7hcQ1Rql4B6GSfD+e35iUPKi2uJgUK/8qT+dp/20qAvuV74vey8q5fqiGw5
+	 79k7CBWf6D7mQnVBkoV0i1K2kqKpzhmmqoYuMB0McLWlAt52kRtGkiC6p039+1OF8wOcx
+	 F6ylDcSYkY1xyz8oDnZCAqGre7XdzwmTv55XzwF0BPt79b4FSA96pHcF3Ajh6JVNV0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798833806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798833808;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=C+u8aJSBxbwcX6yr7vLE+gMvHztLtXxg/5ivKRlJtCg=;
-	b=dYpf46KaNITD5y3l1OzDBLKfR29fXieV+4Nl1gTnrAnKtro3x6izt6uh0tHKwW2EdcYZ
-	 UCtenWGYz6aRmtt/j7qmvcFMOQGEgpgxOHsTniYgQWajQEVtF07c+Et/BUfEBv7rrI/0f
-	 Bb0BfGdIItK1JONwAWujY5/8iyOCPbDmPEKIHpZmEuzuQufVZaiHSRhjt0irVJ6UVmfc2
-	 wjdrfsUH6tg4RQGYCOAff9c9I2K1nNozR0DsedvdBx/RPmAqXmt2e8nv2NLkgwSWPFSsg
-	 bVPzCxULAw9yB9QzERz/W2Ca34nwmfzwv4EM31lH2a5Ga2Ux2hFpTO4KSRwDgiSFfxQ==
+	bh=1xFTqXG+wYtk3MZD9TANxTMWSANzQrmcRYp40Eevy0k=;
+	b=JSJVGkgh3mPtDRDGtjzaiY2I7trEzwLNcRdBiitO2ydkOPxxC6jAqmiMyHjDVdGzc01v
+	 Exmak1URwOuhXlBe906qwkYcp7jqjHifnUEmR4c+Ox2xzkpYdPqmZbi0EDkdA6qlaZPHz
+	 t/PwC2KoICGV+xSfqzG1V0bx8Hae+DrVBarHB+DfRzuddXvqoPzMsouxHpuRbCDzM3YYe
+	 lTKPHBXf04dFLFFjhrx3lKCr8kZd2htUccBRdKVlG7jzBWaqjd3OcIF19k8giXtPOx4yv
+	 h3XQpVnXX6+TJVZFXDqV+hFbvVQHI0V7KAxQP/M/2qeNjpY7Exf/C6IJimVz31Yso6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=PyQrfN3O;
-	arc=none smtp.remote-ip=209.85.167.182
-Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=GlftUU1a;
+	arc=none smtp.remote-ip=209.85.167.178
+Received: from mail-oi1-f178.google.com (mail-oi1-f178.google.com [209.85.167.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41131606A31F
-	for <io-uring@vger.kernel.org>; Fri,  1 Jan 2027 20:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41131606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D758F606A683
+	for <io-uring@vger.kernel.org>; Fri,  1 Jan 2027 20:03:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D758F606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=PyQrfN3O
-Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-53dbe9b8d6eso6313672b6e.1
-        for <io-uring@vger.kernel.org>; Fri, 01 Jan 2027 12:03:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=GlftUU1a
+Received: by mail-oi1-f178.google.com with SMTP id 5614622812f47-5864cc3a8beso5558508b6e.1
+        for <io-uring@vger.kernel.org>; Fri, 01 Jan 2027 12:03:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798833805; x=1799438605; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798833807; x=1799438607; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C+u8aJSBxbwcX6yr7vLE+gMvHztLtXxg/5ivKRlJtCg=;
-        b=PyQrfN3Os49N/fSA8jxvSez1msC6V16x2B0BYjBZ+1nZ8WqXGUOxASpEKFNpjH2Lmg
-         Q77XfahVGP54zxa+9ewiQoYVvLc7rZptEaRdJA4UTymcQJk/QArSww+GgnbUP5/X4Fsa
-         DAQLRkcp7SejxkQV3eE63tA4M9gh89MbEZIj5i39PBePhGEXpYD+uzajUS7tvdfuGjNk
-         U9Mu2uNo/kJ+xOtgRd++jM+ZfRONJnG5FSMreP2CHMYSQcBeX9RDQ/NAlUIkR8LUmQiD
-         Qqv3TXs7Phz5gXfyH6WYk4nHY3Z8JS2dj2KQB6Z0lp/7tO1OeeQHCldMNdMlMSXgRYGT
-         wGVw==
+        bh=1xFTqXG+wYtk3MZD9TANxTMWSANzQrmcRYp40Eevy0k=;
+        b=GlftUU1add3kr0B+WtNoj7irVit0OYFZDtZfc16jl75aOj6lP3lv/mYaS8Qz4nBvyn
+         KFLEsANuCvC+Ope5z5NG7KSs7C2jC9E8eH4rO6mNDvs7qHSM/GGSss7b0b1fLeAq4EzU
+         NVmSe3yiv+voK0UmgAHirc5ty7vasL3IkgAzhIC8GWq8nqsXm2HPSJDT5GefWTohc32x
+         0fFLniQsIU9hVuSc0BjB3qNcwZhoKrAveUW7GRTSxide/7ALSkvJ8752hMkYtYietHdF
+         FvZacuZmtc/JNK/RUo7hAtARaRGyN9GgMighHbR0PnxjhLpa+zKVhHuM6NVsXZOT4o6s
+         Uvog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798833805; x=1799438605;
+        d=1e100.net; s=20260707; t=1798833807; x=1799438607;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C+u8aJSBxbwcX6yr7vLE+gMvHztLtXxg/5ivKRlJtCg=;
-        b=AsU39exBrv6EfsGtteL0My/fpdmKK/F2lVbhZh1JoFx5niHNqluL1LvsFOAOgWS9HK
-         ZU78sbBg6QiizZmwup7YhxSxiY23wKoR2Ze6xSdskpJ4SoPeQpTh3mfG7F/197pWfDSD
-         1UkYskHYvev0MfPX67KQ0vM7M5ExrJTXyDF/ANdeNm+xOgdRP92+q9cics83jvFJW8me
-         P6X74Au1TnsEjG6awUA5TyA2Mhyj4eUll4JwimiRohltgAdRxFzF39xwpchDYJlpLMAE
-         SqAaR1bFcKsYt7Rush+ygWvDbHAYhvDCJkeXlmG+B0ZXOJDgLfPuGmh5HVdKOskCHGPo
-         UB0w==
-X-Gm-Message-State: AB4q+uEY1fP1ZA6Bv4vNYoCEl8u2MFdyy2D0oHmvxtU4+9b1CGUsc8Qv
-	EOZ5eZh60nngxa6qFJ3ydYJeDxDwFCZgZdTQ6fJD04/lkSXWMhq/n8dUQOwwzmRyJBjPFCx2LSm
-	PhYCdHWE=
-X-Gm-Gg: AZFdTZf1EGO605NehDnu/Tg48TrkKMpquq/6+6hSdYccl4UQTgccOHs/iZZF+180q+R
-	jT9CqK9H92v867e0mYQr1ufjFV1a0K93qK+qyWxTUooKT53x6shPnVL8B2EuRRkW7pPmWhc06xc
-	viIMttpzMM1feB6XFbyL/OOZN3HSQpSGfxn4CyCXtms8WSXx4oA3Ei0VuMTyVKaq7nhuJvX9C6d
-	f055e+cnk6iNvGFTEjSQxDWN1RN5P8ZdAVV8GqLztvtSW/dwrGcathOIpuDo6/g+ppyh/pio6Br
-	IQlN7vTcgMCdfSuzNSPULy8A833f6pYKbXntSPGBNQ17SI5Fj0ggM1U9eqlEh12+t02GpZ5XWG1
-	vUucmvTSSIOATfX479Jfv5Yg7V2eCCQREd4Rinfbj/Cf6AXlOSH2niXqnWFk/VVTgSE13HjUEL7
-	b4s0tSaQM93WWEUqST325GT4cQT7VTELSaq6HRU+ZyDfCVK1ZCEm4EAOkESC3pqRPq9wdjP0DD5
-	JzK4JI2bweU2xHQsyaRho2jW5HOBBsTdkikALQuFVBDxu/CNAlS79LIzSAaqFIGuRSC/SKe0cxr
-	ys9k0Ou1lKUkTJ9ZCMVXUPemViHq1F/GWoNKXB1EKPt6H8nMDVimi2ak2/NJsg7YEgL23sA1Kiw
-	yOrh+5nJLnO31AwT1xTxSb6Lrs94/4vKFZ8u8rq0JEKDMJTLYZZctflE85eEoK3y9CxTSnLVYIx
-	ekkMA=
-X-Received: by 2002:a05:6808:10c4:b0:55b:fc1e:bcdd with SMTP id 5614622812f47-589a2d301fbmr20983780b6e.14.1798833805200;
-        Fri, 01 Jan 2027 12:03:25 -0800 (PST)
+        bh=1xFTqXG+wYtk3MZD9TANxTMWSANzQrmcRYp40Eevy0k=;
+        b=oPUQ5WSxlQeZhZtL4STo9HkXF513Brs97FY4On2kKRxTDwIysJITzu+u4Fl3RfFzsb
+         ps+Sf0dp2ft3d8fnL/X7z2sjiqFfOePMl2YG8g/VAj2CP7U/kPKwSDk6c2v8ljhADMLG
+         siDr7L6MuRzs0EHA+PgwkO1cZaGG21noKT2EWfGDQjloeBvus7TCoNzIh4meL1GvZfKX
+         Fzvah1q72IevdG/sRjPQtftBQMyS311SmT+3JdFmNecsIN4dZ4A0CFwUTTJ3EMOO5sDv
+         4PNciu9SsAn63vyPVVTDEC+awbOVHQNs6bq673IF0FOsO+XXDkV5tEW0MEBWoYd73GsV
+         kGcw==
+X-Gm-Message-State: AB4q+uHvYoDZYaIWc2LMjWOtyGfZpCews0fHO9LobOr61q13C+foIbd+
+	+9p/kN1VHBb5QHTU4fNleQoPdJ7SDGkLtb3mY9vxC1j32Kk+3O56GLZfoITERtg70qU=
+X-Gm-Gg: AZFdTZep9o3Ztg9u1XecyRggsno/H8Cj3ODjrAF4fAc/Q0zBi1pObSVNf/2LBssODfV
+	hUjMY3pbqT82iULeji/3jaqYPHwcFEEdewH1t8liN93Q8BCPxXng1Z8LG1cBKn8GXxOntm+B2Zv
+	rWdZAKUWPtlhGOdt4KstgfMa9gZXjcFGqEOrwO8UE8vvkOj39Lj2GqeiFTJfuWp9VNUWgELHSoW
+	areG4MX/PuulmUl57i929OuWonqsRV8FscvuAaGxjcOtCdDigG/KzOvbbJZ9A7bWRS87QSBt9Y9
+	wx+b+GP2Kz0HFzxll8vQyjCQ2mrzS3/0qSvj49wRMakcImbbEV8PRoInrbz8uj7raWWozwCe19V
+	o0igKwngSu/CaLFOV+lJzp0a2jdG6kq9Tr8IvT6OcIh6p7Q0IOsVqehSuNSAS2YqkcQt8IjtD9X
+	rKoyV5Yg8KWn4J9b0N12KCkOIzMzKsvc0b1fwnMd4ioo3GaSL29nhHdOH7LHeLIhCVfdL8a/FK1
+	x8vogKfxH19J/DtEjbnbC+1ZCr5epoqAlqj6k+VHchStgz2F/bVkY4Qv4ZTBqWwqsV/R0gGXEyz
+	gVOlC2AaHxPC/5vvPZu+IGUZWruqNTijxA1JYvzneIIBdEYp/kmKsn7nPM+I+O4foL6juZbqtq9
+	YR2aeKTPGA2J7hOJXm1QARhObHiBsUwMq7X4kYP+2VBfuC625UwtuQoRJ5tPybTzXP7fb+V0GtS
+	J5NFQ=
+X-Received: by 2002:a05:6808:5395:b0:580:4a63:5af4 with SMTP id 5614622812f47-589a049672bmr30613470b6e.9.1798833806859;
+        Fri, 01 Jan 2027 12:03:26 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm30190160b6e.11.2027.01.01.12.03.23
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585669ea5d0sm30190160b6e.11.2027.01.01.12.03.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 12:03:23 -0800 (PST)
+        Fri, 01 Jan 2027 12:03:26 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.12.y 02/10] io_uring/net: pass on the wakeup when a polled accept fails
-Date: Fri,  1 Jan 2027 20:03:10 +0000
-Message-ID: <20270101200318.2874063-3-axboe@kernel.dk>
+Subject: [PATCH 6.12.y 03/10] io_uring/poll: don't claim a wakeup without getting ownership
+Date: Fri,  1 Jan 2027 20:03:11 +0000
+Message-ID: <20270101200318.2874063-4-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20270101200318.2874063-1-axboe@kernel.dk>
 References: <20270101200318.2874063-1-axboe@kernel.dk>
@@ -101,104 +100,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit e53149d853859d3c3ca9d0b1a12e1c7a6aa923ab upstream.
+From: Kavish Sathia <kavishwer2301@gmail.com>
 
-Accept arms its internal poll with EPOLLEXCLUSIVE, so when a connection
-arrives, only one accept request waiting on the listener is woken. If
-that request then fails without taking the connection, no other waiter
-is told about it, and it remains in the backlog until the next
-connection arrives. That happens when:
+Commit 956777df0039358d52c33697e426effef25dd127 upstream.
 
-1) The request is cancelled after the wakeup, but before the task_work
-   queued by the wakeup has run. With DEFER_TASKRUN that can be a long
-   time. The same goes for ring exit, and for task_work that's run
-   with tw.cancel set.
+io_poll_wake() returns 1 even if it didn't get ownership of the request.
+That tells the wait queue that an exclusive waiter was woken, so it
+doesn't wake another one. But the owner may be about to end the request
+without handling the event, and then the wakeup is lost.
 
-2) The retry fails before the connection is dequeued: -EMFILE from the
-   fd allocation, or -ENFILE/-ENOMEM from do_accept() allocating the
-   new socket or its file.
+With two accepts on one socket, this happens if a client connects after
+one is cancelled, but before the task work for the cancel has run. It
+also happens if a multishot accept ends with -EMFILE while a second
+client connects. The other accept is never woken, even though a
+connection is waiting.
 
-Add a ->fail() handler for accept which wakes the listener's waitqueue
-again, if the request was polled and the listener still has something
-to accept. io_req_defer_failed() calls it for a cancelled request, and
-for a oneshot or multishot retry that returns an error from task_work.
-For those, a multishot request has been removed from the waitqueue
-before ->fail() is called. A do_accept() error is completed with
-IOU_COMPLETE rather than through io_req_defer_failed(), call the handler
-directly for that. A multishot request is still on the waitqueue then,
-but it holds the poll ownership and hence io_poll_wake() doesn't claim
-the wakeup for it.
+Return 0 if we didn't get ownership, so that the next waiter is woken.
 
-Fixes: 52dd86406dfa ("io_uring: enable EPOLLEXCLUSIVE for accept poll")
-Closes: https://github.com/axboe/liburing/issues/1704
+A busy multishot accept can now cause one extra waiter to be woken. If
+that one finds no connection it re-arms, which counts towards
+APOLL_MAX_RETRY.
+
+This doesn't fix the case where a request gets ownership from a wakeup,
+and is then cancelled before the task work for that wakeup has run. The
+wakeup is still lost there.
+
+Cc: stable@vger.kernel.org
+Fixes: aa43477b0402 ("io_uring: poll rework")
+Reported-by: Syed Ali (GitHub: xuckless)
+Link: https://github.com/axboe/liburing/issues/1704
+Assisted-by: LLM
+Signed-off-by: Kavish Sathia <kavishwer2301@gmail.com>
+Link: https://patch.msgid.link/20261219122836.62140-1-kavishwer2301@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/net.c   | 17 +++++++++++++++++
- io_uring/net.h   |  1 +
- io_uring/opdef.c |  3 +++
- 3 files changed, 21 insertions(+)
+ io_uring/poll.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index 5332a1cc3078..fd73ee28c839 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -1671,6 +1671,22 @@ int io_accept_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
- 	return 0;
+diff --git a/io_uring/poll.c b/io_uring/poll.c
+index 379931eb93d9..eee71634d590 100644
+--- a/io_uring/poll.c
++++ b/io_uring/poll.c
+@@ -488,8 +488,9 @@ static int io_poll_wake(struct wait_queue_entry *wait, unsigned mode, int sync,
+ 				req->flags &= ~REQ_F_SINGLE_POLL;
+ 		}
+ 		__io_poll_execute(req, mask, IOU_F_TWQ_IN_WAKE);
++		return 1;
+ 	}
+-	return 1;
++	return 0;
  }
  
-+/*
-+ * If an accept fails, it grabbed a wakeup that no other exclusive waiter was
-+ * told about. Ensure we pass it on if there's something to accept.
-+ */
-+void io_accept_fail(struct io_kiocb *req)
-+{
-+	struct poll_table_struct pt = { ._key = EPOLLIN };
-+	struct socket *sock;
-+
-+	if (!(req->flags & REQ_F_POLLED))
-+		return;
-+	sock = sock_from_file(req->file);
-+	if (sock && vfs_poll(req->file, &pt) & EPOLLIN)
-+		wake_up_interruptible_poll(&sock->wq.wait, EPOLLIN | EPOLLRDNORM);
-+}
-+
- int io_accept(struct io_kiocb *req, unsigned int issue_flags)
- {
- 	struct io_accept *accept = io_kiocb_to_cmd(req, struct io_accept);
-@@ -1715,6 +1731,7 @@ int io_accept(struct io_kiocb *req, unsigned int issue_flags)
- 		if (ret == -ERESTARTSYS)
- 			ret = -EINTR;
- 		req_set_fail(req);
-+		io_accept_fail(req);
- 	} else if (!fixed) {
- 		fd_install(fd, file);
- 		ret = fd;
-diff --git a/io_uring/net.h b/io_uring/net.h
-index 52bfee05f06a..0492f1020ddf 100644
---- a/io_uring/net.h
-+++ b/io_uring/net.h
-@@ -37,6 +37,7 @@ void io_sendrecv_fail(struct io_kiocb *req);
- 
- int io_accept_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
- int io_accept(struct io_kiocb *req, unsigned int issue_flags);
-+void io_accept_fail(struct io_kiocb *req);
- 
- int io_socket_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
- int io_socket(struct io_kiocb *req, unsigned int issue_flags);
-diff --git a/io_uring/opdef.c b/io_uring/opdef.c
-index bbb62d2ab2a3..fa0781607dd3 100644
---- a/io_uring/opdef.c
-+++ b/io_uring/opdef.c
-@@ -576,6 +576,9 @@ const struct io_cold_def io_cold_defs[] = {
- 	},
- 	[IORING_OP_ACCEPT] = {
- 		.name			= "ACCEPT",
-+#if defined(CONFIG_NET)
-+		.fail			= io_accept_fail,
-+#endif
- 	},
- 	[IORING_OP_ASYNC_CANCEL] = {
- 		.name			= "ASYNC_CANCEL",
+ /* fails only when polling is already completing by the first entry */
 -- 
 2.55.0
 
