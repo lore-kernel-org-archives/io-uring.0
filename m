@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798885759;
-	b=dIm+up1Rm4EKRDEup34QPX9cnF3rvOajAqTQX9O/NxSUBK/piJmZEQgaHATC0H4xIQHj
-	 DnLF2hGH+lrlFyWu5h1ZsEp3+6fujZN5SpZbFAHUd6SLfJu+iQB6/wnN95Ftr+46ChMwA
-	 3hzWfZuBn06ZO0EU5ShCz3eM/t/pKlbwi7ychgfGoWTZSxJYU2FMuw7G2/VWLboAc9L+D
-	 61WlqNZf+HgJb4Z7pYMzv0O0x1/BqBlMCzx2cSW3FIRjZwVEoLx+G0PggwsvI5HVMnMHS
-	 UOnarOvUccPDc4FxBxBZfxeDkt19jC07A15Whxn41rufz96S9WYLRG0HIIvMQDAR9yg==
+	t=1798885950;
+	b=DKQa3RVOuhdFRMhi1ZKNUPjKSgQyIONq5aDDa/qDRo5w+X2hq4gjyUFP2xCrrYZBpuYC
+	 38nuXjzBoHfAYcYHIG3e0ZdE5Ac34BkUoqDfq6E55mOvxn4kjbd21YiNjyDt7/9610iu3
+	 +ULXrf86eneGRmLm70M+pnxjJjh1K+6HkuPEdq2PxM1a+UP6fiDS9VsEQcVrgXfdxpKrt
+	 Pr/jiofTUd+kTD816YuqjjCz4fajQgvLs33UT7FY0sMKEPY8xvh4nbpRRNQpv0AaQ2gS+
+	 Gg87jRIdN7l6csegmI4vX4XBFiDDz6rYMMsO3xvoZBjKFjLWs0YdFdEtNDsd6xUPfqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798885759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798885950;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=WLPkvJCzVuRWhtc/AewdI6+zU0pZcFW3AqtsMw5pUno=;
-	b=Xq/6kPCIbMA0d/D/yRtmys35CBZ7VOxpFpqY3+Wv1JcJFP500JbiDOQeQqpS6Zvw6vng
-	 EZpSsDmH5QInHfO94x2CG5S4/p9vptGpmBT3rR6iBGjp7KTgvZ2nMXHF9kSc0xM/2dCoo
-	 d1vwtqxeKRedUI7rrMoOKdXKxNetTKM8ygRQ5R8PFe8kchd27iqwtxwDqYvdLJ2WSYt42
-	 uND1eBxnSMpChB/szwrtGXDT7WFOD0SOjTAFw62tRVQxaewyva2THY8KLaZ+lYi6peT6N
-	 6nh8rin2vUKjRj+dvON0xsU3QaEUOqvT3tJUoVO6/f4wvsUheWypgIrTor4QLj7GguQ==
+	bh=6z1Nj359SDFNNfM4zoUu8TETzpucnWB7GyearWzqJDs=;
+	b=f1+BB8/oMFH5MWAnFEfnxRuM0o2QUvabIn3mKxeoBXbw0mFPKGdRwPSRQDWDwvracuuq
+	 LsEFOp+bsy+7BmHPndPCKIwwAzHsTiNQj08qmb/p7VGYtLhc85Wq5ri2wPIfNy9FhYvSO
+	 KEogJ7sUV5DoRoNjyu2oZbxAfT6HpIZxkBbMgfZ/8uIm10/QkV9BR3/FFog08UrQ6fDSP
+	 mMyDRnwEbD3gRQq31CoXwCT4RkwVBrbCxzA1X/u50/DOH1RTEzVlXDFhcRlhuFpAjwaE1
+	 b1GHy/3ugdGrDizXv/P3xjDbM26gnCsFz0kaSek6LLqzdn8oZIpAp71qWy3Unj8b8ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wgP1iUAv;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5gsH9l7;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2EC606A31F
-	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 10:29:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B2EC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D51606A31F
+	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 10:32:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7D51606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wgP1iUAv
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso5703317f8f.2
-        for <io-uring@vger.kernel.org>; Sat, 02 Jan 2027 02:29:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5gsH9l7
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f151f8c807so5903369f8f.3
+        for <io-uring@vger.kernel.org>; Sat, 02 Jan 2027 02:32:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798885757; x=1799490557; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798885948; x=1799490748; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WLPkvJCzVuRWhtc/AewdI6+zU0pZcFW3AqtsMw5pUno=;
-        b=wgP1iUAv+ULptY45IeIE49X9R4dkRFrNldqMUOaJt31FVLqXiArr2mV54bhsCuW5dh
-         4UxfyLv/Nw0eU7qSBY2e5qS0wSIu55pLE4C4C2HAnqilL65mfEmV6yRH59S6HqoiwG/S
-         6chjsC/7I4sKXN2Epl1uioyWfvmlC7AsFK24yhwflVAeV5Rk/5nkqlUua/svaIX4vaf4
-         60dgAJP5qwbItz2UXtERD+hqOHRnhj9Dk7tDEQXWXUpfcgWixuq/8XRpJobED5l4liaB
-         PSNPeTRwmAelUCmbGk4/cK4LeI9YTgOawZU2bNrBMJGyNMhd8zl8jVI5Z9CSzayRbefM
-         DcEQ==
+        bh=6z1Nj359SDFNNfM4zoUu8TETzpucnWB7GyearWzqJDs=;
+        b=i5gsH9l71TBxFVN88Eqz9TyPOZ6vuXItZTiF8feB8CZhCYhfg7l99SFs0SJ9Wum5f4
+         bYdLE4e9vntJC7WDYjZx7+O5P7Dc/0qzLUcKKuzS+HDEqo2ekgypskz+UJMs1yBX3hy/
+         CZVibopU9t0SNXqxweFGZc68oZ7v9mqkZ/CftqOIn0176EFKCZe/yRJWPdMHcBfcOH8n
+         1CUzsoYZO1IXHRwQ2dQhXtXHbxHdoT34Rq/IHTqzhQQ32bQH40001zi73vCkdtTFpdqN
+         uQxa59evMCK/JEM9T4ILzOGUGxhfg/PjC1o7f6NB+He3pwDISCPSgoM2dzprVeptfSgm
+         DoJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798885757; x=1799490557;
+        d=1e100.net; s=20260707; t=1798885948; x=1799490748;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WLPkvJCzVuRWhtc/AewdI6+zU0pZcFW3AqtsMw5pUno=;
-        b=fu/VatF1A/oZjvjxrJaIVkSCNNjS8yKREbsqfjqN5NmnwYLLm1WdraezuqMaXWnCrZ
-         LFH9Y4fTh400bxzUFGWHxUk2t0nJSXEPxp3x772ZyK/3sSRPOK3CmpzGRr3lllCX9w7Z
-         Hf+w6JEns3QxRL25QrnwO1GghD/U/gadrVzswL2OArvvRM9ZNx5E265voi+WbFYhYqxJ
-         ZnXF4izlvGgYr6aAwVpc9gkdzylv7/6lvjO45gu3DKRZcDvICQjxFLkV3oPIGwI8/8JX
-         rqI/tbWui4IHXMDNDwJaBX0pRSg42Bl+KSyKUlo6oOyDrzsxR9qIPMfB38EDHm8qIyVZ
-         840g==
-X-Gm-Message-State: AB4q+uGv8Hu/CJp5RA6NGtoxEn5+xfoyz7ceGuUnMIymdEGXEvqP/cof
-	3R8fqZ6D0WQ/9TL/Uc7XIo0Sqe3Y2sJko0FqWNF52zXz7zRoX3bQZX4N
-X-Gm-Gg: AZFdTZeJotU2Z+pdWEzfXe6ci++LhbYC0vtU2XhCaFsNAcWoX2dSZU6QCVnAbB0uLE3
-	uCYpy/t+iuLlNKxm0obvdqLdXLzgu38l/FZRT1fGdzLwS/29Rm2YIXm0W2g5B1l8DWCOgNCGufb
-	+dX4qxIldqLK70XOz35TyKm/CmXcS/wR7RAI2BR6XE28cIdjjrp7uCHjOQtnKtqan33vIW0ZKEL
-	pesYBdwThqYRGRzE2ieqsiLKSsJtAahByFsYoVFAeDfUBnviXLkeLLDjzq48/qboN83qPJ2ggKa
-	Ie5/JewCpocRDWasE4G/J4w62KqP4pk4movLDD75+0xCWUg1nsVqSl9FykFuY9OTdTbnWLdqAcO
-	0Css+klNCgFuM/+uMWysrNhGRLMcZvZDw0ZVvvps89B90ypZedHcbA4uLmPGRUUtDwBukfSQ9gD
-	IL1+N7HwPmXRTTAGg30lVRwMD+AWQdG3khC7Mb9I3qsnLI4aWwV8Vwl7A6UpYVN1rydnmJkKBEn
-	KIAraPXm11+5cfUFvhbTWA+XMG1Ad8ghKXjdWSkE721+tezqPoT0EAELh8rQIFXTZVTS2DbnSWt
-	lcUtJHotJXS3ltoK8RBZfMTJuBPDteAdOocdB1g43pmOFoxYOehbbT0IuKfcA6y55iz2YLG+AXO
-	ILp/G2qoEGa50y94+fWm+t72nVymTAwJP0K0AxzLwac9/pDOcADAx/d1T0YpE+7QqZlNuS3pUza
-	ZaJ8J3eA==
-X-Received: by 2002:a05:6000:288b:b0:4f1:382e:8708 with SMTP id ffacd0b85a97d-4f1382e8a30mr48617202f8f.51.1798885757245;
-        Sat, 02 Jan 2027 02:29:17 -0800 (PST)
+        bh=6z1Nj359SDFNNfM4zoUu8TETzpucnWB7GyearWzqJDs=;
+        b=E9sBjeEF981ZOgrqizctGOwW/I6Zh1i0w8cBMrBFOZSKc9qWJLYDu332834t3lX/nr
+         3o1vNMx85//UuNPhqAUQIETIsnhf837WmX2mLM8MtaIORrK+jl3Hf1I52uVN2UFi4xm9
+         dYhLx5z6pzeuoiuURtJYfAgi1HkDcHcj7nzBVLl8lODGLRY0P58j9/4NWbFPKANHWZiW
+         sbW2qSx8Trxy8TxNzRiiNjx2DWkrs/UtKM+VE4QEO5A8zP+8LDfouEcvCGEaLeGpzIBH
+         hm9VDSlTG4krVrIQRHPG1JZe+EZqwYGvrfZtk/kngTjviBH+1klKr7Drn+3fTiIf/7KF
+         Gbfw==
+X-Gm-Message-State: AB4q+uEKVB8Ry+lpIl+aVPLdGQSMuTXDxwMoU6FBaZmDok9Utn+i79FE
+	9eHyuE1B3wEvd/wdeeWu7+A7AFIiDoT9/npEjtqU4i0K8U3Y8mE++OL1
+X-Gm-Gg: AZFdTZcP+JEXVXChvPU3aUCt5OnmKw8iOuMAn/i3w5woiyhlLGdbZC5PPMls3pzsIsB
+	FZfFhoAjPSOswNCwMBgv4iZ3x1YxVuqM0KgsCNRH9hUv0QcxLM3pE6yZrVJFyvw8CjFJ+3H07GA
+	6fTrUOISewqtwbB/dohGC51zgeZ2f+qxkaRHMHArBqaRHiB9qSHduau0bI7Q1wgutEw5cmMT3we
+	m5rIOfJh8EUlOfS22bEvDy46N6PQL8hE0NX41g0sf9ntBOqALZ0EiAamDKcfgp2oYBAwS4D1R36
+	JFuh0a/kfFUGQ4JU8q6JuYnZF1RXSGOaSH8q+ZWRepzEnoArHqtBCgMyDTNyPzxjLbGHHdpN6da
+	01ILZpnNybxdqmWRz+CHTXcrfIKfd+x5w8BaWwkqeNnsiuW6FeAcCo54hHr2oxkv3q0P5N8ZAno
+	u67uobaHtVMfV2x0fz5SgIQjMpCOoQgblrZ2UtSCIltfMF96ZjzDcMo/HpaGB7dYOcWRIm8/uxB
+	F6UXgdJ4sBBlgRCP2DdLcynBs+MWqhu6kPQ4msKJjionV1aefgIFHpP5+UncnD9k70mqoc5JR18
+	d2CmNqujQ4qQl6g5tTCLUzz3chZLH3nafdwSeCPs7NxUEsfynq7NWPqX92SRBXN0G+a87uBJMQ9
+	0BqrXlRNL1g2zwUCuKIBB4GtZybb37rXClf1NYa479zVTspiyAXJBiKvEJiMDOtOFGBxfDM/dJZ
+	4rHQa3MQ==
+X-Received: by 2002:a5d:5f48:0:b0:4f1:6f40:9604 with SMTP id ffacd0b85a97d-4f16f4096edmr24162743f8f.8.1798885947949;
+        Sat, 02 Jan 2027 02:32:27 -0800 (PST)
 Received: from adethya-Blade-17-2022-RZ09-0423 (cpc88293-woki8-2-0-cust111.6-2.cable.virginm.net. [82.2.64.112])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm84610222f8f.50.2027.01.02.02.29.15
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f2c34e1697sm1361092f8f.9.2027.01.02.02.32.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 02:29:16 -0800 (PST)
+        Sat, 02 Jan 2027 02:32:27 -0800 (PST)
 From: Adethya Srinivasan <adet383@gmail.com>
 To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org
-Subject: [PATCH] io_uring/waitid: ignore dead children when checking for none left
-Date: Sat,  2 Jan 2027 10:29:08 +0000
-Message-ID: <20270102102343.c67fd714a085-1-adet383@gmail.com>
+Cc: io-uring@vger.kernel.org,
+	Cheng Yongkang <teel4res@gmail.com>
+Subject: [PATCH] io_uring/timeout: don't end a CQ wait when a timeout is cancelled
+Date: Sat,  2 Jan 2027 10:32:22 +0000
+Message-ID: <20270102103135.0a8695abd087-1-adet383@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
@@ -95,81 +96,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A multishot waitid with P_ALL terminates with -ECHILD once the task has
-no children left. Other than on the first run and after an overflow, it
-decides that with io_waitid_no_children(), which only checks whether
-->children and ->ptraced are empty.
+Commit 1c8b49851543 ("io_uring/timeout: count cancelled timeouts in
+cq_timeouts") made io_timeout_cancel() advance ctx->cq_timeouts, so that
+the -ECANCELED CQE of a cancelled timeout isn't counted as a completion
+by off timeouts. The counter has a second user: io_cqring_wait() samples
+it, and io_should_wake() ends the wait if it has changed since, taking
+that to mean that a timeout occurred.
 
-A child that is autoreaped (SIGCHLD ignored), or reaped by a wait() in
-another thread, is marked EXIT_DEAD but stays listed until
-release_task(). If the task_work for its exit runs in between, there is
-nothing to reap, the list is not empty and the request stays armed.
-release_task() does not wake ->wait_chldexit, hence -ECHILD is never
-posted, and a task waiting for it blocks until something else ends the
-wait, such as a signal, a timeout or a cancel.
+Cancelling or removing an IORING_OP_TIMEOUT while a task is waiting for
+completions therefore makes io_uring_enter() return success with fewer
+than min_complete CQEs, although no timeout expired. This is seen with
+IORING_OP_TIMEOUT_REMOVE or IORING_OP_ASYNC_CANCEL submitted by another
+thread or by SQPOLL, with IORING_REGISTER_SYNC_CANCEL, and with a cancel
+that is linked behind another request and so issued during the wait.
 
-Skip EXIT_DEAD tasks in that check, as wait_consider_task() does. Such a
-task can't be waited on again, so there is nothing to stay armed for, and
-a child that exits after the check wakes the request as usual. A zombie
-still counts, so without WEXITED the limitation that is documented above
-the function remains.
+Count cancelled timeouts in a separate field, and subtract both counts
+where the sequence for off timeouts is computed. That keeps the sequence
+accounting which the above commit fixed, while ->cq_timeouts again only
+changes for the timeouts that it did before. Both places that compute the
+sequence, and io_timeout_cancel(), hold ->timeout_lock, so a plain
+unsigned int is enough.
 
-Found by LLM-assisted static review and reproduced in QEMU, both with
-SIGCHLD ignored and with another thread reaping the child.
+Found by LLM-assisted static review and reproduced in QEMU. The commit
+being fixed has been backported to stable trees, so they need this too.
 
-Fixes: b07f7d8440c7 ("io_uring/waitid: add multishot support")
+Fixes: 1c8b49851543 ("io_uring/timeout: count cancelled timeouts in cq_timeouts")
+Cc: stable@vger.kernel.org
 Signed-off-by: Adethya Srinivasan <adet383@gmail.com>
 ---
-Tested on axboe/io_uring-7.5 (7608734c1361) in QEMU without KVM, 4 CPUs, as
-root: the reproducer before and after, plus checks for live, stopped and
-traced children. liburing's tests, real hardware, an unprivileged user and
-SA_NOCLDWAIT were not run. A reproducer is available on request.
+ include/linux/io_uring_types.h | 5 +++++
+ io_uring/timeout.c             | 9 +++++----
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
- io_uring/waitid.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
-
-diff --git a/io_uring/waitid.c b/io_uring/waitid.c
-index 6c442139fc27..4884eb4f6967 100644
---- a/io_uring/waitid.c
-+++ b/io_uring/waitid.c
-@@ -647,6 +647,7 @@ static int io_waitid_mshot_pid(struct io_kiocb *req, struct pid *pid, int *res,
- static bool io_waitid_no_children(struct wait_opts *wo)
- {
- 	struct task_struct *tsk = current;
-+	struct task_struct *p;
- 	bool ret = true;
- 
- 	if (wo->wo_type < PIDTYPE_MAX)
-@@ -654,13 +655,26 @@ static bool io_waitid_no_children(struct wait_opts *wo)
- 
- 	read_lock(&tasklist_lock);
- 	do {
--		if (!list_empty(&tsk->children) || !list_empty(&tsk->ptraced)) {
--			ret = false;
--			break;
+diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
+index 8111b8ea97d8..6bb9d153a9a8 100644
+--- a/include/linux/io_uring_types.h
++++ b/include/linux/io_uring_types.h
+@@ -464,6 +464,11 @@ struct io_ring_ctx {
+ 	struct {
+ 		raw_spinlock_t		timeout_lock;
+ 		unsigned int		cq_last_tm_flush;
 +		/*
-+		 * A dead child stays listed until release_task(), which wakes
-+		 * nobody. Skip it, like __do_wait() does.
++		 * Cancelled timeouts. Like ->cq_timeouts, their CQEs don't
++		 * count for sequences, but they don't end a CQ wait either.
 +		 */
-+		list_for_each_entry(p, &tsk->children, sibling) {
-+			if (READ_ONCE(p->exit_state) != EXIT_DEAD) {
-+				ret = false;
-+				goto unlock;
-+			}
-+		}
-+		list_for_each_entry(p, &tsk->ptraced, ptrace_entry) {
-+			if (READ_ONCE(p->exit_state) != EXIT_DEAD) {
-+				ret = false;
-+				goto unlock;
-+			}
- 		}
- 		if (wo->wo_flags & __WNOTHREAD)
- 			break;
- 	} while_each_thread(current, tsk);
-+unlock:
- 	read_unlock(&tasklist_lock);
- 	return ret;
- }
++		unsigned int		cq_cancelled_timeouts;
+ 		/* sequence timeouts, sorted by target_seq */
+ 		struct list_head	timeout_list;
+ 		/* non-sequence and multishot timeouts */
+diff --git a/io_uring/timeout.c b/io_uring/timeout.c
+index 557429771fa5..018332dae31b 100644
+--- a/io_uring/timeout.c
++++ b/io_uring/timeout.c
+@@ -176,7 +176,8 @@ __cold void io_flush_timeouts(struct io_ring_ctx *ctx)
+ 	u32 seq;
+ 
+ 	raw_spin_lock_irq(&ctx->timeout_lock);
+-	seq = READ_ONCE(ctx->cached_cq_tail) - atomic_read(&ctx->cq_timeouts);
++	seq = READ_ONCE(ctx->cached_cq_tail) - atomic_read(&ctx->cq_timeouts) -
++	      ctx->cq_cancelled_timeouts;
+ 
+ 	/*
+ 	 * A fired timeout bumps ->cq_timeouts before its CQE is posted, which
+@@ -386,8 +387,7 @@ int io_timeout_cancel(struct io_ring_ctx *ctx, struct io_cancel_data *cd)
+ 	raw_spin_lock_irq(&ctx->timeout_lock);
+ 	req = io_timeout_extract(ctx, cd);
+ 	if (!IS_ERR(req))
+-		atomic_set(&ctx->cq_timeouts,
+-			   atomic_read(&ctx->cq_timeouts) + 1);
++		ctx->cq_cancelled_timeouts++;
+ 	raw_spin_unlock_irq(&ctx->timeout_lock);
+ 
+ 	if (IS_ERR(req))
+@@ -723,7 +723,8 @@ int io_timeout(struct io_kiocb *req, unsigned int issue_flags)
+ 		goto add;
+ 	}
+ 
+-	tail = data_race(ctx->cached_cq_tail) - atomic_read(&ctx->cq_timeouts);
++	tail = data_race(ctx->cached_cq_tail) - atomic_read(&ctx->cq_timeouts) -
++	       ctx->cq_cancelled_timeouts;
+ 
+ 	/*
+ 	 * Update the last seq here in case io_flush_timeouts() hasn't, it only
+
+base-commit: 7608734c1361e30b96e21a0d55cb599f4c7abd6a
 -- 
 2.43.0
 
