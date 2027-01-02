@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798886470;
-	b=t8NNI04P1IgY2YsycwaGtCXpFqFaBnRIXp/iM0VGmf3SYUfAOSUPfCLubJLoIl6Yz6xG
-	 NGR6Leku1tJIuk02JxU1H2K1GNUh9yoDlq3JN4/e60fnuSkUM5hjIDqJeUFQTptTEzi02
-	 1UjfS+aHZjM6+Y2rUmRMwyvWCd61c+2paj1WUY+EV8pUSl5K4o7/Xy7ZYTxFDD6GM2T0R
-	 XP/3j9qRE+cSCcxm64VcvC6CNt5CHDVvBR68HDsBzH6ud+f9+7duoazt+17bPsDhCaMR6
-	 lK48Cjn6NIqGhU7pUNB4l89DveKmjLRDyDurgooZtjrfH3OAr4ZWIXQ4TILif4ZbWwA==
+	t=1798886594;
+	b=ahMjwbGNwembXerI1nel53j6zv05ibf59a6kHF8dkxecbFyai/mbtR9f2+XQmy7b3dw6
+	 C1wy+NGTUgSMSrqEYJCZju15N3LfFlc38KPxuKJgSMYGWWXIvp16mTnMw3O9jSt8foywD
+	 ZSwTRYUw+9hrCTAMyXi/qrLXqWC9gk/xn62r5UQz7pdXIm0yNZZG8yYRds9rjKkgB2473
+	 4JEhzpGu2A6kKVT/tJIxCCbEKUDelJY5WAFpHLuswZ9k+6+r8AwLp1xB7BdLxqXbPyiwn
+	 iKPnelDOFW6gvgGHI5rUimNmf1UHOc01XA3xrz0r1PzX+PXPw45gtOzle2hao1YYjPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798886470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798886594;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=qnoxpgreAxGJ/X/g4SfS84peYNoU+qpH+FoSgr2jzME=;
-	b=utrNmwzSQrRL6GMg54SClC2aUblc0ujODdDlBSSFO6tSvx4Ag6gZcGvJwPQspI8zBop9
-	 493roPDDyx+yLzexpRzd7z32BscKFyZx3HqsZb0ymC+iF+LOVvAijGmjmgjzwfXBSmUad
-	 3kg8TZJwhXqnULzPwoQVANp6WSOVAkm2FypDWAp/wZoI+TJJ/lwj+nFqYLhJvksV4vED+
-	 g9TOXs+n7DwshG3B18dYQmqjVKlfwgv/o0PhwYi0sHPoqF5BGqam6FBxkrc+ilczXHO5x
-	 /xrfWC5Ev8EBaXA6xUZm3ixIgVnHsh5yNWnFqVn6qEKHchwm2rmbnKZYinhIVSzlx2g==
+	bh=XnhbN2xu6HU0n6zjMvJNnE58nHBw37VfvmisTMvHiUs=;
+	b=TMcrDkVafbwNDZ5Es6pHMZ4uE8HuHrHtwYLhyMCjBM6P3fyjdkbihqSzbSBA9lqlWrxF
+	 mKanV/bNNccQ5JGl91rVSa5e7uEKX2RBQ4AnF1BTZGEBcsdnzWLGfNyvjb5M9zcHJeQSv
+	 aprki+nMM9UunkBBQHtzkjjiero2EbMwRb2eBzEbe4LC2MTIFsegtxq3iSG5GoaLTDDxj
+	 miS0eMOUdIDhHkntRp9Wyd5+7NOjF6JL0+30vsbBJCMhYWJmPODMmxmgHMgnElC7OqoFD
+	 3L6U8po9cTt+S3Kyw/JpFqUsGMILjE2RMdLU96ok1xc1/JZhdR8I7xs0u+DMOQHdm9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbMh8DEs;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yfBEVGpL;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9187E606A31F
-	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 10:41:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9187E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579BF606A31F
+	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 10:43:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 579BF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbMh8DEs
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso70043975e9.1
-        for <io-uring@vger.kernel.org>; Sat, 02 Jan 2027 02:41:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yfBEVGpL
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f221208eb4so292697f8f.1
+        for <io-uring@vger.kernel.org>; Sat, 02 Jan 2027 02:43:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798886468; x=1799491268; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798886592; x=1799491392; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qnoxpgreAxGJ/X/g4SfS84peYNoU+qpH+FoSgr2jzME=;
-        b=QbMh8DEsgDXT1TkLXNL2BJ835CeVTAz0KWx7+ZXprpTyRt5UiBClExDS2WrfdEKQJn
-         Y+tuz4Amd1L0YRArta+BA3boyvuGwJmKfSUJACcMFP/C/Qxdt+lAgCHD/5Ek+5JlOvhy
-         E73S8VGSMQCv6mmdrndlrjtPCvNGL9xQVJuVkHmac+2a81LBk6uG6JKp0rzy4sIe9+SS
-         Ypx15D03H1p3XIZzUaE0YW8uPYW/lb/LjlRjBSwawyBrjQKBSUTmNWNhrkZw062A9X/A
-         c6kGMFyzrTe9VYv56nHOLY1Q+r5kinTwCr6Y2WEV9Vi0leRdHnID2+G5zsRhatwrW/Wa
-         vymA==
+        bh=XnhbN2xu6HU0n6zjMvJNnE58nHBw37VfvmisTMvHiUs=;
+        b=yfBEVGpLxzc81rAC0Lh+e+JWBLypB3Ndf1GJ0sVZAq8r30LZq07eCvcjVcnPLbuQjz
+         PqLqMOC5eieR1T9TKLWZZcN2bHxbbWasINNtLAumsDTdWLUS3IHs1iDniewTU2rmaqx/
+         yKfNxQNHFzSJkkJWfh8YfGmplwIpuDsPY1m3LsTgd+s7ye3r8x3pyhOKXmdKgmd8TH/g
+         Lxsc7Rq0GxQTba/GP71IYqlp+rJeGNL5IYF8a5L1DLxNYkURLiplU1cEJFtQO/+4Yyc6
+         7if4m1DSkpCVq+82/7OtwUoYMRcUW9SQioT3tavZWptweKNZrjOtzlgBUd1Qd1DCG00A
+         ad6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798886468; x=1799491268;
+        d=1e100.net; s=20260707; t=1798886592; x=1799491392;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qnoxpgreAxGJ/X/g4SfS84peYNoU+qpH+FoSgr2jzME=;
-        b=YELJ0f9oassoAkc7FWbFQd1bIyycNdgpmIctq5cwTuDJcGWZu/xT3MkhChhhJaM2UC
-         AsKoaOKF/RmGgQ8pJhxPmDZpcXx89ycJxIdW3Ef6d4PzHzROQhHKTg2cPWu4WGGHkDYI
-         ROiIO0FIcDGgbCx0tr6oPffxJkfb6PhxFHN8Y6swz7gzObnaP0Do9K2715jyd0DiUeFx
-         6ZFB+w1Wh/31bv8jQAD7qr2awABhWwV2xxi4gMP3fl31QnQodudfxGSP6YJf++v6MbLF
-         Ew+kkboVorkalA5jaEwQZ+rLblxwoqRNAlZzC8LF2ktvLGFuFFAoGSnvMXhrNvzx/L5T
-         0muA==
-X-Gm-Message-State: AB4q+uGPOr0i00uVFLPBd+If5zWz2Lg2+HTUfkjOH37ZOvOpSoGjRZUB
-	G6urjYoHoCgfgJjqvmtSMLLBCCkNMYS0Vwk5/JYAwz8F5WzyT7Rz1/C5
-X-Gm-Gg: AZFdTZd5G8HafROofEjFyJi5jPsCHNxNkbvWPf5OzpdcHhbj0cDM51Pg85UYSrHuJjY
-	cSzMJjVVyseUC6Jb4AKMfw6xEnKCEHU5hb2UGJor4m93SONWx8iwJn9VQsv0Ty6NYBZXQSbtRgn
-	mpN15v7TWFg6+0JhDisdjFISvzHr2L1nDPlpBDpvF7gfHhpc7bSdsJDBYx19JbujW0GyaFqmQN1
-	UXJnGDlmNOmkk6tEpNK8XMfqUWjpRC103vvjYESBXRWiXQTeSn+IMzkH1m7rk5jWDI+IOWl7asD
-	6B13vIMyigfeSiN4gQtvc2XnS/fagtwLALIaDWHRAovNce+6UayxRQktXaztLkDPoZtbbBl7py/
-	IZQ+K9TkFvta/VfGtfU0XH16uBmwbsJSomYOnKyPzqLaQHY+as1gUom5jmWWOp52EvKZ1sG0/dh
-	0982PhE1l3Mwt/OXCFxnpy+3Dcm/5SBXj174SRO9F4TD7E5sbpNgsMcGRJTYYD0BATAUUSmk0H6
-	Qj2w+aj5i2vkc8PBj8rgWb2HhL2sh8MS6H7joo5EnbpQpP3m32xfMs9T/5L2VCh0CnIdtOgQhCG
-	viLPVCZpQaFxTSJA1nN91/SSExep6dQLn7/4E2n0VagDjptZKBz72Uv695JQRNUasdyPSIW6FKj
-	Vx0rCRfm/+DFmWIN6xZd8dpHWbYfzJ2Hzsc8e109xjv3UMJbiAfjq0cI/br7eHOKLb9Ne2jrij5
-	hWQfzAVQ==
-X-Received: by 2002:a05:600d:82c3:b0:4bf:4739:8248 with SMTP id 5b1f17b1804b1-4bf47398454mr109795385e9.35.1798886467759;
-        Sat, 02 Jan 2027 02:41:07 -0800 (PST)
+        bh=XnhbN2xu6HU0n6zjMvJNnE58nHBw37VfvmisTMvHiUs=;
+        b=AXtykWseNH9AtXIgYqPOkOu4p6lgJiPzDVZ2hgh9Nc8a+Domer8Fs+s7AFV200bG7O
+         on1jw0/VIXl5DdFFxTbuaLMZRcORtvNCvnhxDZ0iyJA4O98xdZWevL192Z+kwrb42EdL
+         Fne0rWk86BcdWxNcTNQoJeR6xoyu5CIufU1cZ++jQB12d2cU0Xi2kHslxCJGYHZHJOhF
+         ep8R/U+TOtCASuwHY+ENyuJDSRYYyQxES8hofOaluAV5ETzKB+pV8PxgawZQ84nhNapM
+         vPjfPR7Lc7sh9grFy7X74N0CATNxcFOc/F4HR2xO5VM9ASUJmJ0FBoEtzO3Ik27v9qJO
+         45iQ==
+X-Gm-Message-State: AB4q+uFVZ+aNuUT+VmZ7kGQI+MSp24F5+MkMoZXXiAwyHyDDhE9eczhX
+	y0qssnTz3QFwBaNYP/UISWK01zBZ2f5ITRydxc+UlE5LJ2UFnVJvB7RIuZtc7C0Yeg0=
+X-Gm-Gg: AZFdTZfMRr0gocSVyda28HKoYBRk2wWCa0YMc8odzNOPg+iqGuy/0rdEkTQPFu/VsSR
+	uojngOkXUV3vkAouK+jmm5dn4i32IgWrOOQBxgAq6fubqVxx2yEjRj9LV7QvCNLcfPot6oDLU/R
+	zQWdobKfB75gC0yyN4kulGOwJvQb8fNTedN9lbj8ZWrtdGygLZU1lQaCExZB8mwpxSpg0VM6VVc
+	r3+huiAjTniJskf9ppkxyZwCJDRhhk8JHjrI8z9aQpQIAdlcjuaKObOcUfkUN23KsEfoH2wElhF
+	xg5K8nw0husnfJJ/49bF8DDZvC4zc8KdWHa7yL260fsuXtCtSq3YG3GcsczSoMgzAv0yENhed7G
+	SU/TqX3YQfjXoS7ROuThfg3444jt8HQdfINhz9YPriMrIXyIvBPuymE+ECFBGKNTPkjos0FOs4E
+	Bi59iKXjUVAQOWM/fbTj9/0Nbkqu2VgaAQkSiFAyu3wkGcDZYk5OSZBxaKl2iPatix4qmAqzQiY
+	/zyAOUycxmMCU08Xy0241F8SbqS26D7fgCNERqIJ3e5fHc2mJ5zy9TTytPPKC7FbyOKNgQIGZaa
+	fF8/X5xZSIHNgh2TQ+t0W9RSYSZLIt7CvvkTqltuNKSS/X2plNF94vPuorH6amZaD03pvObVwXV
+	qu2GEiWL8vXYHH20rNcGoam3s+WOz7oDxsU05yIrEkuO4fNpn6VGXi3nKeX55M2GbhjedKQlNc8
+	EAjxTYjQ==
+X-Received: by 2002:a05:6000:3104:b0:4f1:4499:54eb with SMTP id ffacd0b85a97d-4f1449956b0mr47086051f8f.49.1798886592503;
+        Sat, 02 Jan 2027 02:43:12 -0800 (PST)
 Received: from adethya-Blade-17-2022-RZ09-0423 (cpc88293-woki8-2-0-cust111.6-2.cable.virginm.net. [82.2.64.112])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm925713915e9.1.2027.01.02.02.41.06
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f188bc7d3asm9126314f8f.20.2027.01.02.02.43.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 02:41:06 -0800 (PST)
+        Sat, 02 Jan 2027 02:43:12 -0800 (PST)
 From: Adethya Srinivasan <adet383@gmail.com>
 To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org,
-	Yang Xiuwei <yangxiuwei@kylinos.cn>
-Subject: [PATCH] io_uring/rw: don't fail a resumed IOPOLL request that completes in full
-Date: Sat,  2 Jan 2027 10:41:01 +0000
-Message-ID: <20270102104035.092533f4d23b-1-adet383@gmail.com>
+Cc: io-uring@vger.kernel.org
+Subject: [PATCH] io_uring/cancel: reap polled IO while waiting for io-wq on exit
+Date: Sat,  2 Jan 2027 10:43:08 +0000
+Message-ID: <20270102104249.cea380aca628-1-adet383@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
@@ -96,65 +95,190 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-io_complete_rw_iopoll() compares the result of the whole request, which
-is res plus io->bytes_done, with req->cqe.res, which holds only the
-length of the last issue. The two differ for a request that was resumed
-after a partial transfer and then transferred all of the rest.
+On group exit, io_uring_cancel_generic() waits for all io-wq workers
+before the cancel loop, and only that loop reaps polled IO. A worker that
+waits for polled IO, like fallocate in inode_dio_wait() behind an
+unreaped O_DIRECT write on an IOPOLL ring, hence never finishes, and
+neither does the exit:
 
-Since commit 4d3db66c5363 ("io_uring/rw: fail soft links on IOPOLL short
-or error IO") such a difference calls req_set_fail(). The CQE reports the
-full length, but requests linked with IOSQE_IO_LINK are cancelled with
--ECANCELED. Before that commit the difference only caused the total to be
-stored in cqe.res.
+  task A (exiting):
+    io_wq_exit_workers
+    io_uring_cancel_generic
+    do_exit
+  iou-wrk, state D:
+    inode_dio_wait
+    ext4_fallocate
+    io_fallocate
+    io_wq_submit_work
 
-This was seen with an IOPOLL read of a partly cached file on ext4 mounted
-with data=journal, where O_DIRECT reads are served by the buffered read
-path: the nonblocking attempt returns the cached part and io-wq reads the
-rest. ext4 fs-verity files and some f2fs files fall back to buffered
-reads too, but were not tested.
+SIGKILL doesn't help. With virtio-blk, where this was tested, the task
+stays until something else happens to poll the same hardware queue. From
+the code, nvme polls the queue in its timeout handler, so there it
+should be a stall of about the I/O timeout. A process gets there by
+submitting the write on an IOPOLL ring, not reaping it, submitting the
+fallocate on another ring and then exiting. This needs a block device
+with poll queues.
 
-Compare the result of this issue with the length of this issue to decide
-whether to fail the request, as __io_complete_rw_common() does without
-IOPOLL, and keep storing the total in cqe.res. A request whose last issue
-is short or fails still breaks the link.
+Call back into io_uring while waiting for the workers, and reap the
+IOPOLL rings that the task has used. Do it on every round, as work that is
+still queued may issue more polled IO. SQPOLL rings are left alone, their
+thread does the polling. This does not change which queued work gets
+canceled.
 
-Found by LLM-assisted static review and reproduced in QEMU.
+While waiting, a task that has used an IOPOLL ring now wakes every jiffy,
+even if the ring is idle. For a DEFER_TASKRUN ring, reaping also cancels
+its local task work, which may now happen while the workers still run. The
+task is exiting, so task work that it runs later is canceled as well.
 
-The commit being fixed has been backported to stable trees. The total is
-only compared in trees that also have commit c554246ff4c6 ("io_uring/rw:
-preserve partial result for iopoll"), which the 6.12 and newer stable
-trees do. The 6.1 and 6.6 backports of the fixed commit compare res
-itself and do not need this, hence the version in the stable tag. Trees
-without commit e3ab1970f8ed ("io_uring: use
-io_req_{set,clear,switch}_flags()"), such as 7.4, set req->flags directly
-on the reissue line and need the context adjusted.
+Found by LLM-assisted static review and reproduced in QEMU with virtio-blk.
 
-Fixes: 4d3db66c5363 ("io_uring/rw: fail soft links on IOPOLL short or error IO")
-Cc: stable@vger.kernel.org # 6.12+
+The Fixes: commit is in no release yet, but is queued for 7.4.y, hence the
+version on the stable tag.
+
+Fixes: ecb0532fecca ("io_uring/cancel: let io-wq finish bounded work on process exit")
+Cc: stable@vger.kernel.org # 7.4+
 Signed-off-by: Adethya Srinivasan <adet383@gmail.com>
 ---
- io_uring/rw.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Tested on axboe io_uring-7.5 at 7608734c1361, x86-64 under QEMU without
+KVM, virtio-blk with poll queues, ext4, with KASAN and lockdep
+(PROVE_LOCKING) enabled and no reports from either. The hang reproduces
+without the patch and not with it, also with two threads whose io-wq
+workers wait for each other's polled write. Not tested: nvme, XFS, SQPOLL,
+passthrough, liburing tests.
 
-diff --git a/io_uring/rw.c b/io_uring/rw.c
-index 66396f9a2e00..795f01c2e469 100644
---- a/io_uring/rw.c
-+++ b/io_uring/rw.c
-@@ -609,10 +609,12 @@ static void io_complete_rw_iopoll(struct kiocb *kiocb, long res)
- 	if (kiocb->ki_flags & IOCB_WRITE)
- 		io_req_end_write(req);
+Two things this does not fix:
+
+ - Polled IO on a ring that no exiting thread still has in its tctx, e.g.
+   one only used by a thread that exited earlier, is still not reaped
+   (from the code, not tested). Relatedly, a single thread that exits on
+   its own with the requests above hangs with and without this patch, as it
+   waits in io_uring_clean_tctx().
+
+ - Queued buffered writes can still fail with -EINTR at process exit.
+
+   256 IOSQE_ASYNC writes to ext4, default worker limit: 0 to 116 failed
+   per run on 7608734c1361 without this patch, 0 to 140 with it (6 runs
+   each of exit_group() and SIGKILL per kernel).
+
+   Writes queued behind the only bounded worker, which was blocked in a
+   FIFO open, all failed at exit_group(): 80 of 80 (5 runs of 16) each for
+   ext4, ext4 with IOSQE_ASYNC and tmpfs with IOSQE_ASYNC. This ran on
+   7608734c1361, also with the signal added by 63c103279a95 ("io_uring/io-wq:
+   don't lose the signal that ends work") removed, with the same result. It
+   did not run with this patch; from the code, the patch does not change
+   that case, as there is no IOPOLL ring to reap.
+
+   The cause, from code reading only, is generic_perform_write() seeing the
+   SIGKILL that is pending for the io-wq workers. If so, ecb0532fecca does
+   not get queued buffered writes through in these cases.
+
+ io_uring/cancel.c | 30 +++++++++++++++++++++++++++++-
+ io_uring/io-wq.c  | 14 +++++++++++---
+ io_uring/io-wq.h  |  2 +-
+ 3 files changed, 41 insertions(+), 5 deletions(-)
+
+diff --git a/io_uring/cancel.c b/io_uring/cancel.c
+index b20c37e9c8ae..a7ee4118a0c4 100644
+--- a/io_uring/cancel.c
++++ b/io_uring/cancel.c
+@@ -640,6 +640,32 @@ static bool io_tctx_cancel_done(struct io_uring_task *tctx, bool cancel_all,
+ 	return !group_exit || tctx_inflight_exit(tctx) <= 0;
+ }
  
--	if (res == -EAGAIN && io_rw_should_reissue(req))
-+	if (res == -EAGAIN && io_rw_should_reissue(req)) {
- 		io_req_set_flags(req, REQ_F_REISSUE | REQ_F_BL_NO_RECYCLE);
--	else if (unlikely(final_res != req->cqe.res)) {
--		req_set_fail(req);
-+	} else {
-+		/* cqe.res is what was left for this issue, not the total */
-+		if (unlikely(res != req->cqe.res))
-+			req_set_fail(req);
- 		req->cqe.res = final_res;
- 	}
++/*
++ * Polled IO only completes when it is polled for, and an io-wq worker may wait
++ * for it, for example in inode_dio_wait(). Reap it for all rings that @data
++ * has used, except SQPOLL ones, where the SQPOLL thread does that. Returns
++ * true if there are such rings.
++ */
++static __cold bool io_uring_reap_tctx_iopoll(void *data)
++{
++	struct io_uring_task *tctx = data;
++	struct io_tctx_node *node;
++	unsigned long index;
++	bool ret = false;
++
++	xa_for_each(&tctx->xa, index, node) {
++		struct io_ring_ctx *ctx = node->ctx;
++
++		if (!(ctx->flags & IORING_SETUP_IOPOLL) || ctx->sq_data)
++			continue;
++		ret = true;
++		/* unlocked check, the caller calls again */
++		if (!data_race(list_empty(&ctx->iopoll_list)))
++			io_iopoll_try_reap_events(ctx);
++	}
++	return ret;
++}
++
+ /*
+  * Find any io_uring ctx that this task has registered or done IO on, and cancel
+  * requests. @sqd should be not-null IFF it's an SQPOLL thread cancellation.
+@@ -671,9 +697,11 @@ __cold void io_uring_cancel_generic(bool cancel_all, struct io_sq_data *sqd)
+ 	/*
+ 	 * Let io-wq finish bounded work first, like regular file writes that
+ 	 * are queued. It's gone before anything it may arm gets canceled.
++	 * Keep reaping polled IO meanwhile, the work may be waiting for it.
+ 	 */
+ 	if (group_exit && tctx->io_wq)
+-		io_wq_exit_workers(tctx->io_wq);
++		io_wq_exit_workers(tctx->io_wq, io_uring_reap_tctx_iopoll,
++				   tctx);
+ 	if (cancel_all)
+ 		flags = IO_CANCEL_ALL;
+ 	else if (group_exit)
+diff --git a/io_uring/io-wq.c b/io_uring/io-wq.c
+index 9c6167e0484f..f4a79b39de05 100644
+--- a/io_uring/io-wq.c
++++ b/io_uring/io-wq.c
+@@ -1491,8 +1491,12 @@ static void io_wq_show_stuck_workers(struct io_wq *wq)
+ /*
+  * Workers finish the bounded work that is queued before they exit, and cancel
+  * the rest. May be called more than once.
++ *
++ * A worker may wait for something that only the caller can provide, like the
++ * completion of polled IO. ->poll() is called while waiting for them, and
++ * returns true if it has to be called again soon.
+  */
+-void io_wq_exit_workers(struct io_wq *wq)
++void io_wq_exit_workers(struct io_wq *wq, bool (*poll)(void *), void *data)
+ {
+ 	unsigned long timeout, warn_timeout;
+ 
+@@ -1521,7 +1525,11 @@ void io_wq_exit_workers(struct io_wq *wq)
+ 		timeout = MAX_SCHEDULE_TIMEOUT;
+ 	warn_timeout = jiffies + IO_URING_EXIT_WAIT_MAX;
+ 	do {
+-		if (wait_for_completion_timeout(&wq->worker_done, timeout))
++		unsigned long wait = timeout;
++
++		if (poll && poll(data))
++			wait = 1;
++		if (wait_for_completion_timeout(&wq->worker_done, wait))
+ 			break;
+ 		if (time_after(jiffies, warn_timeout))
+ 			DO_ONCE_LITE(io_wq_show_stuck_workers, wq);
+@@ -1552,7 +1560,7 @@ void io_wq_put_and_exit(struct io_wq *wq)
+ {
+ 	WARN_ON_ONCE(!test_bit(IO_WQ_BIT_EXIT, &wq->state));
+ 
+-	io_wq_exit_workers(wq);
++	io_wq_exit_workers(wq, NULL, NULL);
+ 	io_wq_destroy(wq);
+ }
+ 
+diff --git a/io_uring/io-wq.h b/io_uring/io-wq.h
+index 4103c6b46565..ee75de0b3e74 100644
+--- a/io_uring/io-wq.h
++++ b/io_uring/io-wq.h
+@@ -41,7 +41,7 @@ struct io_wq_data {
+ 
+ struct io_wq *io_wq_create(unsigned bounded, struct io_wq_data *data);
+ void io_wq_exit_start(struct io_wq *wq);
+-void io_wq_exit_workers(struct io_wq *wq);
++void io_wq_exit_workers(struct io_wq *wq, bool (*poll)(void *), void *data);
+ void io_wq_put_and_exit(struct io_wq *wq);
+ void io_wq_set_exit_on_idle(struct io_wq *wq, bool enable);
  
 
 base-commit: 7608734c1361e30b96e21a0d55cb599f4c7abd6a
