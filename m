@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798909007;
-	b=pCxYsHLDtX3aTqi2ljKXFRQeLL7DfnmlkwEg2ylegU18HIobesEan4Wwi7Nvw04S+qXq
-	 uXYy0qWuyCzGqKO/YKHgbPI8YQjMM1HFu/DiPi6CAWLHFkGDP5pzW3wQECVtdcvIalTZg
-	 AZMQZda0mlshJkrTdvAFSEa47+4dkMksXw98MOr5JOHR3BdqAvT30siido7CveCrGxt4e
-	 gHM6HQBjHEEesY8XC8ggO3ZT14Ajjz1ZEpM3psyjao60cmJ5gMbPmgTS2dtNc3YQv1/5B
-	 cbzqywI4xxUGfQV9TLzDInq5dZ+d/BxE5lxbBr8/SK8eafz72btFuDyNXNobtVL+aGQ==
+	t=1798911474;
+	b=EghLP3ErAygavDDpbNZn5WXLjuqD0HPhT7Diaw8x/orw96LmEAdb85Uaz79uXVKvg5w8
+	 8DdorMowqzVpPaDGjbFOvGWfr8Tbjs+SjVG/zXwFiLuQiHWJstdFgN1Rpo1Nk+fAmVE09
+	 DXEezhSyjBcoRcX0q/YVD8QHj9lmehKIepaGqzT7ABnCjjmxLy9AZ2l07T0vN7r6Nud61
+	 AgfGEPxm9s3FJasHYwtLRUwkZITtyP3DLiPHpUchKHBl1UD/E6/3k0d2S3szs49saKyT3
+	 kKClIcrRdjsRVCKAxl9l5CjiYHcsloESz1CDsXWnHfqyzQMMeQpop6THWctRcIwm+ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798909007;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=DWjADc/YpOkSlTwP5+W79qry1pMFicPRrL1FJo1qtIU=;
-	b=un0T+ORkq5BBzfFGwiAuxK59V1pfD8oIdI/WbBtSTE0IqmIl5T3CX3Av8+Dv4LlLvOuS
-	 6iUTMOxaBYnYn/yVVObug3MQdUsQJ7kQa7MDJcSKGTEDEFltL4+mOywplp0zybH0cObFt
-	 dIVAx5ZswBkLVyNZj2/W039oxmrvDlRpawjG5DtJAYooSwwsdLivaIPVuizw6l0nVfyHH
-	 AN6mO5JKE2cRytndftxNw2wM3wVA+gohhmh/e7+NkzbupAra2GzXW5l9CkT9zoyAegbJo
-	 GjJy6zSzOw/Nmt942hlWxqWpoBO5fjFSVnzWaou9FEPoQWZqOHWVnoD5nxz+aDEBYig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798911474;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+H4+Y+Q0UCdGXfiKvB1AmG1FF7DL0HR+n1Zd5wzdzgk=;
+	b=oYotda92wC1ofij0ajvv7/LSW4d+2RT1sCRhIQGqJCICQ8/CayOroibV0Pauu0LHtdiW
+	 WWOq2n+Kn2o5buZcBi0y8vxmY2k0G/FQ2AWxg9Iwry3LTf1pJY/Z45OaNc+XDgOWKst55
+	 HKUJpBUCe3Ot5ZP93Gk2KrRAArsCjjDWyD+yKFbejmphrl62ANnLVZjJR7nYnCLg0sb5j
+	 iAQggsrf8XZRJ1KpZ4TzV80xcgQ8OMnqBOB9nTWue7nRnyTxMh5xDUiczewlC4SxQilr9
+	 zThB+e8drpiyJDIhjGTtbsAjPQGDHMHWNWFkk0p3QXJFEpOfFKfFN1ZEO/aV5buWppQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=bB3oVoFV;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=Gk8D6HOa;
+	arc=none smtp.remote-ip=79.135.106.25
+Received: from mail-10625.protonmail.ch (mail-10625.protonmail.ch [79.135.106.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5798D606A31F
-	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 16:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5798D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E29C6606A31F
+	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 17:37:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E29C6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=bB3oVoFV
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38aa42d64daso16081705eec.0
-        for <io-uring@vger.kernel.org>; Sat, 02 Jan 2027 08:56:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798909006; x=1799513806; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DWjADc/YpOkSlTwP5+W79qry1pMFicPRrL1FJo1qtIU=;
-        b=bB3oVoFVoCitB88sf0MWT/Hv2A7kUhFF70OVF7sFHvAAQtNKjhj2P4rp0qy/90kSdp
-         YPUvUzNzGlZ/HrWSps4mcajnk2dTJVHL/t06HHJzuswZFTAw0TxwNYevJfBZHNkQXwnM
-         E/JndvHCjoPmfzxTQv0tVGfect0rJu6hEtyPIyP5ZmJDiSMQL2Ttkatt1YjMxH2/FRYk
-         E+LZmxOYFrfUhcOZnbdnPI3eRzzI5wGTWSNPPb/G8u0y/JAaNMr1v1v3bXJNW8jKLuVj
-         Y46hXAligIOIR4Q7vCxhABT112SJd0hKBfRrDGyYNkSpL3XdgjCyA5eomX17E+c5cOdI
-         Uf1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798909006; x=1799513806;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DWjADc/YpOkSlTwP5+W79qry1pMFicPRrL1FJo1qtIU=;
-        b=S65H0gYzYUp2AChO9cf1lKA4T8y3h55SBk9q3bsVidzlGOwUVsGC0humGEah8agqk9
-         WiNdOvExilbzcKyxGAZjdCaCKpKDsbWLoQKF8G0pYz88oRZMGA6JFyUbkpiVZP5Sri3w
-         J41Di/BUm5dmj1FgzuPCkcex0V+shwkmZkjibca0Qh/lFztKGYmdK0WVisnpdizA7Gsh
-         S2gE7LIIujEVsMq1K/yr/8A2PbLf9CeQq0Ciue3UVTvVuBcGDfeuZ5PqFFAwB/0nAeGz
-         UI0HMDV6OQNYihPa4uJRQgCqCOAjC5TpzMavBmWURSK0vQu1IUT8B8ABf9Ogc8kKNDHK
-         0uOA==
-X-Gm-Message-State: AB4q+uHwAvdKyB7WVhkQOLb8lM/ydGw8aU1+KUGWsMecRbxSgIBtp1mo
-	Ma/8UTQVr7IZWGOk+cDFQ9Drr068q79cM9JW4egCRU0O3ml847vLbF1S9kFaTFV2+tc=
-X-Gm-Gg: AZFdTZeoHXSt9KwJPn+DLzsMn9OmzqKZku6pO9kYFOS6R6/Zowamcioh1jUWaG+6O+W
-	nUG6pPJIutK5ysrKvaP17R6+Osbvb43Fw8iirlstmNu5BojVpuDBlAbADU/0e+8MNDg7YULPVkR
-	h9EtyKCXNdKTNAOga5nDj+WaL8yGS+aCB6qHt+ZubF8EGfmq2btdf16VsJOVXyGd+n2c+GLbiA6
-	pCoCok+SZe+dqwUdM76RP3uM6z9klzK6JoIeIxhZXzHaKCcE7rgZAX8etfMj486rdtXPkP5TbV9
-	soCpM6QoHhAncCtooRQ3LdKDbyJhr25MBnR5UJgM4wdzurtzbKE1Y75BAdYkoi7HsA+HSyUfVAV
-	ZVbF+BakaGaxpMpssqOjLVjd4DqHSmZXbY7HsmBN1QPiLLwKLEzGZoT6OwSSy2o+BfsB1FPJUwo
-	/LKam9MA/45JeGYcGUrAXJzIAru1q6fTa6Xkeg/+PZ8XvUmnGFm5dXabujmsqKDOZA9pKnK0JZV
-	Mo0GlaB8RFSsHLWP45HExEzaJh5PKVpvGkJocO3qt2TUZOdecJhwTTxexJYd7UgrEkIiOC1ot5Z
-	FwUqs9vuZ7Vc+HZAwjJbjuAUCecCGRmHcAoJFLz8pGkDD1hHGh3C2Gj54EJThBEPGA6ts0jylCi
-	So5dR+wt1uCqyPWwzQ7aj3OqqqZXhPQHl2Pzu4nvY2As9zJ/Gd/+a32YVCVkOKMbAY79jw+PW
-X-Received: by 2002:a05:7300:80d6:b0:387:474a:c46c with SMTP id 5a478bee46e88-38b1834725fmr51498599eec.12.1798909006312;
-        Sat, 02 Jan 2027 08:56:46 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm81816245eec.9.2027.01.02.08.56.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 08:56:45 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Fedor Truntsev <ftruncev@gmail.com>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20270102-io-uring-hash-bucket-unalign-v1-1-9b25f9a53f54@gmail.com>
-References: <20270102-io-uring-hash-bucket-unalign-v1-1-9b25f9a53f54@gmail.com>
-Subject: Re: [PATCH] io_uring: remove stale cacheline alignment from struct
- io_hash_bucket
-Message-Id: <179890900564.647286.13937985510247142175.b4-ty@b4>
-Date: Sat, 02 Jan 2027 09:56:45 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=Gk8D6HOa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798911470; x=1799170670;
+	bh=+H4+Y+Q0UCdGXfiKvB1AmG1FF7DL0HR+n1Zd5wzdzgk=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=Gk8D6HOa8p3M9L1G4rAtBPEEgoG2ZsuT1IDnpKYnBuUgtkCJEJUg0Psh+9IOZwPIO
+	 XIrMrONiiolCdo42T8XhBl2cS5sPfB+PGkAaL0aH8p1rkiZGzEeBkPpE5NWdHg+5EA
+	 RXpIfjK+X15EAkMfjfpfo7pe4+Z+8wt+DKqca4xlEu+zxFADtvwZiFoEJvLIKPjn1Q
+	 15HuYFgAXn7JAl544ydW5SHlO+iL2fMb2OXg3LnGHnkDk9d1LprwIrSBv2Jd4WXWBv
+	 kcc0qalXez4p1m3NWI1pWt258LYqEi3gdFstgUVe7OkxFdHvdDnsy5YW132SVDylpY
+	 AA6Fy9rnXeRLA==
+Date: Sat, 02 Jan 2027 17:37:45 +0000
+To: Jens Axboe <axboe@kernel.dk>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, Dominik Frisch <dominik.a.frisch@icloud.com>, io-uring@vger.kernel.org
+Subject: [PATCH v2 0/2] io_uring: two fixes for linked timeouts in io-wq
+Message-ID: <20270102173739.852799-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 0e4a79a9495bb4152b149cad9bee0ba01ac26814
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -97,33 +61,56 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 02 Jan 2027 05:57:37 -0600, Fedor Truntsev wrote:
-> struct io_hash_bucket contains only a single struct hlist_head pointer
-> (8 bytes on 64-bit) and is used exclusively for ctx->cancel_table,
-> whose accesses are serialized under ctx->uring_lock rather than
-> per-bucket locks.
-> 
-> The leftover ____cacheline_aligned_in_smp annotation pads each 8-byte
-> bucket to a full cacheline (64 bytes on x86_64, 128 bytes on 128-byte
-> cacheline architectures), inflating a 256-bucket cancel_table from
-> 2 KiB to 16 KiB (or 32 KiB) and multiplying cacheline touches by 8x-16x
-> during full-table scans (io_poll_file_find(), io_poll_cancel_all(),
-> io_poll_remove_all(), and fdinfo).
-> 
-> [...]
+Patch 1 removes the false warning in req_ref_inc_not_zero(). Any user can
+trigger it.
 
-Applied to io_uring-7.5, thanks!
+Patch 2 starts the linked timeout when work is enqueued to io-wq. Without
+it, a request and its timeout get stuck when there is no free worker.
 
-[1/1] io_uring: remove stale cacheline alignment from struct io_hash_bucket
-      commit: 70df97637f5aff07815325398897a9da5e7fcb69
+Patch 1 only removes a check. With patch 2, requests without a linked
+timeout only incur one extra flag check. A NOP with IOSQE_ASYNC takes
+about 1500 instructions, and now 3 to 4 more. The time is the same:
 
-Best regards,
--- 
-Jens Axboe
+  without the patches          311 ns per request
+  the same kernel once more    313 ns
+  with the patches             311 ns
 
+Each number is the median of 24 boots, without lockdep. All functions are
+aligned to 64 bytes, because shift code alone make a difference of 3%.
+
+Tested in QEMU on io_uring-7.5 (7608734c1361), with lockdep, with and
+without KASAN. The tests cover the three cases of patch 2, random links
+with random timeouts, and processes that get killed meanwhile. The
+liburing tests have the same results with and without the patches.
+
+Changes since v1 [1]:
+- Patch 1: remove the false warning directly, no extra cost for every
+  request (Jens)
+- Patch 2: the new function is called io_wq_enqueue(), the original one is
+  renamed to __io_wq_enqueue()
+- (Drop the Assisted-by tag, rewrite the cover letter and both commit
+  messages) (Jens)
+
+[1] https://lore.kernel.org/io-uring/20261230002112.556973-1-arsenova@a7snv=
+.com/
+
+Yun Wang (2):
+  io_uring: remove the false warning in req_ref_inc_not_zero()
+  io_uring: start the linked timeout when work is enqueued to io-wq
+
+ io_uring/io-wq.c    |  6 +++---
+ io_uring/io-wq.h    |  2 +-
+ io_uring/io_uring.c | 19 +++++++++++++++++++
+ io_uring/io_uring.h |  1 +
+ io_uring/refs.h     |  1 -
+ 5 files changed, 24 insertions(+), 5 deletions(-)
+
+
+base-commit: 7608734c1361e30b96e21a0d55cb599f4c7abd6a
+--=20
+2.98.0
 
 
