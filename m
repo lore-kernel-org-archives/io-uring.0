@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798908745;
-	b=LOWcX/t8+kKgKDNT1XNqbSv/uk3yI1UiHtVePNVDUuMtwRr3fEiXljzVANPVboLC5qE1
-	 xDEvIpW0dcGrNsICYm/QnngMbeJMc3X9ooo7R3BgRjGCk79PxzJpnpkyBCvq1wzPeKQud
-	 rLidecuElS6SvKzqtmrmsFUQb5UkF3NylBpdOx9iyzugBQOGwcjjfuiJ/hQ13hjHF2Ee8
-	 /sjixEmxXd8/E8ebRPJbKINCvkSikbCChTNiYKqNjl5M3J28VIF41BJYwY6v4lpslsr2Q
-	 T660q8lzZ2Cj2ZMaD665rc3bl6p58lAE0ZRIB6RPqS5yEFeEP3u+b01xmTGhhSFR43w==
+	t=1798908747;
+	b=U/PuuBxtg0VlFxGcUAaQ00ZMMyLVBMCW60MpeGAhtk00EfBCXyJ5OGVDyZ6CLcBb0tLk
+	 OnZYO9atNhytp3ijchmjrcmmZ+YuJPU5qYhgnGZcsZJ9fBzGNqtIB01C+5LcLl9gsmxdB
+	 GO91w+B5QW3vd+WqbhLHamQQNsNiuuCPa4gTXvSsL3/PcuUD/tcq1gIBaJu9QNC4h6HWD
+	 3Ho/U/5gAZBlzAgD+cxsu+zm8PcJzjtRN8o1X56uylBsJKEAjJmiPt6SdpZEc7EF2pqTb
+	 RzfISXsJWZDj7RuryS0xNo9ExLoBS+NIZNFFaNAs6615y1aSy3w1Gqb3D0L9YuvOV1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798908745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798908747;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
 	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer;
-	bh=owq1EfDvN3bihZHGRJH4h2IjdGqXd2QLNNtqPfIeUa8=;
-	b=eJn1g1LntsIHPt14MTi2K8lD4egdwTQYthO5Hsr2q663Hq7KQJhh91ZSk1OImLPa6oRP
-	 URLl/EhY6VVeDq8iZk9DiC6ivuzc3GuigpfPPrB/uNr6bWB9UgJfJz7Q1YH5YXI+Ve3r/
-	 6CyRznDKiwV+oimPyCnJXZRI4Kiiz6IhNFhBiBaWKD6EGI/xmCS+S/42m/OjZ3GGOVQ+7
-	 yxrBjs+pp5q8S5yu+xD3pZ0Ztg1Xm+EGzv0JatffGNEkikLYCXC2sFqKDJCyqG503jdpB
-	 F08D0B33uTR+jEB3dOsoY52bMap46aAEIDTSdti1nII0tKcIjYc/YX3gwcvm2vgZdhw==
+	bh=LqRLY2JgV0V3Vcg33NiwwQE1u4WRzuJFsE7WAbeBEq4=;
+	b=Pq+CoCuS98+v04GnO2CDA6dwG3C9Q5EtSqulfsjKa7NLut1YvnRGhF+g3tm/DKUdM+vF
+	 KAatbTE+tey9j3s/c/JVFCJpuFl4Mig8gFF4WUc6C+ZPKCFkx4+8ZisVQAe/xC/3dFb+z
+	 m/ck7KJZvU2ARANRupbIkwXXITDy/uK7wNw2onNOqzpsXkgXeUkw5lO+JIdb6rqgxndx0
+	 i85WRQQ0I51SYIUJ/UxfeqYXFYjAI0rtRAYVm6jeTaYivgJT7DzJ4aKp2baEcWmtFMTe3
+	 ojobjsK1AzqayorBZqAvmBPmJKgIS3zxMOa7sFMg5uoA1kiKHgg1ij8zTvXjL+TuROQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="LDJ/Z8sF";
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="NpBAcRy/";
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BECD606A31F
-	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 16:52:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BECD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF685606A31F
+	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 16:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF685606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=LDJ/Z8sF
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso9343720c88.1
-        for <io-uring@vger.kernel.org>; Sat, 02 Jan 2027 08:52:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=NpBAcRy/
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso9343735c88.1
+        for <io-uring@vger.kernel.org>; Sat, 02 Jan 2027 08:52:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798908744; x=1799513544; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1798908746; x=1799513546; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=owq1EfDvN3bihZHGRJH4h2IjdGqXd2QLNNtqPfIeUa8=;
-        b=LDJ/Z8sFg/F7mhNr0IuMMMzJF141+fwOXNCzUPj3I72AbEQp91Te2UZBDzqrgeUW6d
-         f305XwQVrZnh2ALeIsSafIZpPof7eR9lGLZcVZcqQ6kzz09APcCZrTaEPfpvsgf84KSG
-         E+PLSggSsfTsHR06odCAZqnNgSWry2DMpSvL4U9REpYnJlJkZ3keRNN4qxD6GHkPKW/e
-         pK4IUXZt9vDBRjHBvpc3NFi27+IrKKM5ImFlnTuOvApBPrIy2nsyEaxBzY4OIaQEz/kU
-         WuHr/c9c+zI03TTnSYg7e0bIW+dNboKNJ4RU9z7Pl7weoqfeEbjyHtNQ8CvmA8Cr4ILH
-         qh5A==
+        bh=LqRLY2JgV0V3Vcg33NiwwQE1u4WRzuJFsE7WAbeBEq4=;
+        b=NpBAcRy/CmXU8wXK4dXZJSLt45ZSM31RfCiAjwRrzyr0TdzlDwHQyGpXg7pffALkb4
+         F6KnfqTMgBOjVAh4iIxnP1zK0kET1Ux0ZL7Z7QORnG7jQCJlln0Y7MU5ZuXpAILG0wjB
+         aNzoC2w6hUdFQdQVm2MbF38ELUaaPLsWQozavjCAW1SNmsnOftbt5IqYQebv2P4K9eev
+         lrAuQDvUHU65uz6SEf4/+VQ3NsPpNq4ZtEQARkbkNXiUy0HLWALtUl28/pXd4hkOE9Hq
+         RtzXgmWMS0ANkmYcv7Bqzz7xKEfPBs6CyuUrRFzF9PUMYzKuC9o9sKFGRdTGE8hamYim
+         oVRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798908744; x=1799513544;
+        d=1e100.net; s=20260707; t=1798908746; x=1799513546;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=owq1EfDvN3bihZHGRJH4h2IjdGqXd2QLNNtqPfIeUa8=;
-        b=mROrcOtebGFhvtHOQEtBtoxM9xj6m9uNVbkSSsT71kDs9sRA9Oadox2BaScRDguLmB
-         ZQh+AFxtkQcu/Qh8hVONVzivZEx0qL3QnykOSkmwvaCsHmQmrdT2OTnHa6/nTkbDVFdA
-         2PVSVHRdbYEFmctrfzvrz5jTVw3oz3Rv2AQD1sygMlUBZMAS/H//B42ZkyBeUywEJ9uJ
-         ym9cIMfCpoz5Zn7WShiPh4gE0WkmPUzAz7wTEktVbLIYVIBiCP7gqWHulXR6VgZsQ1q8
-         mSlGlnzbDkBTAM0PeI97Ouocyre/kX/MMa/yVjnaj4TiHLXPRQgqgE/dOwfyh7kAycXu
-         eXhA==
-X-Gm-Message-State: AB4q+uF0rVNCCjP5z1febVeh8Pm5DX4B8YROcMJitXlBC8fw66sp6mwp
-	BESsUpnf3NQ56jU2EX3cv2UKZLWqHkDvep27bhZa1KAdvrKqBZft7/BtJmnFliphyZI=
-X-Gm-Gg: AZFdTZdi+w0qpzwTcpDR+wQxMNCHPs1APzWEEbT5Podgq8peUDnC5CIBMkVscr9+VDT
-	N30tbFtm4oPDX79ljYvdxoFlXO47uEv99pt5cxSxenJOfeKEAabK1dXmf0pj4p1siOsezBZkl3y
-	hDzwFVpik3n28sHnLgVFO9AJ+IEV0zmoUduyMIwX9opsLUNgyuYTro+gw4hb9fMDX8kLgLJiVre
-	NRYBodYLvEDbbtppp9JWQL4nrCAFrz4wX8nlJpRs7wNKFLg4CIBK5KW2aDLZ0ueBvMvizP6TNUc
-	8wSAV8x15xyxq0cqUOFDeePYFvH/5ZOab868FtMfm1nYxkEGBQOHB2mpN65ZdE1F32b6ImHKj5E
-	VTo7LIp4LJ6EQPRCoYcrOOCAINw5zLoly4jnlu6hrcq76ubWojcVwdG+0lVX2UIx76+dqRpq5X7
-	DmMxQmRhcHxE14+4aZqgjXtKXrZHTTQ0F1aX2R4Yt2H/9GPUJZsUfZofp2DMZi+PQqBAOjZKui6
-	Da3jLyMw3RH/nj4ej3yKNYKaIQy+1XSSz3Nf/QDt/kM1xa8Dsc2o3rE5ybXPpycMETw1vMYXZuG
-	GGpVUwI99oQ7kuQt87dwHXSDwoYPb/H1K7ywmoUyONK/FPnNoKrKeRCtzJrxustP0C+/A2hqXOZ
-	W6ZvARNySQE6LNP/Oxc8MaxMhin8Sf2ce6rcKEflng5A7KbS23c2U42MLpwY6uqm6YvMGmBb9
-X-Received: by 2002:a05:7023:e61:20b0:1a7:78a3:bda8 with SMTP id a92af1059eb24-1c9b8752e66mr35129961c88.27.1798908744527;
-        Sat, 02 Jan 2027 08:52:24 -0800 (PST)
+        bh=LqRLY2JgV0V3Vcg33NiwwQE1u4WRzuJFsE7WAbeBEq4=;
+        b=vKIUwmr2g8Z1PiKuJvMDZ22I/SC05tg+psT1Z5wZktfihHlYrrRDg+8dfHenALW6XJ
+         rZDm6zHOHC1nL5ca2+Ul85EmARXxWSy+SxbUGPw4Aj45L4LJ0HfKpJYiF9iKJySo5EWg
+         2CZeIgpjGUWvvDvw7dcyczPqtb20Gbq7E6+6CJu6bCsgwzyk2SjcS8NHf2Zk4hKsyFZG
+         AUXXT8jbbDe97aBfuvrq5s2qAQBsz7KwmBATMvWRRPnKPBSAvkGQbMEoSv9Ezh3T6D1o
+         F7hRRhqSz2j4xwAqwE/p9N5wSShhKlPpXosRQDHcz8ZG3D5UXbDyqfV0FkfgWSDcB2Dn
+         9oVA==
+X-Gm-Message-State: AB4q+uEDAPukmr69xk5cS9ZUzqpVE3HoVG8dYn+6wXPB/j4HEJymKUGp
+	FvSVXJ8dsXlgmP/q20VQSf+U5FdA5ySKQRcWZwgX5OKsjRv9Y9Wx/72FmgBre4szAsE=
+X-Gm-Gg: AZFdTZfOuLFCHFCMnWyvaoqFmrmAAJutTLIlbxiemh2nSxaAKx2IbI8yQQsMQr6fjRo
+	+hbkMEX+DnudpND5XaEwNjCdYnKlIcbkAH8hsYtysbUCkkO25hi+5lG00bMgWjdp8buXZ2TqodF
+	1lRjZ8DeCcRUTbGHPPJJk7QDCRsLEccTikcIKOx9HUGWVL7+zvsMbXbG8F5rIoJyFiDRSJ63sjp
+	17M5Ql3/dxChIzhjYAHkxELCMhVLgRoCJh4hpRFbXQ2ouLMGFcMOmui5rJe9aC3cI5NXeIDPXpM
+	VLtg24rGXLESCF5QnFeW8XWIcosOtNxx3C6+ZSGg/QjmAIKjzTUB2NnZSrcLHnk+xYz+ky/EQpK
+	6CJ9l9TP3/T+3Ez3wCrkW8+iM2eQXytg1gul7oTlsqH6iMPq73NuIAYnist2KXNEfDUfU44QgFm
+	fHEA0p2OD9d1Tx0bSJIlX/3vvXol0cAVilnoLrPxOPmYiqDDBu5qgMpo8n4098NCwh05z33Zx8I
+	75cyf7+mhhdFao67PRP1A9DyA0uM/b0bqiwS1xQXzfrxR/v8qeQzYSjDNAnM12VA5q0KYsUi9yA
+	TemgOyep6jWdIq0IeIDpFtKvTHXPHDshbZHL+2I4MRl20paDClEpNDp0VERvBDWcK1rryiDIi0C
+	LVWnuyO+tpNo7oBdUwrXbHAZqZDtgX5xBL4T0YWTrOMSfL7nJlS6M3/a/pOT0eb48pabu3QZQ
+X-Received: by 2002:a05:7023:e47:20b0:1bb:4ee3:95cb with SMTP id a92af1059eb24-1c9b731ba07mr36272907c88.12.1798908746029;
+        Sat, 02 Jan 2027 08:52:26 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm142553687c88.11.2027.01.02.08.52.23
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm121652616c88.3.2027.01.02.08.52.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 08:52:23 -0800 (PST)
+        Sat, 02 Jan 2027 08:52:25 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-To: Adethya Srinivasan <adet383@gmail.com>
-Cc: io-uring@vger.kernel.org, Cheng Yongkang <teel4res@gmail.com>
-In-Reply-To: <20270102103135.0a8695abd087-1-adet383@gmail.com>
-References: <20270102103135.0a8695abd087-1-adet383@gmail.com>
-Subject: Re: [PATCH] io_uring/timeout: don't end a CQ wait when a timeout
- is cancelled
-Message-Id: <179890874371.645801.10657967978562476150.b4-ty@b4>
-Date: Sat, 02 Jan 2027 09:52:23 -0700
+To: Pavel Begunkov <asml.silence@gmail.com>, 
+ dangyuyan <dangyuyan0427@gmail.com>
+Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20270102034151.1277-1-dangyuyan0427@gmail.com>
+References: <20270102034151.1277-1-dangyuyan0427@gmail.com>
+Subject: Re: [PATCH] io_uring/mock_file: do not queue async hrtimer for
+ synchronous kiocbs
+Message-Id: <179890874520.645859.7686413312736017298.b4-ty@b4>
+Date: Sat, 02 Jan 2027 09:52:25 -0700
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -101,20 +102,24 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Sat, 02 Jan 2027 10:32:22 +0000, Adethya Srinivasan wrote:
-> Commit 1c8b49851543 ("io_uring/timeout: count cancelled timeouts in
-> cq_timeouts") made io_timeout_cancel() advance ctx->cq_timeouts, so that
-> the -ECANCELED CQE of a cancelled timeout isn't counted as a completion
-> by off timeouts. The counter has a second user: io_cqring_wait() samples
-> it, and io_should_wake() ends the wait if it has changed since, taking
-> that to mean that a timeout occurred.
+On Sat, 02 Jan 2027 11:41:51 +0800, dangyuyan wrote:
+> io_mock_read_iter() and io_mock_write_iter() call io_mock_delay_rw()
+> whenever mf->rw_delay_ns is non-zero without checking is_sync_kiocb(iocb).
+> 
+> When userspace performs a synchronous read()/write() on a mock file with
+> rw_delay_ns > 0, new_sync_read()/new_sync_write() passes an on-stack
+> struct kiocb with ki_complete == NULL. io_mock_delay_rw() arms an hrtimer
+> referencing that on-stack kiocb and returns -EIOCBQUEUED, which hits
+> BUG_ON(ret == -EIOCBQUEUED) in fs/read_write.c and then triggers a hard-IRQ
+> NULL function pointer dereference (and stack UAF) when
+> io_mock_rw_timer_expired() invokes iocb->ki_complete().
 > 
 > [...]
 
 Applied to io_uring-7.5, thanks!
 
-[1/1] io_uring/timeout: don't end a CQ wait when a timeout is cancelled
-      commit: a6f97390dd80475fa256e3add1b58f2cfe28f67a
+[1/1] io_uring/mock_file: do not queue async hrtimer for synchronous kiocbs
+      commit: 9d2cac6dea1d4f3c49b0e4f4409e90aec99ac34a
 
 Best regards,
 -- 
