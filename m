@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798885950;
-	b=DKQa3RVOuhdFRMhi1ZKNUPjKSgQyIONq5aDDa/qDRo5w+X2hq4gjyUFP2xCrrYZBpuYC
-	 38nuXjzBoHfAYcYHIG3e0ZdE5Ac34BkUoqDfq6E55mOvxn4kjbd21YiNjyDt7/9610iu3
-	 +ULXrf86eneGRmLm70M+pnxjJjh1K+6HkuPEdq2PxM1a+UP6fiDS9VsEQcVrgXfdxpKrt
-	 Pr/jiofTUd+kTD816YuqjjCz4fajQgvLs33UT7FY0sMKEPY8xvh4nbpRRNQpv0AaQ2gS+
-	 Gg87jRIdN7l6csegmI4vX4XBFiDDz6rYMMsO3xvoZBjKFjLWs0YdFdEtNDsd6xUPfqQ==
+	t=1798886122;
+	b=qwdWJZD7kbKi2WUtrRHp8Jxyqs5eq+AxXOuFAPszJeqbUyOo+Ph81u4RzK7SePjkZPUt
+	 TNmNfF++jiRWxwrAngemFtwRSawuDnEsNWqG7jkxmVvQ/xyC7SqFZusAGpl5eb5ZikX+y
+	 6NKoN/UtjcwpsCVFJM1HsxQWjnc1DDazmiwbiPsksD8840Kk0D9P8d4m14UKUHcJZpMA+
+	 uqRB8mM+W/1eOAU5sLEwgbjLEqWOpEI6JBFx+Px1Nqh76HvhBqyVw4NHdF0Sv8Gq7Za7T
+	 ekgUEv9ab5bggOtOzWK1eOXL5dFpLT1BKq1wJM3fbpShgNV8vw4xq/NoXxRcVdgLgng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798885950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798886122;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6z1Nj359SDFNNfM4zoUu8TETzpucnWB7GyearWzqJDs=;
-	b=f1+BB8/oMFH5MWAnFEfnxRuM0o2QUvabIn3mKxeoBXbw0mFPKGdRwPSRQDWDwvracuuq
-	 LsEFOp+bsy+7BmHPndPCKIwwAzHsTiNQj08qmb/p7VGYtLhc85Wq5ri2wPIfNy9FhYvSO
-	 KEogJ7sUV5DoRoNjyu2oZbxAfT6HpIZxkBbMgfZ/8uIm10/QkV9BR3/FFog08UrQ6fDSP
-	 mMyDRnwEbD3gRQq31CoXwCT4RkwVBrbCxzA1X/u50/DOH1RTEzVlXDFhcRlhuFpAjwaE1
-	 b1GHy/3ugdGrDizXv/P3xjDbM26gnCsFz0kaSek6LLqzdn8oZIpAp71qWy3Unj8b8ZQ==
+	bh=xcEG6IuwISUjS886Ed2bTPTPiu/R4Y/r5b1YJX8BYBY=;
+	b=KulQGltk0Xt8XP3Fpv2BaT1zm6OQdRy5zMnsOV9pXHoQFrulUAAqn0TbDb1MvpfJrU8q
+	 7rPmZY2/b8crDnjSV3QNI0vR2kL9INpcLS89ubI+Ulqn5mcjkeXTJDD1I2MYsjsAPRYYL
+	 ga40HAINsp4G4cWNY8AbCbn7fP4QO7QrkUy+OMX64jpIs5QKPZQGBlkEiQR+lwTnUXDjr
+	 PX8aKGY16a56ylbttVw+c3MjIPQpeBDiQA3H+qELoCFJ/2Mv3dNB7dv36viylRN+aTIPG
+	 ZzFNuKxohrFrfiOVxC270jk2sFrXZb4s3KS+4f83KuwRpy1+uz5AriAUhUbsU1mcwtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5gsH9l7;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3a6zc0Y;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D51606A31F
-	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 10:32:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7D51606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDDF606A31F
+	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 10:35:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EDDF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5gsH9l7
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f151f8c807so5903369f8f.3
-        for <io-uring@vger.kernel.org>; Sat, 02 Jan 2027 02:32:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3a6zc0Y
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so62583615e9.1
+        for <io-uring@vger.kernel.org>; Sat, 02 Jan 2027 02:35:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798885948; x=1799490748; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798886120; x=1799490920; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6z1Nj359SDFNNfM4zoUu8TETzpucnWB7GyearWzqJDs=;
-        b=i5gsH9l71TBxFVN88Eqz9TyPOZ6vuXItZTiF8feB8CZhCYhfg7l99SFs0SJ9Wum5f4
-         bYdLE4e9vntJC7WDYjZx7+O5P7Dc/0qzLUcKKuzS+HDEqo2ekgypskz+UJMs1yBX3hy/
-         CZVibopU9t0SNXqxweFGZc68oZ7v9mqkZ/CftqOIn0176EFKCZe/yRJWPdMHcBfcOH8n
-         1CUzsoYZO1IXHRwQ2dQhXtXHbxHdoT34Rq/IHTqzhQQ32bQH40001zi73vCkdtTFpdqN
-         uQxa59evMCK/JEM9T4ILzOGUGxhfg/PjC1o7f6NB+He3pwDISCPSgoM2dzprVeptfSgm
-         DoJw==
+        bh=xcEG6IuwISUjS886Ed2bTPTPiu/R4Y/r5b1YJX8BYBY=;
+        b=g3a6zc0YQ1O2wQ7lsh4FCRnNzZEKDvosCSXd3GjPbc2OluMYegiFGcEpFFm2ZQfX8H
+         V+n+Hcc4Q0MU3kiUhASYuh3JDjLDDy7NlGsWQABLtOv5K7hTiUyvCyHHNpv1wYiVyPNm
+         tSLAcjvwvngnXy5zY+J5AgWe4NPwKf5p4p4dR38nlQxdL4yeHsvSkEtvYBKPrOMA0sfs
+         obaY8LbA/MvABTntkZFUWNaOLwV748FrIFakFXBIEpYt/AjiumkyIbLRpX7ftv9ByvnQ
+         BQ80oUugwP27V/OqkgmhRAKaGgQQf+q5C6gAIcd3bn55zJDmDd2O34MgzVkkBwm9i0YF
+         qw7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798885948; x=1799490748;
+        d=1e100.net; s=20260707; t=1798886120; x=1799490920;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6z1Nj359SDFNNfM4zoUu8TETzpucnWB7GyearWzqJDs=;
-        b=E9sBjeEF981ZOgrqizctGOwW/I6Zh1i0w8cBMrBFOZSKc9qWJLYDu332834t3lX/nr
-         3o1vNMx85//UuNPhqAUQIETIsnhf837WmX2mLM8MtaIORrK+jl3Hf1I52uVN2UFi4xm9
-         dYhLx5z6pzeuoiuURtJYfAgi1HkDcHcj7nzBVLl8lODGLRY0P58j9/4NWbFPKANHWZiW
-         sbW2qSx8Trxy8TxNzRiiNjx2DWkrs/UtKM+VE4QEO5A8zP+8LDfouEcvCGEaLeGpzIBH
-         hm9VDSlTG4krVrIQRHPG1JZe+EZqwYGvrfZtk/kngTjviBH+1klKr7Drn+3fTiIf/7KF
-         Gbfw==
-X-Gm-Message-State: AB4q+uEKVB8Ry+lpIl+aVPLdGQSMuTXDxwMoU6FBaZmDok9Utn+i79FE
-	9eHyuE1B3wEvd/wdeeWu7+A7AFIiDoT9/npEjtqU4i0K8U3Y8mE++OL1
-X-Gm-Gg: AZFdTZcP+JEXVXChvPU3aUCt5OnmKw8iOuMAn/i3w5woiyhlLGdbZC5PPMls3pzsIsB
-	FZfFhoAjPSOswNCwMBgv4iZ3x1YxVuqM0KgsCNRH9hUv0QcxLM3pE6yZrVJFyvw8CjFJ+3H07GA
-	6fTrUOISewqtwbB/dohGC51zgeZ2f+qxkaRHMHArBqaRHiB9qSHduau0bI7Q1wgutEw5cmMT3we
-	m5rIOfJh8EUlOfS22bEvDy46N6PQL8hE0NX41g0sf9ntBOqALZ0EiAamDKcfgp2oYBAwS4D1R36
-	JFuh0a/kfFUGQ4JU8q6JuYnZF1RXSGOaSH8q+ZWRepzEnoArHqtBCgMyDTNyPzxjLbGHHdpN6da
-	01ILZpnNybxdqmWRz+CHTXcrfIKfd+x5w8BaWwkqeNnsiuW6FeAcCo54hHr2oxkv3q0P5N8ZAno
-	u67uobaHtVMfV2x0fz5SgIQjMpCOoQgblrZ2UtSCIltfMF96ZjzDcMo/HpaGB7dYOcWRIm8/uxB
-	F6UXgdJ4sBBlgRCP2DdLcynBs+MWqhu6kPQ4msKJjionV1aefgIFHpP5+UncnD9k70mqoc5JR18
-	d2CmNqujQ4qQl6g5tTCLUzz3chZLH3nafdwSeCPs7NxUEsfynq7NWPqX92SRBXN0G+a87uBJMQ9
-	0BqrXlRNL1g2zwUCuKIBB4GtZybb37rXClf1NYa479zVTspiyAXJBiKvEJiMDOtOFGBxfDM/dJZ
-	4rHQa3MQ==
-X-Received: by 2002:a5d:5f48:0:b0:4f1:6f40:9604 with SMTP id ffacd0b85a97d-4f16f4096edmr24162743f8f.8.1798885947949;
-        Sat, 02 Jan 2027 02:32:27 -0800 (PST)
+        bh=xcEG6IuwISUjS886Ed2bTPTPiu/R4Y/r5b1YJX8BYBY=;
+        b=h5LSsfNKFvyj6Q8ivrDqj9qfhqpynqlQqKOVw7cOnhNMlYmDr+FZbB7osYbmTlaaOW
+         S+Rjbwn7Ee7PRW76hXesGS7DmYn+SKXHq2eAz88AcjJkmQOvt4U0MaseH6W8syRUpaMa
+         lw1ZEdnHPlmZhS/9RkqTeD/pg3ElI4lIUF1qgUTMzZijjTOJqmGUBUhm6gJa6bOqFHfP
+         /UYwsx6CKArk1rAxYsw0QIrUwXa6KpYQyaaZZn0cxZFV+eNBlhZmlwqYGczvzW5ECsaI
+         yOLJdvR39nIhLOM3ZWLXwXaTGEpsw7ljw42HSMnhsmjwaef4oZFdLPgeRL6jGnYRFA+V
+         q9Gg==
+X-Gm-Message-State: AB4q+uFPlWjqkzVzT0gwp84RfgwqP8Tc1mzwICw1HsDLSz3e59/yFL2g
+	GgbdXVHtKQNgI0UTMHPyHp5xbg3YMq3zZen7RmE8OHu+ArRoi0SM5eGEu8qyz20gJBk=
+X-Gm-Gg: AZFdTZcDxqxLPcU4jYe2waTmaY7NrPHBesYHS2I+BCRHNMcRUm26GhklxVQFgcOmbga
+	T6sfMyIALH3xKX8yCU3PwKD+ANpRMXR1lfv1/2BFCmiYN4XhnMHrlJP3+nrQYYcycZrAwGUPtwr
+	lwnLIapH/kQeh/cOlo2f4bWrAaQL1hRZO7U6STswZEW+yM+pFO1vLadAVC66B9G3QZz2rJj146v
+	2xyB4kwH1sG7/Wkap6AjdWxnojZKTvV+imJrBbgb1wocZiX6UhxjEjVoR4rgGeD1aJT5RDVj3bu
+	j5Nfv9DkGdNyPiX2W9mfi1bVFR0UJJIQ4W1pKixC2DtvQSea6fGVsHGXcB2Kz5zLXhBi8eyLaGI
+	pWLG3sYVrl+4y9V85n9QK4AMw7uJUAySTkep5S3zUFL9x1x3H7PT5qwP7qk0RrdpLEPlZFbLrPG
+	AQl+ZunMUAKuvpgQsQzKCGxsMNoPtohi9GBOy+fVH3j3RbJkOM+qZhSYQcP4BekmDlGdrhaPRqy
+	Gr7o54ubsj49ae16zij1dK1C4AiXB56Rw2v8YJaXSXm0Nel/gFDk4WxsMxIlRJFth+PigPcCaAV
+	Qp3j0qq8gOW5dWvWzgHkGFmghmx2bnB/MctVPPVGG/LsTHECIyLhm1kWTDcuTKK/bFVQ8VNeI1+
+	R8m2oIRi6GQVQ0Aqy5L/7xl+stwzozEHCdY4LuVFtAXo0i+uIlz3DaACb0xuJGBdBqr1t3Z7hSd
+	m56G7ynAQ=
+X-Received: by 2002:a05:600c:8b74:b0:4bd:c248:797a with SMTP id 5b1f17b1804b1-4bdcf88f629mr525473115e9.5.1798886120441;
+        Sat, 02 Jan 2027 02:35:20 -0800 (PST)
 Received: from adethya-Blade-17-2022-RZ09-0423 (cpc88293-woki8-2-0-cust111.6-2.cable.virginm.net. [82.2.64.112])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f2c34e1697sm1361092f8f.9.2027.01.02.02.32.27
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm1112395495e9.6.2027.01.02.02.35.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 02:32:27 -0800 (PST)
+        Sat, 02 Jan 2027 02:35:20 -0800 (PST)
 From: Adethya Srinivasan <adet383@gmail.com>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: io-uring@vger.kernel.org,
-	Cheng Yongkang <teel4res@gmail.com>
-Subject: [PATCH] io_uring/timeout: don't end a CQ wait when a timeout is cancelled
-Date: Sat,  2 Jan 2027 10:32:22 +0000
-Message-ID: <20270102103135.0a8695abd087-1-adet383@gmail.com>
+	Josef Bacik <josef@bacik.io>
+Subject: [PATCH] io_uring/wait: end min_wait if CQEs are already in the ring
+Date: Sat,  2 Jan 2027 10:35:07 +0000
+Message-ID: <20270102103339.f65efafed4a9-1-adet383@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
@@ -96,88 +96,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 1c8b49851543 ("io_uring/timeout: count cancelled timeouts in
-cq_timeouts") made io_timeout_cancel() advance ctx->cq_timeouts, so that
-the -ECANCELED CQE of a cancelled timeout isn't counted as a completion
-by off timeouts. The counter has a second user: io_cqring_wait() samples
-it, and io_should_wake() ends the wait if it has changed since, taking
-that to mean that a timeout occurred.
+A wait with min_wait_usec and a longer timeout returns once min_wait has
+passed if the CQ ring holds any event, including CQEs posted before the
+wait started. Since commit 83cce67298ab ("io_uring/wait: no early -ETIME
+if min_wait finds work"), that is no longer so if task_work is pending
+when min_wait expires: io_cqring_min_timer_wakeup() wakes the task to run
+it and from then on waits for a new CQE, without looking at what is in the
+ring. If running the work posts nothing, the task goes back to sleep and
+io_uring_enter() only returns when the full timeout expires, or when
+something else is posted or a signal arrives.
 
-Cancelling or removing an IORING_OP_TIMEOUT while a task is waiting for
-completions therefore makes io_uring_enter() return success with fewer
-than min_complete CQEs, although no timeout expired. This is seen with
-IORING_OP_TIMEOUT_REMOVE or IORING_OP_ASYNC_CANCEL submitted by another
-thread or by SQPOLL, with IORING_REGISTER_SYNC_CANCEL, and with a cancel
-that is linked behind another request and so issued during the wait.
+This was seen on an IORING_SETUP_DEFER_TASKRUN ring, with a poll request
+using IOSQE_CQE_SKIP_SUCCESS, and with a read for which the data was taken
+by someone else before the retry. With a 2 second min_wait and a 20 second
+timeout, the wait took 20 seconds although a CQE was ready to be reaped.
 
-Count cancelled timeouts in a separate field, and subtract both counts
-where the sequence for off timeouts is computed. That keeps the sequence
-accounting which the above commit fixed, while ->cq_timeouts again only
-changes for the timeouts that it did before. Both places that compute the
-sequence, and io_timeout_cancel(), hold ->timeout_lock, so a plain
-unsigned int is enough.
+Check the ring for events first, and only do the "run the work and keep
+waiting" step if there are none. With events present the wait ends at
+min_wait whatever the work ends up posting, as it did before that commit.
+With an empty ring and nothing posted during the wait, behaviour is
+unchanged, so the case which that commit fixed stays fixed.
 
 Found by LLM-assisted static review and reproduced in QEMU. The commit
 being fixed has been backported to stable trees, so they need this too.
+6.12.y and 6.18.y have this function in io_uring/io_uring.c, so the change
+has to be applied there.
 
-Fixes: 1c8b49851543 ("io_uring/timeout: count cancelled timeouts in cq_timeouts")
+Fixes: 83cce67298ab ("io_uring/wait: no early -ETIME if min_wait finds work")
 Cc: stable@vger.kernel.org
 Signed-off-by: Adethya Srinivasan <adet383@gmail.com>
 ---
- include/linux/io_uring_types.h | 5 +++++
- io_uring/timeout.c             | 9 +++++----
- 2 files changed, 10 insertions(+), 4 deletions(-)
+Tested on axboe io_uring-7.5 at 7608734c1361, x86-64 in QEMU without KVM,
+with a raw syscall reproducer and checks of the nearby cases on
+DEFER_TASKRUN and non-DEFER_TASKRUN rings. Not run: liburing tests, stable
+kernels, real hardware.
+ io_uring/wait.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 8111b8ea97d8..6bb9d153a9a8 100644
---- a/include/linux/io_uring_types.h
-+++ b/include/linux/io_uring_types.h
-@@ -464,6 +464,11 @@ struct io_ring_ctx {
- 	struct {
- 		raw_spinlock_t		timeout_lock;
- 		unsigned int		cq_last_tm_flush;
-+		/*
-+		 * Cancelled timeouts. Like ->cq_timeouts, their CQEs don't
-+		 * count for sequences, but they don't end a CQ wait either.
-+		 */
-+		unsigned int		cq_cancelled_timeouts;
- 		/* sequence timeouts, sorted by target_seq */
- 		struct list_head	timeout_list;
- 		/* non-sequence and multishot timeouts */
-diff --git a/io_uring/timeout.c b/io_uring/timeout.c
-index 557429771fa5..018332dae31b 100644
---- a/io_uring/timeout.c
-+++ b/io_uring/timeout.c
-@@ -176,7 +176,8 @@ __cold void io_flush_timeouts(struct io_ring_ctx *ctx)
- 	u32 seq;
- 
- 	raw_spin_lock_irq(&ctx->timeout_lock);
--	seq = READ_ONCE(ctx->cached_cq_tail) - atomic_read(&ctx->cq_timeouts);
-+	seq = READ_ONCE(ctx->cached_cq_tail) - atomic_read(&ctx->cq_timeouts) -
-+	      ctx->cq_cancelled_timeouts;
- 
- 	/*
- 	 * A fired timeout bumps ->cq_timeouts before its CQE is posted, which
-@@ -386,8 +387,7 @@ int io_timeout_cancel(struct io_ring_ctx *ctx, struct io_cancel_data *cd)
- 	raw_spin_lock_irq(&ctx->timeout_lock);
- 	req = io_timeout_extract(ctx, cd);
- 	if (!IS_ERR(req))
--		atomic_set(&ctx->cq_timeouts,
--			   atomic_read(&ctx->cq_timeouts) + 1);
-+		ctx->cq_cancelled_timeouts++;
- 	raw_spin_unlock_irq(&ctx->timeout_lock);
- 
- 	if (IS_ERR(req))
-@@ -723,7 +723,8 @@ int io_timeout(struct io_kiocb *req, unsigned int issue_flags)
- 		goto add;
+diff --git a/io_uring/wait.c b/io_uring/wait.c
+index 63d10c78a18a..bd564700e19d 100644
+--- a/io_uring/wait.c
++++ b/io_uring/wait.c
+@@ -78,16 +78,6 @@ static enum hrtimer_restart io_cqring_min_timer_wakeup(struct hrtimer *timer)
+ 	if (iowq->timeout == KTIME_MAX ||
+ 	    ktime_compare(iowq->min_timeout, iowq->timeout) >= 0)
+ 		goto out_wake;
+-	/*
+-	 * Work we need to run. It isn't known if that is going to post a CQE,
+-	 * so this isn't a timeout. Carry on with the normal one if it doesn't.
+-	 */
+-	if (io_has_work(ctx)) {
+-		iowq->min_timeout = 0;
+-		iowq->cq_tail = iowq->cq_min_tail + 1;
+-		wake_up_process(iowq->wq.private);
+-		return HRTIMER_NORESTART;
+-	}
+ 	/* got events since we started waiting, min timeout is done */
+ 	scoped_guard(rcu) {
+ 		struct io_rings *rings = io_get_rings(ctx);
+@@ -98,6 +88,16 @@ static enum hrtimer_restart io_cqring_min_timer_wakeup(struct hrtimer *timer)
+ 		if (io_cqring_events(ctx))
+ 			goto out_wake;
  	}
- 
--	tail = data_race(ctx->cached_cq_tail) - atomic_read(&ctx->cq_timeouts);
-+	tail = data_race(ctx->cached_cq_tail) - atomic_read(&ctx->cq_timeouts) -
-+	       ctx->cq_cancelled_timeouts;
- 
++	/*
++	 * Work we need to run. It isn't known if that is going to post a CQE,
++	 * so this isn't a timeout. Carry on with the normal one if it doesn't.
++	 */
++	if (io_has_work(ctx)) {
++		iowq->min_timeout = 0;
++		iowq->cq_tail = iowq->cq_min_tail + 1;
++		wake_up_process(iowq->wq.private);
++		return HRTIMER_NORESTART;
++	}
  	/*
- 	 * Update the last seq here in case io_flush_timeouts() hasn't, it only
+ 	 * If using deferred task_work running and application is waiting on
+ 	 * more than one request, ensure we reset it now where we are switching
 
 base-commit: 7608734c1361e30b96e21a0d55cb599f4c7abd6a
 -- 
