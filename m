@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798886289;
-	b=zz8PT72uVrQYYsCRMoZ/8CDXoaBImwbzZo7cjbhM1liBmCvLjK9e+d3OrpMyrVNW86h4
-	 nPyrbTfSxHWOi+xybbhGJV2FsJ9ueWI+hlkGww16+uUCCxMaAWRd+wxtSALJb0XsLkCJ2
-	 zaMU6Y3I6AdGIwYESjAQh5uWWdmCGqPdB9//7V5o2ZGLBuFk6spIYaD44QnSPe44XJe/B
-	 wxC4bTAb9YCFT6yGOZV33htSfqJGEsxKf6l7rl8sYThROOmq8/QK+yxkF/B7aIrjrdfjS
-	 D/EQf4F0EpD/pv9lNqQa3pebB2kzGZGsmpC8ZDNZlLNhndEV0ysUVV/9ZDhSEuccFeg==
+	t=1798886470;
+	b=t8NNI04P1IgY2YsycwaGtCXpFqFaBnRIXp/iM0VGmf3SYUfAOSUPfCLubJLoIl6Yz6xG
+	 NGR6Leku1tJIuk02JxU1H2K1GNUh9yoDlq3JN4/e60fnuSkUM5hjIDqJeUFQTptTEzi02
+	 1UjfS+aHZjM6+Y2rUmRMwyvWCd61c+2paj1WUY+EV8pUSl5K4o7/Xy7ZYTxFDD6GM2T0R
+	 XP/3j9qRE+cSCcxm64VcvC6CNt5CHDVvBR68HDsBzH6ud+f9+7duoazt+17bPsDhCaMR6
+	 lK48Cjn6NIqGhU7pUNB4l89DveKmjLRDyDurgooZtjrfH3OAr4ZWIXQ4TILif4ZbWwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798886289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798886470;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=drO6EA7pLwKb3MuTotFkJUwGJ03tiULCYcr0lS+QqkI=;
-	b=hJ3csABx4+KiK3ofN3Pgx0qAybCxmdUcJ7Y9DEbwiSNo730rK1sd3jBptVuWthA8EEHN
-	 qcQsPdMMNTudnvBTk6cmSO64nHSrDOI9ajQwkdr6ROBBAeIYG2sxsvhPjGBlw9qd011tg
-	 lUN08WM/rcXe/QVZx2iILl9I/xjGd+T7NP8Qx/pyWb46KQBMfuNDiX5CDhoiSX2Weve5/
-	 53QWuuEhoSw+vlnI9hXGz0elyEpC179ShRM35MSv1nImIdI0b7/lN9jgj1X0VuXXrTgpr
-	 qz50RxkBcQ8Rg6p0fjFloILk4dJSXDYrZA+IT0b9Amg7r5i0gU1byJKw90z2TfruRWg==
+	bh=qnoxpgreAxGJ/X/g4SfS84peYNoU+qpH+FoSgr2jzME=;
+	b=utrNmwzSQrRL6GMg54SClC2aUblc0ujODdDlBSSFO6tSvx4Ag6gZcGvJwPQspI8zBop9
+	 493roPDDyx+yLzexpRzd7z32BscKFyZx3HqsZb0ymC+iF+LOVvAijGmjmgjzwfXBSmUad
+	 3kg8TZJwhXqnULzPwoQVANp6WSOVAkm2FypDWAp/wZoI+TJJ/lwj+nFqYLhJvksV4vED+
+	 g9TOXs+n7DwshG3B18dYQmqjVKlfwgv/o0PhwYi0sHPoqF5BGqam6FBxkrc+ilczXHO5x
+	 /xrfWC5Ev8EBaXA6xUZm3ixIgVnHsh5yNWnFqVn6qEKHchwm2rmbnKZYinhIVSzlx2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gEP6kTb7;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbMh8DEs;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86C3606A31F
-	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 10:38:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A86C3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9187E606A31F
+	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 10:41:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9187E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gEP6kTb7
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f16b07fb09so3074033f8f.3
-        for <io-uring@vger.kernel.org>; Sat, 02 Jan 2027 02:38:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbMh8DEs
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso70043975e9.1
+        for <io-uring@vger.kernel.org>; Sat, 02 Jan 2027 02:41:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798886287; x=1799491087; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798886468; x=1799491268; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=drO6EA7pLwKb3MuTotFkJUwGJ03tiULCYcr0lS+QqkI=;
-        b=gEP6kTb7LBF0rN1yUzrYItc1UQwPAQGFgWJiw2VMPlGEP4ddW/qmolvfd+kpwCgdQg
-         GTxsPJq3VOKE2lF8YWEne7mHfF0f+Yzr1gPjf83PuMxobu7UXY40zp5prdhV0+lKTi/J
-         YhvacKCY5dl7ezIPUbJJvwNGZ/Aev4XUnM2x7VPoMAaEu3l3ehE+zlFMnoQhZrflB84r
-         tA6MowgRx1+/TcvaRAyEg9HMDi/fUEG55HhAPdTlEEZOFYEnT1Z4SsmbUBKjBHiddJqT
-         U/g0aL2BDvMyQgMdgOkNu0DYaUEEa5q23tok9C6H1wKxE18JqBryW7kdRPAygnnx35E4
-         QIuA==
+        bh=qnoxpgreAxGJ/X/g4SfS84peYNoU+qpH+FoSgr2jzME=;
+        b=QbMh8DEsgDXT1TkLXNL2BJ835CeVTAz0KWx7+ZXprpTyRt5UiBClExDS2WrfdEKQJn
+         Y+tuz4Amd1L0YRArta+BA3boyvuGwJmKfSUJACcMFP/C/Qxdt+lAgCHD/5Ek+5JlOvhy
+         E73S8VGSMQCv6mmdrndlrjtPCvNGL9xQVJuVkHmac+2a81LBk6uG6JKp0rzy4sIe9+SS
+         Ypx15D03H1p3XIZzUaE0YW8uPYW/lb/LjlRjBSwawyBrjQKBSUTmNWNhrkZw062A9X/A
+         c6kGMFyzrTe9VYv56nHOLY1Q+r5kinTwCr6Y2WEV9Vi0leRdHnID2+G5zsRhatwrW/Wa
+         vymA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798886287; x=1799491087;
+        d=1e100.net; s=20260707; t=1798886468; x=1799491268;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=drO6EA7pLwKb3MuTotFkJUwGJ03tiULCYcr0lS+QqkI=;
-        b=0UIUxkrtvkZsNzNsCRgWwwzJpBFgHRvWhK/URs0UBeqyOuE6w0Dgb1E+8CAd0C8yeB
-         CNB1FjBMoZHB8k9MjcqCNeLfkbEoY2uPuFxrL8qHiQ51mhWxuGi/s8aAixJNQRZsANYu
-         IWw6lzZ7e4oFLt6stk1Frvy3mUXvCjXktHGRJsQP6MyzeweZ1SvPZCfzIQUVeAJ+RdPX
-         q4bHzckIIVU3CBkzkgO6KVpn3k1D8u3+CtbDKrdAoF8uvJRZkaPG/rMLXbCVwnhJaiD6
-         BRFXQDUShOU6PkrmRBD4ZaIjDXgrNE3Y00heG2OlYI9YzBVQp9jloWBhn3BNyhKtIDIt
-         LFlw==
-X-Gm-Message-State: AB4q+uGd+V1LhandOFzmBDcLyAw4H28moHC8bFUa3wFQg8IdexK7F8+A
-	oOP82m0gPtIzZQFwm5nw2GSymQQiEg3vy+SMTzwVpLVoXqjN4IB8M47r
-X-Gm-Gg: AZFdTZfAfiGufTykNEkD1UTlkbCrZQRA+swf5YdzGUUDGUm0ICfoRtcvkb5/vC2h5LP
-	pMol1BlXcpJNcCX/aCzP/7sR8wj4lyKEZ7VKn6Mq50aQerbxD5Kwn6RKjcXNB7nucKFXoBZ6QM2
-	xkk2/swX0b1FRGb+CfcQa0/YpC0S926wMttUV6SPREGXfU7NCoRdN1M9uqXOIRASVTWYDCMryun
-	D1ATNd9EB/e06DFQLzCUVpyf2C+/+evmS8LwejeWYUrdR+vxLzIHs5nDrqCRAClcJ6T0rZ/Ulge
-	UVY7jZjUtetSbFU8YjliMgH/53BdrH+GDLLWcwb7nao9VyOzMUPeOIP8G6B/GQSQsHA73O7tymR
-	QkiGPd1lykAq2SnyFOjzdp+vDBQg7yG9ILuZMBShuT1RQRN65AjtTdjfwhZSPXtYNQf4U9GOg80
-	hci63fWOlOAHpOxU7vFXk2UOPE46QMLTSK3dp2j62e0Y/fQkdcmnHBZt15ud4PzSZV369guXdyV
-	cGzwJqPlsySN6hx2/sDrHV3nQvgW1wiIBqXjfYGAPckEFEZ1bSmjs0T9kLgz+UQfnD1c7a3JP2K
-	UryTX174BTCOmOOjO/RaDy9baISjMrhudA8eN0BwvNaredPeXmDC0pwt8pVu1Jis6QqrEsfwxV6
-	wA1UBqJicqw7rGaKUcrEPtEl2qEI3uDp3M3m82q/jvLGBH518ipbBXr0lAk1jdJYaj+rmCmTYMQ
-	xP7g+d2g==
-X-Received: by 2002:a05:6000:2212:b0:4a6:c3f:9d0e with SMTP id ffacd0b85a97d-4effe7bd457mr56278789f8f.44.1798886287029;
-        Sat, 02 Jan 2027 02:38:07 -0800 (PST)
+        bh=qnoxpgreAxGJ/X/g4SfS84peYNoU+qpH+FoSgr2jzME=;
+        b=YELJ0f9oassoAkc7FWbFQd1bIyycNdgpmIctq5cwTuDJcGWZu/xT3MkhChhhJaM2UC
+         AsKoaOKF/RmGgQ8pJhxPmDZpcXx89ycJxIdW3Ef6d4PzHzROQhHKTg2cPWu4WGGHkDYI
+         ROiIO0FIcDGgbCx0tr6oPffxJkfb6PhxFHN8Y6swz7gzObnaP0Do9K2715jyd0DiUeFx
+         6ZFB+w1Wh/31bv8jQAD7qr2awABhWwV2xxi4gMP3fl31QnQodudfxGSP6YJf++v6MbLF
+         Ew+kkboVorkalA5jaEwQZ+rLblxwoqRNAlZzC8LF2ktvLGFuFFAoGSnvMXhrNvzx/L5T
+         0muA==
+X-Gm-Message-State: AB4q+uGPOr0i00uVFLPBd+If5zWz2Lg2+HTUfkjOH37ZOvOpSoGjRZUB
+	G6urjYoHoCgfgJjqvmtSMLLBCCkNMYS0Vwk5/JYAwz8F5WzyT7Rz1/C5
+X-Gm-Gg: AZFdTZd5G8HafROofEjFyJi5jPsCHNxNkbvWPf5OzpdcHhbj0cDM51Pg85UYSrHuJjY
+	cSzMJjVVyseUC6Jb4AKMfw6xEnKCEHU5hb2UGJor4m93SONWx8iwJn9VQsv0Ty6NYBZXQSbtRgn
+	mpN15v7TWFg6+0JhDisdjFISvzHr2L1nDPlpBDpvF7gfHhpc7bSdsJDBYx19JbujW0GyaFqmQN1
+	UXJnGDlmNOmkk6tEpNK8XMfqUWjpRC103vvjYESBXRWiXQTeSn+IMzkH1m7rk5jWDI+IOWl7asD
+	6B13vIMyigfeSiN4gQtvc2XnS/fagtwLALIaDWHRAovNce+6UayxRQktXaztLkDPoZtbbBl7py/
+	IZQ+K9TkFvta/VfGtfU0XH16uBmwbsJSomYOnKyPzqLaQHY+as1gUom5jmWWOp52EvKZ1sG0/dh
+	0982PhE1l3Mwt/OXCFxnpy+3Dcm/5SBXj174SRO9F4TD7E5sbpNgsMcGRJTYYD0BATAUUSmk0H6
+	Qj2w+aj5i2vkc8PBj8rgWb2HhL2sh8MS6H7joo5EnbpQpP3m32xfMs9T/5L2VCh0CnIdtOgQhCG
+	viLPVCZpQaFxTSJA1nN91/SSExep6dQLn7/4E2n0VagDjptZKBz72Uv695JQRNUasdyPSIW6FKj
+	Vx0rCRfm/+DFmWIN6xZd8dpHWbYfzJ2Hzsc8e109xjv3UMJbiAfjq0cI/br7eHOKLb9Ne2jrij5
+	hWQfzAVQ==
+X-Received: by 2002:a05:600d:82c3:b0:4bf:4739:8248 with SMTP id 5b1f17b1804b1-4bf47398454mr109795385e9.35.1798886467759;
+        Sat, 02 Jan 2027 02:41:07 -0800 (PST)
 Received: from adethya-Blade-17-2022-RZ09-0423 (cpc88293-woki8-2-0-cust111.6-2.cable.virginm.net. [82.2.64.112])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm80874379f8f.37.2027.01.02.02.38.05
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm925713915e9.1.2027.01.02.02.41.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 02:38:06 -0800 (PST)
+        Sat, 02 Jan 2027 02:41:06 -0800 (PST)
 From: Adethya Srinivasan <adet383@gmail.com>
 To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org
-Subject: [PATCH] io_uring: don't spin on ring release for local work we may not run
-Date: Sat,  2 Jan 2027 10:37:45 +0000
-Message-ID: <20270102103715.065f6fb7a570-1-adet383@gmail.com>
+Cc: io-uring@vger.kernel.org,
+	Yang Xiuwei <yangxiuwei@kylinos.cn>
+Subject: [PATCH] io_uring/rw: don't fail a resumed IOPOLL request that completes in full
+Date: Sat,  2 Jan 2027 10:41:01 +0000
+Message-ID: <20270102104035.092533f4d23b-1-adet383@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
@@ -95,106 +96,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-close() of the last reference to a DEFER_TASKRUN ring can spin in
-io_ring_ctx_cancel() forever, and SIGKILL does not stop it.
+io_complete_rw_iopoll() compares the result of the whole request, which
+is res plus io->bytes_done, with req->cqe.res, which holds only the
+length of the last issue. The two differ for a request that was resumed
+after a partial transfer and then transferred all of the rest.
 
-Since commit d2a64291eec3 ("io_uring: don't run canceled local work from
-a foreign mm on release"), first released in v7.4-rc4, the closing task
-leaves local task_work alone if it doesn't share the submitter's mm,
-which is also the case once the submitter thread has exited. The cancel
-loop still repeats for as long as io_uring_try_cancel_requests() finds
-something. A ublk FETCH command whose request has been started is found
-every time: ublk leaves it to the dispatch task_work to deal with, and
-that sits in the local work list. The exit work that could run it is
-only queued after the loop.
+Since commit 4d3db66c5363 ("io_uring/rw: fail soft links on IOPOLL short
+or error IO") such a difference calls req_set_fail(). The CQE reports the
+full length, but requests linked with IOSQE_IO_LINK are cancelled with
+-ECANCELED. Before that commit the difference only caused the total to be
+stored in cqe.res.
 
-This was reproduced with a ublk server whose queue thread exits while
-another thread lives on and drops the last reference to the ring.
+This was seen with an IOPOLL read of a partly cached file on ext4 mounted
+with data=journal, where O_DIRECT reads are served by the buffered read
+path: the nonblocking attempt returns the cached part and io-wq reads the
+rest. ext4 fs-verity files and some f2fs files fall back to buffered
+reads too, but were not tested.
 
-End the loop after a cancel pass if local work is pending that the
-current task may not run. io_ring_exit_work() runs from a kworker, which
-may run it, and finishes the cancelation.
-
-The wait for inflight requests tests this only before it starts. If the
-submitter exits during the wait, the task busy loops on the pending work
-until it gets a fatal signal. Do the test on each iteration instead.
+Compare the result of this issue with the length of this issue to decide
+whether to fail the request, as __io_complete_rw_common() does without
+IOPOLL, and keep storing the total in cqe.res. A request whose last issue
+is short or fails still breaks the link.
 
 Found by LLM-assisted static review and reproduced in QEMU.
 
-Fixes: d2a64291eec3 ("io_uring: don't run canceled local work from a foreign mm on release")
-Cc: stable@vger.kernel.org # 7.4.x
+The commit being fixed has been backported to stable trees. The total is
+only compared in trees that also have commit c554246ff4c6 ("io_uring/rw:
+preserve partial result for iopoll"), which the 6.12 and newer stable
+trees do. The 6.1 and 6.6 backports of the fixed commit compare res
+itself and do not need this, hence the version in the stable tag. Trees
+without commit e3ab1970f8ed ("io_uring: use
+io_req_{set,clear,switch}_flags()"), such as 7.4, set req->flags directly
+on the reissue line and need the context adjusted.
+
+Fixes: 4d3db66c5363 ("io_uring/rw: fail soft links on IOPOLL short or error IO")
+Cc: stable@vger.kernel.org # 6.12+
 Signed-off-by: Adethya Srinivasan <adet383@gmail.com>
 ---
-Based on and tested on axboe/io_uring-7.5 at 7608734c1361, x86-64 in QEMU
-(software emulation) with KASAN and lockdep. Both spins were seen without
-this patch and not with it. The liburing tests, real hardware and stable
-trees were not tested. This does not address the separate spin in the same
-loop on an io-wq request that can't be canceled.
+ io_uring/rw.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
- io_uring/io_uring.c | 19 ++++++++++++++-----
- io_uring/tw.h       |  6 ++++++
- 2 files changed, 20 insertions(+), 5 deletions(-)
+diff --git a/io_uring/rw.c b/io_uring/rw.c
+index 66396f9a2e00..795f01c2e469 100644
+--- a/io_uring/rw.c
++++ b/io_uring/rw.c
+@@ -609,10 +609,12 @@ static void io_complete_rw_iopoll(struct kiocb *kiocb, long res)
+ 	if (kiocb->ki_flags & IOCB_WRITE)
+ 		io_req_end_write(req);
+ 
+-	if (res == -EAGAIN && io_rw_should_reissue(req))
++	if (res == -EAGAIN && io_rw_should_reissue(req)) {
+ 		io_req_set_flags(req, REQ_F_REISSUE | REQ_F_BL_NO_RECYCLE);
+-	else if (unlikely(final_res != req->cqe.res)) {
+-		req_set_fail(req);
++	} else {
++		/* cqe.res is what was left for this issue, not the total */
++		if (unlikely(res != req->cqe.res))
++			req_set_fail(req);
+ 		req->cqe.res = final_res;
+ 	}
+ 
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 32258191424c..25fb8be68b93 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -2558,7 +2558,12 @@ static __cold void io_ring_ctx_cancel(struct io_ring_ctx *ctx)
- 		if (ctx->flags & IORING_SETUP_DEFER_TASKRUN)
- 			io_cancel_local_task_work(ctx);
- 		cond_resched();
--	} while (io_uring_try_cancel_requests(ctx, NULL, IO_CANCEL_ALL));
-+		/*
-+		 * A request may not be cancelable until local work that we
-+		 * may not run here has run. Don't loop on it.
-+		 */
-+	} while (io_uring_try_cancel_requests(ctx, NULL, IO_CANCEL_ALL) &&
-+		 !io_local_work_cancel_blocked(ctx));
- 
- 	if (sqd) {
- 		struct task_struct *tsk;
-@@ -2613,16 +2618,20 @@ static __cold void io_ring_ctx_wait_inflight(struct io_ring_ctx *ctx)
- 	/* Only wait if this task has attached to the ring */
- 	if (!tctx || !xa_load(&tctx->xa, (unsigned long)ctx))
- 		return;
--	/* Requests may sit in local work that only exit work can run */
--	if ((ctx->flags & IORING_SETUP_DEFER_TASKRUN) &&
--	    !io_local_work_cancel_allowed(ctx))
--		return;
- 	if (atomic_read(&tctx->in_cancel))
- 		return;
- 
- 	while (io_ring_ctx_inflight(ctx) && !fatal_signal_pending(current)) {
- 		unsigned int state;
- 
-+		/*
-+		 * Requests may sit in local work that only exit work can run.
-+		 * Check each time, as the submitter may exit while we wait.
-+		 */
-+		if ((ctx->flags & IORING_SETUP_DEFER_TASKRUN) &&
-+		    !io_local_work_cancel_allowed(ctx))
-+			break;
-+
- 		if (test_thread_flag(TIF_NOTIFY_SIGNAL)) {
- 			clear_notify_signal();
- 			if (task_work_pending(current))
-diff --git a/io_uring/tw.h b/io_uring/tw.h
-index cee4416f64c7..eb1608a42464 100644
---- a/io_uring/tw.h
-+++ b/io_uring/tw.h
-@@ -81,6 +81,12 @@ static inline bool io_local_work_pending(struct io_ring_ctx *ctx)
- 	return !mpscq_empty(&ctx->work_list);
- }
- 
-+/* Pending local work that only io_ring_exit_work() can cancel for us */
-+static inline bool io_local_work_cancel_blocked(struct io_ring_ctx *ctx)
-+{
-+	return io_local_work_pending(ctx) && !io_local_work_cancel_allowed(ctx);
-+}
-+
- static inline bool io_task_work_pending(struct io_ring_ctx *ctx)
- {
- 	return task_work_pending(current) || io_local_work_pending(ctx);
+base-commit: 7608734c1361e30b96e21a0d55cb599f4c7abd6a
 -- 
 2.43.0
 
