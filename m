@@ -1,92 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798861582;
-	b=EbS1XgVnOkYD7aQPLzYi1O+qoCt9a6vcmTP/rKEpdbGdm2EkwA2LtooBD/g/acWpWgyJ
-	 92urWEevVNq9In+8Ti/2MKm6+aW+YeJxPCzbBI/Vuylreq9E65hFEVGyS93b9k7MwQEpS
-	 o/CoaQn5ZjnkvdR4Gw7LMGWlYoB+KfQl8AHVCBsqBZFoDBR03DLJmsvGL2JnCFH4DE8CG
-	 HwjrWVVxW2lqm8RKXLaxrm13g6r7qpjm0eGx21Zlf48mIuB8Fhm+6TKMggGhmRPNQq5Gs
-	 nNhqDQC4g057tDAAKClhGjTyORtiGLlana3jP513LnbgA5HG1fp6Tk+R2C/XqskrLug==
+	t=1798885759;
+	b=dIm+up1Rm4EKRDEup34QPX9cnF3rvOajAqTQX9O/NxSUBK/piJmZEQgaHATC0H4xIQHj
+	 DnLF2hGH+lrlFyWu5h1ZsEp3+6fujZN5SpZbFAHUd6SLfJu+iQB6/wnN95Ftr+46ChMwA
+	 3hzWfZuBn06ZO0EU5ShCz3eM/t/pKlbwi7ychgfGoWTZSxJYU2FMuw7G2/VWLboAc9L+D
+	 61WlqNZf+HgJb4Z7pYMzv0O0x1/BqBlMCzx2cSW3FIRjZwVEoLx+G0PggwsvI5HVMnMHS
+	 UOnarOvUccPDc4FxBxBZfxeDkt19jC07A15Whxn41rufz96S9WYLRG0HIIvMQDAR9yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798861582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798885759;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=QZV9FkhyLTJd/BAN4XE3ZewbvaFq94Hz2fQ6DeujIQ4=;
-	b=TAYWYAPaEaD45p1rEQE7gh8VSlCvL091pZzC7+95Az42LnXixM31+LDwJtM2t6qhUAXp
-	 r9yDJ5Fy7fH5nfqVn/BNpA3i6YEsLZaAMCaotA9BnD47A9iqf4rwu3XT5O0AN9jNOqqy0
-	 yKos7582f12f6ze27FLucv9nczra/FgnAwKy9mIUozToO1bj4GgIAIxclZxMdBmeAH9cS
-	 9yOOlstcNqsqYUUvh8ScRbZeB4ums40EaFbOvYtpoXF5VRW954qbsiuJU/QKZrry6yu3U
-	 BfSHIZvETrO9HKFBs3SA0oandX7We8UF8zb7dl7OubU3lQSt8DEnOlRDbzWs1greQng==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=WLPkvJCzVuRWhtc/AewdI6+zU0pZcFW3AqtsMw5pUno=;
+	b=Xq/6kPCIbMA0d/D/yRtmys35CBZ7VOxpFpqY3+Wv1JcJFP500JbiDOQeQqpS6Zvw6vng
+	 EZpSsDmH5QInHfO94x2CG5S4/p9vptGpmBT3rR6iBGjp7KTgvZ2nMXHF9kSc0xM/2dCoo
+	 d1vwtqxeKRedUI7rrMoOKdXKxNetTKM8ygRQ5R8PFe8kchd27iqwtxwDqYvdLJ2WSYt42
+	 uND1eBxnSMpChB/szwrtGXDT7WFOD0SOjTAFw62tRVQxaewyva2THY8KLaZ+lYi6peT6N
+	 6nh8rin2vUKjRj+dvON0xsU3QaEUOqvT3tJUoVO6/f4wvsUheWypgIrTor4QLj7GguQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VBWcE1Pm;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wgP1iUAv;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46702606A31F
-	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 03:46:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46702606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2EC606A31F
+	for <io-uring@vger.kernel.org>; Sat,  2 Jan 2027 10:29:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B2EC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VBWcE1Pm
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38d03109f4cso838580eec.0
-        for <io-uring@vger.kernel.org>; Fri, 01 Jan 2027 19:46:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wgP1iUAv
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso5703317f8f.2
+        for <io-uring@vger.kernel.org>; Sat, 02 Jan 2027 02:29:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798861581; x=1799466381; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QZV9FkhyLTJd/BAN4XE3ZewbvaFq94Hz2fQ6DeujIQ4=;
-        b=VBWcE1Pm/b3aRav1QKJGc8p8GNANsgwJxgtHAmV+zx4Gv+sL+TFunqVqaWwWbKQsau
-         EeVy2XS+vECDgxrkY2SrHa14bTMIW1N/dkOQnAKy29vIoW4uTDvWf2PGVg1P8jlHFm4N
-         k1A2D+WqJJZ+10ADvG91/xj36UmCjPsNMM2rkCWZqTK4V9VUJsleWN0NXp0TCfakQbyE
-         YfefiKT3PwZAG823Nzi1Qx1HYOK0UwAhNMx1ouydCuBcxRaG7ax6fHuyfmHPaUj8UeQh
-         M6TxmIi0gSgJpHTcZKl7qSwwN2vqtXj4Ls21x1n6v17BaIUVMMkMMWXuVSxbM28Cl6YJ
-         rJrg==
+        d=gmail.com; s=20260707; t=1798885757; x=1799490557; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WLPkvJCzVuRWhtc/AewdI6+zU0pZcFW3AqtsMw5pUno=;
+        b=wgP1iUAv+ULptY45IeIE49X9R4dkRFrNldqMUOaJt31FVLqXiArr2mV54bhsCuW5dh
+         4UxfyLv/Nw0eU7qSBY2e5qS0wSIu55pLE4C4C2HAnqilL65mfEmV6yRH59S6HqoiwG/S
+         6chjsC/7I4sKXN2Epl1uioyWfvmlC7AsFK24yhwflVAeV5Rk/5nkqlUua/svaIX4vaf4
+         60dgAJP5qwbItz2UXtERD+hqOHRnhj9Dk7tDEQXWXUpfcgWixuq/8XRpJobED5l4liaB
+         PSNPeTRwmAelUCmbGk4/cK4LeI9YTgOawZU2bNrBMJGyNMhd8zl8jVI5Z9CSzayRbefM
+         DcEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798861581; x=1799466381;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:to:from:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QZV9FkhyLTJd/BAN4XE3ZewbvaFq94Hz2fQ6DeujIQ4=;
-        b=C9b9IQyrik9q0FtzOm4RBUzZrwznDt7aTcRD5wA9aQ2NDFRqwU4AOGuDHCpQl2Fu0K
-         zsyb0/NZ0HUF1S9q3sl4t5lH8qv55zGcEfA0foH1PNwqHS+6vLiuqMipI7YY75/VaMfH
-         tFDFpB4xwFEMAjfn5xCpJtLT2R6V0BE4H/P7bVZAQxjbSmTjuXaEomIe7yN7VZMJNNkV
-         j9nWsrkNXXYT5PuOObOXglNIx3fEc11CZPijYn6B3c2WHWbU1jZqwOsSJ3UEwDCFeW3c
-         aZPWElJhiDxjTEuEvMeaB1wTbzJivSVrN8ijL3rQxZSd67bvkIuFofLWqp1pozN8GsUv
-         0bEA==
-X-Gm-Message-State: AB4q+uEp8PbxNIbufRwwh7eIlop3iPLwq10xRwpaJq3F342u2IntEITV
-	epu6kvECnEzSPQUD3jr32ZmR+JEhQ7uTZ2blyDCybo6jSp0KcgmSWklnCzsogXU08ZHrjzk0Ux0
-	5CkmuEBI=
-X-Gm-Gg: AZFdTZfM8ZG+CY+WkQGYPAqaHMcYjiJAiICeqdG80FKistXG6hwSJbAxEvbPJi07T9b
-	wyznRWcZky6eWExOHIlQ/0tVBSmbYd52dy3pf5qxlDNLupasFtoE6Tk6LLrEjhH3X5hJZtNiUVk
-	YNYBkG4qVyUvu/jF3xkIeCD3KJRf+delusc2dRhLtxu2QAwwCoLccH6nU2OZAW2BgsuBCYGp/Gc
-	vLysC4ZsUDUQWSK1j4zmKMs8MiuiyW+QAS0VzC7lDYkzkbAJzDK0WnT4E3YjP7vdRLLplklSzWr
-	Cjar7dm+salWtFRmPD7qDDYnA5KIdjX9AHzXG+BHgX1Y5fVppeMQYtC2cCJWWe+N05YApJVQmGT
-	i3B5I2CMdhM3Ig8xYmHNVDrUm71R6z6vqQRETaypGzLKAyDYCbVE9ra1QEkZHkQnOx05SiY4SvX
-	XKdx9o5w8bdVO7caIxtgLtSOPShmQ70AMYxz4+VBWN4SM2pgpGIs94sGnCVv0+Rhw9nAuzapho5
-	VAOLs8FGRwingSODmgBsGwABGSHPotNG6FV3N9CwZz0spOCR3k4+U1MHrvu7HIocvWqK9GHT4Gq
-	+ENEpMze3HY3EE1sOq7AAP/vctFdvjtWG8Hb8jA870KLRhAQZxGwSJFoEAFX0aNITUXsnKcSpR0
-	8j5gqO91V0ulgpAc0e+LQO45o1Mw879ok06UP4teK505bghk4NXpHdFF4uLGaxzjKIvFhN2c7
-X-Received: by 2002:a05:7301:9f04:b0:386:9f4c:e07f with SMTP id 5a478bee46e88-38b1829e054mr49287833eec.14.1798861581215;
-        Fri, 01 Jan 2027 19:46:21 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm79983621eec.7.2027.01.01.19.46.20
+        d=1e100.net; s=20260707; t=1798885757; x=1799490557;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WLPkvJCzVuRWhtc/AewdI6+zU0pZcFW3AqtsMw5pUno=;
+        b=fu/VatF1A/oZjvjxrJaIVkSCNNjS8yKREbsqfjqN5NmnwYLLm1WdraezuqMaXWnCrZ
+         LFH9Y4fTh400bxzUFGWHxUk2t0nJSXEPxp3x772ZyK/3sSRPOK3CmpzGRr3lllCX9w7Z
+         Hf+w6JEns3QxRL25QrnwO1GghD/U/gadrVzswL2OArvvRM9ZNx5E265voi+WbFYhYqxJ
+         ZnXF4izlvGgYr6aAwVpc9gkdzylv7/6lvjO45gu3DKRZcDvICQjxFLkV3oPIGwI8/8JX
+         rqI/tbWui4IHXMDNDwJaBX0pRSg42Bl+KSyKUlo6oOyDrzsxR9qIPMfB38EDHm8qIyVZ
+         840g==
+X-Gm-Message-State: AB4q+uGv8Hu/CJp5RA6NGtoxEn5+xfoyz7ceGuUnMIymdEGXEvqP/cof
+	3R8fqZ6D0WQ/9TL/Uc7XIo0Sqe3Y2sJko0FqWNF52zXz7zRoX3bQZX4N
+X-Gm-Gg: AZFdTZeJotU2Z+pdWEzfXe6ci++LhbYC0vtU2XhCaFsNAcWoX2dSZU6QCVnAbB0uLE3
+	uCYpy/t+iuLlNKxm0obvdqLdXLzgu38l/FZRT1fGdzLwS/29Rm2YIXm0W2g5B1l8DWCOgNCGufb
+	+dX4qxIldqLK70XOz35TyKm/CmXcS/wR7RAI2BR6XE28cIdjjrp7uCHjOQtnKtqan33vIW0ZKEL
+	pesYBdwThqYRGRzE2ieqsiLKSsJtAahByFsYoVFAeDfUBnviXLkeLLDjzq48/qboN83qPJ2ggKa
+	Ie5/JewCpocRDWasE4G/J4w62KqP4pk4movLDD75+0xCWUg1nsVqSl9FykFuY9OTdTbnWLdqAcO
+	0Css+klNCgFuM/+uMWysrNhGRLMcZvZDw0ZVvvps89B90ypZedHcbA4uLmPGRUUtDwBukfSQ9gD
+	IL1+N7HwPmXRTTAGg30lVRwMD+AWQdG3khC7Mb9I3qsnLI4aWwV8Vwl7A6UpYVN1rydnmJkKBEn
+	KIAraPXm11+5cfUFvhbTWA+XMG1Ad8ghKXjdWSkE721+tezqPoT0EAELh8rQIFXTZVTS2DbnSWt
+	lcUtJHotJXS3ltoK8RBZfMTJuBPDteAdOocdB1g43pmOFoxYOehbbT0IuKfcA6y55iz2YLG+AXO
+	ILp/G2qoEGa50y94+fWm+t72nVymTAwJP0K0AxzLwac9/pDOcADAx/d1T0YpE+7QqZlNuS3pUza
+	ZaJ8J3eA==
+X-Received: by 2002:a05:6000:288b:b0:4f1:382e:8708 with SMTP id ffacd0b85a97d-4f1382e8a30mr48617202f8f.51.1798885757245;
+        Sat, 02 Jan 2027 02:29:17 -0800 (PST)
+Received: from adethya-Blade-17-2022-RZ09-0423 (cpc88293-woki8-2-0-cust111.6-2.cable.virginm.net. [82.2.64.112])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm84610222f8f.50.2027.01.02.02.29.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 19:46:20 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: io-uring@vger.kernel.org, Tianyi Chen <hi@tychen.cc>
-In-Reply-To: <20270101205149.427683-1-hi@tychen.cc>
-References: <20270101205149.427683-1-hi@tychen.cc>
-Subject: Re: [PATCH liburing] test: exercise CLOCK_BOOTTIME in
- timens-abs-timer
-Message-Id: <179886158065.607027.13335640605490745030.b4-ty@b4>
-Date: Fri, 01 Jan 2027 20:46:20 -0700
+        Sat, 02 Jan 2027 02:29:16 -0800 (PST)
+From: Adethya Srinivasan <adet383@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org
+Subject: [PATCH] io_uring/waitid: ignore dead children when checking for none left
+Date: Sat,  2 Jan 2027 10:29:08 +0000
+Message-ID: <20270102102343.c67fd714a085-1-adet383@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: io-uring@vger.kernel.org
 List-Id: <io-uring.vger.kernel.org>
 List-Post: <mailto:io-uring@vger.kernel.org>
@@ -96,29 +93,83 @@ List-Unsubscribe: <mailto:io-uring+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:io-uring+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-On Sat, 02 Jan 2027 05:51:49 +0900, Tianyi Chen wrote:
-> timens-abs-timer only tests CLOCK_MONOTONIC. wait-timeout registers
-> CLOCK_BOOTTIME but leaves both offsets at zero. Both tests pass even
-> if io_uring_enter() uses the monotonic offset for every absolute wait.
-> 
-> Move just the clock under test back two seconds in a fresh time
-> namespace. Using the other clock's offset then makes a deadline one
-> second ahead look expired.
-> 
-> [...]
+A multishot waitid with P_ALL terminates with -ECHILD once the task has
+no children left. Other than on the first run and after an overflow, it
+decides that with io_waitid_no_children(), which only checks whether
+->children and ->ptraced are empty.
 
-Applied to master, thanks!
+A child that is autoreaped (SIGCHLD ignored), or reaped by a wait() in
+another thread, is marked EXIT_DEAD but stays listed until
+release_task(). If the task_work for its exit runs in between, there is
+nothing to reap, the list is not empty and the request stays armed.
+release_task() does not wake ->wait_chldexit, hence -ECHILD is never
+posted, and a task waiting for it blocks until something else ends the
+wait, such as a signal, a timeout or a cancel.
 
-[1/1] test: exercise CLOCK_BOOTTIME in timens-abs-timer
-      commit: d4aad7d05b188e01942e815506a317dff145719d
+Skip EXIT_DEAD tasks in that check, as wait_consider_task() does. Such a
+task can't be waited on again, so there is nothing to stay armed for, and
+a child that exits after the check wakes the request as usual. A zombie
+still counts, so without WEXITED the limitation that is documented above
+the function remains.
 
-Best regards,
+Found by LLM-assisted static review and reproduced in QEMU, both with
+SIGCHLD ignored and with another thread reaping the child.
+
+Fixes: b07f7d8440c7 ("io_uring/waitid: add multishot support")
+Signed-off-by: Adethya Srinivasan <adet383@gmail.com>
+---
+Tested on axboe/io_uring-7.5 (7608734c1361) in QEMU without KVM, 4 CPUs, as
+root: the reproducer before and after, plus checks for live, stopped and
+traced children. liburing's tests, real hardware, an unprivileged user and
+SA_NOCLDWAIT were not run. A reproducer is available on request.
+
+ io_uring/waitid.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/io_uring/waitid.c b/io_uring/waitid.c
+index 6c442139fc27..4884eb4f6967 100644
+--- a/io_uring/waitid.c
++++ b/io_uring/waitid.c
+@@ -647,6 +647,7 @@ static int io_waitid_mshot_pid(struct io_kiocb *req, struct pid *pid, int *res,
+ static bool io_waitid_no_children(struct wait_opts *wo)
+ {
+ 	struct task_struct *tsk = current;
++	struct task_struct *p;
+ 	bool ret = true;
+ 
+ 	if (wo->wo_type < PIDTYPE_MAX)
+@@ -654,13 +655,26 @@ static bool io_waitid_no_children(struct wait_opts *wo)
+ 
+ 	read_lock(&tasklist_lock);
+ 	do {
+-		if (!list_empty(&tsk->children) || !list_empty(&tsk->ptraced)) {
+-			ret = false;
+-			break;
++		/*
++		 * A dead child stays listed until release_task(), which wakes
++		 * nobody. Skip it, like __do_wait() does.
++		 */
++		list_for_each_entry(p, &tsk->children, sibling) {
++			if (READ_ONCE(p->exit_state) != EXIT_DEAD) {
++				ret = false;
++				goto unlock;
++			}
++		}
++		list_for_each_entry(p, &tsk->ptraced, ptrace_entry) {
++			if (READ_ONCE(p->exit_state) != EXIT_DEAD) {
++				ret = false;
++				goto unlock;
++			}
+ 		}
+ 		if (wo->wo_flags & __WNOTHREAD)
+ 			break;
+ 	} while_each_thread(current, tsk);
++unlock:
+ 	read_unlock(&tasklist_lock);
+ 	return ret;
+ }
 -- 
-Jens Axboe
-
-
+2.43.0
 
